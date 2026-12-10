@@ -106,8 +106,8 @@ in exact rationals at the bound and on 3,000 random rows and columns. The deriva
 
 The profile LP and its certificates are michaelreaton's design: michaelreaton's toolkit for the 25 × 25 case (rescert.py,
 certgen.py) solves the same kind of LP over point and line profiles with heavy-cell tags, by column generation with
-knapsack pricing, and rounds it to an integer certificate that a separate exact checker verifies. Our version is new
-code for the 25 × 30 board, with its own frame constants, a class-aware point bound and coolman-377's ones row.
+knapsack pricing, and rounds it to an integer certificate that a separate exact checker verifies. Our code is adapted
+from that toolkit to the 25 × 30 board, with its own frame constants, a class-aware point bound and coolman-377's ones row.
 
 A cover is invisible to the LP except through *profiles*. A point's profile is the multiset of rectangle shapes
 through it, whose widths (numbers of lines) sum to 24 + E. A line's profile is the multiset of shapes through it,
@@ -368,7 +368,7 @@ Authors are listed with their ideas and results. Every item is one sentence.
 **Claude**
 - Claude adapted michaelreaton's residual frame to the 25 × 30 board and derived the per-line score bounds g_row and
   g_col.
-- Claude adapted michaelreaton's profile LP to this board, added the class-aware point bound, and added coolman-377's
+- Claude adapted michaelreaton's profile LP and its code to this board, added the class-aware point bound, and added coolman-377's
   cell-multiplicity matching to it as the ones row.
 - Claude formulated the node LP, its classes and its Lagrangian closing rule.
 - Claude designed the certificate format for this board (after michaelreaton's integer certificates) and wrote the

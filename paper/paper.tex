@@ -75,7 +75,7 @@ The denominators are positive because q $\ge$ E\textsuperscript{2}/24 (respectiv
 
 \subsection*{3.3 Profiles}
 
-The profile LP and its certificates are michaelreaton's design: michaelreaton's toolkit for the 25 $\times$ 25 case (rescert.py, certgen.py) solves the same kind of LP over point and line profiles with heavy-cell tags, by column generation with knapsack pricing, and rounds it to an integer certificate that a separate exact checker verifies. Our version is new code for the 25 $\times$ 30 board, with its own frame constants, a class-aware point bound and coolman-377's ones row.
+The profile LP and its certificates are michaelreaton's design: michaelreaton's toolkit for the 25 $\times$ 25 case (rescert.py, certgen.py) solves the same kind of LP over point and line profiles with heavy-cell tags, by column generation with knapsack pricing, and rounds it to an integer certificate that a separate exact checker verifies. Our code is adapted from that toolkit to the 25 $\times$ 30 board, with its own frame constants, a class-aware point bound and coolman-377's ones row.
 
 A cover is invisible to the LP except through \emph{profiles}. A point's profile is the multiset of rectangle shapes through it, whose widths (numbers of lines) sum to 24 + E. A line's profile is the multiset of shapes through it, whose heights sum to 20 + F. A pattern records the cells covered two or more times, tagged by the shapes that cover them. The LP has one variable per (profile, pattern) for each side, and constraints that make the two sides agree:
 \begin{itemize}
@@ -298,7 +298,7 @@ Authors are listed with their ideas and results. Every item is one sentence.
 \textbf{Claude}
 \begin{itemize}
 \item Claude adapted michaelreaton's residual frame to the 25 $\times$ 30 board and derived the per-line score bounds g\_row and g\_col.
-\item Claude adapted michaelreaton's profile LP to this board, added the class-aware point bound, and added coolman-377's cell-multiplicity matching to it as the ones row.
+\item Claude adapted michaelreaton's profile LP and its code to this board, added the class-aware point bound, and added coolman-377's cell-multiplicity matching to it as the ones row.
 \item Claude formulated the node LP, its classes and its Lagrangian closing rule.
 \item Claude designed the certificate format for this board (after michaelreaton's integer certificates) and wrote the exact checkers chk14 and chk14node, including the exact shape-count LP.
 \item Claude wrote the search engines, their cuts (knapsack, Lagrangian, symmetry, cross entry, the bounds file) and the probe tools.
