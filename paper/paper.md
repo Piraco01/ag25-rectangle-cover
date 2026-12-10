@@ -8,7 +8,8 @@
 Draft of 10 December 2026. Preprint for the pequalnp community; comments are welcome in the AG(2,5) megathread.
 
 *Note on authorship.* michaelreaton and coolman-377 are listed for the ideas of theirs this paper builds on; their
-authorship is pending their confirmation. The computations of Sections 4-8 (the floor-669 certificates, the profile and node LPs, the
+authorship is pending their confirmation (coolman-377 agreed in principle on 2026-12-10, subject to
+reviewing and approving the final manuscript; michaelreaton has not answered yet). The computations of Sections 4-8 (the floor-669 certificates, the profile and node LPs, the
 checkers, the searches and probes) were done by Piraco01 and Claude. The results of michaelreaton and coolman-377 on
 which they rest are reported from their own threads and credited where they appear; see Author contributions.
 
@@ -74,7 +75,7 @@ rectangles of that area) gives 15 branches: 9 of area 48, 2 of area 49, 3 of are
 branch, the stabiliser of the anchor still acts and is used by the search.
 
 **Area floors.** Counting area with overlaps, michaelreaton proved that a 14-cover has total area ≥ 663 (we rechecked
-the computation in exact rationals). coolman-377 raised this to 669, and has since reported 670. Section 4 gives our independent proof of 669.
+the computation in exact rationals). coolman-377 raised this to 669, and has since reported 670 and 671 (the latter with an independent audit pending). Section 4 gives our independent proof of 669.
 
 ## 3. The frame and the profile linear program
 

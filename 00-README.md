@@ -40,7 +40,7 @@ Posted all together, once. Nothing from here goes up before that.
   10^8.3 depth-2 nodes per branch at 70-90 thread-seconds each: out of reach one node at a time.
 - **WIP (Piraco01): engine crash.** With the bounds file and several threads the engine crashes about 1 run in 20 before printing
   a result. Being tracked down; crashed runs are repeated.
-- **WIP (Piraco01): paper.** Waiting for the results above and for michaelreaton and coolman-377 to confirm their authorship.
+- **WIP (Piraco01): paper.** Waiting for the results above and for michaelreaton to confirm authorship (coolman-377 agreed in principle on 2026-12-10, subject to reviewing the final manuscript).
 - **Lean**: statements only (`sorry`); no proofs yet.
 
 ## Keeping the bundle current

@@ -59,7 +59,11 @@ checked by exact programs, **not Lean**. The statements type-check against the r
 ## Area floor 669 (result of coolman-377; reproduced by Piraco01 and Claude, 2026-12-10)
 
 coolman-377 raised the area floor for a 14-cover from 663 to 669, and on 2026-12-10 17:19 reported 670 (not yet
-reproduced by us; our tools use 669). Piraco01 and Claude reproduced 669 with michaelreaton's charge-certificate LP (profile LP; LP code adapted from michaelreaton's toolkit to the 25 x 30 board) and their own checker:
+reproduced by us; our tools use 669). On 2026-12-10 21:29 (#222581, #222671) coolman-377 reported: 670 verified; total
+area 670 excluded in all 444 aggregate cases, so floor 671 (their replay passed, independent audit pending); the whole
+exceptional cap-49 branch excluded; the ordinary cap-49 ledger cut from 1,667 to 837 profiles (649 with 671). Not
+reproduced by us. coolman-377 will propose Lean statements for the floor, the exceptional cap-49 branch and
+rectangle-pair lemmas, coordinated with ours. Piraco01 and Claude reproduced 669 with michaelreaton's charge-certificate LP (profile LP; LP code adapted from michaelreaton's toolkit to the 25 x 30 board) and their own checker:
 no 14-cover with largest area c and total area <= 668, for every c.
 
 | Cap c | Profiles (points / lines) | LP value (needs < 55) | Certified bound | Time (10 cores) |
