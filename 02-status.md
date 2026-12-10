@@ -24,9 +24,9 @@ largest area and mapping its rectangle to an orbit representative (the "anchor")
 | Largest area 48 (9 branches) | CLOSED | first closed by coolman-377 (#222581); closed independently by Piraco01 and Claude | whole-case LP, exact certificate 53.38 < 55 (michaelreaton's charge certificate, adapted) | chk14 (exact) | statement only; proposed to the hub |
 | Largest area 49, a = 1 (2 branches) | CLOSED | Piraco01 and Claude | whole-case LP, exact certificate (michaelreaton's charge certificate, adapted) | chk14 (exact) | statement only; proposed to the hub |
 | Largest area 49: the 62 exceptional profiles, and the 10 left above the floor 670 | CLOSED | coolman-377 (#222581) | floor + certificates at area 668 / above 670 | coolman-377's own checks (not re-checked by us) | no |
-| Largest area 49, a = 2 | OPEN (whole case at floor 669: 55.17). **WIP (Piraco01)**: Probe C (engine nodes at depths 1-2, a = 2 .. 9, floor 669) running | node LP and samples: Piraco01 and Claude; coolman-377 is also working on area 49 | node LP + exact node certificates at floor 663: 140 of 144 sampled nodes closed (depths 1-3), every sampled depth-3 node closed | chk14node (exact), all 140 verified | statement only (open) |
+| Largest area 49, a = 2 | OPEN (whole case at floor 669: 55.17). Probe C (done 20:10, Piraco01 and Claude): 48 engine nodes per depth, cases a = 2 .. 9 at floor 669, a node closed only if all eight close; depth 1: 29 and 36 of 48 nodes closed (weighted 0.60, 0.75); depth 2 (about 10^8.3 nodes per branch): 47 of 48 in each branch (weighted 0.97); 1,352 certificates, all verified | node LP and samples: Piraco01 and Claude; coolman-377 is also working on area 49 | node LP + exact node certificates at floor 663: 140 of 144 sampled nodes closed (depths 1-3), every sampled depth-3 node closed | chk14node (exact), all 140 verified | statement only (open) |
 | Largest area 49, a = 10 .. 14 | CLOSED (at floor 669) | Piraco01 and Claude; premise the floor 669 (coolman-377) | whole-case LP, exact certificates (54.99, 54.79, 47.79, 54.00, and one far below) | chk14node (exact) | statement only; proposed to the hub |
-| Largest area 49, a = 3 .. 9 | OPEN. **WIP (Piraco01)**: included in Probe C | whole-case LPs: Piraco01 and Claude; coolman-377 is also working on area 49 | whole-case LP at floor 669: 55.44 .. 56.35 (needs < 55) | - | statement only (open) |
+| Largest area 49, a = 3 .. 9 | OPEN. Included in Probe C (see the a = 2 row) | whole-case LPs: Piraco01 and Claude; coolman-377 is also working on area 49 | whole-case LP at floor 669: 55.44 .. 56.35 (needs < 55) | - | statement only (open) |
 | Largest area 50 (3 branches) | OPEN. **WIP (Piraco01)**: whole cases at floor 669 running: a = 1 (55.22) and a = 2 (56.39) open, a = 3 .. 14 running | whole-case LPs: Piraco01 and Claude | whole-case LP | chk14node | statement only (open) |
 | Largest area 54: the subcases with 9, 10 and 11 rectangles of area 54 | CLOSED (as reported) | coolman-377, with michaelreaton's near-floor residual LP (#222581) | near-floor residual LP, exact integer certificates | their certificates (not re-checked by us) | no |
 | Largest area 54, the rest (1 branch) | OPEN; too large as a whole case at floor 669 (setup alone > 5 min per case); next: the node route (not started) | coolman-377 is running SAT pilots on this branch; whole-case attempt: Piraco01 and Claude | node LP route | - | statement only (open) |
@@ -79,6 +79,11 @@ At 669 the cases get narrower: cap 49 with two 7 x 7 keeps 9 of its 17 rectangle
 
 The engine alone cannot finish any open branch. The route is: search a few levels below the anchor, then close each
 node with the node LP and an exact certificate (cube-and-conquer with LP leaves).
+
+Probe C measured that route for area 49 (a = 2 .. 9): at depth 2 about 97% of the engine's nodes close, but there are
+about 10^8.3 of them per branch at 70-90 thread-seconds each, about 10^10.2 thread-seconds per branch. Closing them one
+by one is out of reach; the node LP has to get much cheaper per node (most depth-2 nodes close on structure alone, the
+cost sits in the few real LPs), or nodes have to be closed in classes.
 
 ## Desk rows (for reference)
 

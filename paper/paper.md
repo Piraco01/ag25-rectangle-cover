@@ -247,7 +247,18 @@ The case is largest area 49 with exactly two 7 × 7 rectangles, which is open as
 All 140 closures were verified by chk14node. A node takes 4–28 s on 8 threads. The median certified bound falls from
 about 54.1 at depth 1 to about 52 at depth 3. This suggests cube-and-conquer with LP leaves: search two or three levels
 below the anchor, then close each node with a certificate. Its total cost is the number of engine nodes at that depth;
-Probe C, now running (work in progress), measures it (Section 9).
+Probe C measured it at floor 669, for a = 2 to 9 together (a node counts as closed only when all eight cases close):
+
+| Branch | depth | engine nodes | nodes closed | weighted closed share |
+|---|---|---|---|---|
+| b49_0 | 1 | 10^4.1 | 29 / 48 | 0.60 |
+| b49_0 | 2 | 10^8.3 | 47 / 48 | 0.97 |
+| b49_1 | 1 | 10^4.1 | 36 / 48 | 0.75 |
+| b49_1 | 2 | 10^8.2 | 47 / 48 | 0.97 |
+
+All 1,352 closures were verified. The route works where it is applied, but at 70–90 thread-seconds per depth-2 node
+the total is about 10^10.2 thread-seconds per branch, out of reach one node at a time. Most depth-2 nodes close on
+structure alone; the cost sits in the few real LPs, so cheaper LPs or closing nodes in classes are the next step.
 
 ## 7. What did not help
 
@@ -291,8 +302,8 @@ defined by their path (case, anchor, fixed rectangles). Each piece is closed by 
 and anyone can re-check it with the same tools.
 
 Still needed for a full proof:
-- the number of engine nodes at depth 2–3 per branch (Knuth-weighted), and the share the node LP closes there (Probe C,
-  work in progress);
+- a node LP cheap enough for the about 10^8.3 depth-2 nodes per area-49 branch, or a way to close them in classes
+  (Probe C, Section 6.4);
 - the remaining cases;
 - Lean: a Lean checker for the certificate format, or Lean proofs of single certificates, together with the floor 663
   and the score bounds as Lean lemmas.

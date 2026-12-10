@@ -35,10 +35,9 @@ Posted all together, once. Nothing from here goes up before that.
   running. This is a check on our side only; the node work on area 50 stays parked while coolman-377 works from the
   area-49 side.
 - **Area 54 at floor 669**: too large as a whole case; it needs the node route (not started).
-- **WIP (Piraco01): Probe C** (how many engine nodes the area-49 search has, and what share the node LP closes, Knuth-weighted).
-  Built (engine mode `export`); running on both area-49 branches at depths 1 and 2, cases a = 2 .. 9. Engine nodes:
-  about 10^4.1 at depth 1, 10^8.3 at depth 2. First test: 4 of 8 depth-1 nodes closed for every a, all 39
-  certificates verified.
+- **Probe C: done** (2026-12-10 20:10). Area 49, a = 2 .. 9 at floor 669, 48 engine nodes per depth in each branch.
+  Depth 2: 47 of 48 nodes closed in each branch (weighted 0.97), all certificates verified. But there are about
+  10^8.3 depth-2 nodes per branch at 70-90 thread-seconds each: out of reach one node at a time.
 - **WIP (Piraco01): engine crash.** With the bounds file and several threads the engine crashes about 1 run in 20 before printing
   a result. Being tracked down; crashed runs are repeated.
 - **WIP (Piraco01): paper.** Waiting for the results above and for michaelreaton and coolman-377 to confirm their authorship.
