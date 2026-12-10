@@ -6,6 +6,9 @@ anyone to take; please say in the megathread if you start one.
 ## Proofs and Lean
 
 1. A Lean checker for our certificate format (chk14 / chk14node logic), or Lean proofs of single certificates.
+   **WIP (Piraco01)**: Lean proof of the area-48 case (P1), in stages (see lean-feasibility). Stage 1 done: the residual
+   frame on the 25 × 30 board (lean/ours/AG25_Frame.lean, no `sorry`). Next: the score tests and the class-aware point
+   bound, then the certificate as data with kernel checks, the area window, and the final statement.
 2. Lean for the area floor 663 (michaelreaton's floors are outside the Lean proof of L-meta-171528) and later 669.
 3. Lean for the per-line score bounds g (derivation in frame14-maths, so far checked numerically on 702 real covers).
 4. Lean for the symmetric case (cone): today the proof is the search log plus the engine.

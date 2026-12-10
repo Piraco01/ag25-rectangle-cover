@@ -18,6 +18,12 @@ request or made the commit. If any of this is wrong, please tag @Piraco01 in the
 |---|---|---|---|---|---|
 | open_pr/L_meta_171528.lean | L-meta-171528 | 25 points, five of the six directions: no cover by 13 maximal rectangles of area ≤ 44 with exactly four of area 44 | **michaelreaton** (row from coolman-377's statement in #153099) | PR #222332, head a078b00f | af42dbcdbcf6aac6 |
 
+## Ours: proofs
+
+| File | Contents | Authors | sha16 |
+|---|---|---|---|
+| ours/AG25_Frame.lean | Stage 1 of a Lean proof of the area-48 case: the residual frame on the 25 × 30 board (`frame_lowerP`, `frame_lowerL`: any subspace of dimension ≤ 14 leaves a squared residual ≥ 55 on each side), with the matrix facts checked by the kernel. Complete, no `sorry`; axioms propext, Classical.choice, Quot.sound. | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof (PR #222332: `embed`, `gram`, `frame_upper`, `frame_lower`) | a3520812bd8fb77e |
+
 ## Ours: statements only, not proofs
 
 | File | Contents | Authors | sha16 |
