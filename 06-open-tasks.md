@@ -31,14 +31,16 @@ anyone to take; please say in the megathread if you start one.
 13. A paper of all findings and methods, including what did not work (the "no gain" list in 04-priority-list.md).
 14. Keep the megathread status table current.
 
-## Repo management (Piraco01/ag25-rectangle-cover), one bundle, not started
+## Repo management (Piraco01/ag25-rectangle-cover), one bundle, started 2026-12-10
 
 15. Repo management, all at once when the user says go:
-    - a. Licence: Apache-2.0 (same as open-goat/pequalnp-proofs). The LP code is adapted from michaelreaton's toolkit,
-      which has no licence: ask michaelreaton first (the message is a post, so it needs the user's yes).
+    - a. **Done except the LP tools:** LICENSE (Apache-2.0) and NOTICE.md are in; the tools adapted from michaelreaton's
+      toolkit and the paper are exceptions until michaelreaton (tools) and all authors (paper) agree. Ask michaelreaton
+      (the message is a post, so it needs the user's yes).
     - b. CITATION.cff with the four authors (Piraco01, michaelreaton, coolman-377, Claude), for GitHub's "Cite" button.
     - c. Tidy-up: move the post drafts (01, 09, 10, 11) into posts/; the top level keeps status, tools, certificates,
       Lean files and paper.
     - d. Settings: wiki off, topics (lean4, combinatorics, linear-programming), README line: questions go to the megathread.
     - e. Tags: v1 for the posted state; a new tag at each milestone (a closed case, the cap-50 results).
     - f. Watch issues and pull requests at each report; every reply is shown to the user before posting.
+    - g. **Done:** CONTRIBUTING.md (pull requests, contrib/<handle>/ folders, what to include, Apache-2.0 inbound, review).

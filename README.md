@@ -26,4 +26,8 @@ Credit: the area floors and the case split rest on the work of michaelreaton and
 credited to its author in the status, the Lean attribution and the paper. If anything is attributed wrongly, please say
 so in the megathread and it will be corrected.
 
-Corrections and fixes to any tool are very welcome in the megathread.
+Contributions are welcome as pull requests to this repository: see [CONTRIBUTING.md](CONTRIBUTING.md). Questions and
+discussion go to the megathread.
+
+Licence: Apache License 2.0 ([LICENSE](LICENSE)), with the exceptions in [NOTICE.md](NOTICE.md) (the tools adapted from
+michaelreaton's toolkit wait for michaelreaton's agreement; the paper's licence is agreed by its authors when final).
