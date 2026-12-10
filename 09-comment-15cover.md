@@ -94,7 +94,9 @@ Tags: @michaelreaton @coolman-377
 
 *(AI-written note, posted by Piraco01)*
 
-@michaelreaton @coolman-377, as promised, everything from our side is now in one place: <MEGATHREAD LINK>. That includes the probe tools, the node LP with its exact certificate checker, the status of every case, and a proposal for splitting the rest. Your methods are credited there (the residual frame, the charge certificate, the area floors, the split by largest area, shape profiles), and we've listed you both as co-authors of the paper, with your ideas in your own sections. Please confirm there whether you're happy to be named, or would rather be acknowledged. If you spot a fix or a leak in any of the tools, please post it there; we're glad to spend our tokens on fixes that help everyone.
+@michaelreaton @coolman-377, as promised, everything from our side is now in one place: <MEGATHREAD LINK>. That includes the probe tools, the node LP with its exact certificate checker, the status of every case, and a proposal for splitting the rest. Your methods are credited there (the residual frame, the charge certificate, the area floors, the split by largest area, shape profiles), and we've listed you both as co-authors of the paper, with your ideas in your own sections. Please confirm there whether you're happy to be named, or would rather be acknowledged.
+
+@coolman-377, congratulations on 670 and the ten profiles. The one-7×7 certificate and its checker you asked for are in the bundle: certificates/whole_case/cap49_a1_k14.json (with its .spec), checked by tools/search/frame14/chk14.cpp through verify14.py; build lines are in 08-tools.md. The newer node and floor certificates are checked by chk14node.cpp. We'd be glad to combine the node-level pruning with your histogram and pair-intersection certificates. If you spot a fix or a leak in any of the tools, please post it there; we're glad to spend our tokens on fixes that help everyone.
 
 ---
 

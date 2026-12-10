@@ -74,7 +74,7 @@ rectangles of that area) gives 15 branches: 9 of area 48, 2 of area 49, 3 of are
 branch, the stabiliser of the anchor still acts and is used by the search.
 
 **Area floors.** Counting area with overlaps, michaelreaton proved that a 14-cover has total area ≥ 663 (we rechecked
-the computation in exact rationals). coolman-377 raised this to 669. Section 4 gives our independent proof of 669.
+the computation in exact rationals). coolman-377 raised this to 669, and has since reported 670. Section 4 gives our independent proof of 669.
 
 ## 3. The frame and the profile linear program
 

@@ -43,7 +43,8 @@ checked by exact programs, **not Lean**. The statements type-check against the r
 
 ## Area floor 669 (reproduced 2026-12-10)
 
-coolman-377 raised the area floor for a 14-cover from 663 to 669. We reproduced it with our own LP and checker:
+coolman-377 raised the area floor for a 14-cover from 663 to 669, and on 2026-12-10 17:19 reported 670 (not yet
+reproduced by us; our tools use 669). We reproduced 669 with our own LP and checker:
 no 14-cover with largest area c and total area <= 668, for every c.
 
 | Cap c | Profiles (points / lines) | LP value (needs < 55) | Certified bound | Time (10 cores) |

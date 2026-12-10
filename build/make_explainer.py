@@ -98,7 +98,7 @@ table{{border-collapse:collapse;width:100%;font-size:.95rem}}th,td{{text-align:l
 <h2>Why 14 is hard</h2>
 <p>There are 360,905 maximal all-zero rectangles (ones that can't be made bigger), and a cover may as well use only those. Choosing 14 of them in every way is far too many, and a plain search would need about 10<sup>24</sup> steps. Two ideas make it tractable:</p>
 <ul>
-<li><b>Counting area.</b> 14 rectangles must have total area at least 600 plus their overlaps. A careful count shows the total must be at least 663 (michaelreaton), now 669 (coolman-377). So the rectangles must be large, which leaves few ways to build them.</li>
+<li><b>Counting area.</b> 14 rectangles must have total area at least 600 plus their overlaps. A careful count shows the total must be at least 663 (michaelreaton), now 669 (coolman-377; 670 reported since). So the rectangles must be large, which leaves few ways to build them.</li>
 <li><b>Linear programming with certificates.</b> For a whole family of possible covers, a linear program computes a score that every real cover must reach (55). If the program proves the score stays below 55, no cover exists in that family. The program's answer is a short list of numbers, a <i>certificate</i>, that a separate, simple program checks with exact integer arithmetic. You don't need to trust the solver, only the checker.</li>
 </ul>
 
