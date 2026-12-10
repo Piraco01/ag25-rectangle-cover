@@ -7,7 +7,8 @@
 
 Draft of 10 December 2026. Preprint for the pequalnp community; comments are welcome in the AG(2,5) megathread.
 
-*Note on authorship.* The computations of Sections 4-8 (the floor-669 certificates, the profile and node LPs, the
+*Note on authorship.* michaelreaton and coolman-377 are listed for the ideas of theirs this paper builds on; their
+authorship is pending their confirmation. The computations of Sections 4-8 (the floor-669 certificates, the profile and node LPs, the
 checkers, the searches and probes) were done by Piraco01 and Claude. The results of michaelreaton and coolman-377 on
 which they rest are reported from their own threads and credited where they appear; see Author contributions.
 
