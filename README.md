@@ -18,7 +18,7 @@ Work in progress: lines marked **WIP (Piraco01)** are being computed now and wil
 | [08-tools.md](08-tools.md) and [tools/](tools/) | tool sources with hashes and build lines |
 | [certificates/](certificates/) | certificate files; re-check them with chk14node / chk14 |
 | [explainer.html](explainer.html) | an explainer for people new to the problem (download and open in a browser) |
-| [lean/](lean/) | every Lean file for this problem with its author ([ATTRIBUTION.md](lean/ATTRIBUTION.md)), and our proposed statements |
+| [lean/](lean/) | every Lean file for this problem with its author ([ATTRIBUTION.md](lean/ATTRIBUTION.md)), our proposed statements and proofs in progress; [LEAN-METHOD.md](lean/LEAN-METHOD.md) = how we write and check Lean (method, practices, dictionary), with the checker check_lean.py |
 | [paper/paper.pdf](paper/paper.pdf) | the paper (Piraco01, michaelreaton, coolman-377 and Claude), with its Markdown and LaTeX sources |
 | 01, 09, 10 | the texts of the megathread post and its comments |
 

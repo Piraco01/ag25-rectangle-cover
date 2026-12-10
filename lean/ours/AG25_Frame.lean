@@ -405,4 +405,300 @@ theorem frame_lowerL (U : Submodule ℝ VL) (hd : Module.finrank ℝ U ≤ 14)
   norm_num at hsub
   linarith
 
+/-! ## Stage 2: from a cover to scores per point and per line
+
+A cover by 14 rectangles (`R k` points, `C k` lines) has rank at most 14 on each side. Fitting each point's row of
+multiplicities by its best multiple inside that rank-14 space, the frame bound of stage 1 becomes
+`55 ≤ ∑ p, scoreP E q S` (points) and `55 ≤ ∑ l, scoreL F q` (lines), where for one point or line `E` / `F` is its
+excess (total multiplicity minus its number of zeros), `q` the sum of squared cell excesses, and (points only) `S` the
+sum over the 6 directions of the squared excess per direction. Keeping `S` is the class-aware point bound: any lower
+bound on `S` gives an upper bound on the score (`scoreP_anti`); with the Cauchy–Schwarz bound `S ≥ E²/6` the score is
+`(2880 q − 120 E²) / (2880 + 240 E + 576 q − 19 E²)` (`point_bound_row`, `gRow_eq`).
+Adapted from michaelreaton's `row_error_bound` (L-meta-171528).
+-/
+
+theorem zz_cases (p : Fin 25) (l : LIx) : zz p l = 0 ∨ zz p l = 1 := by
+  unfold zz
+  split <;> simp
+
+section Cover
+
+variable (R : Fin 14 → Finset (Fin 25)) (C : Fin 14 → Finset LIx)
+
+/-- How many rectangles contain the cell (p, l). -/
+def mult (p : Fin 25) (l : LIx) : ℕ := (Finset.univ.filter (fun k => p ∈ R k ∧ l ∈ C k)).card
+
+/-- The rectangles are all-zero and cover every zero. -/
+def GoodCover : Prop := ∀ p l, 0 < mult R C p l ↔ zz p l = 1
+
+def ex (p : Fin 25) (l : LIx) : ℕ := mult R C p l - zz p l
+
+def EP (p : Fin 25) : ℕ := ∑ l, ex R C p l
+def qP (p : Fin 25) : ℕ := ∑ l, ex R C p l * ex R C p l
+def SP (p : Fin 25) : ℕ := ∑ d : Fin 6, (∑ c : Fin 5, ex R C p (d,c)) ^ 2
+def FL (l : LIx) : ℕ := ∑ p, ex R C p l
+def qL (l : LIx) : ℕ := ∑ p, ex R C p l * ex R C p l
+
+noncomputable def zP (p : Fin 25) : LIx → ℝ := fun l => (ex R C p l : ℝ)
+noncomputable def zL (l : LIx) : Fin 25 → ℝ := fun p => (ex R C p l : ℝ)
+
+variable {R C}
+
+theorem mult_split (hc : GoodCover R C) (p : Fin 25) (l : LIx) :
+    mult R C p l = zz p l + ex R C p l := by
+  unfold ex
+  rcases zz_cases p l with h | h
+  · have h0 : ¬ 0 < mult R C p l := fun hp => by have := (hc p l).mp hp; omega
+    omega
+  · have := (hc p l).mpr h
+    omega
+
+theorem ex_support (hc : GoodCover R C) (p : Fin 25) (l : LIx) (h : zz p l = 0) : ex R C p l = 0 := by
+  have h0 : ¬ 0 < mult R C p l := fun hp => by have := (hc p l).mp hp; omega
+  unfold ex
+  omega
+
+theorem zz_mul_ex (hc : GoodCover R C) (p : Fin 25) (l : LIx) :
+    (zz p l : ℝ) * (ex R C p l : ℝ) = (ex R C p l : ℝ) := by
+  rcases zz_cases p l with h | h
+  · simp [h, ex_support hc p l h]
+  · simp [h]
+
+end Cover
+
+/-! ### Points -/
+
+noncomputable def dP (E q S : ℝ) : ℝ := 5 + 5 * E / 12 + q - S / 5 + E ^ 2 / 2880
+
+noncomputable def scoreP (E q S : ℝ) : ℝ :=
+  (14400 * q - 2880 * S - 120 * E ^ 2) / (14400 + 1200 * E + 2880 * q - 576 * S + E ^ 2)
+
+theorem scoreP_eq {E q S : ℝ} (h : dP E q S ≠ 0) :
+    5 - (5 + 5 * E / 24) ^ 2 / dP E q S = scoreP E q S := by
+  have hD : (14400 + 1200 * E + 2880 * q - 576 * S + E ^ 2) = 2880 * dP E q S := by unfold dP; ring
+  rw [scoreP, hD]
+  field_simp
+  unfold dP
+  ring
+
+/-- The class-aware point bound: a lower bound `S'` on the per-direction sum `S` bounds the score from above. -/
+theorem scoreP_anti {E q S S' : ℝ} (hS : S' ≤ S) (hpos : 0 < dP E q S) :
+    scoreP E q S ≤ scoreP E q S' := by
+  have hle : dP E q S ≤ dP E q S' := by unfold dP; linarith
+  have hpos' : 0 < dP E q S' := lt_of_lt_of_le hpos hle
+  rw [← scoreP_eq hpos.ne', ← scoreP_eq hpos'.ne']
+  have := div_le_div_of_nonneg_left (sq_nonneg (5 + 5 * E / 24)) hpos hle
+  linarith
+
+theorem gRow_eq (E q : ℝ) :
+    scoreP E q (E ^ 2 / 6) = (2880 * q - 120 * E ^ 2) / (2880 + 240 * E + 576 * q - 19 * E ^ 2) := by
+  unfold scoreP
+  rw [show 14400 * q - 2880 * (E ^ 2 / 6) - 120 * E ^ 2 = 5 * (2880 * q - 120 * E ^ 2) by ring,
+    show 14400 + 1200 * E + 2880 * q - 576 * (E ^ 2 / 6) + E ^ 2 =
+      5 * (2880 + 240 * E + 576 * q - 19 * E ^ 2) by ring]
+  exact mul_div_mul_left _ _ (by norm_num)
+
+theorem fit_eq (n c d : ℝ) (hd : d ≠ 0) : n - 2 * (c / d * c) + (c / d) ^ 2 * d = n - c ^ 2 / d := by
+  field_simp
+  ring
+
+section PointSide
+
+variable {R : Fin 14 → Finset (Fin 25)} {C : Fin 14 → Finset LIx}
+
+theorem tot_zP (p : Fin 25) : tot (zP R C p) = (EP R C p : ℝ) := by
+  simp only [tot, zP, EP, Nat.cast_sum]
+
+theorem sq_zP (p : Fin 25) : (∑ l, zP R C p l * zP R C p l) = (qP R C p : ℝ) := by
+  simp only [zP, qP, Nat.cast_sum, Nat.cast_mul]
+
+theorem bs_sq_zP (p : Fin 25) : (∑ d, bs (zP R C p) d * bs (zP R C p) d) = (SP R C p : ℝ) := by
+  simp only [bs, zP, SP, Nat.cast_sum, Nat.cast_mul, pow_two]
+
+theorem inner_flag_zP (hc : GoodCover R C) (p : Fin 25) :
+    inner ℝ (embedP (flagP p)) (embedP (zP R C p)) = 5 * (EP R C p : ℝ) / 24 := by
+  rw [inner_embedP, flagP_tot]
+  have h1 : (∑ l, flagP p l * zP R C p l) = tot (zP R C p) := by
+    unfold tot
+    exact Finset.sum_congr rfl (fun l _ => by simpa [flagP, zP] using zz_mul_ex hc p l)
+  have h2 : (∑ d, bs (flagP p) d * bs (zP R C p) d) = 4 * tot (zP R C p) := by
+    simp only [flagP_block, ← Finset.mul_sum, ← tot_blocks]
+  rw [h1, h2, tot_zP]
+  ring
+
+theorem norm_zP (p : Fin 25) :
+    ‖embedP (zP R C p)‖ ^ 2 = (qP R C p : ℝ) - (SP R C p : ℝ) / 5 + (EP R C p : ℝ) ^ 2 / 2880 := by
+  rw [← real_inner_self_eq_norm_sq, inner_embedP, sq_zP, bs_sq_zP, tot_zP]
+  ring
+
+theorem mP_split (hc : GoodCover R C) (p : Fin 25) :
+    (fun l => (mult R C p l : ℝ)) = flagP p + zP R C p := by
+  ext l
+  simp only [flagP, zP, Pi.add_apply]
+  exact_mod_cast mult_split hc p l
+
+theorem dP_ge (p : Fin 25) : 5 ≤ dP (EP R C p) (qP R C p) (SP R C p) := by
+  have h1 := norm_zP (R := R) (C := C) p
+  have h2 : 0 ≤ ‖embedP (zP R C p)‖ ^ 2 := sq_nonneg _
+  have h3 : (0 : ℝ) ≤ (EP R C p : ℝ) := by positivity
+  unfold dP
+  linarith
+
+theorem SP_ge (p : Fin 25) : (EP R C p : ℝ) ^ 2 / 6 ≤ (SP R C p : ℝ) := by
+  have hc := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin 6)) (bs (zP R C p)) (fun _ => (1 : ℝ))
+  simp only [mul_one, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hc
+  rw [← tot_zP, tot_blocks, ← bs_sq_zP]
+  simp only [← pow_two] at *
+  norm_num at hc
+  linarith
+
+end PointSide
+
+set_option maxHeartbeats 4000000 in
+/-- Points: the frame bound of stage 1, in terms of each point's excess `E`, `q` and per-direction sum `S`. -/
+theorem point_bound (R : Fin 14 → Finset (Fin 25)) (C : Fin 14 → Finset LIx) (hc : GoodCover R C) :
+    (55 : ℝ) ≤ ∑ p, scoreP (EP R C p) (qP R C p) (SP R C p) := by
+  let g : Fin 14 → VP := fun k => embedP (fun l => if l ∈ C k then 1 else 0)
+  let U := Submodule.span ℝ (Set.range g)
+  let m : Fin 25 → LIx → ℝ := fun p l => (mult R C p l : ℝ)
+  let d : Fin 25 → ℝ := fun p => dP (EP R C p) (qP R C p) (SP R C p)
+  let a : Fin 25 → ℝ := fun p => (5 + 5 * (EP R C p : ℝ) / 24) / d p
+  have hd : Module.finrank ℝ U ≤ 14 := by
+    have := finrank_span_le_card (R := ℝ) (Set.range g)
+    have hn := Fintype.card_range_le g
+    rw [Set.toFinset_card] at this
+    exact this.trans (by simpa using hn)
+  have hm (p : Fin 25) : embedP (m p) ∈ U := by
+    have he : embedP (m p) = ∑ k ∈ Finset.univ.filter (fun k : Fin 14 => p ∈ R k), g k := by
+      rw [← map_sum]
+      congr 1
+      ext l
+      simp only [m, mult, Finset.card_filter, Finset.sum_apply, Finset.sum_filter, Nat.cast_sum]
+      apply Finset.sum_congr rfl
+      intro k _
+      by_cases hi : p ∈ R k <;> by_cases hj : l ∈ C k <;> simp only [hi, hj, and_true, and_false, ite_true, ite_false, Nat.cast_one, Nat.cast_zero]
+    rw [he]
+    exact U.sum_mem (fun k _ => Submodule.subset_span (Set.mem_range_self k))
+  refine (frame_lowerP U hd (fun p => a p • embedP (m p)) (fun p => U.smul_mem _ (hm p))).trans ?_
+  apply Finset.sum_le_sum
+  intro p _
+  have hv : ‖embedP (flagP p)‖ ^ 2 = 5 := by
+    rw [← real_inner_self_eq_norm_sq, gramP]
+    simp
+  have hms : m p = flagP p + zP R C p := mP_split hc p
+  have hw : ‖embedP (m p)‖ ^ 2 = d p := by
+    rw [hms, map_add, norm_add_sq_real, hv, inner_flag_zP hc p, norm_zP]
+    simp only [d, dP]
+    ring
+  have hib : inner ℝ (embedP (flagP p)) (embedP (m p)) = 5 + 5 * (EP R C p : ℝ) / 24 := by
+    rw [hms, map_add, inner_add_right, real_inner_self_eq_norm_sq, hv, inner_flag_zP hc p]
+  have hdpos : 0 < d p := lt_of_lt_of_le (by norm_num) (dP_ge p)
+  apply le_of_eq
+  rw [norm_sub_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, hv, hib, hw]
+  rw [← scoreP_eq hdpos.ne']
+  exact fit_eq 5 (5 + 5 * (EP R C p : ℝ) / 24) (d p) hdpos.ne'
+
+/-- Points, with the Cauchy–Schwarz bound `S ≥ E²/6` (the score `g_row` of the frame notes). -/
+theorem point_bound_row (R : Fin 14 → Finset (Fin 25)) (C : Fin 14 → Finset LIx) (hc : GoodCover R C) :
+    (55 : ℝ) ≤ ∑ p, scoreP (EP R C p) (qP R C p) ((EP R C p : ℝ) ^ 2 / 6) :=
+  (point_bound R C hc).trans (Finset.sum_le_sum fun p _ =>
+    scoreP_anti (SP_ge p) (lt_of_lt_of_le (by norm_num) (dP_ge p)))
+
+/-! ### Lines -/
+
+noncomputable def dL (F q : ℝ) : ℝ := 25 / 6 + 5 * F / 12 + q - 19 * F ^ 2 / 480
+
+noncomputable def scoreL (F q : ℝ) : ℝ := (12000 * q - 600 * F ^ 2) / (12000 + 1200 * F + 2880 * q - 114 * F ^ 2)
+
+theorem scoreL_eq {F q : ℝ} (h : dL F q ≠ 0) :
+    25 / 6 - (25 / 6 + 5 * F / 24) ^ 2 / dL F q = scoreL F q := by
+  have hD : (12000 + 1200 * F + 2880 * q - 114 * F ^ 2) = 2880 * dL F q := by unfold dL; ring
+  rw [scoreL, hD]
+  field_simp
+  unfold dL
+  ring
+
+section LineSide
+
+variable {R : Fin 14 → Finset (Fin 25)} {C : Fin 14 → Finset LIx}
+
+theorem tot_zL (l : LIx) : totL (zL R C l) = (FL R C l : ℝ) := by
+  simp only [totL, zL, FL, Nat.cast_sum]
+
+theorem sq_zL (l : LIx) : (∑ p, zL R C l p * zL R C l p) = (qL R C l : ℝ) := by
+  simp only [zL, qL, Nat.cast_sum, Nat.cast_mul]
+
+theorem inner_flag_zL (hc : GoodCover R C) (l : LIx) :
+    inner ℝ (embedL (flagL l)) (embedL (zL R C l)) = 5 * (FL R C l : ℝ) / 24 := by
+  rw [inner_embedL, flagL_tot]
+  have h1 : (∑ p, flagL l p * zL R C l p) = totL (zL R C l) := by
+    unfold totL
+    exact Finset.sum_congr rfl (fun p _ => by simpa [flagL, zL] using zz_mul_ex hc p l)
+  rw [h1, tot_zL]
+  ring
+
+theorem norm_zL (l : LIx) :
+    ‖embedL (zL R C l)‖ ^ 2 = (qL R C l : ℝ) - (FL R C l : ℝ) ^ 2 / 25 + (FL R C l : ℝ) ^ 2 / 2400 := by
+  rw [← real_inner_self_eq_norm_sq, inner_embedL, sq_zL, tot_zL]
+  ring
+
+theorem mL_split (hc : GoodCover R C) (l : LIx) :
+    (fun p => (mult R C p l : ℝ)) = flagL l + zL R C l := by
+  ext p
+  simp only [flagL, zL, Pi.add_apply]
+  exact_mod_cast mult_split hc p l
+
+theorem dL_ge (l : LIx) : 25 / 6 ≤ dL (FL R C l) (qL R C l) := by
+  have h1 := norm_zL (R := R) (C := C) l
+  have h2 : 0 ≤ ‖embedL (zL R C l)‖ ^ 2 := sq_nonneg _
+  have h3 : (0 : ℝ) ≤ (FL R C l : ℝ) := by positivity
+  unfold dL
+  nlinarith
+
+end LineSide
+
+set_option maxHeartbeats 4000000 in
+/-- Lines: the frame bound of stage 1, in terms of each line's excess `F` and `q` (the score `g_col`). -/
+theorem line_bound (R : Fin 14 → Finset (Fin 25)) (C : Fin 14 → Finset LIx) (hc : GoodCover R C) :
+    (55 : ℝ) ≤ ∑ l, scoreL (FL R C l) (qL R C l) := by
+  let g : Fin 14 → VL := fun k => embedL (fun p => if p ∈ R k then 1 else 0)
+  let U := Submodule.span ℝ (Set.range g)
+  let m : LIx → Fin 25 → ℝ := fun l p => (mult R C p l : ℝ)
+  let d : LIx → ℝ := fun l => dL (FL R C l) (qL R C l)
+  let a : LIx → ℝ := fun l => (25 / 6 + 5 * (FL R C l : ℝ) / 24) / d l
+  have hd : Module.finrank ℝ U ≤ 14 := by
+    have := finrank_span_le_card (R := ℝ) (Set.range g)
+    have hn := Fintype.card_range_le g
+    rw [Set.toFinset_card] at this
+    exact this.trans (by simpa using hn)
+  have hm (l : LIx) : embedL (m l) ∈ U := by
+    have he : embedL (m l) = ∑ k ∈ Finset.univ.filter (fun k : Fin 14 => l ∈ C k), g k := by
+      rw [← map_sum]
+      congr 1
+      ext p
+      simp only [m, mult, Finset.card_filter, Finset.sum_apply, Finset.sum_filter, Nat.cast_sum]
+      apply Finset.sum_congr rfl
+      intro k _
+      by_cases hi : p ∈ R k <;> by_cases hj : l ∈ C k <;> simp only [hi, hj, and_true, and_false, ite_true, ite_false, Nat.cast_one, Nat.cast_zero]
+    rw [he]
+    exact U.sum_mem (fun k _ => Submodule.subset_span (Set.mem_range_self k))
+  refine (frame_lowerL U hd (fun l => a l • embedL (m l)) (fun l => U.smul_mem _ (hm l))).trans ?_
+  apply Finset.sum_le_sum
+  intro l _
+  have hv : ‖embedL (flagL l)‖ ^ 2 = 25 / 6 := by
+    rw [← real_inner_self_eq_norm_sq, gramL]
+    norm_num
+  have hms : m l = flagL l + zL R C l := mL_split hc l
+  have hw : ‖embedL (m l)‖ ^ 2 = d l := by
+    rw [hms, map_add, norm_add_sq_real, hv, inner_flag_zL hc l, norm_zL]
+    simp only [d, dL]
+    ring
+  have hib : inner ℝ (embedL (flagL l)) (embedL (m l)) = 25 / 6 + 5 * (FL R C l : ℝ) / 24 := by
+    rw [hms, map_add, inner_add_right, real_inner_self_eq_norm_sq, hv, inner_flag_zL hc l]
+  have hdpos : 0 < d l := lt_of_lt_of_le (by norm_num) (dL_ge l)
+  apply le_of_eq
+  rw [norm_sub_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, hv, hib, hw]
+  rw [← scoreL_eq hdpos.ne']
+  exact fit_eq (25 / 6) (25 / 6 + 5 * (FL R C l : ℝ) / 24) (d l) hdpos.ne'
+
 end PEqualNP.Outside.AG25Frame

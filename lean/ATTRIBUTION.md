@@ -22,7 +22,7 @@ request or made the commit. If any of this is wrong, please tag @Piraco01 in the
 
 | File | Contents | Authors | sha16 |
 |---|---|---|---|
-| ours/AG25_Frame.lean | Stage 1 of a Lean proof of the area-48 case: the residual frame on the 25 × 30 board (`frame_lowerP`, `frame_lowerL`: any subspace of dimension ≤ 14 leaves a squared residual ≥ 55 on each side), with the matrix facts checked by the kernel. Complete, no `sorry`; axioms propext, Classical.choice, Quot.sound. | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof (PR #222332: `embed`, `gram`, `frame_upper`, `frame_lower`) | a3520812bd8fb77e |
+| ours/AG25_Frame.lean | Stages 1-2 of a Lean proof of the area-48 case (704 lines, 45 theorems, 35 s). Stage 1: the residual frame on the 25 × 30 board (`frame_lowerP`, `frame_lowerL`: rank ≤ 14 leaves ≥ 55 per side), matrix facts checked by the kernel. Stage 2: any 14-cover gives `55 ≤ Σ scoreP` (points, class-aware) and `55 ≤ Σ scoreL` (lines), with g_row (`point_bound_row`). Complete, no `sorry`; axioms propext, Classical.choice, Quot.sound; `check_lean.py` PASS. | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof (PR #222332: `embed`, `gram`, `frame_upper`, `frame_lower`, `row_error_bound`) | 2315f01105cb1055 |
 
 ## Ours: statements only, not proofs
 
