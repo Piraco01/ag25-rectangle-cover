@@ -26,11 +26,11 @@ for l in open(exp):
     elif t[0] == 'NODE': N[t[1]] = [int(x) for x in t[3:]]
 with open(nodes, 'w') as fo:
     for a in range(alo, ahi + 1):
-        hdr = subprocess.run([F + '/nodelp_v5.exe', 'gen', ST + '/full_rects.bin', str(anchor), '14', str(cap), str(c2), str(xmin), str(a), str(a), '0', '1', '1'],
+        hdr = subprocess.run([F + '/nodelp_v6.exe', 'gen', ST + '/full_rects.bin', str(anchor), '14', str(cap), str(c2), str(xmin), str(a), str(a), '0', '1', '1'],
                              capture_output=True, text=True).stdout.splitlines()[0]
         fo.write(hdr + '\n')
         for pid, m in N.items(): fo.write(f'NODE {pid}_a{a} {len(m)//2 + 1} {apm} {alm} ' + ' '.join(map(str, m)) + '\n')
-r = subprocess.run([F + '/nodelp_v5.exe', 'solve', nodes, CORES, out, '300'], capture_output=True, text=True)
+r = subprocess.run([F + '/nodelp_v6.exe', 'solve', nodes, CORES, out, '300'], capture_output=True, text=True)
 print([l for l in r.stderr.splitlines() if l.startswith('RESULT')][-1], flush=True)
 chk = subprocess.run([F + '/chk14node.exe', out + '.certs', CORES], capture_output=True, text=True).stdout
 ver = set(m.group(1) for m in re.finditer(r'^CLOSED (\S+)', chk, re.M)); bad = len(re.findall(r'^NOT_VERIFIED', chk, re.M))

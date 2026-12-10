@@ -1,5 +1,6 @@
 // nodelp: the frame profile LP at engine NODES (some rectangles fixed), C++ + HiGHS 1.11 (static, ../../highs_cpp),
-// multithreaded. L-meta-10025 step 4 ("LP at engine nodes"), v1 2026-12-10.
+// multithreaded. L-meta-10025 step 4 ("LP at engine nodes"), v1 2026-12-10. v6: a running node re-reads the cores file each
+// pricing round (v5 fixed its threads when the node started; v5 kept as nodelp_v5.cpp).
 // Model = lp14 / price14 (class-aware point bound, heavy-cell tags matched between points and lines) with, per node:
 //   * one convexity row PER point and PER line (the whole-case LP has one per side);
 //   * point/line v only takes a profile cfg >= F_v (shapes of the fixed rectangles through v), whose free part covers
@@ -62,6 +63,8 @@ static int readCores() {
     int c = HW - 1; if (!CORESF.empty()) { FILE* f = fopen(CORESF.c_str(), "r"); if (f) { int v; if (fscanf(f, "%d", &v) == 1) c = v; fclose(f); } }
     return max(1, min(c, HW - 1));
 }
+static atomic<int> NACTIVE(0);   // v6: nodes being solved now; a node's inner threads follow the cores file every pricing round
+static int innerNow() { return max(1, readCores() / max(1, NACTIVE.load())); }
 static void parallelFor(int n, int th, const function<void(int)>& fn) {
     if (th <= 1 || n < 2) { for (int i = 0; i < n; i++) fn(i); return; }
     atomic<int> nxt(0); vector<thread> T;
@@ -210,7 +213,7 @@ static NodeRes solveNode(const Case& C, const vector<pair<unsigned, unsigned>>& 
         int nc = (int)rep.size(); vector<int> Fw(nc, 0), Fc(nc, 0);
         for (int c = 0; c < nc; c++) for (int i = 0; i < n; i++) { Fw[c] += F[s][rep[c]][i] * C.width(i, s); Fc[c] += F[s][rep[c]][i]; }
         allowed[s].assign(C.PR[s].size(), {}); vector<char> any(nc, 0);
-        parallelFor((int)C.PR[s].size(), inner, [&](int j) { const Prof& p = C.PR[s][j];   // v5: in parallel (each j writes only its own list)
+        parallelFor((int)C.PR[s].size(), innerNow(), [&](int j) { const Prof& p = C.PR[s][j];   // v5: in parallel (each j writes only its own list)
             for (int c = 0; c < nc; c++) if (allowedRule(C, p, F[s][rep[c]], Fw[c], Fc[c], u[s][rep[c]], L)) allowed[s][j].push_back(c); });
         for (size_t j = 0; j < C.PR[s].size(); j++) for (int c : allowed[s][j]) any[c] = 1;
         for (int c = 0; c < nc; c++) if (!any[c]) { R.status = "closed"; R.value = R.upper = -INFINITY; R.secs = secs(); return R; }
@@ -271,7 +274,7 @@ static NodeRes solveNode(const Case& C, const vector<pair<unsigned, unsigned>>& 
     // initial columns: each profile's best-score pattern, for every allowed point/line (v4), or each class's SEEDK best (v5)
     { vector<double> inc0(n, 0); vector<Tag> none; set<vector<int>> seen0; vector<Best> B[2];
       for (int s = 0; s < 2; s++) { B[s].resize(C.PR[s].size());
-          parallelFor((int)C.PR[s].size(), inner, [&](int j) { if (!allowed[s][j].empty()) priceOne(C, s, j, 1.0, inc0, none, &B[s][j]); else B[s][j].pi = -1; });
+          parallelFor((int)C.PR[s].size(), innerNow(), [&](int j) { if (!allowed[s][j].empty()) priceOne(C, s, j, 1.0, inc0, none, &B[s][j]); else B[s][j].pi = -1; });
           if (SEEDK <= 0) { for (size_t j = 0; j < C.PR[s].size(); j++) if (B[s][j].pi >= 0) R.nInit += addPattern(s, (int)j, allowed[s][j], B[s][j], none, seen0); }
           else {
               vector<vector<pair<double,int>>> cand(ccount[s].size());
@@ -302,7 +305,7 @@ static NodeRes solveNode(const Case& C, const vector<pair<unsigned, unsigned>>& 
             vector<double> inc(n); for (int i = 0; i < n; i++) inc[i] = y[R_INC[s] + i];
             double beta = y[R_SC[s]]; B[s].resize(C.PR[s].size());
             double yo = ONESROW ? y[R_ONES] : 0.0;
-            lap(); parallelFor((int)C.PR[s].size(), inner, [&](int j) { if (!allowed[s][j].empty()) priceOne(C, s, j, beta, inc, tags, &B[s][j], yo); else B[s][j].pi = -1; });
+            lap(); parallelFor((int)C.PR[s].size(), innerNow(), [&](int j) { if (!allowed[s][j].empty()) priceOne(C, s, j, beta, inc, tags, &B[s][j], yo); else B[s][j].pi = -1; });
             R.tPrice += lap();
             vector<double> minrc(ccount[s].size(), 0.0); vector<vector<pair<double,int>>> cand(ccount[s].size());
             for (size_t j = 0; j < C.PR[s].size(); j++) { if (B[s][j].pi < 0) continue;
@@ -438,7 +441,7 @@ int main(int argc, char** argv) {
             if (FILE* s = fopen(stopf.c_str(), "r")) { fclose(s); return; }
             int j = nxt++; if (j >= (int)jobs.size()) return;
             int left = (int)jobs.size() - j; int inner = max(1, readCores() / max(1, min(left, readCores())));
-            active++; NodeRes r = solveNode(*cases[jobs[j].c], jobs[j].fx, inner, maxRounds, jobs[j].id); active--;
+            active++; NACTIVE++; NodeRes r = solveNode(*cases[jobs[j].c], jobs[j].fx, inner, maxRounds, jobs[j].id); NACTIVE--; active--;
             double tc = jobs[j].cover.empty() ? NAN : coverT(jobs[j].cover);
             bool viol = tc == tc && (r.upper < tc - 1e-6 || (FULLLP && r.status != "limit" && r.value < tc - 1e-6) || r.status == "closed");
             lock_guard<mutex> g(mu);
