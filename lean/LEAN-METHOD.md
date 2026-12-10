@@ -57,6 +57,12 @@ pull request.
 - **Zero warnings:** the linters (unused `simp` arguments, `<;>` that could be `;`) are fixed, so a new warning is
   always visible.
 - **`decide +kernel`, never `native_decide`.**
+- **Split a sum with an explicit equation** (`have h := Finset.add_sum_erase univ f (mem_univ x)`) and finish with
+  `linarith`; rewriting with `rw [← Finset.add_sum_erase _ _ _]` (function left open) and `nlinarith` on large goals
+  timed out (stage 3).
+- **`push_neg` is deprecated** at this pin: use `Nat.lt_of_not_le` / `not_le.mp` (or `push Not`).
+- **Finite tests with a parameter** (`capOKP xmax emax`): one `Bool` function over `List.range`, a soundness theorem
+  for all parameters, and one `decide +kernel` per instance (`capOKP_48`).
 - **Docstrings** on every definition and main theorem say what it is in maths terms and point to the maths note.
 
 ## 5. Checking: `check_lean.py`
@@ -90,6 +96,10 @@ outside the permitted three; and ends `RESULT PASS` or `FAIL` (exit code 0 / 1).
 | `scoreL F q`, `dL` | (12000q − 600F²)/(12000 + 1200F + 2880q − 114F²) | g_col, frame note §2 |
 | `scoreP_anti` | a lower bound on S gives an upper bound on the point score | MINSS in the certificate |
 | `point_bound`, `point_bound_row`, `line_bound` | 55 ≤ Σ scores, per side, for any 14-cover | the two frame rows of the certificate LP |
+| `scoreP_mono_q`, `scoreL_mono_q` | scores grow with q | |
+| `rowLin`, `colLin` | g(e, e²) ≤ (1380/1397) e, ≤ (950/1061) e | frame note §3 |
+| `excess_total` | Σ areas = 600 + Σ point excess (= Σ line excess, `sum_FL_eq`) | X = area − 600 |
+| `capOKP`, `capOKL`, `point_cap`, `line_cap`, `caps48` | excess caps from the linear route | `emax` (21 / 14 for cap 48), verify14 "excess cap valid" |
 | michaelreaton: `embed`, `gram`, `frame_lower`, `score`, `scoreOK`, `row_error_bound`, `chargeCode`, `checkBranch` | the same steps on the 25 × 25 board, K = 13, need 40 | L-meta-171528 |
 
 ## 7. Plan for the area-48 proof (P1), with status
@@ -98,7 +108,7 @@ outside the permitted three; and ends `RESULT PASS` or `FAIL` (exit code 0 / 1).
 |---|---|---|
 | 1 | frame lemmas on the 25 × 30 board (both sides, ≥ 55) | **done** (`AG25_Frame.lean`) |
 | 2 | cover → scores per point and line; class-aware point bound; g_row, g_col | **done** (same file) |
-| 3 | integer score tests (`scoreOK`-style) for our denominators; per-line excess caps | next |
-| 4 | the certificate as data (charges, payments) and its finite checks by `decide +kernel` | adapt michaelreaton's emitter to our format |
+| 3 | monotonicity in q, linear bounds, total area = 600 + excess, excess caps (21 / 14 for area 48) | **done** (same file) |
+| 4 | the certificate as data (charges, payments), the checker's integer score form (`gRow`/`gCol` in chk14 = `scoreP`/`scoreL` ×5/5 and ×30/30, checked), the class-packing lower bound on S, and the finite checks by `decide +kernel` | next; adapt michaelreaton's emitter to our format |
 | 5 | the area window (floor 663 or a certificate without it; a test is running) | open |
 | 6 | the final theorem in the exact proposed form (`no_cover14_largest48`), checked against the judge's limits | open |

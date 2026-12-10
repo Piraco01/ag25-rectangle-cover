@@ -22,7 +22,7 @@ request or made the commit. If any of this is wrong, please tag @Piraco01 in the
 
 | File | Contents | Authors | sha16 |
 |---|---|---|---|
-| ours/AG25_Frame.lean | Stages 1-2 of a Lean proof of the area-48 case (704 lines, 45 theorems, 35 s). Stage 1: the residual frame on the 25 × 30 board (`frame_lowerP`, `frame_lowerL`: rank ≤ 14 leaves ≥ 55 per side), matrix facts checked by the kernel. Stage 2: any 14-cover gives `55 ≤ Σ scoreP` (points, class-aware) and `55 ≤ Σ scoreL` (lines), with g_row (`point_bound_row`). Complete, no `sorry`; axioms propext, Classical.choice, Quot.sound; `check_lean.py` PASS. | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof (PR #222332: `embed`, `gram`, `frame_upper`, `frame_lower`, `row_error_bound`) | 2315f01105cb1055 |
+| ours/AG25_Frame.lean | Stages 1-3 of a Lean proof of the area-48 case (939 lines, 67 theorems, 43 s). Stage 1: the residual frame on the 25 × 30 board (rank ≤ 14 leaves ≥ 55 per side). Stage 2: any 14-cover gives `55 ≤ Σ scoreP` (points, class-aware) and `55 ≤ Σ scoreL` (lines). Stage 3: scores grow with q, the linear bounds (1380/1397, 950/1061), total area = 600 + total excess, and the excess caps (`caps48`: with all areas ≤ 48, every point has excess ≤ 21 and every line ≤ 14). Complete, no `sorry`; axioms propext, Classical.choice, Quot.sound; `check_lean.py` PASS. | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof (PR #222332: `embed`, `gram`, `frame_upper`, `frame_lower`, `row_error_bound`, `area_split`, `high_control`) | dae47c4397aa24d0 |
 
 ## Ours: statements only, not proofs
 

@@ -701,4 +701,239 @@ theorem line_bound (R : Fin 14 → Finset (Fin 25)) (C : Fin 14 → Finset LIx) 
   rw [← scoreL_eq hdpos.ne']
   exact fit_eq (25 / 6) (25 / 6 + 5 * (FL R C l : ℝ) / 24) (d l) hdpos.ne'
 
+/-! ## Stage 3: monotonicity, linear bounds, total excess and the excess caps
+
+* `scoreP_mono_q`, `scoreL_mono_q`: scores grow with `q`; since `q ≤ E²`, each score is at most its value at `q = E²`.
+* `rowLin`, `colLin`: at `q = E²` the scores are at most `(1380/1397) E` and `(950/1061) F` for every natural `E`, `F`
+  (equality at 2; the frame notes §3).
+* `excess_total`: the total area of the 14 rectangles is 600 plus the total excess, on both sides.
+* `point_cap`, `line_cap`: if the total excess is at most `xmax` and a finite integer test `capOKP` / `capOKL` passes,
+  no point has excess above `emax` (no line, for lines). For area ≤ 48: total area ≤ 672, so excess ≤ 72, and the caps
+  are 21 (points) and 14 (lines), both tight (`caps48`; the frame notes §4).
+-/
+
+theorem scoreP_mono_q {E q q' S : ℝ} (hq : q ≤ q') (hpos : 0 < dP E q S) :
+    scoreP E q S ≤ scoreP E q' S := by
+  have hle : dP E q S ≤ dP E q' S := by unfold dP; linarith
+  have hpos' : 0 < dP E q' S := lt_of_lt_of_le hpos hle
+  rw [← scoreP_eq hpos.ne', ← scoreP_eq hpos'.ne']
+  have := div_le_div_of_nonneg_left (sq_nonneg (5 + 5 * E / 24)) hpos hle
+  linarith
+
+theorem scoreL_mono_q {F q q' : ℝ} (hq : q ≤ q') (hpos : 0 < dL F q) :
+    scoreL F q ≤ scoreL F q' := by
+  have hle : dL F q ≤ dL F q' := by unfold dL; linarith
+  have hpos' : 0 < dL F q' := lt_of_lt_of_le hpos hle
+  rw [← scoreL_eq hpos.ne', ← scoreL_eq hpos'.ne']
+  have := div_le_div_of_nonneg_left (sq_nonneg (25 / 6 + 5 * F / 24)) hpos hle
+  linarith
+
+theorem rowLin (e : ℕ) : scoreP e ((e : ℝ) ^ 2) ((e : ℝ) ^ 2 / 6) ≤ 1380 / 1397 * e := by
+  rw [gRow_eq]
+  have he : (0 : ℝ) ≤ e := by positivity
+  have hD : (0 : ℝ) < 2880 + 240 * e + 576 * (e : ℝ) ^ 2 - 19 * (e : ℝ) ^ 2 := by nlinarith
+  rw [div_le_iff₀ hD]
+  have key : 0 ≤ ((e : ℝ) - 2) * (557 * e - 1440) := by
+    rcases Nat.lt_or_ge e 3 with h | h
+    · have h2 : (e : ℝ) ≤ 2 := by exact_mod_cast Nat.lt_succ_iff.mp h
+      nlinarith
+    · have h3 : (3 : ℝ) ≤ e := by exact_mod_cast h
+      nlinarith
+  nlinarith [mul_nonneg he key]
+
+theorem colLin (e : ℕ) : scoreL e ((e : ℝ) ^ 2) ≤ 950 / 1061 * e := by
+  unfold scoreL
+  have he : (0 : ℝ) ≤ e := by positivity
+  have hD : (0 : ℝ) < 12000 + 1200 * e + 2880 * (e : ℝ) ^ 2 - 114 * (e : ℝ) ^ 2 := by nlinarith
+  rw [div_le_iff₀ hD]
+  have key : 0 ≤ ((e : ℝ) - 2) * (2766 * e - 6000) := by
+    rcases Nat.lt_or_ge e 3 with h | h
+    · have h2 : (e : ℝ) ≤ 2 := by exact_mod_cast Nat.lt_succ_iff.mp h
+      nlinarith
+    · have h3 : (3 : ℝ) ≤ e := by exact_mod_cast h
+      nlinarith
+  nlinarith [mul_nonneg he key]
+
+theorem sum_sq_le_sq_sum {ι : Type*} [Fintype ι] (x : ι → ℝ) (hx : ∀ i, 0 ≤ x i) :
+    (∑ i, x i * x i) ≤ (∑ i, x i) ^ 2 := by
+  rw [pow_two, Finset.sum_mul]
+  refine Finset.sum_le_sum (fun i _ => ?_)
+  exact mul_le_mul_of_nonneg_left (Finset.single_le_sum (fun j _ => hx j) (Finset.mem_univ i)) (hx i)
+
+section Caps
+
+variable {R : Fin 14 → Finset (Fin 25)} {C : Fin 14 → Finset LIx}
+
+theorem qP_le (p : Fin 25) : (qP R C p : ℝ) ≤ (EP R C p : ℝ) ^ 2 := by
+  rw [← sq_zP, ← tot_zP]
+  exact sum_sq_le_sq_sum _ (fun l => by simp only [zP]; positivity)
+
+theorem qL_le (l : LIx) : (qL R C l : ℝ) ≤ (FL R C l : ℝ) ^ 2 := by
+  rw [← sq_zL, ← tot_zL]
+  exact sum_sq_le_sq_sum _ (fun p => by simp only [zL]; positivity)
+
+theorem dP_row_pos (p : Fin 25) : 0 < dP (EP R C p) (qP R C p) ((EP R C p : ℝ) ^ 2 / 6) := by
+  have h1 := dP_ge (R := R) (C := C) p
+  have h2 := SP_ge (R := R) (C := C) p
+  unfold dP at *
+  linarith
+
+/-- A point's score is at most its value at `q = E²`. -/
+theorem point_score_top (p : Fin 25) :
+    scoreP (EP R C p) (qP R C p) ((EP R C p : ℝ) ^ 2 / 6) ≤
+      scoreP (EP R C p) ((EP R C p : ℝ) ^ 2) ((EP R C p : ℝ) ^ 2 / 6) :=
+  scoreP_mono_q (qP_le p) (dP_row_pos p)
+
+theorem point_score_lin (p : Fin 25) :
+    scoreP (EP R C p) (qP R C p) ((EP R C p : ℝ) ^ 2 / 6) ≤ 1380 / 1397 * (EP R C p : ℝ) :=
+  (point_score_top p).trans (rowLin _)
+
+theorem line_score_top (l : LIx) :
+    scoreL (FL R C l) (qL R C l) ≤ scoreL (FL R C l) ((FL R C l : ℝ) ^ 2) :=
+  scoreL_mono_q (qL_le l) (lt_of_lt_of_le (by norm_num) (dL_ge l))
+
+theorem line_score_lin (l : LIx) : scoreL (FL R C l) (qL R C l) ≤ 950 / 1061 * (FL R C l : ℝ) :=
+  (line_score_top l).trans (colLin _)
+
+theorem sum_FL_eq : (∑ l, FL R C l) = ∑ p, EP R C p := by
+  unfold FL EP
+  exact Finset.sum_comm
+
+end Caps
+
+theorem point_zeros (p : Fin 25) : (∑ l : LIx, zz p l) = 24 := by
+  rw [Fintype.sum_prod_type]
+  simp [point_block]
+
+/-- The total area of the 14 rectangles is 600 plus the total excess. -/
+theorem excess_total (R : Fin 14 → Finset (Fin 25)) (C : Fin 14 → Finset LIx) (hc : GoodCover R C) :
+    (∑ k, (R k).card * (C k).card) = 600 + ∑ p, EP R C p := by
+  have h (p : Fin 25) : (∑ l, mult R C p l) = 24 + EP R C p := by
+    simp_rw [mult_split hc p, Finset.sum_add_distrib, point_zeros, EP]
+  have hh : (∑ p, ∑ l, mult R C p l) = ∑ k, (R k).card * (C k).card := by
+    simp only [mult, Finset.card_filter]
+    rw [Finset.sum_comm (f := fun p l => _)]
+    simp_rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin 25)))]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro k _
+    have e1 : (∑ p : Fin 25, ∑ l : LIx, if p ∈ R k ∧ l ∈ C k then 1 else 0) =
+        ∑ p : Fin 25, if p ∈ R k then (C k).card else 0 := by
+      apply Finset.sum_congr rfl
+      intro p _
+      by_cases hp : p ∈ R k
+      · simp only [hp, true_and]
+        rw [← Finset.card_filter]
+        simp
+      · simp [hp]
+    rw [Finset.sum_comm]
+    rw [e1, ← Finset.sum_filter]
+    simp
+  rw [← hh]
+  simp_rw [h, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+
+/-! ### The cap tests (finite, integer) and the caps -/
+
+def capOKP (xmax emax : ℕ) : Bool :=
+  (List.range (xmax + 1)).all fun e => decide (e ≤ emax) ||
+    decide (1397 * 2760 * e ^ 2 + 1380 * (xmax - e) * (2880 + 240 * e + 557 * e ^ 2) <
+      55 * 1397 * (2880 + 240 * e + 557 * e ^ 2))
+
+def capOKL (xmax emax : ℕ) : Bool :=
+  (List.range (xmax + 1)).all fun e => decide (e ≤ emax) ||
+    decide (1061 * 11400 * e ^ 2 + 950 * (xmax - e) * (12000 + 1200 * e + 2766 * e ^ 2) <
+      55 * 1061 * (12000 + 1200 * e + 2766 * e ^ 2))
+
+theorem capOKP_sound {xmax emax : ℕ} (h : capOKP xmax emax = true) (e : ℕ) (he : emax < e) (hx : e ≤ xmax) :
+    scoreP e ((e : ℝ) ^ 2) ((e : ℝ) ^ 2 / 6) + 1380 / 1397 * ((xmax : ℝ) - e) < 55 := by
+  simp only [capOKP, List.all_eq_true, List.mem_range, Bool.or_eq_true, decide_eq_true_eq] at h
+  have hh := (h e (by omega)).resolve_left (by omega)
+  have hr : (1397 * 2760 * (e : ℝ) ^ 2 + 1380 * ((xmax : ℝ) - e) * (2880 + 240 * e + 557 * (e : ℝ) ^ 2)) <
+      55 * 1397 * (2880 + 240 * e + 557 * (e : ℝ) ^ 2) := by
+    have := (Nat.cast_lt (α := ℝ)).mpr hh
+    push_cast [Nat.cast_sub hx] at this
+    linarith
+  rw [gRow_eq]
+  have hD : (0 : ℝ) < 2880 + 240 * e + 576 * (e : ℝ) ^ 2 - 19 * (e : ℝ) ^ 2 := by nlinarith [sq_nonneg (e : ℝ)]
+  have hq : (2880 * (e : ℝ) ^ 2 - 120 * (e : ℝ) ^ 2) / (2880 + 240 * e + 576 * (e : ℝ) ^ 2 - 19 * (e : ℝ) ^ 2) =
+      2760 * (e : ℝ) ^ 2 / (2880 + 240 * e + 557 * (e : ℝ) ^ 2) := by ring_nf
+  have hD' : (0 : ℝ) < 2880 + 240 * e + 557 * (e : ℝ) ^ 2 := by nlinarith [sq_nonneg (e : ℝ)]
+  rw [hq, div_add' _ _ _ hD'.ne', div_lt_iff₀ hD']
+  nlinarith
+
+theorem capOKL_sound {xmax emax : ℕ} (h : capOKL xmax emax = true) (e : ℕ) (he : emax < e) (hx : e ≤ xmax) :
+    scoreL e ((e : ℝ) ^ 2) + 950 / 1061 * ((xmax : ℝ) - e) < 55 := by
+  simp only [capOKL, List.all_eq_true, List.mem_range, Bool.or_eq_true, decide_eq_true_eq] at h
+  have hh := (h e (by omega)).resolve_left (by omega)
+  have hr : (1061 * 11400 * (e : ℝ) ^ 2 + 950 * ((xmax : ℝ) - e) * (12000 + 1200 * e + 2766 * (e : ℝ) ^ 2)) <
+      55 * 1061 * (12000 + 1200 * e + 2766 * (e : ℝ) ^ 2) := by
+    have := (Nat.cast_lt (α := ℝ)).mpr hh
+    push_cast [Nat.cast_sub hx] at this
+    linarith
+  unfold scoreL
+  have hq : (12000 * (e : ℝ) ^ 2 - 600 * (e : ℝ) ^ 2) / (12000 + 1200 * e + 2880 * (e : ℝ) ^ 2 - 114 * (e : ℝ) ^ 2) =
+      11400 * (e : ℝ) ^ 2 / (12000 + 1200 * e + 2766 * (e : ℝ) ^ 2) := by ring_nf
+  have hD' : (0 : ℝ) < 12000 + 1200 * e + 2766 * (e : ℝ) ^ 2 := by nlinarith [sq_nonneg (e : ℝ)]
+  rw [hq, div_add' _ _ _ hD'.ne', div_lt_iff₀ hD']
+  nlinarith
+
+/-- Points: with total excess at most `xmax` and the cap test passed, every point has excess at most `emax`. -/
+theorem point_cap (R : Fin 14 → Finset (Fin 25)) (C : Fin 14 → Finset LIx) (hc : GoodCover R C)
+    {xmax emax : ℕ} (hX : (∑ p, EP R C p) ≤ xmax) (hok : capOKP xmax emax = true) :
+    ∀ p, EP R C p ≤ emax := by
+  intro p0
+  by_contra hle
+  have hlt : emax < EP R C p0 := Nat.lt_of_not_le hle
+  have hE0 : EP R C p0 ≤ xmax :=
+    (Finset.single_le_sum (f := fun p => EP R C p) (fun _ _ => Nat.zero_le _) (Finset.mem_univ p0)).trans hX
+  have hsum := point_bound_row R C hc
+  have hsplit := Finset.add_sum_erase Finset.univ
+    (fun p => scoreP (EP R C p) (qP R C p) ((EP R C p : ℝ) ^ 2 / 6)) (Finset.mem_univ p0)
+  have hsplitE := Finset.add_sum_erase Finset.univ (fun p => (EP R C p : ℝ)) (Finset.mem_univ p0)
+  have h2 : (∑ p ∈ Finset.univ.erase p0, scoreP (EP R C p) (qP R C p) ((EP R C p : ℝ) ^ 2 / 6)) ≤
+      ∑ p ∈ Finset.univ.erase p0, 1380 / 1397 * (EP R C p : ℝ) :=
+    Finset.sum_le_sum (fun p _ => point_score_lin p)
+  rw [← Finset.mul_sum] at h2
+  have h4 : (∑ p, (EP R C p : ℝ)) ≤ xmax := by exact_mod_cast hX
+  have h5 := capOKP_sound hok (EP R C p0) hlt hE0
+  have h1 := point_score_top (R := R) (C := C) p0
+  linarith
+
+/-- Lines: with total excess at most `xmax` and the cap test passed, every line has excess at most `emax`. -/
+theorem line_cap (R : Fin 14 → Finset (Fin 25)) (C : Fin 14 → Finset LIx) (hc : GoodCover R C)
+    {xmax emax : ℕ} (hX : (∑ l, FL R C l) ≤ xmax) (hok : capOKL xmax emax = true) :
+    ∀ l, FL R C l ≤ emax := by
+  intro l0
+  by_contra hle
+  have hlt : emax < FL R C l0 := Nat.lt_of_not_le hle
+  have hE0 : FL R C l0 ≤ xmax :=
+    (Finset.single_le_sum (f := fun l => FL R C l) (fun _ _ => Nat.zero_le _) (Finset.mem_univ l0)).trans hX
+  have hsum := line_bound R C hc
+  have hsplit := Finset.add_sum_erase Finset.univ
+    (fun l => scoreL (FL R C l) (qL R C l)) (Finset.mem_univ l0)
+  have hsplitE := Finset.add_sum_erase Finset.univ (fun l => (FL R C l : ℝ)) (Finset.mem_univ l0)
+  have h2 : (∑ l ∈ Finset.univ.erase l0, scoreL (FL R C l) (qL R C l)) ≤
+      ∑ l ∈ Finset.univ.erase l0, 950 / 1061 * (FL R C l : ℝ) :=
+    Finset.sum_le_sum (fun l _ => line_score_lin l)
+  rw [← Finset.mul_sum] at h2
+  have h4 : (∑ l, (FL R C l : ℝ)) ≤ xmax := by exact_mod_cast hX
+  have h5 := capOKL_sound hok (FL R C l0) hlt hE0
+  have h1 := line_score_top (R := R) (C := C) l0
+  linarith
+
+theorem capOKP_48 : capOKP 72 21 = true := by decide +kernel
+theorem capOKL_48 : capOKL 72 14 = true := by decide +kernel
+
+/-- Area ≤ 48 for all 14 rectangles: total excess ≤ 72, so every point has excess ≤ 21 and every line ≤ 14. -/
+theorem caps48 (R : Fin 14 → Finset (Fin 25)) (C : Fin 14 → Finset LIx) (hc : GoodCover R C)
+    (harea : ∀ k, (R k).card * (C k).card ≤ 48) :
+    (∀ p, EP R C p ≤ 21) ∧ (∀ l, FL R C l ≤ 14) := by
+  have hA : (∑ k, (R k).card * (C k).card) ≤ 14 * 48 := by
+    calc (∑ k, (R k).card * (C k).card) ≤ ∑ _k : Fin 14, 48 := Finset.sum_le_sum (fun k _ => harea k)
+      _ = 14 * 48 := by simp
+  have hX : (∑ p, EP R C p) ≤ 72 := by
+    have := excess_total R C hc
+    omega
+  exact ⟨point_cap R C hc hX capOKP_48, line_cap R C hc (by rw [sum_FL_eq]; exact hX) capOKL_48⟩
+
 end PEqualNP.Outside.AG25Frame
