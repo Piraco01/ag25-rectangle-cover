@@ -5,7 +5,7 @@ below-normal priority (see 07-instructions.md).
 
 | Tool | sha16 | Role | Modes / usage | Tiny sanity check | Known gaps |
 |---|---|---|---|---|---|
-| search/full_minbare.cpp (v11) | 8e0bfa1c1e4fdab7 | the search engine (full board, branches) | run; est / estopen / bench probes (threads=N cores=FILE); bounds=FILE anchor=C; export K INC PROBES SEED DEPTH OUTFILE (Probe C: dive nodes + Knuth weights) | est on closed branch b48_0 with bounds14.txt: mean ~10^3 | **WIP**: with bounds= and several threads it crashes about 1 run in 20 before printing (heap corruption); rerun a crashed run |
+| search/full_minbare.cpp (v11) | 8e0bfa1c1e4fdab7 | the search engine (full board, branches) | run; est / estopen / bench probes (threads=N cores=FILE); bounds=FILE anchor=C; export K INC PROBES SEED DEPTH OUTFILE (Probe C: dive nodes + Knuth weights) | est on closed branch b48_0 with bounds14.txt: mean ~10^3 | **WIP (Piraco01)**: with bounds= and several threads it crashes about 1 run in 20 before printing (heap corruption); rerun a crashed run |
 | search/cone_minbare2.cpp (lagfast v10) | 9a6332bbdabfbf54 | the symmetric (cone) search | run, est | - | same TLS pattern as old engine, only if reused |
 | search/full_branch.py | f44c587608fa4d25 | builds the 15 branches (anchor, maps, files) | python orchestration only | - | timing to check |
 | search/frame14/nodelp.cpp (v5) | b718f3b66055b293 | node LP and whole-case LP (C++ + HiGHS 1.11 static) | gen / solve NODEFILE CORESFILE OUT [rounds] / check; writes OUT.certs | 4 known cap-49 nodes: 3 closed, 1 open | inner threads only when nodes < cores |

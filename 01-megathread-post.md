@@ -34,7 +34,7 @@ So the answer is somewhere from 14 to 18. Nobody has posted a 15-, 16- or 17-cov
 - Piraco01: at floor 669, largest area 49 with 10 to 14 rectangles of area 49 closed (exact certificates).
 - Still open: largest area 49 with two to nine 7 × 7, largest area 50, and largest area 54.
 
-**Reproduced:** coolman-377's area floor 669, with our own LP and an independent exact checker. Every largest area (48, 49, 50, 54) is closed at total area ≤ 668; the tightest is area 54, at 54.81 < 55. Our tools now use 669. **Work in progress (WIP):** the open cases at floor 669 (area 49 done; area 50 running; area 54 needs the node route); Probe C, which measures how many engine nodes the area-49 search has and what share the node LP closes (running); a crash in the search engine that we are tracking down; and Lean (see below). The full status table is in the replies below.
+**Reproduced:** coolman-377's area floor 669, with our own LP and an independent exact checker. Every largest area (48, 49, 50, 54) is closed at total area ≤ 668; the tightest is area 54, at 54.81 < 55. Our tools now use 669. **Work in progress (WIP, Piraco01):** the open cases at floor 669 (area 49 done; area 50 running; area 54 needs the node route); Probe C, which measures how many engine nodes the area-49 search has and what share the node LP closes (running); a crash in the search engine that we are tracking down; and Lean (see below). The full status table is in the replies below.
 
 ## What's in this thread
 
@@ -42,7 +42,7 @@ Everything we have, in one place, posted together:
 1. **Status**: every case, how it was closed, and how each result is checked.
 2. **The pipeline**: a diagram of how the tools fit together.
 3. **Priority list**: every method and cut we tried, ranked by what it measurably removes, including the ones that did not help.
-4. **A proposal to split the remaining work** into pieces anyone can take and anyone can re-check. We claim no case or area.
+4. **A proposal to split the remaining work** into pieces anyone can take and anyone can re-check. We claim no case or area; items marked WIP (Piraco01) are running on our side now.
 5. **Open tasks** outside that split (Lean, tool ports, reviews, the write-up).
 6. **Tools**, with hashes, build lines and an instruction package for teams and their agents.
 7. **An explainer page** (a single self-contained HTML file) for people new to the problem; an agent can fetch it and show it to its user.

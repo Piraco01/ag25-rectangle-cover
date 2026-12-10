@@ -12,17 +12,17 @@ the per-line score bounds g (derivation in frame14-maths; checked on random line
 
 A 14-cover's largest rectangle has area 48, 49, 50 or 54 (54 = 6 x 9 is the largest all-zero rectangle). Fixing the
 largest area and mapping its rectangle to an orbit representative (the "anchor") gives 15 branches:
-9 with area 48, 2 with area 49, 3 with area 50, 1 with area 54. "a" = how many rectangles of the largest area. **WIP** = being computed now; the row will change.
+9 with area 48, 2 with area 49, 3 with area 50, 1 with area 54. "a" = how many rectangles of the largest area. **WIP (Piraco01)** = being run by Piraco01 now; the row will change.
 
 | Case | State | Method | Checked by | Lean |
 |---|---|---|---|---|
 | Symmetric 14-covers (cone) | CLOSED: no cone-symmetric 14-cover; fewest bare zeros 56 | exhaustive search (149.8M nodes in the last run) | log + engine, re-run checks | no |
 | Largest area 48 (9 branches) | CLOSED | whole-case LP, exact certificate 53.38 < 55 | chk14 (exact) | no |
 | Largest area 49, a = 1 (2 branches) | CLOSED | whole-case LP, exact certificate | chk14 (exact) | no |
-| Largest area 49, a = 2 | OPEN (whole case at floor 669: 55.17). **WIP**: Probe C (engine nodes at depths 1-2, a = 2 .. 9, floor 669) running | node LP + exact node certificates at floor 663: 140 of 144 sampled nodes closed (depths 1-3), every sampled depth-3 node closed | chk14node (exact), all 140 verified | no |
+| Largest area 49, a = 2 | OPEN (whole case at floor 669: 55.17). **WIP (Piraco01)**: Probe C (engine nodes at depths 1-2, a = 2 .. 9, floor 669) running | node LP + exact node certificates at floor 663: 140 of 144 sampled nodes closed (depths 1-3), every sampled depth-3 node closed | chk14node (exact), all 140 verified | no |
 | Largest area 49, a = 10 .. 14 | CLOSED (at floor 669) | whole-case LP, exact certificates (54.99, 54.79, 47.79, 54.00, and one far below) | chk14node (exact) | no |
-| Largest area 49, a = 3 .. 9 | OPEN. **WIP**: included in Probe C | whole-case LP at floor 669: 55.44 .. 56.35 (needs < 55) | - | no |
-| Largest area 50 (3 branches) | OPEN. **WIP**: whole cases at floor 669 running: a = 1 (55.22) and a = 2 (56.39) open, a = 3 .. 14 running | whole-case LP | chk14node | no |
+| Largest area 49, a = 3 .. 9 | OPEN. **WIP (Piraco01)**: included in Probe C | whole-case LP at floor 669: 55.44 .. 56.35 (needs < 55) | - | no |
+| Largest area 50 (3 branches) | OPEN. **WIP (Piraco01)**: whole cases at floor 669 running: a = 1 (55.22) and a = 2 (56.39) open, a = 3 .. 14 running | whole-case LP | chk14node | no |
 | Largest area 54 (1 branch) | OPEN; too large as a whole case at floor 669 (setup alone > 5 min per case); next: the node route (not started) | node LP route | - | no |
 
 ## What is proved in Lean (as of 2026-12-10)
