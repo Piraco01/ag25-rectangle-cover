@@ -331,8 +331,8 @@ Authors are listed with their ideas and results. Every item is one sentence.
 - michaelreaton created the charge certificate, in which cases are capped by area, heavy cells are charged with opposite signs on
   the two sides, and an LP solved by column generation with knapsack pricing is rounded to an integer certificate; our
   profile LP follows michaelreaton's toolkit.
-- michaelreaton developed, with coolman-377, the near-floor residual LP with exact integer certificates, which closes the area-54
-  cases with 10 and 11 rectangles of that area.
+- michaelreaton suggested testing a residual certificate on branches whose largest possible total area is close to the
+  floor 663, where the certificate has only a narrow range of excess to handle.
 - michaelreaton's Lean proof of L-meta-171528, a Gram-matrix (quadratic) argument closed by a finite score check, led us to test
   spectral bounds.
 - michaelreaton observed that rank-type bounds cannot exclude 13, which told us where not to look.
@@ -351,6 +351,8 @@ Authors are listed with their ideas and results. Every item is one sentence.
 - coolman-377 gave the necessary conditions that every parallel class meets at least 5 rectangles and that some rectangle has
   area at least 48.
 - coolman-377 proved the 25 × 20 lower bound of 10 and stated L-meta-171528, which brought this row family to the desk.
+- coolman-377 built a global shape-linked LP with column generation and exact integer certificates and, following
+  michaelreaton's near-floor suggestion, closed the area-54 cases with 9, 10 and 11 rectangles of that area.
 - coolman-377 reduced the area-54 case by symmetry and ran the first SAT / cube-and-conquer pilots on this problem.
 
 **Piraco01**

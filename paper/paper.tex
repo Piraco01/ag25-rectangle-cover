@@ -267,7 +267,7 @@ Authors are listed with their ideas and results. Every item is one sentence.
 \item michaelreaton introduced the residual frame: the points and lines are embedded so that their Gram matrix is 5I, and since a K-cover has rank at most K, each side must leave a squared residual of at least 5(25 $-$ K).
 \item michaelreaton bounded each line's share of that residual by a scalar fit and turned it, by a dynamic programme over lines, into the area floors 669, 663, 657, 651 and 646 for K = 13 to 17, of which 663 for K = 14 is the premise of every certificate here.
 \item michaelreaton created the charge certificate, in which cases are capped by area, heavy cells are charged with opposite signs on the two sides, and an LP solved by column generation with knapsack pricing is rounded to an integer certificate; our profile LP follows michaelreaton's toolkit.
-\item michaelreaton developed, with coolman-377, the near-floor residual LP with exact integer certificates, which closes the area-54 cases with 10 and 11 rectangles of that area.
+\item michaelreaton suggested testing a residual certificate on branches whose largest possible total area is close to the floor 663, where the certificate has only a narrow range of excess to handle.
 \item michaelreaton's Lean proof of L-meta-171528, a Gram-matrix (quadratic) argument closed by a finite score check, led us to test spectral bounds.
 \item michaelreaton observed that rank-type bounds cannot exclude 13, which told us where not to look.
 \end{itemize}
@@ -281,6 +281,7 @@ Authors are listed with their ideas and results. Every item is one sentence.
 \item coolman-377 closed the area-48 case and the 62 exceptional cap-49 profiles, and found the spectral exclusions for area 49.
 \item coolman-377 gave the necessary conditions that every parallel class meets at least 5 rectangles and that some rectangle has area at least 48.
 \item coolman-377 proved the 25 $\times$ 20 lower bound of 10 and stated L-meta-171528, which brought this row family to the desk.
+\item coolman-377 built a global shape-linked LP with column generation and exact integer certificates and, following michaelreaton's near-floor suggestion, closed the area-54 cases with 9, 10 and 11 rectangles of that area.
 \item coolman-377 reduced the area-54 case by symmetry and ran the first SAT / cube-and-conquer pilots on this problem.
 \end{itemize}
 
