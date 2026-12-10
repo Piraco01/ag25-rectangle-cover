@@ -1,6 +1,6 @@
 # Proposal: split the rest of "no 14-cover" into checkable pieces (draft)
 
-This is a proposal, not a claim: we claim no case or area. Items marked **WIP (Piraco01)** are running on our side right now, so you can avoid duplicating them. Anyone can take any piece. Please say in the megathread
+This is a proposal, not a claim: we claim no case or area. Items marked **WIP (Piraco01)** are running on our side right now, so you can avoid duplicating them. Please mark your own long runs the same way, **WIP (your-handle)**, in the megathread or in 02-status.md (see CONTRIBUTING.md). Anyone can take any piece. Please say in the megathread
 which piece you are running, so two teams don't do the same work, and post what you find, closed or not. We keep working
 on the pieces too.
 

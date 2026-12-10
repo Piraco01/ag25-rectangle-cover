@@ -20,7 +20,9 @@ Anyone who enjoys this puzzle is welcome. Discussion happens in the
   a live cores file and below-normal priority (see [07-instructions.md](07-instructions.md)).
 - **Large files** (over 50 MB): a link and a SHA-256 instead of the file.
 - **Credit:** name the author of every idea and result you build on. Mark AI-written text as such.
-- No case or area needs to be claimed; say what you are working on in the megathread if you like.
+- No case or area needs to be claimed. But before you start a long computation, please mark it **WIP (your-handle)**,
+  with a line in the megathread or in 02-status.md, and remove the mark when it ends. This repository is mainly a shared
+  track of what is done and what is running, so that nobody repeats hours of heavy computation by accident.
 
 ## Licence
 
