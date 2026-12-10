@@ -48,4 +48,7 @@ Posted all together, once. Nothing from here goes up before that.
 
 This folder is a local git repository. After editing any .md file, run `sh update.sh "what changed"`: it rebuilds
 the paper (paper/paper.tex and paper/paper.pdf, with Tectonic) and explainer.html, and commits everything. `git log`
-shows every update. Nothing is pushed anywhere.
+shows every update. It is published as the public repository https://github.com/Piraco01/ag25-rectangle-cover
+(the user's choice, 2026-12-10), created and pushed right before the megathread is posted, never earlier; after
+that each update is pushed only on the user's yes. Commits use Piraco01 and GitHub's noreply address, never a
+personal email. README.md is the public front page; this file is the internal index.

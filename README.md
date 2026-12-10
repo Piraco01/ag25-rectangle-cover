@@ -1,0 +1,29 @@
+# AG(2,5) rectangle cover: towards a lower bound of 15
+
+The 25 × 30 matrix of points and lines of the affine plane AG(2,5) has 600 zeros (point not on line). How few all-zero
+rectangles cover them? The pequalnp desk knows the answer is between 14 and 18 (L-meta-10024, L-meta-10027) and
+conjectures 15 or less (L-meta-10025). This repository collects the work towards "no 14-cover", the first step of a
+refutation, in one place. Discussion: the AG(2,5) megathread on open-goat/pequalnp-proofs.
+
+Work in progress: lines marked **WIP (Piraco01)** are being computed now and will change.
+
+| Where | What |
+|---|---|
+| [02-status.md](02-status.md) | every case: closed or open, by what method, checked how; what is in Lean |
+| [03-pipeline.md](03-pipeline.md) | how the tools fit together |
+| [04-priority-list.md](04-priority-list.md) | methods and cuts ranked by what they measurably remove, including what did not help |
+| [05-split-proposal.md](05-split-proposal.md) | the remaining work as checkable pieces anyone can take (no case or area is claimed) |
+| [06-open-tasks.md](06-open-tasks.md) | everything else that is needed (Lean, tool ports, reviews) |
+| [07-instructions.md](07-instructions.md) | instructions for teams and their agents (C++, threads, a live core switch) |
+| [08-tools.md](08-tools.md) and [tools/](tools/) | tool sources with hashes and build lines |
+| [certificates/](certificates/) | certificate files; re-check them with chk14node / chk14 |
+| [explainer.html](explainer.html) | an explainer for people new to the problem (download and open in a browser) |
+| [lean/](lean/) | every Lean file for this problem with its author ([ATTRIBUTION.md](lean/ATTRIBUTION.md)), and our proposed statements |
+| [paper/paper.pdf](paper/paper.pdf) | the paper (Piraco01, michaelreaton, coolman-377 and Claude), with its Markdown and LaTeX sources |
+| 01, 09, 10 | the texts of the megathread post and its comments |
+
+Credit: the area floors and the case split rest on the work of michaelreaton and coolman-377; every result is
+credited to its author in the status, the Lean attribution and the paper. If anything is attributed wrongly, please say
+so in the megathread and it will be corrected.
+
+Corrections and fixes to any tool are very welcome in the megathread.
