@@ -4,9 +4,13 @@ All results here are computer results. "Exact certificate" = a list of numbers t
 (integer arithmetic, written separately from the solver) verifies; "search" = an exhaustive search whose log can be
 resumed and re-checked. None of these is in Lean yet (see 06-open-tasks.md).
 
-Premises used everywhere: the area floor 663 for a 14-cover (michaelreaton; we rechecked it with exact rationals), raised
-to 669 (coolman-377; reproduced by us with exact certificates, see below), and
-the per-line score bounds g (derivation in frame14-maths; checked on random lines and on 702 real covers).
+Premises used everywhere: the area floor 663 for a 14-cover (michaelreaton; rechecked in exact rationals by Piraco01
+and Claude), raised to 669 (coolman-377; reproduced by Piraco01 and Claude with exact certificates, see below), and
+the per-line score bounds g (derived by Piraco01 and Claude, in frame14-maths; checked on random lines and on 702 real
+covers).
+
+"Credit" names who established each result and who validated it independently. "Piraco01 and Claude" is our side.
+If anything is credited wrongly, please say so in the megathread.
 
 ## How the work is split
 
@@ -14,16 +18,22 @@ A 14-cover's largest rectangle has area 48, 49, 50 or 54 (54 = 6 x 9 is the larg
 largest area and mapping its rectangle to an orbit representative (the "anchor") gives 15 branches:
 9 with area 48, 2 with area 49, 3 with area 50, 1 with area 54. "a" = how many rectangles of the largest area. **WIP (Piraco01)** = being run by Piraco01 now; the row will change.
 
-| Case | State | Method | Checked by | Lean |
-|---|---|---|---|---|
-| Symmetric 14-covers (cone) | CLOSED: no cone-symmetric 14-cover; fewest bare zeros 56 | exhaustive search (149.8M nodes in the last run) | log + engine, re-run checks | no |
-| Largest area 48 (9 branches) | CLOSED | whole-case LP, exact certificate 53.38 < 55 | chk14 (exact) | no |
-| Largest area 49, a = 1 (2 branches) | CLOSED | whole-case LP, exact certificate | chk14 (exact) | no |
-| Largest area 49, a = 2 | OPEN (whole case at floor 669: 55.17). **WIP (Piraco01)**: Probe C (engine nodes at depths 1-2, a = 2 .. 9, floor 669) running | node LP + exact node certificates at floor 663: 140 of 144 sampled nodes closed (depths 1-3), every sampled depth-3 node closed | chk14node (exact), all 140 verified | no |
-| Largest area 49, a = 10 .. 14 | CLOSED (at floor 669) | whole-case LP, exact certificates (54.99, 54.79, 47.79, 54.00, and one far below) | chk14node (exact) | no |
-| Largest area 49, a = 3 .. 9 | OPEN. **WIP (Piraco01)**: included in Probe C | whole-case LP at floor 669: 55.44 .. 56.35 (needs < 55) | - | no |
-| Largest area 50 (3 branches) | OPEN. **WIP (Piraco01)**: whole cases at floor 669 running: a = 1 (55.22) and a = 2 (56.39) open, a = 3 .. 14 running | whole-case LP | chk14node | no |
-| Largest area 54 (1 branch) | OPEN; too large as a whole case at floor 669 (setup alone > 5 min per case); next: the node route (not started) | node LP route | - | no |
+| Case | State | Credit (established / validated) | Method | Checked by | Lean |
+|---|---|---|---|---|---|
+| Symmetric 14-covers (cone) | CLOSED: no cone-symmetric 14-cover; fewest bare zeros 56 | Piraco01 and Claude | exhaustive search (149.8M nodes in the last run) | log + engine, re-run checks | statement only; proposed to the hub |
+| Largest area 48 (9 branches) | CLOSED | first closed by coolman-377 (#222581); closed independently by Piraco01 and Claude | whole-case LP, exact certificate 53.38 < 55 (michaelreaton's charge certificate, adapted) | chk14 (exact) | statement only; proposed to the hub |
+| Largest area 49, a = 1 (2 branches) | CLOSED | Piraco01 and Claude | whole-case LP, exact certificate (michaelreaton's charge certificate, adapted) | chk14 (exact) | statement only; proposed to the hub |
+| Largest area 49: the 62 exceptional profiles, and the 10 left above the floor 670 | CLOSED | coolman-377 (#222581) | floor + certificates at area 668 / above 670 | coolman-377's own checks (not re-checked by us) | no |
+| Largest area 49, a = 2 | OPEN (whole case at floor 669: 55.17). **WIP (Piraco01)**: Probe C (engine nodes at depths 1-2, a = 2 .. 9, floor 669) running | node LP and samples: Piraco01 and Claude; coolman-377 is also working on area 49 | node LP + exact node certificates at floor 663: 140 of 144 sampled nodes closed (depths 1-3), every sampled depth-3 node closed | chk14node (exact), all 140 verified | statement only (open) |
+| Largest area 49, a = 10 .. 14 | CLOSED (at floor 669) | Piraco01 and Claude; premise the floor 669 (coolman-377) | whole-case LP, exact certificates (54.99, 54.79, 47.79, 54.00, and one far below) | chk14node (exact) | statement only; proposed to the hub |
+| Largest area 49, a = 3 .. 9 | OPEN. **WIP (Piraco01)**: included in Probe C | whole-case LPs: Piraco01 and Claude; coolman-377 is also working on area 49 | whole-case LP at floor 669: 55.44 .. 56.35 (needs < 55) | - | statement only (open) |
+| Largest area 50 (3 branches) | OPEN. **WIP (Piraco01)**: whole cases at floor 669 running: a = 1 (55.22) and a = 2 (56.39) open, a = 3 .. 14 running | whole-case LPs: Piraco01 and Claude | whole-case LP | chk14node | statement only (open) |
+| Largest area 54: the subcases with 9, 10 and 11 rectangles of area 54 | CLOSED (as reported) | coolman-377, with michaelreaton's near-floor residual LP (#222581) | near-floor residual LP, exact integer certificates | their certificates (not re-checked by us) | no |
+| Largest area 54, the rest (1 branch) | OPEN; too large as a whole case at floor 669 (setup alone > 5 min per case); next: the node route (not started) | coolman-377 is running SAT pilots on this branch; whole-case attempt: Piraco01 and Claude | node LP route | - | statement only (open) |
+
+Hub proposals (2026-12-10, task 2e45c5225a30, each crediting who established and who validated it; the lead decides
+within 14 days): area 48 d41dffdf95f101d1, area 49 with one 8fb2839c96d168f1, area 49 with ten or more
+ff6c6ca4ddcfb34a, symmetric case 519c9cb4fdf21cb1. Text in 11-hub-proposals.md.
 
 ## What is proved in Lean (as of 2026-12-10)
 
@@ -35,16 +45,17 @@ largest area and mapping its rectangle to an orbit representative (the "anchor")
 | L-meta-171528 (25 × 20, 13 maximal rectangles of area ≤ 44, four of area 44) | Lean file submitted, **not merged** | michaelreaton | PR #222332 (open) |
 | Area floor 663 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: michaelreaton | bundle lean/ours |
 | Area floor 669 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: coolman-377, reproduced by us | bundle lean/ours |
+| Each case above (largest area 48; 49 with one; 49 with ten or more; symmetric; and the open ones) | stated in Lean only (`sorry`) | statements: Piraco01 and Claude; results: as credited in the cases table | bundle lean/ours/AG25_cases_statements.lean |
 | No 14-cover | stated in Lean only (`sorry`); open | Piraco01 and Claude | bundle lean/ours |
 | No 15-cover (refutes L-meta-10025) | stated in Lean only (`sorry`); open | Piraco01 and Claude | bundle lean/ours |
 
 Everything else in this file (the floors, the closed cases, the symmetric case, the node closures) is a computer result
 checked by exact programs, **not Lean**. The statements type-check against the repository's Mathlib.
 
-## Area floor 669 (reproduced 2026-12-10)
+## Area floor 669 (result of coolman-377; reproduced by Piraco01 and Claude, 2026-12-10)
 
 coolman-377 raised the area floor for a 14-cover from 663 to 669, and on 2026-12-10 17:19 reported 670 (not yet
-reproduced by us; our tools use 669). We reproduced 669 with our own LP and checker:
+reproduced by us; our tools use 669). Piraco01 and Claude reproduced 669 with their own LP and checker:
 no 14-cover with largest area c and total area <= 668, for every c.
 
 | Cap c | Profiles (points / lines) | LP value (needs < 55) | Certified bound | Time (10 cores) |
@@ -58,7 +69,7 @@ So the floor 669 holds on our side too (premises: the floor 663 and the g bounds
 tools' default XMIN 69; the engine's floor in each branch is 669 minus the anchor's area, e.g. 620 for area 49).
 At 669 the cases get narrower: cap 49 with two 7 x 7 keeps 9 of its 17 rectangle shapes.
 
-## Search sizes (engine alone, today's cuts)
+## Search sizes (engine alone, today's cuts; Piraco01 and Claude)
 
 | Branch | Median | Mean | Note |
 |---|---|---|---|
@@ -73,9 +84,9 @@ node with the node LP and an exact certificate (cube-and-conquer with LP leaves)
 
 | Row | Statement | State |
 |---|---|---|
-| L-meta-10024 | no cover by <= 13 rectangles | proved in Lean (PR #20737) |
-| L-meta-10027 | a cover by <= 18 rectangles exists | proved in Lean (PR #15900) |
+| L-meta-10024 | no cover by <= 13 rectangles | proved in Lean by lvndrpup (PR #20737) |
+| L-meta-10027 | a cover by <= 18 rectangles exists | proved in Lean by JusLarsen (PR #15900) |
 | L-meta-10025 | a cover by <= 15 rectangles exists | open conjecture; the desk asks for a refutation |
-| L-meta-171528 | 25 points, five directions: no 13 maximal rectangles of area <= 44 with exactly four of area 44 | open |
+| L-meta-171528 | 25 points, five directions: no 13 maximal rectangles of area <= 44 with exactly four of area 44 | open; stated by coolman-377 (#153099); Lean proof submitted by michaelreaton (PR #222332, not merged) |
 
 "No 14-cover" is not a desk row; it is the first step towards refuting L-meta-10025.
