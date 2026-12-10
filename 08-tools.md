@@ -1,0 +1,30 @@
+# Tools in the bundle (draft; hashes as of 2026-12-10 18:15, re-hash at posting time)
+
+sha16 = first 16 hex digits of the SHA-256 of the source file. All heavy tools: C++, threads, live cores file,
+below-normal priority (see 07-instructions.md).
+
+| Tool | sha16 | Role | Modes / usage | Tiny sanity check | Known gaps |
+|---|---|---|---|---|---|
+| search/full_minbare.cpp (v10) | 35f09696e97cbf77 | the search engine (full board, branches) | run; est / estopen / bench probes (threads=N cores=FILE); bounds=FILE anchor=C | est on closed branch b48_0 with bounds14.txt: mean ~10^3 | - |
+| search/cone_minbare2.cpp (lagfast v10) | 9a6332bbdabfbf54 | the symmetric (cone) search | run, est | - | same TLS pattern as old engine, only if reused |
+| search/full_branch.py | f44c587608fa4d25 | builds the 15 branches (anchor, maps, files) | python orchestration only | - | timing to check |
+| search/frame14/nodelp.cpp (v5) | b718f3b66055b293 | node LP and whole-case LP (C++ + HiGHS 1.11 static) | gen / solve NODEFILE CORESFILE OUT [rounds] / check; writes OUT.certs | 4 known cap-49 nodes: 3 closed, 1 open | inner threads only when nodes < cores |
+| search/frame14/chk14node.cpp | a8b0065d07d43463 | exact checker of node and whole-case certificates | chk14node CERTFILE CORESFILE | the 3 known closures verify; tampered copies rejected | - |
+| search/frame14/chk14.cpp | fc9a7f27b16357a7 | exact checker of whole-case certificates (old format) | via verify14.py | cap-48 certificate VALID | reads cores file once |
+| search/frame14/price14.cpp | f44a3c8c9ff335a5 | pricing helper for lp14mt | - | - | retire with lp14mt |
+| search/frame14/verify14.py | d58ff38583a8b75d | runs chk14 on a certificate | default engine cpp | - | Python path is single-thread (not default) |
+| search/frame14/bounds14.py | e99e515c916e5f76 | writes bounds14.txt from checker-valid certificates only | - | - | - |
+| search/frame14/lp14.py, lp14mt.py | 3dd00ebeeb17179c, c5df497448f7006f | old whole-case LP (Python master) | legacy | - | single-thread master; replaced by nodelp |
+| search/roomtab.cpp | def0d608575e6fad | room tables | - | - | - |
+| search/roombound.py | 6960d115f38c7789 | room bound | - | - | priority to check |
+
+Build lines (MinGW g++ on Windows; HiGHS built from the PyPI sdist highspy-1.11.0 with our own plain CMake list):
+
+```
+g++ -O2 -std=c++17 full_minbare.cpp -static -pthread -o full_minbare.exe
+g++ -O2 -std=c++17 -DLIBHIGHS_STATIC_DEFINE -I<highs include dirs> nodelp.cpp <highs>/build/libhighs.a -static -pthread -o nodelp.exe
+g++ -O2 -std=c++17 chk14node.cpp -static -pthread -o chk14node.exe
+```
+
+Data files: state/full_rects.bin (the 360,905 maximal rectangles), state/branches/* (the 15 branches),
+search/bounds14.txt (closed cases), frame14/certs/* (certificates).

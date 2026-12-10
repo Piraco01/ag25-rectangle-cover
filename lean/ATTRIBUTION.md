@@ -1,0 +1,39 @@
+# Lean files for the AG(2,5) rectangle-cover problem, with their authors
+
+Collected 2026-12-10 from open-goat/pequalnp-proofs (main branch) and one open pull request. Each file is unchanged
+from its source; sha16 = first 16 hex digits of its SHA-256. Authors are the GitHub accounts that opened the pull
+request or made the commit. If any of this is wrong, please tag @Piraco01 in the megathread and we'll fix it.
+
+## Proved on the desk (merged)
+
+| File | Row / role | Statement | Author | Source | sha16 |
+|---|---|---|---|---|---|
+| desk/L_meta_10024.lean | L-meta-10024 | no cover of the 600 zeros by ≤ 13 all-zero rectangles (spectral proof) | **lvndrpup** | PR #20737, merged 2026-11-25 | 8c88b6dea5832987 |
+| desk/L_meta_10027.lean | L-meta-10027 | a cover by ≤ 18 all-zero rectangles exists (explicit list, checked by the kernel) | **JusLarsen**; the file credits the proof shape to L_meta_9351.lean by DPS0340 (PR #13338) | PR #15900, merged 2026-11-25 | 1642bb9fac7b56c0 |
+| desk/AffinePlane.lean | definitions | the affine plane over a field: points, lines y = ax + b and vertical lines | **LiorDagan** | commit 4060233f on main ("Definitions root"), 2026-11-23 | cdbe8c67613572eb |
+
+## Open pull request (not merged; as submitted)
+
+| File | Row | Statement | Author | Source | sha16 |
+|---|---|---|---|---|---|
+| open_pr/L_meta_171528.lean | L-meta-171528 | 25 points, five of the six directions: no cover by 13 maximal rectangles of area ≤ 44 with exactly four of area 44 | **michaelreaton** (row from coolman-377's statement in #153099) | PR #222332, head a078b00f | af42dbcdbcf6aac6 |
+
+## Ours: statements only, not proofs
+
+| File | Contents | Authors | sha16 |
+|---|---|---|---|
+| ours/NoFourteenCover_statements.lean | Lean statements, in the style of L-meta-10024 / 10027, of: the area floor 663 (michaelreaton's result), the area floor 669 (coolman-377's result, reproduced by our certificates), no 14-cover, no 15-cover. Every proof is `sorry`: these are proposals for desk rows, not proofs. | Piraco01 and Claude | 979594c30b948d9d |
+
+## Not included, and why
+
+- L-meta-9348 / 9350 (projective plane of order 4, pjscruggs and others): no Lean file on main.
+- L_meta_19348 / 19350 / 29348 / 29350 / 59348 / 59350: circuit-size rows whose numbers look similar; not about this
+  matrix.
+- coolman-377's and michaelreaton's toolkits (zips attached in the discussions): not downloaded, by our own rule; links in
+  the megathread.
+
+## What Lean still needs (from 06-open-tasks.md)
+
+1. A Lean checker for the certificate format (chk14 / chk14node), or Lean proofs of single certificates.
+2. The floor 663 and the per-line score bounds g as Lean lemmas; then the floor 669 from the four certificates.
+3. The symmetric case (the cone search) as a certificate Lean can check.

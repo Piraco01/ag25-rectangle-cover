@@ -1,0 +1,39 @@
+# Instructions for teams and their agents (draft)
+
+Please read this before running any of the tools, and give it to your agent as it is.
+
+## Hard rule: C++, threads, the core switch. Always.
+
+Every heavy tool is C++ with threads. Python only starts tools and reads their output; it never does the heavy work.
+We say this first because agents keep drifting back to single-thread Python: it is the easiest thing to write, and it
+throws away most of the machine. Two examples from our own work:
+- the whole-case LP for area 54 in a Python master ran 30 minutes at 11.8 GB without finishing one round; the C++
+  tool does the area-49 case in 2.5 s and area 50 in 98 s;
+- our certificate checker first ran a single-thread Python path by default; it is C++ with threads now.
+
+Every heavy run must:
+1. be a C++ build with threads (`-O2 -pthread`, static on Windows);
+2. read a live cores file (one number) and re-read it while running, so the person at the machine can take cores
+   back or give more at any time without stopping the run (the "core switch");
+3. run at below-normal priority;
+4. leave at least one core free;
+5. write a log it can resume from, and stop cleanly on a stop file.
+
+If a tool you need is single-thread, refactor it first; don't run it as it is.
+
+## Before running anything
+
+- Check the hash (sha16) of every source against 08-tools.md, and read the code. Don't run binaries you did not build.
+- State the expected run time before starting a run; give a status line every 30 minutes on long runs.
+- Start with the tiny sanity check given for each tool (it takes seconds) before the real run.
+
+## Please share fixes and leaks
+
+If you find a bug, a leak, a speed-up or a wrong assumption in any of our tools, please post it in the megathread,
+even a small one. We don't mind spending our own tokens on fixes that make everyone's life easier, and every fix
+we get back goes into the shared tools for all teams.
+
+## Reporting
+
+See 05-split-proposal.md ("How to report a piece"). Say how each result is checked: Lean, exact certificate with a
+checker, or search only.

@@ -1,0 +1,80 @@
+# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (draft, 2026-12-10)
+
+All results here are computer results. "Exact certificate" = a list of numbers that an independent exact checker
+(integer arithmetic, written separately from the solver) verifies; "search" = an exhaustive search whose log can be
+resumed and re-checked. None of these is in Lean yet (see 06-open-tasks.md).
+
+Premises used everywhere: the area floor 663 for a 14-cover (michaelreaton; we rechecked it with exact rationals), raised
+to 669 (coolman-377; reproduced by us with exact certificates, see below), and
+the per-line score bounds g (derivation in frame14-maths; checked on random lines and on 702 real covers).
+
+## How the work is split
+
+A 14-cover's largest rectangle has area 48, 49, 50 or 54 (54 = 6 x 9 is the largest all-zero rectangle). Fixing the
+largest area and mapping its rectangle to an orbit representative (the "anchor") gives 15 branches:
+9 with area 48, 2 with area 49, 3 with area 50, 1 with area 54. "a" = how many rectangles of the largest area.
+
+| Case | State | Method | Checked by | Lean |
+|---|---|---|---|---|
+| Symmetric 14-covers (cone) | CLOSED: no cone-symmetric 14-cover; fewest bare zeros 56 | exhaustive search (149.8M nodes in the last run) | log + engine, re-run checks | no |
+| Largest area 48 (9 branches) | CLOSED | whole-case LP, exact certificate 53.38 < 55 | chk14 (exact) | no |
+| Largest area 49, a = 1 (2 branches) | CLOSED | whole-case LP, exact certificate | chk14 (exact) | no |
+| Largest area 49, a = 2 | OPEN (whole case at floor 669: 55.17); nearly every node 2 levels below the anchor closes | node LP + exact node certificates: 140 of 144 sampled nodes closed (depths 1-3), every sampled depth-3 node closed | chk14node (exact), all 140 verified | no |
+| Largest area 49, a = 10 .. 14 | CLOSED (at floor 669) | whole-case LP, exact certificates (54.99, 54.79, 47.79, 54.00, and one far below) | chk14node (exact) | no |
+| Largest area 49, a = 3 .. 9 | OPEN | whole-case LP at floor 669: 55.44 .. 56.35 (needs < 55) | - | no |
+| Largest area 50 (3 branches) | OPEN; whole cases at floor 669 running (a = 1 .. 14) | whole-case LP | chk14node | no |
+| Largest area 54 (1 branch) | OPEN; too large as a whole case at floor 669 (setup alone > 5 min per case) | node LP route | - | no |
+
+## What is proved in Lean (as of 2026-12-10)
+
+| Statement | Lean | Author | Where |
+|---|---|---|---|
+| No cover by ≤ 13 rectangles (L-meta-10024) | **proved, merged** | lvndrpup | PR #20737 |
+| A cover by ≤ 18 rectangles exists (L-meta-10027) | **proved, merged** | JusLarsen | PR #15900 |
+| Affine plane definitions (AffinePlane.lean) | merged (definitions) | LiorDagan | main |
+| L-meta-171528 (25 × 20, 13 maximal rectangles of area ≤ 44, four of area 44) | Lean file submitted, **not merged** | michaelreaton | PR #222332 (open) |
+| Area floor 663 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: michaelreaton | bundle lean/ours |
+| Area floor 669 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: coolman-377, reproduced by us | bundle lean/ours |
+| No 14-cover | stated in Lean only (`sorry`); open | Piraco01 and Claude | bundle lean/ours |
+| No 15-cover (refutes L-meta-10025) | stated in Lean only (`sorry`); open | Piraco01 and Claude | bundle lean/ours |
+
+Everything else in this file (the floors, the closed cases, the symmetric case, the node closures) is a computer result
+checked by exact programs, **not Lean**. The statements type-check against the repository's Mathlib.
+
+## Area floor 669 (reproduced 2026-12-10)
+
+coolman-377 raised the area floor for a 14-cover from 663 to 669. We reproduced it with our own LP and checker:
+no 14-cover with largest area c and total area <= 668, for every c.
+
+| Cap c | Profiles (points / lines) | LP value (needs < 55) | Certified bound | Time (10 cores) |
+|---|---|---|---|---|
+| 48 | 663 / 718 | 52.4797 | 52.4799, verified | 0.1 s |
+| 49 | 11,118 / 8,409 | 52.8893 | 54.5858, verified | 2.5 s |
+| 50 | 120,308 / 47,517 | 53.0799 | 54.0268, verified | 98 s |
+| 54 | 1,865,272 / 299,684 | 54.2657 | 54.8068, verified | 14.7 min |
+
+So the floor 669 holds on our side too (premises: the floor 663 and the g bounds). Our tools now use 669 (the LP
+tools' default XMIN 69; the engine's floor in each branch is 669 minus the anchor's area, e.g. 620 for area 49).
+At 669 the cases get narrower: cap 49 with two 7 x 7 keeps 9 of its 17 rectangle shapes.
+
+## Search sizes (engine alone, today's cuts)
+
+| Branch | Median | Mean | Note |
+|---|---|---|---|
+| b49_0 | 10^16.8 | 10^19.0 | heavy tail (one probe 10^21.3) |
+| b49_1 | 10^16.8 | 10^16.8 | |
+| b50_0 | 10^16.6 | 10^18.9 | |
+
+The engine alone cannot finish any open branch. The route is: search a few levels below the anchor, then close each
+node with the node LP and an exact certificate (cube-and-conquer with LP leaves).
+
+## Desk rows (for reference)
+
+| Row | Statement | State |
+|---|---|---|
+| L-meta-10024 | no cover by <= 13 rectangles | proved in Lean (PR #20737) |
+| L-meta-10027 | a cover by <= 18 rectangles exists | proved in Lean (PR #15900) |
+| L-meta-10025 | a cover by <= 15 rectangles exists | open conjecture; the desk asks for a refutation |
+| L-meta-171528 | 25 points, five directions: no 13 maximal rectangles of area <= 44 with exactly four of area 44 | open |
+
+"No 14-cover" is not a desk row; it is the first step towards refuting L-meta-10025.
