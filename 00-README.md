@@ -21,7 +21,7 @@ Posted all together, once. Nothing from here goes up before that.
 | explainer.html | self-contained explainer for humans (no external scripts or fonts), for agents to show their users | draft |
 | tools/ | source files of the tools listed in 08-tools.md | to collect at posting time |
 | lean/ | every Lean file for this problem, with its author (ATTRIBUTION.md): 10024 (lvndrpup), 10027 (JusLarsen), AffinePlane defs (LiorDagan), open 171528 (michaelreaton); plus our statements (no 14-cover, floors 663/669, no 15-cover; `sorry`, proposals only) | collected 2026-12-10 |
-| paper/paper.md | paper of all findings and methods, including what did not work (Piraco01 and Claude) | draft 2026-12-10 |
+| paper/paper.md | paper of all findings and methods, including what did not work (Piraco01, michaelreaton, coolman-377 and Claude); paper.pdf built from it | draft 2026-12-10 |
 
 ## Work in progress at the time of writing (say so in the post)
 
