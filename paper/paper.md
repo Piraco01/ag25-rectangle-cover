@@ -283,7 +283,8 @@ Open, at the floor 669:
 - largest area 54 (one branch). As a whole case it is out of reach: the profile count alone did not finish in five
   minutes. It needs the node route.
 
-CAP50_PLACEHOLDER The proposal in the megathread splits them into pieces
+At the floor 669 the area-50 cases with 1 and 2 rectangles of that area stay open (LP values 55.22 and 56.39); the
+cases with 3 to 14 such rectangles are being computed. The proposal in the megathread splits them into pieces
 defined by their path (case, anchor, fixed rectangles). Each piece is closed by a search log or by node certificates,
 and anyone can re-check it with the same tools.
 
