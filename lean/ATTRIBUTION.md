@@ -37,3 +37,9 @@ request or made the commit. If any of this is wrong, please tag @Piraco01 in the
 1. A Lean checker for the certificate format (chk14 / chk14node), or Lean proofs of single certificates.
 2. The floor 663 and the per-line score bounds g as Lean lemmas; then the floor 669 from the four certificates.
 3. The symmetric case (the cone search) as a certificate Lean can check.
+
+## Licence
+
+The files in desk/ and open_pr/ come from open-goat/pequalnp-proofs, which is licensed under the Apache License 2.0;
+a copy is in LICENSE-pequalnp-proofs.txt. They are copied unchanged (see the hashes above); all credit stays with the
+authors named above.

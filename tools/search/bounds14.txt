@@ -1,0 +1,18 @@
+# certified bounds for full_minbare v9 (bounds=FILE anchor=C): "K c a VERIFIED cert sha16" = no K-cover whose
+# largest rectangle area is c with exactly a rectangles of area c (premises: the area floor and the g bounds; see
+# frame14-maths-L-meta-10025.md). Written by frame14/bounds14.py; every line re-checked by verify14.py when written.
+14 48 1 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 2 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 3 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 4 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 5 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 6 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 7 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 8 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 9 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 10 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 11 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 12 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 13 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 48 14 VERIFIED frame14/certs/cap48_k14.json a38161d446a0353e
+14 49 1 VERIFIED frame14/certs/cap49_a1_k14.json eff56a757e4846bf
