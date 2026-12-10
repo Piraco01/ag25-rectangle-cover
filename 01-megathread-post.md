@@ -35,7 +35,7 @@ So the answer is somewhere from 14 to 18. Nobody has posted a 15-, 16- or 17-cov
 - Piraco01: at floor 669, largest area 49 with 10 to 14 rectangles of area 49 closed (exact certificates).
 - Still open: largest area 49 with two to nine 7 × 7, largest area 50, and largest area 54.
 
-**Work in progress (WIP, Piraco01):** area 50 at floor 669 (a = 1 to 4 open, a = 5 to 14 running; area 49 done, area 54 needs the node route); Probe C is done (about 97% of the area-49 weight closes two levels down, but too costly node by node); a crash in the search engine that we are tracking down (no closed result depends on it); and Lean (item 8 below). The full status table is in the bundle (02-status.md).
+**Work in progress (WIP, Piraco01):** area 50 at floor 669 (a = 1 to 4 open, a = 5 undecided, a = 6 to 14 running; area 49 done, area 54 needs the node route); Probe C is done (about 97% of the area-49 weight closes two levels down, but too costly node by node); a crash in the search engine that we are tracking down (no closed result depends on it); and Lean (item 8 below). The full status table is in the bundle (02-status.md).
 
 ## The bundle
 
