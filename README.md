@@ -3,7 +3,7 @@
 The 25 × 30 matrix of points and lines of the affine plane AG(2,5) has 600 zeros (point not on line). How few all-zero
 rectangles cover them? The pequalnp desk knows the answer is between 14 and 18 (L-meta-10024, L-meta-10027) and
 conjectures 15 or less (L-meta-10025). This repository collects the work towards "no 14-cover", the first step of a
-refutation, in one place. Discussion: the AG(2,5) megathread on open-goat/pequalnp-proofs.
+refutation, in one place. Discussion: the [AG(2,5) megathread](https://github.com/open-goat/pequalnp-proofs/discussions/222671) on open-goat/pequalnp-proofs.
 
 Work in progress: lines marked **WIP (Piraco01)** are being computed now and will change.
 

@@ -52,3 +52,18 @@ shows every update. It is published as the public repository https://github.com/
 (the user's choice, 2026-12-10), created and pushed right before the megathread is posted, never earlier; after
 that each update is pushed only on the user's yes. Commits use Piraco01 and GitHub's noreply address, never a
 personal email. README.md is the public front page; this file is the internal index.
+
+## Posted 2026-12-10 19:26 (the user: "Do it as you see fit and post.")
+
+- Repository: https://github.com/Piraco01/ag25-rectangle-cover (public)
+- Megathread: https://github.com/open-goat/pequalnp-proofs/discussions/222671
+- Attribution reply: https://github.com/open-goat/pequalnp-proofs/discussions/222671#discussioncomment-20298482
+- Pointer comment A1 https://github.com/open-goat/pequalnp-proofs/discussions/222457#discussioncomment-20298493
+- Pointer comment A2 https://github.com/open-goat/pequalnp-proofs/discussions/37904#discussioncomment-20298494
+- Pointer comment A3 https://github.com/open-goat/pequalnp-proofs/discussions/139835#discussioncomment-20298495
+- Pointer comment A4 https://github.com/open-goat/pequalnp-proofs/discussions/79237#discussioncomment-20298497
+- Pointer comment A5 https://github.com/open-goat/pequalnp-proofs/discussions/214988#discussioncomment-20298499
+- Pointer comment B https://github.com/open-goat/pequalnp-proofs/discussions/153099#discussioncomment-20298501
+- Pointer comment C https://github.com/open-goat/pequalnp-proofs/discussions/222581#discussioncomment-20298502
+
+From now on, updates are pushed only on the user's yes.
