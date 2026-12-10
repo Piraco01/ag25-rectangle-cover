@@ -8,8 +8,10 @@ anyone to take; please say in the megathread if you start one.
 1. A Lean checker for our certificate format (chk14 / chk14node logic), or Lean proofs of single certificates.
    **WIP (Piraco01)**: Lean proof of the area-48 case (P1), in stages (see lean-feasibility). Stages 1-3 done: the residual
    frame on the 25 × 30 board, the per-point / per-line scores of any 14-cover with the class-aware point bound, and the
-   excess caps for area ≤ 48 (lean/ours/AG25_Frame.lean, no `sorry`). Next: the certificate as data with kernel checks
-   (including the class-packing bound and the checker's integer score form), the area window, and the final statement. Method, practices and dictionary: lean/LEAN-METHOD.md.
+   excess caps for area ≤ 48 (lean/ours/AG25_Frame.lean, no `sorry`). Stage 4 is split (lean/LEAN-METHOD.md §7): 4a certificate
+   as data + kernel checks (WIP), 4b class-packing bound, 4c heavy cells, 4d completeness and the sum; then the area
+   window and the final statement. Note: the area-48 certificate is tight to the last digit, so the C++ fast path
+   (rounds the base down) rejects it and the exact path accepts it (53.38 < 55); Lean uses exact fractions. Method, practices and dictionary: lean/LEAN-METHOD.md.
 2. Lean for the area floor 663 (michaelreaton's floors are outside the Lean proof of L-meta-171528) and later 669.
 3. Lean for the per-line score bounds g (derivation in frame14-maths, so far checked numerically on 702 real covers).
 4. Lean for the symmetric case (cone): today the proof is the search log plus the engine.

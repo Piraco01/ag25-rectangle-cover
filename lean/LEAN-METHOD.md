@@ -109,6 +109,9 @@ outside the permitted three; and ends `RESULT PASS` or `FAIL` (exit code 0 / 1).
 | 1 | frame lemmas on the 25 × 30 board (both sides, ≥ 55) | **done** (`AG25_Frame.lean`) |
 | 2 | cover → scores per point and line; class-aware point bound; g_row, g_col | **done** (same file) |
 | 3 | monotonicity in q, linear bounds, total area = 600 + excess, excess caps (21 / 14 for area 48) | **done** (same file) |
-| 4 | the certificate as data (charges, payments), the checker's integer score form (`gRow`/`gCol` in chk14 = `scoreP`/`scoreL` ×5/5 and ×30/30, checked), the class-packing lower bound on S, and the finite checks by `decide +kernel` | next; adapt michaelreaton's emitter to our format |
+| 4a | the area-48 certificate as data (15 shapes, λ, pays, 292 charges, bases as exact fractions) and Lean functions that redo chk14 / verify14: every point profile (924) and line profile (1166) × every heavy-cell pattern (35,646 / 18,544) satisfies (P), plus (S) and (F); all proved `= true` by `decide +kernel` | **WIP (Piraco01)** |
+| 4b | the class-packing bound: for any point, Σ_d (excess per direction)² ≥ packMin of its excess cells (≤ 4 cells per direction, since a point has 4 zero lines per direction) | next |
+| 4c | heavy cells: the rectangles through a cell all contain its point and its line, so their tag is part of the point's profile and their heights fit the line (≤ 20 + 14) | |
+| 4d | completeness and the sum: each point's / line's real profile is in the enumerated list (shapes of maximal rectangles of area 39..48, deficit budget 9), then Σ(P) + (S) + (F) with `point_bound` / `line_bound` gives a contradiction | |
 | 5 | the area window (floor 663 or a certificate without it; a test is running) | open |
 | 6 | the final theorem in the exact proposed form (`no_cover14_largest48`), checked against the judge's limits | open |
