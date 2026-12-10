@@ -5,7 +5,7 @@ GitHub renders the diagram below; the same picture is drawn in explainer.html.
 ```mermaid
 flowchart TD
     M[25 x 30 matrix, AG(2,5)<br/>360,905 maximal all-zero rectangles] --> S[Split by largest area 48 / 49 / 50 / 54<br/>+ anchor = orbit representative<br/>15 branches]
-    S --> W[Whole-case LP per case c, a<br/>profile LP, C++ + HiGHS]
+    S --> W[Whole-case LP per case c, a<br/>profile LP after michaelreaton, C++ + HiGHS]
     W -->|bound < 55| CW[Exact certificate] --> K1[chk14 exact checker]
     K1 --> BF[bounds14.txt<br/>closed cases only]
     W -->|bound >= 55| E[Engine full_minbare<br/>knapsack + lag + cross + symmetry + bounds file]

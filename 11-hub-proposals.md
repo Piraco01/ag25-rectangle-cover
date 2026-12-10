@@ -27,4 +27,4 @@ AG(2,5) 25x30 non-incidence matrix: prove no_symmetric_cover14, that no cover by
 
 **P5. Area floor 663.** Result of michaelreaton (residual-frame bound, exact rational computation); rechecked in exact rationals by Piraco01 and Claude. Statement area_floor_663 in the same file. Premise of P1 to P3.
 
-**P6. Area floor 669.** Result of coolman-377 (670 reported since); reproduced independently by Piraco01 and Claude with four exact LP certificates. Statement area_floor_669 in the same file. Premise of P3.
+**P6. Area floor 669.** Result of coolman-377 (670 reported since); reproduced independently by Piraco01 and Claude with four exact LP certificates (michaelreaton's charge-certificate method, adapted). Statement area_floor_669 in the same file. Premise of P3.

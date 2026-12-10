@@ -104,6 +104,11 @@ in exact rationals at the bound and on 3,000 random rows and columns. The deriva
 
 ### 3.3 Profiles
 
+The profile LP and its certificates are michaelreaton's design: michaelreaton's toolkit for the 25 × 25 case (rescert.py,
+certgen.py) solves the same kind of LP over point and line profiles with heavy-cell tags, by column generation with
+knapsack pricing, and rounds it to an integer certificate that a separate exact checker verifies. Our version is new
+code for the 25 × 30 board, with its own frame constants, a class-aware point bound and coolman-377's ones row.
+
 A cover is invisible to the LP except through *profiles*. A point's profile is the multiset of rectangle shapes
 through it, whose widths (numbers of lines) sum to 24 + E. A line's profile is the multiset of shapes through it,
 whose heights sum to 20 + F. A pattern records the cells covered two or more times, tagged by the shapes that cover
@@ -128,7 +133,8 @@ all.
 
 ### 3.4 Exact certificates
 
-The LP is solved in floating point (HiGHS), by column generation with a Lagrangian bound that is valid at every round.
+As in michaelreaton's toolkit, the LP's dual values are turned into a certificate that a separate exact checker
+verifies. The LP is solved in floating point (HiGHS), by column generation with a Lagrangian bound that is valid at every round.
 Its dual values are then rounded to a grid of 10⁻⁶ and written out as a *certificate*. A separate checker reads only
 these multipliers. It recomputes everything else from the matrix itself: the maximal rectangles, the shapes of the
 case, the per-line excess caps, every profile and every pattern. Then, in exact integer arithmetic, it maximises the
@@ -195,8 +201,9 @@ With all cuts on, the engine alone faces about 10^16.8 nodes (median of 200 prob
 
 ### 6.2 The LP at search nodes
 
-A node fixes the anchor and some rectangles R₁ … R_f, and a cover through it adds L = 14 − f more. The node LP keeps
-every row of the whole-case LP. It replaces the pooled profile slots by one convexity row per point and per line, and
+A node fixes the anchor and some rectangles R₁ … R_f, and a cover through it adds L = 14 − f more. The node LP is our
+extension of the whole-case LP (michaelreaton's design, Section 3.3) to search nodes. It keeps every row of the
+whole-case LP. It replaces the pooled profile slots by one convexity row per point and per line, and
 point (line) v may use a profile only if:
 1. the profile contains the shapes of the fixed rectangles through v;
 2. its remaining width covers the zeros of v that the fixed rectangles leave uncovered;
@@ -361,11 +368,11 @@ Authors are listed with their ideas and results. Every item is one sentence.
 **Claude**
 - Claude adapted michaelreaton's residual frame to the 25 × 30 board and derived the per-line score bounds g_row and
   g_col.
-- Claude designed the profile LP for this board, including the class-aware point bound, and added coolman-377's
+- Claude adapted michaelreaton's profile LP to this board, added the class-aware point bound, and added coolman-377's
   cell-multiplicity matching to it as the ones row.
 - Claude formulated the node LP, its classes and its Lagrangian closing rule.
-- Claude designed the certificate format and the exact checkers chk14 and chk14node, including the exact shape-count
-  LP.
+- Claude designed the certificate format for this board (after michaelreaton's integer certificates) and wrote the
+  exact checkers chk14 and chk14node, including the exact shape-count LP.
 - Claude wrote the search engines, their cuts (knapsack, Lagrangian, symmetry, cross entry, the bounds file) and the
   probe tools.
 - Claude planned and ran the computations reported here, found and fixed the errors described in Sections 6.2 and 6.3,

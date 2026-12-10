@@ -8,13 +8,13 @@ below-normal priority (see 07-instructions.md).
 | search/full_minbare.cpp (v11) | 8e0bfa1c1e4fdab7 | the search engine (full board, branches) | run; est / estopen / bench probes (threads=N cores=FILE); bounds=FILE anchor=C; export K INC PROBES SEED DEPTH OUTFILE (Probe C: dive nodes + Knuth weights) | est on closed branch b48_0 with bounds14.txt: mean ~10^3 | **WIP (Piraco01)**: with bounds= and several threads it crashes about 1 run in 20 before printing (heap corruption); rerun a crashed run |
 | search/cone_minbare2.cpp (lagfast v10) | 9a6332bbdabfbf54 | the symmetric (cone) search | run, est | - | same TLS pattern as old engine, only if reused |
 | search/full_branch.py | 28dfce9ad4131376 | builds the 15 branches (anchor, maps, files) | python orchestration only | - | timing to check |
-| search/frame14/nodelp.cpp (v5) | b718f3b66055b293 | node LP and whole-case LP (C++ + HiGHS 1.11 static) | gen / solve NODEFILE CORESFILE OUT [rounds] / check; writes OUT.certs | 4 known cap-49 nodes: 3 closed, 1 open | inner threads only when nodes < cores |
+| search/frame14/nodelp.cpp (v5) | b718f3b66055b293 | node LP and whole-case LP (C++ + HiGHS 1.11 static); the LP is michaelreaton's charge-certificate design, adapted | gen / solve NODEFILE CORESFILE OUT [rounds] / check; writes OUT.certs | 4 known cap-49 nodes: 3 closed, 1 open | inner threads only when nodes < cores |
 | search/frame14/chk14node.cpp | a8b0065d07d43463 | exact checker of node and whole-case certificates | chk14node CERTFILE CORESFILE | the 3 known closures verify; tampered copies rejected | - |
 | search/frame14/chk14.cpp | fc9a7f27b16357a7 | exact checker of whole-case certificates (old format) | via verify14.py | cap-48 certificate VALID | reads cores file once |
 | search/frame14/price14.cpp | f44a3c8c9ff335a5 | pricing helper for lp14mt | - | - | retire with lp14mt |
 | search/frame14/verify14.py | af8cfdf27e1351e5 | runs chk14 on a certificate | default engine cpp | - | Python path is single-thread (not default) |
 | search/frame14/bounds14.py | e99e515c916e5f76 | writes bounds14.txt from checker-valid certificates only | - | - | - |
-| search/frame14/lp14.py, lp14mt.py | 3dcb08194ae72ef7, c5df497448f7006f | old whole-case LP (Python master) | legacy | - | single-thread master; replaced by nodelp |
+| search/frame14/lp14.py, lp14mt.py | 3dcb08194ae72ef7, c5df497448f7006f | old whole-case LP (Python master), written after michaelreaton's rescert.py | legacy | - | single-thread master; replaced by nodelp |
 | search/roomtab.cpp | def0d608575e6fad | room tables | - | - | - |
 | search/roombound.py | 6960d115f38c7789 | room bound | - | - | priority to check |
 | search/frame14/count14.py | d1c97f5477657ff9 | counts profiles per case | python orchestration only | - | - |

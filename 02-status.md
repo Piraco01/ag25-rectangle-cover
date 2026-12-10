@@ -9,6 +9,10 @@ and Claude), raised to 669 (coolman-377; reproduced by Piraco01 and Claude with 
 the per-line score bounds g (derived by Piraco01 and Claude, in frame14-maths; checked on random lines and on 702 real
 covers).
 
+"Whole-case LP" is michaelreaton's charge-certificate LP (profile LP), adapted to the 25 x 30 board by Piraco01 and Claude (class-aware point bound;
+coolman-377's matching of the cells covered twice). "Node LP" is Piraco01 and Claude's extension of it to search
+nodes. The exact certificates follow michaelreaton's integer certificates; our checkers are chk14 and chk14node.
+
 "Credit" names who established each result and who validated it independently. "Piraco01 and Claude" is our side.
 If anything is credited wrongly, please say so in the megathread.
 
@@ -55,7 +59,7 @@ checked by exact programs, **not Lean**. The statements type-check against the r
 ## Area floor 669 (result of coolman-377; reproduced by Piraco01 and Claude, 2026-12-10)
 
 coolman-377 raised the area floor for a 14-cover from 663 to 669, and on 2026-12-10 17:19 reported 670 (not yet
-reproduced by us; our tools use 669). Piraco01 and Claude reproduced 669 with their own LP and checker:
+reproduced by us; our tools use 669). Piraco01 and Claude reproduced 669 with their own version of michaelreaton's charge-certificate LP (profile LP) and their own checker:
 no 14-cover with largest area c and total area <= 668, for every c.
 
 | Cap c | Profiles (points / lines) | LP value (needs < 55) | Certified bound | Time (10 cores) |

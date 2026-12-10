@@ -5,6 +5,9 @@ import Mathlib
 -- L_meta_10024.lean (lvndrpup, PR #20737) and L_meta_10027.lean (JusLarsen, PR #15900): row i of M is number i of
 -- the list, entry (i, j) is binary digit j of it, a 1 means point i is on line j.
 --
+-- "Exact (LP) certificate" below = michaelreaton's charge-certificate LP, adapted to this board by Piraco01 and Claude,
+-- rounded to an integer certificate and verified by an independent exact checker.
+--
 -- Every cover can be enlarged to a cover by maximal rectangles, and a 14-cover's largest maximal rectangle has area
 -- 48, 49, 50 or 54. The case statements below split "no 14-cover" by that largest area.
 --   CLOSED by computer (exact certificates, not Lean): floor 663 (michaelreaton), floor 669 (coolman-377; reproduced
