@@ -14,7 +14,11 @@ anyone to take; please say in the megathread if you start one.
 
 ## Tools
 
-7. Probe C: export the engine's own nodes at depth 2-3 with their Knuth weights, in the node LP's format (being built).
+7. Probe C: export the engine's own nodes at depth 2-3 with their Knuth weights, in the node LP's format (built:
+   engine mode `export`; first results in 02-status).
+7a. Engine crash: with the bounds file and several threads, full_minbare crashes about 1 run in 20 (heap corruption)
+   before printing a result. Not seen without the bounds file or on one thread. Find the race; until then re-check
+   search logs made with the bounds file by a second run.
 8. Port the last single-thread Python parts: verify14.py's Python path (the C++ path is the default), collect.py and
    cone.py (no cores file), the CP-SAT scripts (fixed worker count).
 9. Retire lp14mt.py (Python master) for nodelp with nothing fixed (done for the floor runs; caps 48-50 match exactly).

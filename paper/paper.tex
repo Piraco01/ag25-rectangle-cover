@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amssymb}
+\usepackage{longtable,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\title{Towards a lower bound of 15 for rectangle covers of the AG(2,5) non-incidence matrix: an area floor of 669, certified linear programs at search nodes, and the state of the 14 case}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{center}\textbf{Piraco01}\textsuperscript{1}, \textbf{michaelreaton}\textsuperscript{1}, \textbf{coolman-377}\textsuperscript{1} and \textbf{Claude}\textsuperscript{2}\\[0.4em]\textsuperscript{1} Independent contributors, pequalnp proof fleet (GitHub accounts Piraco01, michaelreaton, coolman-377)\\\textsuperscript{2} Claude, an AI system made by Anthropic (Claude Opus 5.5 in the final sessions), working as a research collaborator\\[0.4em]Draft of 10 December 2026. Preprint for the pequalnp community; comments are welcome in the AG(2,5) megathread.\end{center}
+{\small \emph{Note on authorship.} The computations of Sections 4-8 (the floor-669 certificates, the profile and node LPs, the checkers, the searches and probes) were done by Piraco01 and Claude. The results of michaelreaton and coolman-377 on which they rest are reported from their own threads and credited where they appear; see Author contributions.}
+
+\begin{abstract}
+
+Let M be the 25 $\times$ 30 point--line non-incidence matrix of the affine plane AG(2,5): an entry is 0 when the point is not on the line. Its 600 zeros can be covered by 18 all-zero combinatorial rectangles and cannot be covered by 13; the pequalnp desk row L-meta-10025 conjectures that 15 suffice and asks for a refutation. We report progress on the first step of such a refutation, the exclusion of 14-covers.
+
+(1) We give an independent proof, by four exact linear-programming certificates, that every 14-cover has total rectangle area at least 669, confirming a bound first reported by coolman-377. (2) We adapt michaelreaton's residual-frame charge certificate to the 25 $\times$ 30 board, as a profile linear program with a class-aware point bound and coolman-377's matching of the cells covered exactly twice on both sides. It closes every 14-cover whose largest rectangle has area 48, and those with exactly one 7 $\times$ 7 rectangle. (3) We extend the linear program to search nodes. Each node with rectangles fixed gets its own LP, and every closed node emits a certificate that a separately written integer-arithmetic checker verifies. In the open case with two 7 $\times$ 7 rectangles, 140 of 144 sampled nodes one to three levels below the fixed rectangle close, all with verified certificates. (4) An exhaustive search shows that no 14-cover is invariant under the scaling x $\mapsto$ 2x about a point. (5) We report, with measured effect sizes, the search cuts and certificates that helped and the ones that did not.
+
+The 14 case is not settled. We describe the remaining cases and a way to share them out as independently checkable pieces.
+
+
+\end{abstract}
+\section*{1. The problem}
+
+AG(2,5) has 25 points and 30 lines in 6 parallel classes; each line holds 5 points and each point lies on 6 lines. The non-incidence matrix M has a 1 where a point lies on a line, so each row has 24 zeros, each column 20, and there are 600 zeros. An all-zero rectangle is a pair (P, L) of a point set and a line set with no point of P on a line of L. A K-cover is a family of K all-zero rectangles whose union is the set of zeros. Rectangles may overlap.
+
+The least K is the Boolean rank of the complement of the incidence matrix, a quantity studied in communication complexity. On the pequalnp desk:
+
+\begin{center}\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.099\linewidth}>{\raggedright\arraybackslash}p{0.311\linewidth}>{\raggedright\arraybackslash}p{0.514\linewidth}}
+\toprule
+\textbf{Row} & \textbf{Statement} & \textbf{State} \\
+\midrule
+\endhead
+L-meta-10024 & no cover with $\le$ 13 rectangles & proved in Lean (lvndrpup, PR \#20737; a spectral argument) \\
+L-meta-10027 & a cover with $\le$ 18 rectangles exists & proved in Lean (JusLarsen, PR \#15900; an explicit cover) \\
+L-meta-10025 & a cover with $\le$ 15 rectangles exists & open; the desk asks for a refutation \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+So the minimum lies in [14, 18]. Searches by several contributors found no cover with 15, 16 or 17 rectangles (motoki317 and Fabnil, jr2macdo, Piraco01; see the references). This paper is about the lower end. "No 14-cover" is not yet a desk row; it is the natural twin of L-meta-10024 and the first step towards refuting L-meta-10025.
+
+\section*{2. Structure we use}
+
+\textbf{Maximal rectangles.} Any cover may be assumed to use maximal all-zero rectangles only (enlarging a rectangle keeps it all-zero). The point sets of maximal rectangles are exactly the intersections of the 30 sets "points off line j". Their closure gives \textbf{360,905} maximal rectangles in \textbf{33 shapes} (points $\times$ lines); the largest area is 54 (6 $\times$ 9), followed by 50 (5 $\times$ 10, 10 $\times$ 5), 49 (7 $\times$ 7) and 48 (4 $\times$ 12, 6 $\times$ 8, 8 $\times$ 6). unclq first identified the matrix as AG(2,5) and noted that only the largest rectangles can matter.
+
+\textbf{Symmetry.} The group AGL(2,5) of order 12,000 acts on points and lines and preserves M.
+
+\textbf{The split by largest area.} Every 14-cover has a largest rectangle, of area 48, 49, 50 or 54. The split by largest area is coolman-377's. Fixing that rectangle up to AGL(2,5) (the \emph{anchor}: one orbit representative per orbit of rectangles of that area) gives 15 branches: 9 of area 48, 2 of area 49, 3 of area 50 and 1 of area 54. Inside a branch, the stabiliser of the anchor still acts and is used by the search.
+
+\textbf{Area floors.} Counting area with overlaps, michaelreaton proved that a 14-cover has total area $\ge$ 663 (we rechecked the computation in exact rationals). coolman-377 raised this to 669. Section 4 gives our independent proof of 669.
+
+\section*{3. The frame and the profile linear program}
+
+\subsection*{3.1 The frame}
+
+Each point (row) of M is embedded so that the Gram matrix of the 25 rows is exactly 5I. Each class of 5 parallel lines is centred, and the row sum is appended with weight 1/$\surd$2880. Columns are treated in the same way (25 eigenvalues equal to 5). The covered-count matrix of a K-cover has rank at most K. So on each side the total squared residual of the rows (columns) against their best fit by the cover is at least 5(25 $-$ K), which is \textbf{55 for K = 14}. This is michaelreaton's residual-frame argument (on the 25 $\times$ 25 board of that work the need is 40). On 1,532 real covers the bound is tight to two decimals.
+
+\subsection*{3.2 Per-line score bounds}
+
+For a point whose zeros are covered with total excess E (cells counted with multiplicity minus 24) and q = $\Sigma$ (cell excess)\textsuperscript{2}, a scalar fit of the covered vector bounds that point's share of the residual by
+
+\[ g_{\mathrm{row}}(E, q) = \frac{2880 q - 120 E^2}{2880 + 240 E + 576 q - 19 E^2} \]
+
+and for a line with excess F,
+
+\[ g_{\mathrm{col}}(F, q) = \frac{12000 q - 600 F^2}{12000 + 1200 F + 2880 q - 114 F^2} \]
+
+The denominators are positive because q $\ge$ E\textsuperscript{2}/24 (respectively q $\ge$ F\textsuperscript{2}/20). We checked g against the true residual in exact rationals at the bound and on 3,000 random rows and columns. The derivation is in the maths notes (frame14-maths). It is a premise of every certificate below; it is not yet in Lean.
+
+\subsection*{3.3 Profiles}
+
+A cover is invisible to the LP except through \emph{profiles}. A point's profile is the multiset of rectangle shapes through it, whose widths (numbers of lines) sum to 24 + E. A line's profile is the multiset of shapes through it, whose heights sum to 20 + F. A pattern records the cells covered two or more times, tagged by the shapes that cover them. The LP has one variable per (profile, pattern) for each side, and constraints that make the two sides agree:
+\begin{itemize}
+\item how often each shape is used;
+\item the heavy-cell tags (cells covered at least twice);
+\item the number of cells covered exactly twice;
+\item the total area, inside the case's window;
+\item the number of rectangles of the largest area.
+\end{itemize}
+
+Its objective is the least of the two sides' score sums. If the LP's optimum is below 55, no cover exists in the case.
+
+Two pieces made the LP strong enough on this board:
+\begin{itemize}
+\item \textbf{The class-aware point bound.} It uses the six parallel classes inside a point's score; this moved the cap-48 value from 56.90 to 53.38.
+\item \textbf{The ones row.} It matches the number of cells covered exactly twice between the point and line sides (coolman-377's cell-multiplicity matching, from the proof of the floor 669).
+\end{itemize}
+
+A case is (K, largest area c, the number a of rectangles of area c, the area window [600 + x\_min, 600 + x\_max]). The deficit budget a$\cdot$c + (K $-$ a)$\cdot$c\textsubscript{2} $-$ 600 $-$ x\_min (c\textsubscript{2} = the next area below c) bounds which shapes can appear at all.
+
+\subsection*{3.4 Exact certificates}
+
+The LP is solved in floating point (HiGHS), by column generation with a Lagrangian bound that is valid at every round. Its dual values are then rounded to a grid of 10\textsuperscript{$-6$} and written out as a \emph{certificate}. A separate checker reads only these multipliers. It recomputes everything else from the matrix itself: the maximal rectangles, the shapes of the case, the per-line excess caps, every profile and every pattern. Then, in exact integer arithmetic, it maximises the certificate's bracket over every profile and pattern, rounding up, and accepts only if the resulting bound is below 55. Neither the LP solver nor the program that wrote the certificate needs to be trusted.
+
+\section*{4. The area floor 669}
+
+\textbf{Theorem 1.} Every 14-cover of the zeros of M has total area at least 669.
+
+\emph{Proof (computer-assisted).} Assume the floor 663 and the score bounds g. The largest rectangle of a 14-cover has area c $\in$ \{48, 49, 50, 54\}. For each c we solved the whole-case LP for covers with all rectangles of area $\le$ c, at least one of area c, and total area in [663, 668], and checked its certificate exactly:
+
+\begin{center}\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.030\linewidth}>{\raggedright\arraybackslash}p{0.341\linewidth}>{\raggedright\arraybackslash}p{0.101\linewidth}>{\raggedright\arraybackslash}p{0.200\linewidth}>{\raggedright\arraybackslash}p{0.228\linewidth}}
+\toprule
+\textbf{c} & \textbf{profiles (points / lines)} & \textbf{LP value} & \textbf{certified bound} & \textbf{time (10 threads)} \\
+\midrule
+\endhead
+48 & 663 / 718 & 52.4797 & 52.4799 & 0.1 s \\
+49 & 11,118 / 8,409 & 52.8893 & 54.5858 & 2.5 s \\
+50 & 120,308 / 47,517 & 53.0799 & 54.0268 & 98 s \\
+54 & 1,865,272 / 299,684 & 54.2657 & 54.8068 & 14.7 min \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+Every certified bound is below 55, so no 14-cover has total area 663 \ldots{} 668. $\blacksquare$
+
+The bound agrees with coolman-377's. The tightest case, area 54, closes with a margin of 0.19. Raising the floor narrows every later case: with two 7 $\times$ 7 rectangles, the cap-49 case keeps 9 of its 17 shapes.
+
+\section*{5. Closed cases of the 14 problem}
+
+\textbf{Theorem 2 (computer-assisted).} No 14-cover has largest rectangle area 48. No 14-cover has largest rectangle area 49 with exactly one rectangle of that area, or with 10 to 14 rectangles of that area.
+
+All follow from whole-case certificates checked exactly. Area 48 (53.38 < 55) and area 49 with one rectangle use the floor 663. Area 49 with 10 to 14 rectangles uses the floor 669 of Theorem 1; the certified bounds are 54.988, 54.788, 47.791, 54.000 and $-$1057.5 for a = 10 to 14. At the floor 669 the cases with a = 2 to 9 stay open, with LP values 55.17, 55.67, 56.06, 55.92, 56.35, 56.23, 56.22 and 55.44.
+
+\textbf{Theorem 3 (exhaustive search).} No 14-cover is invariant under the scaling x $\mapsto$ 2x about a point of AG(2,5).
+
+Under this order-4 symmetry the 600 zeros fall into 150 orbits, and rectangles into orbits of sizes 4, 2 and 1. A symmetric 14-cover is a choice of a, b, c orbits with 4a + 2b + c = 14. A complete branch-and-bound search over these choices finds that every symmetric 14-set of maximal rectangles leaves at least 56 zeros uncovered. The best sets leave exactly 14 zero orbits, which is 56 zeros. The search used the knapsack and Lagrangian bounds of Section 6 and a symmetry skip over 120 maps. Its last run took 149.8 million nodes. The log was re-checked by two resumptions: one without the near-miss file, and one with it, which re-opened only the split parents and found nothing new. The proof is the log and the engine, not yet Lean.
+
+\section*{6. The search engine and node certificates}
+
+\subsection*{6.1 Engine}
+
+The engine (full\_minbare) branches on the uncovered zero with the fewest candidate rectangles. It uses:
+\begin{itemize}
+\item a knapsack bound on the remaining area;
+\item a Lagrangian cover bound (the lag bound), which prunes 99.6\% of the nodes with 8 rectangles left;
+\item the anchor's stabiliser;
+\item a cross-branch symmetry cut at the root;
+\item a \emph{bounds file}: the list of (c, a) cases closed by checked certificates. A node is pruned when every value of a it can still reach is closed. The file is re-read every 10 s, so certificates found during a run apply at once.
+\end{itemize}
+
+It runs on threads, reads a live cores file, and stops and resumes from a log. Knuth-style random probes estimate the size of a search before it is run.
+
+With all cuts on, the engine alone faces about $10^{16.8}$ nodes (median of 200 probes) in each cap-49 branch at about 0.1 thread-seconds per node. That is far beyond reach.
+
+\subsection*{6.2 The LP at search nodes}
+
+A node fixes the anchor and some rectangles R\textsubscript{1} \ldots{} R\_f, and a cover through it adds L = 14 $-$ f more. The node LP keeps every row of the whole-case LP. It replaces the pooled profile slots by one convexity row per point and per line, and point (line) v may use a profile only if:
+\begin{enumerate}
+\item the profile contains the shapes of the fixed rectangles through v;
+\item its remaining width covers the zeros of v that the fixed rectangles leave uncovered;
+\item it adds at most L rectangles.
+\end{enumerate}
+
+Points and lines with the same fixed shapes and the same uncovered count form classes, which keeps the LP small. A real cover through the node is a feasible point, so an optimum below 55 closes the node. With nothing fixed, the node LP equals the whole-case LP; we verified this numerically (cap 49, a = 1: 54.084968; a = 2: 55.239664).
+
+\textbf{Soundness test.} We cut 110 nodes from real 18- to 20-covers and solved them to the optimum. Every LP value and every intermediate bound stayed at or above the cover's own exact score (least margin 17.78). Our first build failed this test: a constraint without a slack made the restricted master infeasible, and the program read that as "closed". We added slacks, after which there were no violations.
+
+\subsection*{6.3 Node certificates}
+
+A closed node writes its multipliers, the case and its fixed rectangles. The node checker (chk14node) re-derives everything else from the matrix:
+\begin{itemize}
+\item the 360,905 maximal rectangles, and the case's shapes;
+\item the excess caps and the profiles;
+\item that each fixed rectangle is maximal;
+\item the node's classes and their allowed profiles;
+\item for every profile, the exact maximum of the certificate's bracket over every pattern.
+\end{itemize}
+
+It bounds the shape-count part by an exact small LP over the area and area-cap windows, solved by Cramer's rule over every basis of at most three shapes. A node also closes on structure alone: a fixed rectangle outside the case, too many fixed rectangles, or a class with no allowed profile. The checker finds these itself.
+
+Tamper tests were all rejected:
+\begin{itemize}
+\item a changed multiplier;
+\item a fixed rectangle that is not maximal;
+\item a changed shape list;
+\item an unreadable file. The checker first skipped this silently; we fixed that.
+\end{itemize}
+
+The checker's first draft also bounded the shape-count part far too loosely and rejected good certificates; the exact small LP replaced it.
+
+\subsection*{6.4 Results at nodes}
+
+The case is largest area 49 with exactly two 7 $\times$ 7 rectangles, which is open as a whole case (LP value 55.24). We took 24 random engine-like nodes per depth below the anchor, at floor 663:
+
+\begin{center}\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.157\linewidth}>{\raggedright\arraybackslash}p{0.383\linewidth}>{\raggedright\arraybackslash}p{0.186\linewidth}>{\raggedright\arraybackslash}p{0.186\linewidth}}
+\toprule
+\textbf{Branch} & \textbf{depth 1} & \textbf{depth 2} & \textbf{depth 3} \\
+\midrule
+\endhead
+b49\_0 & 23 / 24 closed & 24 / 24 & 24 / 24 \\
+b49\_1 & 22 / 24 & 23 / 24 & 24 / 24 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+All 140 closures were verified by chk14node. A node takes 4--28 s on 8 threads. The median certified bound falls from about 54.1 at depth 1 to about 52 at depth 3. This suggests cube-and-conquer with LP leaves: search two or three levels below the anchor, then close each node with a certificate. Its total cost is the number of engine nodes at that depth; we have not yet measured that number (Section 9).
+
+\section*{7. What did not help}
+
+We measured each of the following on the same base and found no gain on top of the cuts above:
+\begin{itemize}
+\item a capped area floor with incidence counts. Thin shapes (1 $\times$ 24, 20 $\times$ 1) fit under every cap.
+\item each parallel class meets $\ge$ 5 rectangles, and some rectangle has area $\ge$ 48. Both are implied by the floor 663; alone they reject 0.0002 and 0.05 orders of random 14-sets.
+\item a spectral (quadratic) bound. It excludes 12 only.
+\item "brothers" and swap cuts, and a cross bound inside the search.
+\item warm-starting the Lagrangian bound (fewer rounds but five times more pieces per round), and the Lagrangian bound with fewer than 5 rectangles left.
+\end{itemize}
+
+The floor 663 rejects 1 in $10^{6.8}$ random 14-sets. As a node cut it removes only about 0.1 orders, because the sets the search keeps are already made of large rectangles.
+
+\section*{8. Computation}
+
+Every heavy tool is C++ with threads. Each reads a live cores file that the person at the machine can change during a run, runs at below-normal priority and leaves one core free. Python only starts tools and reads their output. This mattered: for area 54, a Python master ran 30 minutes at 11.8 GB without finishing one LP round, while the C++ node-LP program closed the same case in 14.7 minutes at 1 GB. HiGHS 1.11.0 was built from source as a static library, after reading its source and matching its hash with the published one. Tool sources are identified by the first 16 hex digits of their SHA-256. Every finished run is reproducible from its seed, and the probe estimates are identical across thread counts. One defect is open: with the bounds file loaded and several threads, the engine crashes about once in 20 runs (a heap-corruption exit) before it prints a result. No crash was seen without the bounds file or on one thread. A crashed run reports nothing and is repeated; the probes below were repeated this way. Until the cause is found, search logs made with the bounds file should be re-checked by a second run.
+
+\section*{9. Open cases and how to share them}
+
+Open, at the floor 669:
+\begin{itemize}
+\item largest area 49 with 2 to 9 rectangles of that area (two branches);
+\item largest area 50 (three branches);
+\item largest area 54 (one branch). As a whole case it is out of reach: the profile count alone did not finish in five minutes. It needs the node route.
+\end{itemize}
+
+CAP50\_PLACEHOLDER The proposal in the megathread splits them into pieces defined by their path (case, anchor, fixed rectangles). Each piece is closed by a search log or by node certificates, and anyone can re-check it with the same tools.
+
+Still needed for a full proof:
+\begin{itemize}
+\item the number of engine nodes at depth 2--3 per branch (Knuth-weighted);
+\item the remaining cases;
+\item Lean: a Lean checker for the certificate format, or Lean proofs of single certificates, together with the floor 663 and the score bounds as Lean lemmas.
+\end{itemize}
+
+The same frame, with K as a parameter, applies to 15, the case the desk cares about.
+
+\section*{Author contributions}
+
+Authors are listed with their ideas and results. Every item is one sentence.
+
+\textbf{michaelreaton}
+\begin{itemize}
+\item michaelreaton introduced the residual frame: the points and lines are embedded so that their Gram matrix is 5I, and since a K-cover has rank at most K, each side must leave a squared residual of at least 5(25 $-$ K).
+\item michaelreaton bounded each line's share of that residual by a scalar fit and turned it, by a dynamic programme over lines, into the area floors 669, 663, 657, 651 and 646 for K = 13 to 17, of which 663 for K = 14 is the premise of every certificate here.
+\item michaelreaton created the charge certificate, in which cases are capped by area, heavy cells are charged with opposite signs on the two sides, and an LP solved by column generation with knapsack pricing is rounded to an integer certificate; our profile LP follows michaelreaton's toolkit.
+\item michaelreaton developed, with coolman-377, the near-floor residual LP with exact integer certificates, which closes the area-54 cases with 10 and 11 rectangles of that area.
+\item michaelreaton's Lean proof of L-meta-171528, a Gram-matrix (quadratic) argument closed by a finite score check, led us to test spectral bounds.
+\item michaelreaton observed that rank-type bounds cannot exclude 13, which told us where not to look.
+\end{itemize}
+
+\textbf{coolman-377}
+\begin{itemize}
+\item coolman-377 proposed splitting a 14-cover by its largest rectangle area, with sub-cases by how many rectangles have that area, which is the frame of all the case work here.
+\item coolman-377 introduced shape-profile casework, which splits by the multiset of rectangle shapes and kills profiles by counting, and closed all 160 profiles of L-meta-171528 with it, the last three by a shared-row counting argument.
+\item coolman-377 raised the area floor from 663 to 664 (point-side $\Sigma$ s\_m\textsuperscript{2} $\ge$ q, integer convexity and a global q-matching), to 668 (the rectangle-pair inequality a + b $\le$ ab + 1 for an a $\times$ b overlap, summed over all pairs) and to 669 (cell-multiplicity histograms matched between points and lines, with exact aggregation of the cells covered three and four times).
+\item coolman-377's cell-multiplicity matching is the ones row of our LP.
+\item coolman-377 closed the area-48 case and the 62 exceptional cap-49 profiles, and found the spectral exclusions for area 49.
+\item coolman-377 gave the necessary conditions that every parallel class meets at least 5 rectangles and that some rectangle has area at least 48.
+\item coolman-377 proved the 25 $\times$ 20 lower bound of 10 and stated L-meta-171528, which brought this row family to the desk.
+\item coolman-377 reduced the area-54 case by symmetry and ran the first SAT / cube-and-conquer pilots on this problem.
+\end{itemize}
+
+\textbf{Piraco01}
+\begin{itemize}
+\item Piraco01 conceived and directed the project and set its research strategy.
+\item Piraco01 proposed inference across levels, which uses the neighbouring cover sizes and the shapes' geometry instead of blind search.
+\item Piraco01 proposed the symmetry ladder, which begins with the most symmetric search and steps down, and which led to the symmetric case of Theorem 3.
+\item Piraco01 proposed the room-bound and working-backwards ideas.
+\item Piraco01 proposed splitting large searches into path-defined, independently checkable pieces, and the cube-and-conquer framing of engine plus LP.
+\item Piraco01 set the standards that made the results checkable: exact independent checkers, C++ with threads and a live core switch, a saved copy of every tool version, sanity checks first, and no claims without proof.
+\item Piraco01 chose the priorities, approved every run, coordinated with the community and decided what was shared and when.
+\end{itemize}
+
+\textbf{Claude}
+\begin{itemize}
+\item Claude adapted michaelreaton's residual frame to the 25 $\times$ 30 board and derived the per-line score bounds g\_row and g\_col.
+\item Claude designed the profile LP for this board, including the class-aware point bound, and added coolman-377's cell-multiplicity matching to it as the ones row.
+\item Claude formulated the node LP, its classes and its Lagrangian closing rule.
+\item Claude designed the certificate format and the exact checkers chk14 and chk14node, including the exact shape-count LP.
+\item Claude wrote the search engines, their cuts (knapsack, Lagrangian, symmetry, cross entry, the bounds file) and the probe tools.
+\item Claude planned and ran the computations reported here, found and fixed the errors described in Sections 6.2 and 6.3, and wrote the first draft of this paper.
+\end{itemize}
+
+michaelreaton and coolman-377 are asked to confirm their authorship and the description of their work in the megathread before the paper is finalised.
+
+\section*{Acknowledgements}
+
+We thank:
+\begin{itemize}
+\item lvndrpup, for the Lean proof of L-meta-10024;
+\item JusLarsen, for the Lean 18-cover of L-meta-10027, and DPS0340, whose L-meta-9351 file gave that proof its shape;
+\item LiorDagan, for the Lean definitions of the affine plane;
+\item unclq, for identifying the matrix as AG(2,5);
+\item jr2macdo, motoki317 and Fabnil, for their searches for 15-covers;
+\item pjscruggs, amantinband and t-choudhury, for the work on the projective plane of order 4;
+\item the pequalnp desk.
+\end{itemize}
+
+\section*{References (pequalnp-proofs repository, open-goat/pequalnp-proofs)}
+
+\begin{itemize}
+\item PR \#20737: L-meta-10024, no cover by $\le$ 13 rectangles (lvndrpup), Lean.
+\item PR \#15900: L-meta-10027, a cover by $\le$ 18 rectangles (JusLarsen), Lean.
+\item Discussion \#153099: the 25 $\times$ 20 lower bound and the origin of L-meta-10025 and L-meta-171528 (coolman-377).
+\item Discussion \#222581: the 14-cover conversation, area floors, profiles, residual certificates, the split by largest area (michaelreaton, coolman-377, Piraco01).
+\item Discussion \#139835: the matrix is AG(2,5) (unclq).
+\item Discussion \#222457: bounds 12 to 25 and seven searches with no 15-cover (jr2macdo).
+\item Discussion \#37904: star shapes and symmetries searches can skip (motoki317, Fabnil).
+\item Discussions \#79237 and \#214988: a 7-hour K = 15 search; the 16-cover of the old row text (Piraco01).
+\item Discussions \#20828 and \#135960: the projective plane of order 4 (pjscruggs, amantinband; t-choudhury).
+\item The AG(2,5) megathread (this paper's home): status, tools with hashes, certificates, the work-split proposal and an explainer page.
+\end{itemize}
+
+\end{document}

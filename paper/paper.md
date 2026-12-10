@@ -157,9 +157,12 @@ narrows every later case: with two 7 × 7 rectangles, the cap-49 case keeps 9 of
 ## 5. Closed cases of the 14 problem
 
 **Theorem 2 (computer-assisted).** No 14-cover has largest rectangle area 48. No 14-cover has largest rectangle area
-49 with exactly one rectangle of that area.
+49 with exactly one rectangle of that area, or with 10 to 14 rectangles of that area.
 
-Both follow from whole-case certificates (cap 48: 53.38 < 55) checked exactly, under the same premises as Theorem 1.
+All follow from whole-case certificates checked exactly. Area 48 (53.38 < 55) and area 49 with one rectangle use the
+floor 663. Area 49 with 10 to 14 rectangles uses the floor 669 of Theorem 1; the certified bounds are 54.988, 54.788,
+47.791, 54.000 and −1057.5 for a = 10 to 14. At the floor 669 the cases with a = 2 to 9 stay open, with LP values
+55.17, 55.67, 56.06, 55.92, 56.35, 56.23, 56.22 and 55.44.
 
 **Theorem 3 (exhaustive search).** No 14-cover is invariant under the scaling x ↦ 2x about a point of AG(2,5).
 
@@ -266,17 +269,21 @@ run, runs at below-normal priority and leaves one core free. Python only starts 
 mattered: for area 54, a Python master ran 30 minutes at 11.8 GB without finishing one LP round, while the C++ node-LP
 program closed the same case in 14.7 minutes at 1 GB. HiGHS 1.11.0 was built from source as a static library, after
 reading its source and matching its hash with the published one. Tool sources are identified by the first 16 hex
-digits of their SHA-256. Every run is reproducible from its seed, and the probe estimates are identical across thread
-counts.
+digits of their SHA-256. Every finished run is reproducible from its seed, and the probe estimates are identical
+across thread counts. One defect is open: with the bounds file loaded and several threads, the engine crashes about once
+in 20 runs (a heap-corruption exit) before it prints a result. No crash was seen without the bounds file or on one
+thread. A crashed run reports nothing and is repeated; the probes below were repeated this way. Until the cause is
+found, search logs made with the bounds file should be re-checked by a second run.
 
 ## 9. Open cases and how to share them
 
-Open:
-- largest area 49 with a ≥ 2 rectangles of that area;
+Open, at the floor 669:
+- largest area 49 with 2 to 9 rectangles of that area (two branches);
 - largest area 50 (three branches);
-- largest area 54 (one branch).
+- largest area 54 (one branch). As a whole case it is out of reach: the profile count alone did not finish in five
+  minutes. It needs the node route.
 
-All have to be re-run at the floor 669, which narrows them. The proposal in the megathread splits them into pieces
+CAP50_PLACEHOLDER The proposal in the megathread splits them into pieces
 defined by their path (case, anchor, fixed rectangles). Each piece is closed by a search log or by node certificates,
 and anyone can re-check it with the same tools.
 

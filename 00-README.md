@@ -30,3 +30,9 @@ Posted all together, once. Nothing from here goes up before that.
 - **Open cases at floor 669**: not re-run yet (the cases are narrower now; re-running the whole-case LPs is next).
 - **Probe C** (cost of the cap-49 search with the node LP, Knuth-weighted) is not built yet.
 - **Cap 50** is parked on our side: coolman-377 is working from the cap-49 side and improvements are expected.
+
+## Keeping the bundle current
+
+This folder is a local git repository. After editing any .md file, run `sh update.sh "what changed"`: it rebuilds
+the paper (paper/paper.tex and paper/paper.pdf, with Tectonic) and explainer.html, and commits everything. `git log`
+shows every update. Nothing is pushed anywhere.
