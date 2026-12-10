@@ -9,7 +9,7 @@ Posted all together, once. Nothing from here goes up before that.
 | File | What it is | State |
 |---|---|---|
 | 01-megathread-post.md | opening post of the megathread: question, status, thread links, bundle contents | draft |
-| 02-status.md | what is closed, by what method, how it is checked; what is open | draft; **WIP (Piraco01)**: cap 50 at floor 669 and Probe C running |
+| 02-status.md | what is closed, by what method, how it is checked; what is open | draft; **WIP (Piraco01)**: cap 50 at floor 669 running |
 | 03-pipeline.md | diagram of the whole pipeline (engine -> cuts -> bounds file -> node LP -> checker -> Lean) | draft |
 | 04-priority-list.md | algorithms and cuts ranked by what they measurably remove, as the order to apply them | draft |
 | 05-split-proposal.md | proposal to split the remaining work into checkable pieces | draft |
@@ -31,8 +31,8 @@ Posted all together, once. Nothing from here goes up before that.
   (cap 54: 54.8068 < 55). Our tools now use 669.
 - **Open cases at floor 669, area 49: done.** a = 10 .. 14 closed (exact certificates); a = 2 .. 9 stay open
   (LP 55.17 .. 56.35).
-- **WIP (Piraco01): open cases at floor 669, area 50.** Whole-case LPs running: a = 1 (55.22) and a = 2 (56.39) open; a = 3 .. 14
-  running. This is a check on our side only; the node work on area 50 stays parked while coolman-377 works from the
+- **WIP (Piraco01): open cases at floor 669, area 50.** Whole-case LPs running: a = 1 (55.22), 2 (56.39), 3 (57.45) and 4 (56.35) open; a = 5 .. 14 running
+  (a case closes only below 55). This is a check on our side only; the node work on area 50 stays parked while coolman-377 works from the
   area-49 side.
 - **Area 54 at floor 669**: too large as a whole case; it needs the node route (not started).
 - **Probe C: done** (2026-12-10 20:10). Area 49, a = 2 .. 9 at floor 669, 48 engine nodes per depth in each branch.
