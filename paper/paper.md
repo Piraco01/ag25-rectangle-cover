@@ -273,7 +273,8 @@ digits of their SHA-256. Every finished run is reproducible from its seed, and t
 across thread counts. One defect is open (work in progress): with the bounds file loaded and several threads, the engine crashes about once
 in 20 runs (a heap-corruption exit) before it prints a result. No crash was seen without the bounds file or on one
 thread. A crashed run reports nothing and is repeated; the probes below were repeated this way. Until the cause is
-found, search logs made with the bounds file should be re-checked by a second run.
+found, search logs made with the bounds file should be re-checked by a second run. No result in this paper rests on such a log: the
+closed cases rest on certificates, and the symmetric search (Theorem 3) uses an engine without the bounds file.
 
 ## 9. Open cases and how to share them
 
