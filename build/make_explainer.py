@@ -117,10 +117,11 @@ table{{border-collapse:collapse;width:100%;font-size:.95rem}}th,td{{text-align:l
 <tr><td>Symmetric covers</td><td><span class="tag t-ok">closed</span></td><td>exhaustive search, log re-checked</td></tr>
 <tr><td>Largest area 48 (9 branches)</td><td><span class="tag t-ok">closed</span></td><td>exact certificate</td></tr>
 <tr><td>Largest area 49, one 7 × 7</td><td><span class="tag t-ok">closed</span></td><td>exact certificate</td></tr>
-<tr><td>Largest area 49, two 7 × 7</td><td><span class="tag t-open">open</span></td><td>140 of 144 sampled nodes closed by exact certificates</td></tr>
-<tr><td>Largest area 49, three or more 7 × 7</td><td><span class="tag t-open">open</span></td><td>not probed yet</td></tr>
-<tr><td>Largest area 50 (3 branches)</td><td><span class="tag t-open">open</span></td><td>coolman-377 working from the area-49 side</td></tr>
-<tr><td>Largest area 54</td><td><span class="tag t-open">open</span></td><td>-</td></tr>
+<tr><td>Largest area 49, two 7 × 7</td><td><span class="tag t-open">open</span></td><td>140 of 144 sampled nodes closed by exact certificates (floor 663); <b>WIP</b>: Probe C running at floor 669</td></tr>
+<tr><td>Largest area 49, three to nine 7 × 7</td><td><span class="tag t-open">open</span></td><td><b>WIP</b>: included in Probe C</td></tr>
+<tr><td>Largest area 49, ten or more 7 × 7</td><td><span class="tag t-ok">closed</span></td><td>exact certificates (floor 669)</td></tr>
+<tr><td>Largest area 50 (3 branches)</td><td><span class="tag t-open">open</span></td><td><b>WIP</b>: whole cases at floor 669 running; coolman-377 working from the area-49 side</td></tr>
+<tr><td>Largest area 54</td><td><span class="tag t-open">open</span></td><td>too large as a whole case; needs the node route</td></tr>
 <tr><td>Area floor 669, our own reproduction</td><td><span class="tag t-ok">reproduced</span></td><td>exact certificates for all four largest areas</td></tr>
 </table>
 <p>All of these are computer results checked by exact programs. None is in Lean yet.</p>

@@ -246,7 +246,7 @@ The case is largest area 49 with exactly two 7 × 7 rectangles, which is open as
 All 140 closures were verified by chk14node. A node takes 4–28 s on 8 threads. The median certified bound falls from
 about 54.1 at depth 1 to about 52 at depth 3. This suggests cube-and-conquer with LP leaves: search two or three levels
 below the anchor, then close each node with a certificate. Its total cost is the number of engine nodes at that depth;
-we have not yet measured that number (Section 9).
+Probe C, now running (work in progress), measures it (Section 9).
 
 ## 7. What did not help
 
@@ -270,7 +270,7 @@ mattered: for area 54, a Python master ran 30 minutes at 11.8 GB without finishi
 program closed the same case in 14.7 minutes at 1 GB. HiGHS 1.11.0 was built from source as a static library, after
 reading its source and matching its hash with the published one. Tool sources are identified by the first 16 hex
 digits of their SHA-256. Every finished run is reproducible from its seed, and the probe estimates are identical
-across thread counts. One defect is open: with the bounds file loaded and several threads, the engine crashes about once
+across thread counts. One defect is open (work in progress): with the bounds file loaded and several threads, the engine crashes about once
 in 20 runs (a heap-corruption exit) before it prints a result. No crash was seen without the bounds file or on one
 thread. A crashed run reports nothing and is repeated; the probes below were repeated this way. Until the cause is
 found, search logs made with the bounds file should be re-checked by a second run.
@@ -284,12 +284,13 @@ Open, at the floor 669:
   minutes. It needs the node route.
 
 At the floor 669 the area-50 cases with 1 and 2 rectangles of that area stay open (LP values 55.22 and 56.39); the
-cases with 3 to 14 such rectangles are being computed. The proposal in the megathread splits them into pieces
+cases with 3 to 14 such rectangles are being computed (work in progress). The proposal in the megathread splits them into pieces
 defined by their path (case, anchor, fixed rectangles). Each piece is closed by a search log or by node certificates,
 and anyone can re-check it with the same tools.
 
 Still needed for a full proof:
-- the number of engine nodes at depth 2–3 per branch (Knuth-weighted);
+- the number of engine nodes at depth 2–3 per branch (Knuth-weighted), and the share the node LP closes there (Probe C,
+  work in progress);
 - the remaining cases;
 - Lean: a Lean checker for the certificate format, or Lean proofs of single certificates, together with the floor 663
   and the score bounds as Lean lemmas.

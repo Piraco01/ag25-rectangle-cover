@@ -9,7 +9,7 @@ Posted all together, once. Nothing from here goes up before that.
 | File | What it is | State |
 |---|---|---|
 | 01-megathread-post.md | opening post of the megathread: question, status, thread links, bundle contents | draft |
-| 02-status.md | what is closed, by what method, how it is checked; what is open | draft (cap-54 floor run live) |
+| 02-status.md | what is closed, by what method, how it is checked; what is open | draft; **WIP**: cap 50 at floor 669 and Probe C running |
 | 03-pipeline.md | diagram of the whole pipeline (engine -> cuts -> bounds file -> node LP -> checker -> Lean) | draft |
 | 04-priority-list.md | algorithms and cuts ranked by what they measurably remove, as the order to apply them | draft |
 | 05-split-proposal.md | proposal to split the remaining work into checkable pieces | draft |
@@ -25,11 +25,24 @@ Posted all together, once. Nothing from here goes up before that.
 
 ## Work in progress at the time of writing (say so in the post)
 
+**WIP** marks work that is being computed now; those lines will change.
+
 - **Area floor 669: reproduced** (2026-12-10 18:25). All four caps closed at total area <= 668 by exact certificates
   (cap 54: 54.8068 < 55). Our tools now use 669.
-- **Open cases at floor 669**: not re-run yet (the cases are narrower now; re-running the whole-case LPs is next).
-- **Probe C** (cost of the cap-49 search with the node LP, Knuth-weighted) is not built yet.
-- **Cap 50** is parked on our side: coolman-377 is working from the cap-49 side and improvements are expected.
+- **Open cases at floor 669, area 49: done.** a = 10 .. 14 closed (exact certificates); a = 2 .. 9 stay open
+  (LP 55.17 .. 56.35).
+- **WIP: open cases at floor 669, area 50.** Whole-case LPs running: a = 1 (55.22) and a = 2 (56.39) open; a = 3 .. 14
+  running. This is a check on our side only; the node work on area 50 stays parked while coolman-377 works from the
+  area-49 side.
+- **Area 54 at floor 669**: too large as a whole case; it needs the node route (not started).
+- **WIP: Probe C** (how many engine nodes the area-49 search has, and what share the node LP closes, Knuth-weighted).
+  Built (engine mode `export`); running on both area-49 branches at depths 1 and 2, cases a = 2 .. 9. Engine nodes:
+  about 10^4.1 at depth 1, 10^8.3 at depth 2. First test: 4 of 8 depth-1 nodes closed for every a, all 39
+  certificates verified.
+- **WIP: engine crash.** With the bounds file and several threads the engine crashes about 1 run in 20 before printing
+  a result. Being tracked down; crashed runs are repeated.
+- **WIP: paper.** Waiting for the results above and for michaelreaton and coolman-377 to confirm their authorship.
+- **Lean**: statements only (`sorry`); no proofs yet.
 
 ## Keeping the bundle current
 

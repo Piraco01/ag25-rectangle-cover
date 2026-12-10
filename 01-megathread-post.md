@@ -30,10 +30,11 @@ So the answer is somewhere from 14 to 18. Nobody has posted a 15-, 16- or 17-cov
 - coolman-377: area floor for a 14-cover raised to 669; the area-48 case closed; the cap-49 exceptional profiles closed (in the thread linked below).
 - Piraco01: the symmetric 14 case closed (exhaustive search); an independent exact certificate for the area-48 case; largest area 49 with exactly one 7 × 7 closed (exact certificate).
 - Piraco01: the area floor 669 reproduced independently (exact certificates for all four largest areas).
-- Piraco01: an LP at search nodes with exact certificates and an independent exact checker. In the area-49 case with two 7 × 7, it closed 140 of 144 sampled nodes one to three levels below the fixed rectangle, and the checker verified all 140.
-- Still open: largest area 49 with two or more 7 × 7, largest area 50, and largest area 54.
+- Piraco01: an LP at search nodes with exact certificates and an independent exact checker. In the area-49 case with two 7 × 7, it closed 140 of 144 sampled nodes one to three levels below the fixed rectangle, and the checker verified all 140 (at floor 663).
+- Piraco01: at floor 669, largest area 49 with 10 to 14 rectangles of area 49 closed (exact certificates).
+- Still open: largest area 49 with two to nine 7 × 7, largest area 50, and largest area 54.
 
-**Reproduced:** coolman-377's area floor 669, with our own LP and an independent exact checker. Every largest area (48, 49, 50, 54) is closed at total area ≤ 668; the tightest is area 54, at 54.81 < 55. Our tools now use 669. **Work in progress:** re-running the open cases at floor 669 (they are narrower now), and Lean (see below). The full status table is in the replies below.
+**Reproduced:** coolman-377's area floor 669, with our own LP and an independent exact checker. Every largest area (48, 49, 50, 54) is closed at total area ≤ 668; the tightest is area 54, at 54.81 < 55. Our tools now use 669. **Work in progress (WIP):** the open cases at floor 669 (area 49 done; area 50 running; area 54 needs the node route); Probe C, which measures how many engine nodes the area-49 search has and what share the node LP closes (running); a crash in the search engine that we are tracking down; and Lean (see below). The full status table is in the replies below.
 
 ## What's in this thread
 

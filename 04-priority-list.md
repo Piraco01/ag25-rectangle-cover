@@ -8,7 +8,7 @@ magnitude (log10) of search nodes removed; "closes" = removes a whole case with 
 | # | Method | Effect (measured) | Checked by |
 |---|---|---|---|
 | 1 | Whole-case profile LP (michaelreaton's charge-certificate method, our 25 x 30 version with the class-aware point bound and the "cells covered twice" row) | closes all 9 area-48 branches (53.38 < 55) and area 49 with a = 1 | chk14 (exact) |
-| 2 | Node LP at engine nodes (the same LP with rectangles fixed) | area 49, a = 2: 140 of 144 sampled nodes closed at depths 1-3 below the anchor; all depth-3 samples closed | chk14node (exact) |
+| 2 | Node LP at engine nodes (the same LP with rectangles fixed) | area 49, a = 2, floor 663: 140 of 144 sampled nodes closed at depths 1-3 below the anchor; all depth-3 samples closed | chk14node (exact) |
 | 3 | Area floor (663 now; 669 when our reproduction finishes) | feeds every LP and the engine; as a node cut alone ~0.1 orders | exact rational recheck |
 
 ## Search cuts (inside the engine)
