@@ -109,7 +109,7 @@ result is the reporting team's own, checked by their own tools; "reproduced" mea
 | 670 | coolman-377 | 12-10 17:19, verified 21:29 | as above | - |
 | 671 | coolman-377 | 12-10 21:29 | all 444 aggregate cases at 670 excluded | - |
 | 672 | coolman-377 | 12-11 07:48 | all cases at 671 excluded (replay "byte-identical") | - |
-| **673** | coolman-377 | 12-11 07:48 (#222671) and PR #1 on this repository | all 469 aggregate cases at 672 excluded; 39,526 histograms and 2,915,087 shape multisets checked by two enumerators each; independent replay | - (PR #1 open; its zip not yet run by us) |
+| **673** | coolman-377 | 12-11 07:48 (#222671) and PR #1 on this repository | all 469 aggregate cases at 672 excluded; 39,526 histograms and 2,915,087 shape multisets checked by two enumerators each; independent replay | - (merged as PR #1, 2026-12-11: contrib/coolman-377/area-floor-673/; file checksums match; their replay not run by us) |
 
 Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
 
