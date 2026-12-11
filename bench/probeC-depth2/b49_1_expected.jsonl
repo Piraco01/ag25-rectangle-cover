@@ -1,0 +1,7 @@
+{"id": "c0_a2", "status": "closed", "value": "-inf", "rounds": 0, "cols": 0, "secs": 0.0}
+{"id": "c2_a2", "status": "closed", "value": "-inf", "rounds": 0, "cols": 0, "secs": 0.0}
+{"id": "c45_a9", "status": "closed", "value": 48.283431, "rounds": 16, "cols": 20343, "secs": 8.01}
+{"id": "c33_a6", "status": "closed", "value": 52.540551, "rounds": 21, "cols": 18041, "secs": 8.27}
+{"id": "c14_a9", "status": "closed", "value": 46.6385, "rounds": 57, "cols": 61900, "secs": 136.38}
+{"id": "c17_a9", "status": "closed", "value": 51.016621, "rounds": 37, "cols": 85396, "secs": 123.28}
+{"id": "c29_a5", "status": "open", "value": 55.141377, "rounds": 14, "cols": 27207, "secs": 11.66}

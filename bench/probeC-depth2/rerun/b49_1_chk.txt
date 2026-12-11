@@ -1,0 +1,8 @@
+chk14node: 360905 maximal all-zero rectangles (expect 360905), 33 shapes
+CLOSED c2_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c0_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c33_a6 bound 53.968193 < need 55.000000 (lam sum 1.000000; per unit lam 53.968193 < 55; node LP said 53.968109) profiles 3485/4670 classes 5/6 fixed 3 window X 69..78 threads 10
+CLOSED c45_a9 bound 54.078541 < need 55.000000 (lam sum 1.000000; per unit lam 54.078541 < 55; node LP said 54.078561) profiles 10117/14108 classes 5/5 fixed 3 window X 69..81 threads 10
+CLOSED c14_a9 bound 48.725970 < need 55.000000 (lam sum 1.000000; per unit lam 48.725970 < 55; node LP said 48.725816) profiles 10117/14108 classes 8/7 fixed 3 window X 69..81 threads 10
+CLOSED c17_a9 bound 54.940978 < need 55.000000 (lam sum 1.000000; per unit lam 54.940978 < 55; node LP said 54.940874) profiles 10117/14108 classes 7/7 fixed 3 window X 69..81 threads 10
+RESULT closed 6, not verified 0

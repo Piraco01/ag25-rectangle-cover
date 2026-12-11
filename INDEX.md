@@ -28,12 +28,14 @@ stands, including the work in progress now). Hashes of every tool: [08-tools.md]
 |---|---|
 | [maths/](maths/) | `frame14-maths-L-meta-10025.md`: the derivation of the residual frame (55 per side), the point and line score bounds g, the excess caps. `cover-size-guess.md`: an educated guess (conjecture) for the fewest rectangles at every order q, 2q + 3 ≤ k(q) ≲ 3q + 3, with the data and bounds behind it. Corrected for maximal arcs (coolman-377: 52 × 51 at q = 16) and with a check of the zeta-function idea; `tools/maxarc_rect.py` rebuilds the maximal-arc rectangles exactly. Premise of every certificate; its numerical checks are `tools/search/frame14/frame.py`, `g14.py`, `caps14.py` |
 | [certificates/](certificates/) | every certificate we produced, with inputs and results; [certificates/README.md](certificates/README.md) says which checker verifies each folder (all re-checked 2026-12-11) |
+| &nbsp;&nbsp;floor676_cap50/ | area 50, a = 1-4, at total area ≥ 676 (coolman-377's reported floor): all still open, 2-25 times faster than at 669 |
 | &nbsp;&nbsp;whole_case/ | area 48 (floor 663; total area ≥ 662, used by Lean; no floor at all) and area 49 with one 7 × 7 |
 | &nbsp;&nbsp;floor668/, floor668_whole/ | the floor 669 (no 14-cover with total area ≤ 668), caps 48 / 49 / 50 / 54 (node format) and 48 / 49 / 50 (whole-case format) |
 | &nbsp;&nbsp;floor669_cap49/ | area 49, a = 10 .. 14, closed at floor 669 |
 | &nbsp;&nbsp;floor669_cap50/ | area 50 at floor 669: results of the halted run (nothing closed, so no certificates) |
 | &nbsp;&nbsp;probeB/, probeC/ | node samples of area 49 (Probe B at floor 663, Probe C at floor 669): node files, results, node certificates |
 | &nbsp;&nbsp;xmin_tests/ | an area-48 node-LP test at xmin 63 |
+| [bench/probeC-depth2/](bench/probeC-depth2/) | 14 depth-2 Probe C nodes (instant, mid, slow tail, open) with commands, Probe C's results and a verified rerun: a benchmark for cheaper node LPs (asked for by coolman-377) |
 | [lean/](lean/) | every Lean file for the problem, with authors in [ATTRIBUTION.md](lean/ATTRIBUTION.md); how we write and check Lean in [LEAN-METHOD.md](lean/LEAN-METHOD.md) |
 | &nbsp;&nbsp;lean/desk/ | merged desk proofs: L-meta-10024 (no 13-cover, lvndrpup), L-meta-10027 (an 18-cover, JusLarsen), AffinePlane definitions (LiorDagan) |
 | &nbsp;&nbsp;lean/open_pr/ | L-meta-171528 (michaelreaton, PR #222332, open) |

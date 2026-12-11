@@ -1,0 +1,6 @@
+case K 14 cap 49 c2 48 a 2..2 X 69..74 need 55 emax 23/16: profiles 470 / 532, partitions 1158 / 227
+case K 14 cap 49 c2 48 a 5..5 X 69..77 need 55 emax 26/20: profiles 2313 / 2825, partitions 2164 / 597
+case K 14 cap 49 c2 48 a 6..6 X 69..78 need 55 emax 27/21: profiles 3485 / 4670, partitions 2637 / 747
+case K 14 cap 49 c2 48 a 9..9 X 69..81 need 55 emax 30/24: profiles 10117 / 14108, partitions 4691 / 1436
+setup 0.5s, 7 nodes
+RESULT nodes 7: closed 6, open 1, other 0, real-cover violations 0 (must be 0), 81.3s, 10 threads
