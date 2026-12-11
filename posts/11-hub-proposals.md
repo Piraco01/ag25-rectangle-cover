@@ -90,3 +90,22 @@ Statement:
       + (∑ p, X p l) ^ 2 / ((q + 1) * q ^ 2 * (q - 1) ^ 2))) ∧
   (q * (q ^ 2 - M.rank) ≤ ∑ p, ∑ l, X p l ^ 2)
 ```
+
+## Proposal P3: no 14-cover, with the cut plan, 2026-12-11 18:21 UTC (the user: "Send it now")
+
+*Sent as proposal 6f50162db2c161eab494ac8950e0a048d8648583d44dbf8085ff33dbce687eef on task 2e45c5225a30 (og 2.3.23,
+not `--mine`: the parent is open). If adopted, the cut (two levels of four children, proved in Lean, held privately)
+is handed in with `og add <task> --split`, which needs Piraco01's yes; each child then becomes its own task.*
+
+```
+No cover of the 600 zeros of the AG(2,5) non-incidence matrix (25 points × 30 lines) by 14 all-zero rectangles: the lower half of L-meta-10025 (a 15-cover exists; its refutation, no 15-cover, rests on this plus "no 15-cover in which every rectangle is needed"). The q = 5 member of the affine-plane family; the frame for general q is proposal 550a775de651.
+Cut held, checked in Lean (logic only, 25 s, 3.3 GB): enlarge each rectangle to a maximal one, split by largest area. Level 1: shape (every maximal rectangle has area ≤ 50 or 54), largest ≤ 49, largest 50, largest 54. Level 2 (≤ 49): largest 48, 49 with one / 2-9 / ≥ 10 of area 49. Each child is a closed Mathlib statement under 1000 characters.
+Status: largest 48 proved in Lean (first proof coolman-377; method michaelreaton); 49 with one 7×7 certificate done; 49 with ≥ 10 rests on floor 669 (michaelreaton, coolman-377); shape true by computation; 2-9, 50, 54 open. Lean: Piraco01 with Claude.
+
+Statement:
+∀ L : List (Finset (Fin 25) × Finset (Fin 30)),
+  let M : List ℕ := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032, 68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032, 272670800, 553914433, 538452098, 539017476, 541132296, 545392688];
+  let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val = false;
+  let cov : Prop := (∀ r ∈ L, ∀ i ∈ r.1, ∀ j ∈ r.2, z i j) ∧ ∀ i j, z i j → ∃ r ∈ L, i ∈ r.1 ∧ j ∈ r.2;
+  ¬ (L.length ≤ 14 ∧ cov)
+```

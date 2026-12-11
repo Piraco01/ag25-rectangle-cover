@@ -5,6 +5,9 @@ anyone to take; please say in the megathread if you start one.
 
 ## Proofs and Lean
 
+00. **Hub proposals pending (2026-12-11):** P2 the residual frame for general q (550a775de651, `--mine`) and P3
+    no 14-cover with its cut plan (6f50162db2c1, open to all). If P3 is adopted, the cut is handed in as a split (needs
+    Piraco01's yes). The megathread is updated after the outcome (Piraco01).
 0. **FIRST (moved up by Piraco01, 2026-12-11): rebuild the Lean proofs as separate pieces for OpenGoat v2**, so each
    author is credited and cited for their own piece (lizthegrey on Discord: the new mechanism imports proofs piece by
    piece and gives credit/citation for depending on another piece, but the whole hierarchy has to be re-created in v2).
