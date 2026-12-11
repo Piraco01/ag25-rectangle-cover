@@ -39,8 +39,8 @@ anyone to take; please say in the megathread if you start one.
 12a. **verify14.py wrapper bugs** (found by motoki317, 2026-12-11, reproduced by coolman-377): restrict the engine to
     `cpp` or `py` before any check, and exit nonzero whenever validation fails; then tamper-test and re-check every
     certificate. **Done 2026-12-11** (verify14.py v3; all 8 whole-case certificates VALID again).
-12b. coolman-377's PR #1 (area floor 673): **merged 2026-12-11** (contrib/coolman-377/area-floor-673/). Open: re-derive
-    670-673 with our own LP if we want them as premises (our tools use 669).
+12b. coolman-377's PR #1 (area floor 673) and PR #2 (area floor 675): **both merged 2026-12-11** (contrib/coolman-377/).
+    Open: re-derive 670-675 with our own LP if we want them as premises (our tools use 669).
 12c. **A new hub proposal** (the four of 2026-12-10 were declined; reasons in 02-status.md): one closed, Mathlib-only
     statement with its Lean proof in the proposal text, framed for the family of affine planes (for example a cover
     floor that grows with q). Candidate: the area-48 case once its single-file check passes. Sending needs Piraco01's yes.
