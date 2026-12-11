@@ -37,6 +37,9 @@ certificates.
 are proved by hand, and the certificate's finite checks are run by the Lean kernel. The frame alone gives total area
 at least 662, and the area-48 case closes at that floor, so this proof needs no floor from outside Lean.
 
+(7) We state a conjecture for every order q: the fewest rectangles grows linearly, 2q + 3 ≤ k(q) ≲ 3q + 3 for
+q ≥ 3 (Section 11).
+
 The 14 case is not settled. We describe the remaining cases and a way to share them out as independently checkable
 pieces.
 
@@ -358,6 +361,27 @@ a short lemma that the chunks cover the list, and measure peak memory on every c
 area 662 in 16 chunks, the whole file passes in 825 s at a peak of 9.55 GB; importing only the 11 Mathlib modules it
 uses brings this to 515 s and 7.87 GB. The larger cases (areas 49 and
 50, with 10 to 100 times more profiles) will need this from the start, and several files checked as separate processes.
+
+## 11. A guess for every order (conjecture)
+
+The board belongs to a family: for the affine plane of order q it is the q² × (q² + q) non-incidence matrix, with
+q²(q² − 1) zeros. Let k(q) be the fewest all-zero rectangles that cover them. Known values: k(2) = 4 and k(3) = 9
+(proven), k(4) ∈ {10, 11} (11 found, no 9-cover), k(5) ∈ [14, 18] (18 found, no 13-cover by michaelreaton, and this
+paper's work on 14).
+
+Two bounds hold for every q. One rectangle per point gives k(q) ≤ q², exact at q = 2 and 3. For the lower side,
+h points have at most q² + q − h(q + 1) + h(h − 1)/2 common zero lines, with equality exactly for arcs (no three
+collinear). The biggest rectangles we found at q = 4 and 5 are the largest arcs, an oval or hyperoval times the lines
+missing it (area 30 and 54). If that stays true, area alone gives k(q) ≥ 2q²(q − 1)/((q + 1)(q − 2)) ≈ 2q (11.1 at
+q = 5); we have not proved that the largest arc is the biggest rectangle.
+
+**Conjecture (a guess from three exact values, not a result):** k(q) grows linearly in q, with 2q + 3 ≤ k(q) ≲ 3q + 3
+for q ≥ 3. 2q + 3 fits q = 3 and 4 exactly; at q = 5 it gives 13, already impossible, so order 5 breaks the small
+pattern (odd orders have no hyperovals), and the likely value there is 14 or 15. The overlap waste at the best covers
+grows with q (0, 20%, 27%, at least 21%), so k(q)/2q probably creeps up slowly. Since y − x = q, the guess also reads
+k ≈ 2(y − x) + a small constant. It predicts 17 to 24 at q = 7 (49 × 56), 19 to 27 at q = 8 and 21 to 30 at q = 9.
+For general 0/1 matrices there is no such formula, since the minimum rectangle cover is NP-hard; the guess is only for
+this family. Details: `maths/cover-size-guess.md`.
 
 ## Author contributions
 
