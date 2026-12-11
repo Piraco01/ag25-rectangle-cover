@@ -12,7 +12,7 @@ Copyright 2026 Piraco01 and the contributors named in each file and in the git h
    michaelreaton's design; our code for them was adapted from michaelreaton's toolkit, which states no licence. These
    files are shared so that every result can be checked and reproduced; their licence waits for michaelreaton's
    agreement, and at michaelreaton's request we will change their licence, change them or remove them:
-   `tools/search/frame14/nodelp.cpp`, `price14.cpp`, `lp14.py`, `lp14mt.py`, `chk14.cpp`, `chk14node.cpp`.
+   `tools/search/frame14/nodelp.cpp`, `price14.cpp`, `lp14.py`, `lp14mt.py`, `chk14.cpp`, `chk14node.cpp`; `cert14.py` (ours) builds on lp14.
 2. **Lean files from open-goat/pequalnp-proofs** (`lean/desk/`, `lean/open_pr/`): copied unchanged under that
    repository's Apache License 2.0 ([lean/LICENSE-pequalnp-proofs.txt](lean/LICENSE-pequalnp-proofs.txt)); the
    authors are listed in [lean/ATTRIBUTION.md](lean/ATTRIBUTION.md).

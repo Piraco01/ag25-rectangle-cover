@@ -14,6 +14,7 @@ below-normal priority (see 07-instructions.md).
 | search/frame14/price14.cpp | f44a3c8c9ff335a5 | pricing helper for lp14mt | - | - | retire with lp14mt |
 | search/frame14/verify14.py | 7e25abb7ef9d9d3e | runs chk14 on a certificate (v2: passes the exact base fraction) | default engine cpp | - | Python path is single-thread (not default) |
 | search/frame14/bounds14.py | e99e515c916e5f76 | writes bounds14.txt from checker-valid certificates only | - | - | - |
+| search/frame14/cert14.py | 71495a8f3ebfe007 | exact whole-case certificate generator (lp14 duals rounded to 1e-6, base and slot repaired exactly); v3 (2026-12-11): --xmin and --threads options | `python -I cert14.py 48 --xmin 62 --threads 3 --out X.json` | cap48_k14_x62.json VALID (C++ v2), 6.3 s | Python master + exact repair (seconds at cap 48); uses lp14 (after michaelreaton's rescert.py) |
 | search/frame14/lp14.py, lp14mt.py | 3dcb08194ae72ef7, c5df497448f7006f | old whole-case LP (Python master), written after michaelreaton's rescert.py | legacy | - | single-thread master; replaced by nodelp |
 | search/roomtab.cpp | def0d608575e6fad | room tables | - | - | - |
 | search/roombound.py | 6960d115f38c7789 | room bound | - | - | priority to check |
