@@ -6,10 +6,10 @@ anyone to take; please say in the megathread if you start one.
 ## Proofs and Lean
 
 1. A Lean checker for our certificate format (chk14 / chk14node logic), or Lean proofs of single certificates.
-   **WIP (Piraco01)**: Lean proof of the area-48 case (P1), in stages (see lean-feasibility). Stages 1-3 done: the residual
+   **Area-48 case (P1): PROVED in Lean 2026-12-11.** Built in stages (see lean-feasibility). Stages 1-3 done: the residual
    frame on the 25 × 30 board, the per-point / per-line scores of any 14-cover with the class-aware point bound, and the
    excess caps for area ≤ 48 (lean/ours/AG25_Frame.lean, no `sorry`). Stage 4 is split (lean/LEAN-METHOD.md §7): 4a certificate
-   as data + kernel checks (done), 4b point bound and score link (done; whole file now 825 s, peak 9.55 GB), 4c heavy cells, 4d completeness and the sum (**WIP (Piraco01), ON HOLD 2026-12-11**: the complete one-file proof of the hub statement no_cover14_largest48 passes check_lean, 698 s, 8.02 GB, lean/ours/wip/AG25_P1_full.lean; still to do: tamper tests, review, docs); then the area
+   as data + kernel checks (done), 4b point bound and score link (done; whole file now 825 s, peak 9.55 GB), 4c heavy cells, 4d completeness and the sum (**DONE 2026-12-11**: the complete one-file proof of the hub statement no_cover14_largest48, lean/ours/AG25_NoCover14_Largest48.lean, passes check_lean, 698 s, 8.02 GB; tamper tests fail as they should; review of statement and trust surface done); then the area
    window and the final statement. The proof will use the certificate at total area ≥ 662 (whole_case/cap48_k14_x62.json),
    the floor the Lean frame proves itself. **Memory (2026-12-11): was 17.7 GB, over the judge's 12 GB; with
    the 662 certificate in 16 kernel chunks the file passes at 9.55 GB and 825 s; with narrow imports 7.87 GB and 515 s.** Big

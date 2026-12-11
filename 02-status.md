@@ -2,19 +2,15 @@
 
 All results here are computer results. "Exact certificate" = a list of numbers that an independent exact checker
 (integer arithmetic, written separately from the solver) verifies; "search" = an exhaustive search whose log can be
-resumed and re-checked. The Lean proof of the area-48 case is under way (stages 1-4b proved, see below); every other
+resumed and re-checked. The area-48 case is also proved in Lean (see below); every other
 result here is a computer result, not Lean (see 06-open-tasks.md).
 
 ## Work in progress now (WIP, Piraco01), 2026-12-11
 
-- **Lean proof of the area-48 case** (lean/ours/AG25_Frame.lean): stages 1-4b proved; next 4c (heavy cells), 4d
-  (completeness and the sum), then the area window (X ≥ 62, proved from the frame itself) and the final statement.
-  The proof will use the certificate at total area ≥ 662 (certificates/whole_case/cap48_k14_x62.json), so it needs
-  no floor from outside Lean.
-- **Lean memory: solved for area 48** (2026-12-11 11:15). With the certificate at total area ≥ 662 and its kernel checks
-  split into 8 + 8 chunks (emit_cert.py v2), the whole file passes check_lean: 825 s, peak 9.55 GB (limits 1,800 s,
-  12 GB), no sorry, only the three standard axioms. Before chunking it peaked at 17.7 GB. With 11 narrow Mathlib
-  imports instead of all of Mathlib (michaelreaton's 9 + IntervalCases + FieldSimp): **515 s, peak 7.87 GB**.
+- **Lean: the area-48 case is PROVED** (2026-12-11; lean/ours/AG25_NoCover14_Largest48.lean): one self-contained file proves the hub statement
+  `no_cover14_largest48` (no 14-cover by maximal rectangles of area ≤ 48). check_lean PASS: 698 s, peak 8.02 GB, no `sorry`, only the three standard axioms; tamper tests fail as they should
+  (lean/ours/area48-parts/README.md). It needs no floor from outside Lean: the frame itself gives total area ≥ 662,
+  and the certificate is the one at 662. Not proposed to the hub yet (needs Piraco01's yes; 06-open-tasks.md 12c).
 - **Nothing else is running.** Area 50 at floor 669 halted 2026-12-11 00:41 (results below); Probe C done; the
   direction-type trial (dirprof) is parked (its exact mode is too slow; it needs a redesign).
 - Open defect, not being worked on now: the engine crashes about 1 run in 20 with the bounds file and several threads
@@ -41,7 +37,7 @@ largest area and mapping its rectangle to an orbit representative (the "anchor")
 | Case | State | Credit (established / validated) | Method | Checked by | Lean |
 |---|---|---|---|---|---|
 | Symmetric 14-covers (cone) | CLOSED: no cone-symmetric 14-cover; fewest bare zeros 56 | Piraco01 and Claude | exhaustive search (149.8M nodes in the last run) | log + engine, re-run checks | statement only; proposed to the hub |
-| Largest area 48 (9 branches) | CLOSED | first closed by coolman-377 (#222581); closed independently by Piraco01 and Claude (LP code adapted from michaelreaton's toolkit) | whole-case LP, exact certificate 53.38 < 55 (michaelreaton's charge certificate, adapted). Also closed at **total area ≥ 662**, the floor our Lean frame proves by itself (`line_bound` + `colLin`): certificate cap48_k14_x62.json, 16 shapes (adds 2 × 19), 1,167 / 1,505 profiles, 53.38 < 55, VALID (C++ v2 exact; tampered copy rejected; 2026-12-11 00:45). Also closed **without the area floor** (total area ≥ 600 only, all 29 shapes of area 24..48): node LP 54.64 < 55, certificate checked (2026-12-11 00:00, 2 cores, 2 h 56 min; certificates/whole_case/cap48_xmin0.*) | chk14 (exact); chk14node (xmin 0) | **WIP (Piraco01)**: Lean proof, stages 1-4b of 6 proved (lean/ours/AG25_Frame.lean); proposed to the hub |
+| Largest area 48 (9 branches) | CLOSED | first closed by coolman-377 (#222581); closed independently by Piraco01 and Claude (LP code adapted from michaelreaton's toolkit) | whole-case LP, exact certificate 53.38 < 55 (michaelreaton's charge certificate, adapted). Also closed at **total area ≥ 662**, the floor our Lean frame proves by itself (`line_bound` + `colLin`): certificate cap48_k14_x62.json, 16 shapes (adds 2 × 19), 1,167 / 1,505 profiles, 53.38 < 55, VALID (C++ v2 exact; tampered copy rejected; 2026-12-11 00:45). Also closed **without the area floor** (total area ≥ 600 only, all 29 shapes of area 24..48): node LP 54.64 < 55, certificate checked (2026-12-11 00:00, 2 cores, 2 h 56 min; certificates/whole_case/cap48_xmin0.*) | chk14 (exact); chk14node (xmin 0) | **PROVED in Lean** (Piraco01 and Claude, 2026-12-11): lean/ours/AG25_NoCover14_Largest48.lean, 698 s, peak 8.02 GB, no `sorry`, only the three standard axioms; tamper tests fail as they should; the 2026-12-10 hub proposal was declined |
 | Largest area 49, a = 1 (2 branches) | CLOSED | Piraco01 and Claude (LP code adapted from michaelreaton's toolkit) | whole-case LP, exact certificate (michaelreaton's charge certificate, adapted) | chk14 (exact) | statement only; proposed to the hub |
 | Largest area 49: the 62 exceptional profiles, and the 10 left above the floor 670 | CLOSED | coolman-377 (#222581) | floor + certificates at area 668 / above 670 | coolman-377's own checks (not re-checked by us) | no |
 | Largest area 49, a = 2 | OPEN (whole case at floor 669: 55.17). Probe C (done 20:10, Piraco01 and Claude): 48 engine nodes per depth, cases a = 2 .. 9 at floor 669, a node closed only if all eight close; depth 1: 29 and 36 of 48 nodes closed (weighted 0.60, 0.75); depth 2 (about 10^8.3 nodes per branch): 47 of 48 in each branch (weighted 0.97); 1,352 certificates, all verified | node LP and samples: Piraco01 and Claude (node LP extended from the LP code adapted from michaelreaton's toolkit); coolman-377 is also working on area 49 | node LP + exact node certificates at floor 663: 140 of 144 sampled nodes closed (depths 1-3), every sampled depth-3 node closed | chk14node (exact), all 140 verified | statement only (open) |
@@ -70,9 +66,10 @@ in the text, framed for the family of affine planes (06-open-tasks.md).
 | Affine plane definitions (AffinePlane.lean) | merged (definitions) | LiorDagan | main |
 | L-meta-171528 (25 × 20, 13 maximal rectangles of area ≤ 44, four of area 44) | Lean file submitted, **not merged** | michaelreaton | PR #222332 (open) |
 | Residual frame on the 25 × 30 board, 14 rectangles (stage 1), the scores of any 14-cover: 55 ≤ Σ point scores (class-aware) and 55 ≤ Σ line scores (stage 2), and the excess caps for area ≤ 48: point excess ≤ 21, line excess ≤ 14 (stage 3), and the area-48 certificate's finite checks by the kernel (stage 4a), the point bound the certificate uses and the link from the kernel's integer scores to the real ones (stage 4b; whole file 515 s, peak 7.87 GB with narrow imports, certificate at total area ≥ 662 in 16 kernel chunks) — stages 1-4b of a Lean proof of the area-48 case | **proved** (no `sorry`; axioms propext, Classical.choice, Quot.sound; Lean 4.36.0 + the hub's Mathlib) | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof | bundle lean/ours/AG25_Frame.lean |
+| **No 14-cover by maximal rectangles of area ≤ 48** (`no_cover14_largest48`, the hub's exact statement; frame, board facts, shape classification, certificate, the sum and the area window X ≥ 62, all in one file) | **proved** (check_lean PASS, 698 s, 8.02 GB; not submitted) | Piraco01 and Claude; method and certificate format adapted from michaelreaton | bundle lean/ours/AG25_NoCover14_Largest48.lean |
 | Area floor 663 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: michaelreaton | bundle lean/ours |
 | Area floor 669 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: coolman-377, reproduced by us | bundle lean/ours |
-| Each case above (largest area 48; 49 with one; 49 with ten or more; symmetric; and the open ones) | stated in Lean only (`sorry`) | statements: Piraco01 and Claude; results: as credited in the cases table | bundle lean/ours/AG25_cases_statements.lean |
+| Each case above (largest area 49 with one; 49 with ten or more; symmetric; and the open ones) | stated in Lean only (`sorry`) | statements: Piraco01 and Claude; results: as credited in the cases table | bundle lean/ours/AG25_cases_statements.lean |
 | No 14-cover | stated in Lean only (`sorry`); open | Piraco01 and Claude | bundle lean/ours |
 | No 15-cover (refutes L-meta-10025) | stated in Lean only (`sorry`); open | Piraco01 and Claude | bundle lean/ours |
 

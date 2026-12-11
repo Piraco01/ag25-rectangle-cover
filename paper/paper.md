@@ -33,8 +33,9 @@ node emits a certificate that a separately written integer-arithmetic checker ve
 certificates.
 (4) An exhaustive search shows that no 14-cover is invariant under the scaling x ↦ 2x about a point.
 (5) We report, with measured effect sizes, the search cuts and certificates that helped and the ones that did not.
-(6) We report a Lean proof in progress of the area-48 case. The residual frame, the score bounds and the excess caps
-are proved by hand, and the certificate's finite checks are run by the Lean kernel. The frame alone gives total area
+(6) We prove the area-48 case in Lean: no 14-cover by maximal rectangles of area at most 48, in the exact form of the
+statement we proposed. The residual frame, the score bounds, the excess caps, the board facts and the final sum are
+proved by hand, and the certificate's finite checks are run by the Lean kernel. The frame alone gives total area
 at least 662, and the area-48 case closes at that floor, so this proof needs no floor from outside Lean.
 
 (7) We state a conjecture for every order q: the fewest rectangles grows linearly, 2q + 3 ≤ k(q) ≤ about 3q + 3 for
@@ -332,24 +333,28 @@ Still needed for a full proof:
 - a node LP cheap enough for the about 10^8.3 depth-2 nodes per area-49 branch, or a way to close them in classes
   (Probe C, Section 6.4);
 - the remaining cases;
-- Lean: the area-48 proof of Section 10 is to be finished; the other closed cases need the floors 663 / 669 in Lean,
-  or certificates at the floor the frame proves.
+- Lean: the area-48 case is done (Section 10); the other closed cases need the floors 663 / 669 in Lean, or
+  certificates at the floor the frame proves.
 
 The same frame, with K as a parameter, applies to 15, the case the desk cares about.
 
-## 10. Towards a Lean proof
+## 10. A Lean proof of the area-48 case
 
-We are writing a Lean 4 proof of the area-48 case against the hub's Mathlib, modelled on michaelreaton's Lean proof of
+We wrote a Lean 4 proof of the area-48 case against the hub's Mathlib, modelled on michaelreaton's Lean proof of
 L-meta-171528. It is built in stages, each checked with no `sorry` and only the three standard axioms:
 1. the residual frame on the 25 × 30 board: for any 14 rectangles, the squared residual on each side is at least 55;
 2. the scores: 55 ≤ Σ point scores (class-aware) and 55 ≤ Σ line scores, for any 14-cover;
 3. the excess caps for area at most 48: point excess at most 21, line excess at most 14;
 4. the certificate: its data and finite checks, run by the kernel (`decide +kernel`, never `native_decide`), and the
-   link from the kernel's integer scores to the real scores; still to do: the heavy-cell charges, the completeness of
-   the profile and pattern lists, and the final sum;
+   link from the kernel's integer scores to the real scores, the board facts (common zero lines of up to four points
+   and common zero points of up to four lines, by bit masks), the classification of every maximal rectangle of
+   area 38 to 48 into the certificate's shapes, the completeness of the profile and pattern lists, and the final sum;
 5. the area window, and 6. the final statement.
 
-Stages 1 to 3 and the first two parts of stage 4 are proved (2,235 lines, 95 theorems). Stage 3 also gives an area
+All six stages are proved, in one self-contained file of 3,584 lines and 285 theorems
+(`lean/ours/AG25_NoCover14_Largest48.lean`). It passes our judge-like check in 698 s at a peak of 8.02 GB, with no
+`sorry`, no `native_decide` and only the three standard axioms. Two tampered copies, one with a certificate value
+lowered and one with a single bit of the board changed, fail at the expected checks. Stage 3 also gives an area
 floor for free: each line's score is at most (950/1061)·F, so 55 ≤ (950/1061)·X and the total excess X is at least 62.
 That is why we certified the area-48 case at total area 662 (Section 5).
 
