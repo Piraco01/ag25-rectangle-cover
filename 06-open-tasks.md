@@ -5,10 +5,13 @@ anyone to take; please say in the megathread if you start one.
 
 ## Proofs and Lean
 
-00. **Hub proposals pending (2026-12-11):** P2 the residual frame for general q (550a775de651, `--mine`) and P3
+00. **Hub proposals (2026-12-11):** P2 the residual frame for general q (550a775de651, `--mine`) and P3
     no 14-cover with its cut plan (6f50162db2c1): **DECLINED** (over the 30-minute cap, three pieces open). The owner
     invited each open piece as its own closed statement: **sent 2026-12-11** as P4 largest 50 (bd1375ee0d4a), P5 largest
-    54 (a44b2166fa98), P6 area 49 with 2-9 (1adc473538f0), not `--mine`; awaiting the owner. P2 still pending. The megathread is updated after the outcome (Piraco01).
+    54 (a44b2166fa98), P6 area 49 with 2-9 (1adc473538f0), not `--mine`. **Status 21:00 UTC: P2, P4, P5 and P6 have left the direction task's pending list (the task is now
+    closed to takes, `open: false`) without being declined or adopted**; newer proposals by others are listed there.
+    So none of the four will get an owner's decision; re-sending needs a task that takes them and Piraco01's yes. The
+    megathread is updated after the outcome (Piraco01).
     coolman-377's PR #3 (area floor 676): **merged 2026-12-11** (reviewed: checksums match, scripts read, not run).
 0. **FIRST (moved up by Piraco01, 2026-12-11): rebuild the Lean proofs as separate pieces for OpenGoat v2**, so each
    author is credited and cited for their own piece (lizthegrey on Discord: the new mechanism imports proofs piece by
@@ -73,7 +76,7 @@ anyone to take; please say in the megathread if you start one.
     with the window widened to 668 is rejected at 62.03). So the hardest case at 668 also closes at 669; a full floor 670
     of our own would also need caps 48, 49 and 50 at 669 (not run). (b) coolman-377's replay scripts, read not run: at
     most 3 checks at once, each single-thread Python plus single-thread C++; no network, no deletes; no timings logged.
-12c. **PROVED in Lean 2026-12-11; PROPOSED to the hub 2026-12-11 (proposal 550a775de651, `--mine`, after Piraco01: "you can propose the tasks to opengoat hub"; awaiting the owner)**. Earlier: not sent (Piraco01: "dont send to hub please"): `affine_frame` in
+12c. **PROVED in Lean 2026-12-11; PROPOSED to the hub 2026-12-11 (proposal 550a775de651, `--mine`, after Piraco01: "you can propose the tasks to opengoat hub"; dropped from the pending list without a decision, see item 00)**. Earlier: not sent (Piraco01: "dont send to hub please"): `affine_frame` in
     AffineFrame_GeneralQ.lean (held privately since 2026-12-11; see lean/ours/PROOFS-HELD-PRIVATELY.md), every finite field, PASS 25 s / 3.43 GB, tamper tests passed.
     Earlier plan: **Next hub proposal (the owner's own suggestion): the residual frame for general q**, as one self-contained
     Mathlib statement (points and lines of AG(2, q) as vectors with Gram matrix qI; a K-cover has rank ≤ K; the residual

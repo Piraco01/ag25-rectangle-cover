@@ -165,3 +165,9 @@ Statement:
     (L.filter fun r => ar r = 49).length ≤ 9)
 ```
 
+## Outcome check, 2026-12-11 about 21:00 UTC
+
+P2 (550a775de651), P4 (bd1375ee0d4a), P5 (a44b2166fa98) and P6 (1adc473538f0) are no longer in the pending list of
+direction task 2e45c5225a30 (state drafted, `open: false`). None was declined or adopted; the list now holds two newer
+proposals by others. `og mine` shows the four as "expired, not adopted". P3 stays DECLINED with the reason above.
+
