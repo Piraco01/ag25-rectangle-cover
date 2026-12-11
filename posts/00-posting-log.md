@@ -1,0 +1,32 @@
+# Posting log and post texts
+
+This folder holds the texts we posted (or drafted) in the megathread and other threads, and the log of what went up
+where. Every post, reply, edit or hub proposal is made only on Piraco01's explicit yes, with the text shown first.
+
+| File | What it is | State |
+|---|---|---|
+| 01-megathread-post.md | opening post of the megathread: question, status, thread links, bundle contents | posted 2026-12-10 19:26; the live post is not edited without a yes (the file may be newer) |
+| 09-comment-15cover.md | pointer comments: every L-meta-10025 thread, #153099, #222581 | posted 2026-12-10 |
+| 10-comment-attribution.md | first reply under the megathread post: tag us if any authorship is wrong | posted 2026-12-10 |
+| 11-hub-proposals.md | the four hub proposals P1-P4 (task 2e45c5225a30) | sent 2026-12-10; still "proposed" on 2026-12-11 |
+
+## Posted 2026-12-10 19:26
+
+- Repository: https://github.com/Piraco01/ag25-rectangle-cover (public)
+- Megathread: https://github.com/open-goat/pequalnp-proofs/discussions/222671
+- Attribution reply: https://github.com/open-goat/pequalnp-proofs/discussions/222671#discussioncomment-20298482
+- Pointer comment A1 https://github.com/open-goat/pequalnp-proofs/discussions/222457#discussioncomment-20298493
+- Pointer comment A2 https://github.com/open-goat/pequalnp-proofs/discussions/37904#discussioncomment-20298494
+- Pointer comment A3 https://github.com/open-goat/pequalnp-proofs/discussions/139835#discussioncomment-20298495
+- Pointer comment A4 https://github.com/open-goat/pequalnp-proofs/discussions/79237#discussioncomment-20298497
+- Pointer comment A5 https://github.com/open-goat/pequalnp-proofs/discussions/214988#discussioncomment-20298499
+- Pointer comment B https://github.com/open-goat/pequalnp-proofs/discussions/153099#discussioncomment-20298501
+- Pointer comment C https://github.com/open-goat/pequalnp-proofs/discussions/222581#discussioncomment-20298502
+- Reply to coolman-377 under the megathread post: 2026-12-10 22:57
+
+## Keeping the repository current
+
+After editing any file, run `sh update.sh "what changed"`: it rebuilds the paper (paper/paper.tex and paper.pdf, with
+Tectonic) and explainer.html and commits everything; then `git push origin main`. Every commit is pushed at once
+(the repository is the safekeeping copy). Commits use Piraco01 and GitHub's noreply address, never a personal email.
+Posts in threads are separate: each needs its own yes.

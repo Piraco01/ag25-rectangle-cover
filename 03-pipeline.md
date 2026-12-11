@@ -13,7 +13,7 @@ flowchart TD
     E -->|nodes 2-3 levels below the anchor| N[Node LP nodelp, C++ + HiGHS<br/>threads + cores file]
     N -->|bound < 55| CN[Node certificate] --> K2[chk14node exact checker]
     N -->|open| E
-    K2 --> L[Lean: certificate checker or<br/>per-certificate proofs, to do]
+    K2 --> L[Lean: per-certificate proofs<br/>emit_cert + decide +kernel, chunked<br/>area 48 in progress]
     K1 --> L
 ```
 
@@ -24,4 +24,6 @@ In words:
    an exact certificate and check it with chk14; the case is closed and goes into bounds14.txt, which the engine reads.
 4. Otherwise search: the engine branches on uncovered zeros, with its cuts; a few levels below the anchor each node is
    handed to the node LP. A closed node writes a certificate that chk14node checks exactly.
-5. Lean: either a Lean checker for the certificates or Lean proofs of single certificates (open task).
+5. Lean: proofs of single certificates. emit_cert.py turns a certificate into Lean data whose finite checks the kernel
+   runs (`decide +kernel`, in chunks so each check stays under the judge's 12 GB); the frame, scores and caps are
+   proved by hand (lean/ours/AG25_Frame.lean, area 48 in progress, see lean/LEAN-METHOD.md).

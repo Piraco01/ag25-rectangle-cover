@@ -26,7 +26,7 @@ pull request.
 
 1. **Statement first.** Write the exact statement with `sorry` (our `ours/AG25_cases_statements.lean`) and propose it.
    Every later stage must end in that statement, unchanged.
-2. **Maths first, then Lean.** Each stage starts from a written derivation (for us `frame14-maths-L-meta-10025.md`)
+2. **Maths first, then Lean.** Each stage starts from a written derivation (for us `maths/frame14-maths-L-meta-10025.md`)
    with the exact constants, re-checked numerically (Python, exact rationals) before any Lean is written.
 3. **Reuse an accepted proof as the template.** Copy the structure and tactic scripts of the closest accepted file and
    change constants; credit it in the header and in each adapted lemma's docstring.

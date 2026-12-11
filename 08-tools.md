@@ -1,4 +1,4 @@
-# Tools in the bundle (hashes re-checked 2026-12-10 against the copies in tools/)
+# Tools in the bundle (hashes re-checked 2026-12-11 against the copies in tools/ and our working copies)
 
 sha16 = first 16 hex digits of the SHA-256 of the source file. All heavy tools: C++, threads, live cores file,
 below-normal priority (see 07-instructions.md).
@@ -19,7 +19,12 @@ below-normal priority (see 07-instructions.md).
 | search/roomtab.cpp | def0d608575e6fad | room tables | - | - | - |
 | search/roombound.py | 6960d115f38c7789 | room bound | - | - | priority to check |
 | search/frame14/count14.py | d1c97f5477657ff9 | counts profiles per case | python orchestration only | - | - |
-| tools/probeC/probeC.py | 1efbc2ab5271663c | Probe C orchestration: engine export -> node LP -> chk14node, Knuth-weighted share | python orchestration only | 8 depth-1 nodes of b49_0: 39 closures verified | - |
+| tools/probeC/probeC.py | 7c7ab9711f2b0754 | Probe C orchestration: engine export -> node LP -> chk14node, Knuth-weighted share | python orchestration only | 8 depth-1 nodes of b49_0: 39 closures verified | - |
+| search/frame14/frame.py, g14.py, caps14.py | 56e9d857e5dd901a, 1f739742468a83c8, 9b45627b4c20d30f | the frame embedding and the numerical checks of the score bounds and excess caps (maths/frame14-maths-L-meta-10025.md) | python, small | - | numerical checks, not proofs |
+| search/frame14/dirtypes.cpp | 8f9ad628b69dee2e | direction splits of every rectangle shape (how many lines of each direction a maximal rectangle spans); checks 600 zeros, 360,905 rectangles; `--tamper` must fail | dirtypes CORESFILE | 360,905 rectangles | trial tool (Probe C idea 2) |
+| search/frame14/dirprof.cpp (v2) | 0aff131d6b963f42 | trial: exact minimum of S per point profile from the direction splits | dirprof CORESFILE cap c2 alo ahi xmin xmax emax0 [BRUTE] [--allperm] | --allperm on cap 48: 924 profiles | **parked**: the exact mode is too slow (state blow-up); needs a redesign |
+| lean/check_lean.py | 22c40fb1458870f2 | checks a Lean file like the judge: compile, no sorry / native_decide / own axioms, axioms of every theorem, wall time and **peak memory** (fails above 12 GB) | `python -I check_lean.py FILE` | FAILs a planted bad file | Windows memory poll |
+| lean/emit_cert.py (v2) | 17fbad5ee30b998b | turns a whole-case certificate (.json) into a Lean section checked by `decide +kernel`; v2 splits the checks into chunks to bound memory | `python -I emit_cert.py CERT.json OUT.lean NAME [chunk0 chunk1]` | counts match chk14 | - |
 | tools/highs_build/CMakeLists.txt | 63e3ab2a39e01e7c | our own plain build file for HiGHS 1.11.0 (static) | - | - | - |
 
 Build lines (MinGW g++ on Windows; HiGHS built from the PyPI sdist highspy-1.11.0 with our own plain CMake list):
@@ -31,6 +36,5 @@ g++ -O2 -std=c++17 chk14node.cpp -static -pthread -o chk14node.exe
 ```
 
 Data files: state/full_rects.bin (the 360,905 maximal rectangles), state/branches/* (the 15 branches),
-search/bounds14.txt (closed cases; in tools/search/). Certificates are in certificates/: floor668/ (the four
-certificates of the floor 669), whole_case/ (area 48; area 49 with one 7 x 7) and floor669_cap49/ (area 49 with
-10 to 14 7 x 7). The 360,905 maximal rectangles and the 15 branches are rebuilt by full_branch.py (2 GB, not included).
+search/bounds14.txt (closed cases; in tools/search/). Every certificate is in certificates/, with the checker for each
+folder in certificates/README.md (all re-checked 2026-12-11). The 360,905 maximal rectangles and the 15 branches are rebuilt by full_branch.py (2 GB, not included).

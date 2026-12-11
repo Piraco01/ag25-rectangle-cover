@@ -1,12 +1,26 @@
-# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (draft, 2026-12-10)
+# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-11)
 
 All results here are computer results. "Exact certificate" = a list of numbers that an independent exact checker
 (integer arithmetic, written separately from the solver) verifies; "search" = an exhaustive search whose log can be
-resumed and re-checked. None of these is in Lean yet (see 06-open-tasks.md).
+resumed and re-checked. The Lean proof of the area-48 case is under way (stages 1-4b proved, see below); every other
+result here is a computer result, not Lean (see 06-open-tasks.md).
+
+## Work in progress now (WIP, Piraco01), 2026-12-11
+
+- **Lean proof of the area-48 case** (lean/ours/AG25_Frame.lean): stages 1-4b proved; next 4c (heavy cells), 4d
+  (completeness and the sum), then the area window (X ≥ 62, proved from the frame itself) and the final statement.
+  The proof will use the certificate at total area ≥ 662 (certificates/whole_case/cap48_k14_x62.json), so it needs
+  no floor from outside Lean.
+- **Lean memory**: the file peaks at 17.7 GB, over the judge's 12 GB (line-side kernel check alone 12.9 GB). The
+  kernel checks are being split into chunks (emit_cert.py v2: 8 + 8 chunks for the 662 certificate); being measured.
+- **Nothing else is running.** Area 50 at floor 669 halted 2026-12-11 00:41 (results below); Probe C done; the
+  direction-type trial (dirprof) is parked (its exact mode is too slow; it needs a redesign).
+- Open defect, not being worked on now: the engine crashes about 1 run in 20 with the bounds file and several threads
+  (06-open-tasks.md 7a); crashed runs are repeated.
 
 Premises used everywhere: the area floor 663 for a 14-cover (michaelreaton; rechecked in exact rationals by Piraco01
 and Claude), raised to 669 (coolman-377; reproduced by Piraco01 and Claude with exact certificates, see below), and
-the per-line score bounds g (derived by Piraco01 and Claude, in frame14-maths; checked on random lines and on 702 real
+the per-line score bounds g (derived by Piraco01 and Claude, in maths/frame14-maths-L-meta-10025.md; checked on random lines and on 702 real
 covers).
 
 "Whole-case LP" is michaelreaton's charge-certificate LP (profile LP), adapted to the 25 x 30 board by Piraco01 and Claude (class-aware point bound;
@@ -20,12 +34,12 @@ If anything is credited wrongly, please say so in the megathread.
 
 A 14-cover's largest rectangle has area 48, 49, 50 or 54 (54 = 6 x 9 is the largest all-zero rectangle). Fixing the
 largest area and mapping its rectangle to an orbit representative (the "anchor") gives 15 branches:
-9 with area 48, 2 with area 49, 3 with area 50, 1 with area 54. "a" = how many rectangles of the largest area. **WIP (Piraco01)** = being run by Piraco01 now; the row will change.
+9 with area 48, 2 with area 49, 3 with area 50, 1 with area 54. "a" = how many rectangles of the largest area.
 
 | Case | State | Credit (established / validated) | Method | Checked by | Lean |
 |---|---|---|---|---|---|
 | Symmetric 14-covers (cone) | CLOSED: no cone-symmetric 14-cover; fewest bare zeros 56 | Piraco01 and Claude | exhaustive search (149.8M nodes in the last run) | log + engine, re-run checks | statement only; proposed to the hub |
-| Largest area 48 (9 branches) | CLOSED | first closed by coolman-377 (#222581); closed independently by Piraco01 and Claude (LP code adapted from michaelreaton's toolkit) | whole-case LP, exact certificate 53.38 < 55 (michaelreaton's charge certificate, adapted). Also closed at **total area ≥ 662**, the floor our Lean frame proves by itself (`line_bound` + `colLin`): certificate cap48_k14_x62.json, 16 shapes (adds 2 × 19), 1,167 / 1,505 profiles, 53.38 < 55, VALID (C++ v2 exact; tampered copy rejected; 2026-12-11 00:45). Also closed **without the area floor** (total area ≥ 600 only, all 29 shapes of area 24..48): node LP 54.64 < 55, certificate checked (2026-12-11 00:00, 2 cores, 2 h 56 min; certificates/whole_case/cap48_xmin0.*) | chk14 (exact); chk14node (xmin 0) | statement only; proposed to the hub |
+| Largest area 48 (9 branches) | CLOSED | first closed by coolman-377 (#222581); closed independently by Piraco01 and Claude (LP code adapted from michaelreaton's toolkit) | whole-case LP, exact certificate 53.38 < 55 (michaelreaton's charge certificate, adapted). Also closed at **total area ≥ 662**, the floor our Lean frame proves by itself (`line_bound` + `colLin`): certificate cap48_k14_x62.json, 16 shapes (adds 2 × 19), 1,167 / 1,505 profiles, 53.38 < 55, VALID (C++ v2 exact; tampered copy rejected; 2026-12-11 00:45). Also closed **without the area floor** (total area ≥ 600 only, all 29 shapes of area 24..48): node LP 54.64 < 55, certificate checked (2026-12-11 00:00, 2 cores, 2 h 56 min; certificates/whole_case/cap48_xmin0.*) | chk14 (exact); chk14node (xmin 0) | **WIP (Piraco01)**: Lean proof, stages 1-4b of 6 proved (lean/ours/AG25_Frame.lean); proposed to the hub |
 | Largest area 49, a = 1 (2 branches) | CLOSED | Piraco01 and Claude (LP code adapted from michaelreaton's toolkit) | whole-case LP, exact certificate (michaelreaton's charge certificate, adapted) | chk14 (exact) | statement only; proposed to the hub |
 | Largest area 49: the 62 exceptional profiles, and the 10 left above the floor 670 | CLOSED | coolman-377 (#222581) | floor + certificates at area 668 / above 670 | coolman-377's own checks (not re-checked by us) | no |
 | Largest area 49, a = 2 | OPEN (whole case at floor 669: 55.17). Probe C (done 20:10, Piraco01 and Claude): 48 engine nodes per depth, cases a = 2 .. 9 at floor 669, a node closed only if all eight close; depth 1: 29 and 36 of 48 nodes closed (weighted 0.60, 0.75); depth 2 (about 10^8.3 nodes per branch): 47 of 48 in each branch (weighted 0.97); 1,352 certificates, all verified | node LP and samples: Piraco01 and Claude (node LP extended from the LP code adapted from michaelreaton's toolkit); coolman-377 is also working on area 49 | node LP + exact node certificates at floor 663: 140 of 144 sampled nodes closed (depths 1-3), every sampled depth-3 node closed | chk14node (exact), all 140 verified | statement only (open) |
@@ -37,9 +51,9 @@ largest area and mapping its rectangle to an orbit representative (the "anchor")
 
 Hub proposals (2026-12-10, task 2e45c5225a30, each crediting who established and who validated it; the lead decides
 within 14 days): area 48 d41dffdf95f101d1, area 49 with one 8fb2839c96d168f1, area 49 with ten or more
-ff6c6ca4ddcfb34a, symmetric case 519c9cb4fdf21cb1. Text in 11-hub-proposals.md.
+ff6c6ca4ddcfb34a, symmetric case 519c9cb4fdf21cb1 (all four still "proposed" on 2026-12-11). Text in posts/11-hub-proposals.md.
 
-## What is proved in Lean (as of 2026-12-10)
+## What is proved in Lean (as of 2026-12-11)
 
 | Statement | Lean | Author | Where |
 |---|---|---|---|

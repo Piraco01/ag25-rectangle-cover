@@ -15,8 +15,8 @@ piece with the same tools.
 
 | Piece | What | Tools | Size (what we know) |
 |---|---|---|---|
-| P1 | area 49, a = 2: nodes 2 levels below the anchor in b49_0 and b49_1, each closed by node LP + certificate | full_minbare (export), nodelp, chk14node | sample at floor 663: 140 of 144 nodes close at depths 1-3; engine nodes about 10^4.1 at depth 1 and 10^8.3 at depth 2; **WIP (Piraco01)**: Probe C measures the closed share at floor 669 |
-| P2 | area 49, a = 3 .. 9 (a = 10 .. 14 are closed at floor 669) | as P1 | whole-case LP at floor 669: 55.44 .. 56.35; **WIP (Piraco01)**: included in Probe C |
+| P1 | area 49, a = 2: nodes 2 levels below the anchor in b49_0 and b49_1, each closed by node LP + certificate | full_minbare (export), nodelp, chk14node | sample at floor 663: 140 of 144 nodes close at depths 1-3; engine nodes about 10^4.1 at depth 1 and 10^8.3 at depth 2; Probe C (done 2026-12-10) measured the closed share at floor 669 |
+| P2 | area 49, a = 3 .. 9 (a = 10 .. 14 are closed at floor 669) | as P1 | whole-case LP at floor 669: 55.44 .. 56.35; included in Probe C (done; see 02-status.md) |
 | P3 | area 50, three branches | as P1 | coolman-377 is working from the cap-49 side; we hold back to avoid duplication; our whole-case LPs at floor 669 are halted (a = 1 .. 4 open, a = 5 and 6 undecided, a = 7 .. 14 not run; certificates/floor669_cap50/) |
 | P4 | area 54, one branch | as P1 | too large as a whole case at floor 669; node route not started |
 | P5 | floor 669, independent checks | nodelp (whole case, XMAX 68), chk14node | done by us for all four caps (54: 54.8068 < 55) |

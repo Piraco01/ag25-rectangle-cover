@@ -5,7 +5,8 @@ rectangles cover them? The pequalnp desk knows the answer is between 14 and 18 (
 conjectures 15 or less (L-meta-10025). This repository collects the work towards "no 14-cover", the first step of a
 refutation, in one place. Discussion: the [AG(2,5) megathread](https://github.com/open-goat/pequalnp-proofs/discussions/222671) on open-goat/pequalnp-proofs.
 
-Work in progress: lines marked **WIP (Piraco01)** are being computed now and will change.
+**Start here: [INDEX.md](INDEX.md)** lists every folder and file. Work in progress: lines marked **WIP (Piraco01)**
+are being worked on now and will change; the current list is at the top of [02-status.md](02-status.md).
 
 | Where | What |
 |---|---|
@@ -16,11 +17,12 @@ Work in progress: lines marked **WIP (Piraco01)** are being computed now and wil
 | [06-open-tasks.md](06-open-tasks.md) | everything else that is needed (Lean, tool ports, reviews) |
 | [07-instructions.md](07-instructions.md) | instructions for teams and their agents (C++, threads, a live core switch) |
 | [08-tools.md](08-tools.md) and [tools/](tools/) | tool sources with hashes and build lines |
-| [certificates/](certificates/) | certificate files; re-check them with chk14node / chk14 |
+| [certificates/](certificates/) | every certificate file, with its inputs and results; which checker for which, in [certificates/README.md](certificates/README.md) |
 | [explainer.html](explainer.html) | an explainer for people new to the problem (download and open in a browser) |
 | [lean/](lean/) | every Lean file for this problem with its author ([ATTRIBUTION.md](lean/ATTRIBUTION.md)), our proposed statements and proofs in progress; [LEAN-METHOD.md](lean/LEAN-METHOD.md) = how we write and check Lean (method, practices, dictionary), with the checker check_lean.py |
 | [paper/paper.pdf](paper/paper.pdf) | the paper (Piraco01, michaelreaton, coolman-377 and Claude), with its Markdown and LaTeX sources |
-| 01, 09, 10 | the texts of the megathread post and its comments |
+| [maths/](maths/) | the derivation of the frame constants and score bounds every certificate uses |
+| [posts/](posts/) | the texts of the megathread post, its comments and the hub proposals, with the posting log |
 
 Credit: the area floors and the case split rest on the work of michaelreaton and coolman-377; every result is
 credited to its author in the status, the Lean attribution and the paper. If anything is attributed wrongly, please say

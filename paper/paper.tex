@@ -11,14 +11,14 @@
 \begin{document}
 \maketitle
 \vspace{-3em}
-\begin{center}\textbf{Piraco01}\textsuperscript{1}, \textbf{michaelreaton}\textsuperscript{1}, \textbf{coolman-377}\textsuperscript{1} and \textbf{Claude}\textsuperscript{2}\\[0.4em]\textsuperscript{1} Independent contributors, pequalnp proof fleet (GitHub accounts Piraco01, michaelreaton, coolman-377)\\\textsuperscript{2} Claude, an AI system made by Anthropic (Claude Opus 5.5 in the final sessions), working as a research collaborator\\[0.4em]Draft of 10 December 2026. Preprint for the pequalnp community; comments are welcome in the AG(2,5) megathread.\end{center}
+\begin{center}\textbf{Piraco01}\textsuperscript{1}, \textbf{michaelreaton}\textsuperscript{1}, \textbf{coolman-377}\textsuperscript{1} and \textbf{Claude}\textsuperscript{2}\\[0.4em]\textsuperscript{1} Independent contributors, pequalnp proof fleet (GitHub accounts Piraco01, michaelreaton, coolman-377)\\\textsuperscript{2} Claude, an AI system made by Anthropic (Claude Opus 5.5 in the final sessions), working as a research collaborator\\[0.4em]Draft of 11 December 2026. Preprint for the pequalnp community; comments are welcome in the AG(2,5) megathread.\end{center}
 {\small \emph{Note on authorship.} michaelreaton and coolman-377 are listed for the ideas of theirs this paper builds on; their authorship is pending their confirmation (coolman-377 agreed in principle on 2026-12-10, subject to reviewing and approving the final manuscript; michaelreaton has not answered yet). The computations of Sections 4-8 (the floor-669 certificates, the profile and node LPs, the checkers, the searches and probes) were done by Piraco01 and Claude. The results of michaelreaton and coolman-377 on which they rest are reported from their own threads and credited where they appear; see Author contributions.}
 
 \begin{abstract}
 
 Let M be the 25 $\times$ 30 point--line non-incidence matrix of the affine plane AG(2,5): an entry is 0 when the point is not on the line. Its 600 zeros can be covered by 18 all-zero combinatorial rectangles and cannot be covered by 13; the pequalnp desk row L-meta-10025 conjectures that 15 suffice and asks for a refutation. We report progress on the first step of such a refutation, the exclusion of 14-covers.
 
-(1) We give an independent proof, by four exact linear-programming certificates, that every 14-cover has total rectangle area at least 669, confirming a bound first reported by coolman-377. (2) We adapt michaelreaton's residual-frame charge certificate to the 25 $\times$ 30 board, as a profile linear program with a class-aware point bound and coolman-377's matching of the cells covered exactly twice on both sides. It closes every 14-cover whose largest rectangle has area 48, and those with exactly one 7 $\times$ 7 rectangle. (3) We extend the linear program to search nodes. Each node with rectangles fixed gets its own LP, and every closed node emits a certificate that a separately written integer-arithmetic checker verifies. In the open case with two 7 $\times$ 7 rectangles, 140 of 144 sampled nodes one to three levels below the fixed rectangle close, all with verified certificates. (4) An exhaustive search shows that no 14-cover is invariant under the scaling x $\mapsto$ 2x about a point. (5) We report, with measured effect sizes, the search cuts and certificates that helped and the ones that did not.
+(1) We give an independent proof, by four exact linear-programming certificates, that every 14-cover has total rectangle area at least 669, confirming a bound first reported by coolman-377. (2) We adapt michaelreaton's residual-frame charge certificate to the 25 $\times$ 30 board, as a profile linear program with a class-aware point bound and coolman-377's matching of the cells covered exactly twice on both sides. It closes every 14-cover whose largest rectangle has area 48, and those with exactly one 7 $\times$ 7 rectangle. (3) We extend the linear program to search nodes. Each node with rectangles fixed gets its own LP, and every closed node emits a certificate that a separately written integer-arithmetic checker verifies. In the open case with two 7 $\times$ 7 rectangles, 140 of 144 sampled nodes one to three levels below the fixed rectangle close, all with verified certificates. (4) An exhaustive search shows that no 14-cover is invariant under the scaling x $\mapsto$ 2x about a point. (5) We report, with measured effect sizes, the search cuts and certificates that helped and the ones that did not. (6) We report a Lean proof in progress of the area-48 case. The residual frame, the score bounds and the excess caps are proved by hand, and the certificate's finite checks are run by the Lean kernel. The frame alone gives total area at least 662, and the area-48 case closes at that floor, so this proof needs no floor from outside Lean.
 
 The 14 case is not settled. We describe the remaining cases and a way to share them out as independently checkable pieces.
 
@@ -71,7 +71,7 @@ and for a line with excess F,
 
 \[ g_{\mathrm{col}}(F, q) = \frac{12000 q - 600 F^2}{12000 + 1200 F + 2880 q - 114 F^2} \]
 
-The denominators are positive because q $\ge$ E\textsuperscript{2}/24 (respectively q $\ge$ F\textsuperscript{2}/20). We checked g against the true residual in exact rationals at the bound and on 3,000 random rows and columns. The derivation is in the maths notes (frame14-maths). It is a premise of every certificate below; it is not yet in Lean.
+The denominators are positive because q $\ge$ E\textsuperscript{2}/24 (respectively q $\ge$ F\textsuperscript{2}/20). We checked g against the true residual in exact rationals at the bound and on 3,000 random rows and columns. The derivation is in the maths notes (maths/frame14-maths-L-meta-10025.md in the repository). It is a premise of every certificate below. Its point-side form with the class-aware bound, and the line-side form, are now proved in Lean (Section 10).
 
 \subsection*{3.3 Profiles}
 
@@ -99,6 +99,8 @@ A case is (K, largest area c, the number a of rectangles of area c, the area win
 \subsection*{3.4 Exact certificates}
 
 As in michaelreaton's toolkit, the LP's dual values are turned into a certificate that a separate exact checker verifies. The LP is solved in floating point (HiGHS), by column generation with a Lagrangian bound that is valid at every round. Its dual values are then rounded to a grid of 10\textsuperscript{$-6$} and written out as a \emph{certificate}. A separate checker reads only these multipliers. It recomputes everything else from the matrix itself: the maximal rectangles, the shapes of the case, the per-line excess caps, every profile and every pattern. Then, in exact integer arithmetic, it maximises the certificate's bracket over every profile and pattern, rounding up, and accepts only if the resulting bound is below 55. Neither the LP solver nor the program that wrote the certificate needs to be trusted.
+
+The checker must be exact in every number it reads. Our first fast checker rounded the certificate's base value down to 10⁻⁹. It then rejected the area-48 certificate, which is tight to the last digit of its own grid, while the exact path accepted it. The fast checker now reads the base as an exact fraction. All certificates were re-checked after the change, and copies changed by 10⁻⁷ are rejected.
 
 \section*{4. The area floor 669}
 
@@ -129,6 +131,8 @@ The bound agrees with coolman-377's. The tightest case, area 54, closes with a m
 \textbf{Theorem 2 (computer-assisted).} No 14-cover has largest rectangle area 48. No 14-cover has largest rectangle area 49 with exactly one rectangle of that area, or with 10 to 14 rectangles of that area.
 
 All follow from whole-case certificates checked exactly. Area 48 (53.38 < 55) and area 49 with one rectangle use the floor 663. Area 49 with 10 to 14 rectangles uses the floor 669 of Theorem 1; the certified bounds are 54.988, 54.788, 47.791, 54.000 and $-$1057.5 for a = 10 to 14. At the floor 669 the cases with a = 2 to 9 stay open, with LP values 55.17, 55.67, 56.06, 55.92, 56.35, 56.23, 56.22 and 55.44.
+
+The area-48 case needs no outside floor at all. It also closes at total area at least 662 (certificate 53.38 < 55, 16 shapes, 1,167 point and 1,505 line profiles), which the frame implies by itself (Section 10). It even closes with no floor, total area at least 600, by the node LP (54.64 < 55, all 29 shapes of area 24 to 48; 2 h 56 min on 2 cores).
 
 \textbf{Theorem 3 (exhaustive search).} No 14-cover is invariant under the scaling x $\mapsto$ 2x about a point of AG(2,5).
 
@@ -236,7 +240,7 @@ The floor 663 rejects 1 in $10^{6.8}$ random 14-sets. As a node cut it removes o
 
 \section*{8. Computation}
 
-Every heavy tool is C++ with threads. Each reads a live cores file that the person at the machine can change during a run, runs at below-normal priority and leaves one core free. Python only starts tools and reads their output. This mattered: for area 54, a Python master ran 30 minutes at 11.8 GB without finishing one LP round, while the C++ node-LP program closed the same case in 14.7 minutes at 1 GB. HiGHS 1.11.0 was built from source as a static library, after reading its source and matching its hash with the published one. Tool sources are identified by the first 16 hex digits of their SHA-256. Every finished run is reproducible from its seed, and the probe estimates are identical across thread counts. One defect is open (work in progress): with the bounds file loaded and several threads, the engine crashes about once in 20 runs (a heap-corruption exit) before it prints a result. No crash was seen without the bounds file or on one thread. A crashed run reports nothing and is repeated; the probes below were repeated this way. Until the cause is found, search logs made with the bounds file should be re-checked by a second run. No result in this paper rests on such a log: the closed cases rest on certificates, and the symmetric search (Theorem 3) uses an engine without the bounds file.
+Every heavy tool is C++ with threads. Each reads a live cores file that the person at the machine can change during a run, runs at below-normal priority and leaves one core free. Python only starts tools and reads their output. This mattered: for area 54, a Python master ran 30 minutes at 11.8 GB without finishing one LP round, while the C++ node-LP program closed the same case in 14.7 minutes at 1 GB. HiGHS 1.11.0 was built from source as a static library, after reading its source and matching its hash with the published one. Tool sources are identified by the first 16 hex digits of their SHA-256. Every finished run is reproducible from its seed, and the probe estimates are identical across thread counts. One defect is open: with the bounds file loaded and several threads, the engine crashes about once in 20 runs (a heap-corruption exit) before it prints a result. No crash was seen without the bounds file or on one thread. A crashed run reports nothing and is repeated; the probes below were repeated this way. Until the cause is found, search logs made with the bounds file should be re-checked by a second run. No result in this paper rests on such a log: the closed cases rest on certificates, and the symmetric search (Theorem 3) uses an engine without the bounds file.
 
 \section*{9. Open cases and how to share them}
 
@@ -247,16 +251,31 @@ Open, at the floor 669:
 \item largest area 54 (one branch). As a whole case it is out of reach: the profile count alone did not finish in five minutes. It needs the node route.
 \end{itemize}
 
-At the floor 669 the area-50 cases with 1 and 2 rectangles of that area stay open (LP values 55.22 and 56.39); the cases with 3 to 14 such rectangles are being computed (work in progress). The proposal in the megathread splits them into pieces defined by their path (case, anchor, fixed rectangles). Each piece is closed by a search log or by node certificates, and anyone can re-check it with the same tools.
+At the floor 669 the area-50 whole cases with 1 to 4 rectangles of that area stay open (LP values 55.22, 56.39, 57.45 and 56.35). With 5 the LP hit its 600-round limit; with 6 the run was halted at round 404 without a verdict; 7 to 14 were not run. Whole-case LPs do not close area 50; it needs the node route. The proposal in the megathread splits them into pieces defined by their path (case, anchor, fixed rectangles). Each piece is closed by a search log or by node certificates, and anyone can re-check it with the same tools.
 
 Still needed for a full proof:
 \begin{itemize}
 \item a node LP cheap enough for the about $10^{8.3}$ depth-2 nodes per area-49 branch, or a way to close them in classes (Probe C, Section 6.4);
 \item the remaining cases;
-\item Lean: a Lean checker for the certificate format, or Lean proofs of single certificates, together with the floor 663 and the score bounds as Lean lemmas.
+\item Lean: the area-48 proof of Section 10 is to be finished; the other closed cases need the floors 663 / 669 in Lean, or certificates at the floor the frame proves.
 \end{itemize}
 
 The same frame, with K as a parameter, applies to 15, the case the desk cares about.
+
+\section*{10. Towards a Lean proof}
+
+We are writing a Lean 4 proof of the area-48 case against the hub's Mathlib, modelled on michaelreaton's Lean proof of L-meta-171528. It is built in stages, each checked with no \texttt{sorry} and only the three standard axioms:
+\begin{enumerate}
+\item the residual frame on the 25 $\times$ 30 board: for any 14 rectangles, the squared residual on each side is at least 55;
+\item the scores: 55 $\le$ $\Sigma$ point scores (class-aware) and 55 $\le$ $\Sigma$ line scores, for any 14-cover;
+\item the excess caps for area at most 48: point excess at most 21, line excess at most 14;
+\item the certificate: its data and finite checks, run by the kernel (\texttt{decide +kernel}, never \texttt{native\_decide}), and the link from the kernel's integer scores to the real scores; still to do: the heavy-cell charges, the completeness of the profile and pattern lists, and the final sum;
+\item the area window, and 6. the final statement.
+\end{enumerate}
+
+Stages 1 to 3 and the first two parts of stage 4 are proved (2,038 lines, 78 theorems). Stage 3 also gives an area floor for free: each line's score is at most (950/1061)$\cdot$F, so 55 $\le$ (950/1061)$\cdot$X and the total excess X is at least 62. That is why we certified the area-48 case at total area 662 (Section 5).
+
+\textbf{Memory, not time, is the limit.} The hub's judge allows 12 GB and 1,800 s per file. Our file checks in about 5 minutes, but its peak memory is 17.7 GB: the base file uses 3.7 GB, and the two kernel checks of the certificate add the rest (the line side alone reaches 12.9 GB). The kernel keeps what it reduces inside one proof, so one big check is expensive in memory even when it is fast. We now split each check into chunks of profiles, one theorem per chunk, with a short lemma that the chunks cover the list, and measure peak memory on every check. The larger cases (areas 49 and 50, with 10 to 100 times more profiles) will need this from the start, and several files checked as separate processes.
 
 \section*{Author contributions}
 
@@ -268,7 +287,7 @@ Authors are listed with their ideas and results. Every item is one sentence.
 \item michaelreaton bounded each line's share of that residual by a scalar fit and turned it, by a dynamic programme over lines, into the area floors 669, 663, 657, 651 and 646 for K = 13 to 17, of which 663 for K = 14 is the premise of every certificate here.
 \item michaelreaton created the charge certificate, in which cases are capped by area, heavy cells are charged with opposite signs on the two sides, and an LP solved by column generation with knapsack pricing is rounded to an integer certificate; our profile LP follows michaelreaton's toolkit.
 \item michaelreaton suggested testing a residual certificate on branches whose largest possible total area is close to the floor 663, where the certificate has only a narrow range of excess to handle.
-\item michaelreaton's Lean proof of L-meta-171528, a Gram-matrix (quadratic) argument closed by a finite score check, led us to test spectral bounds.
+\item michaelreaton's Lean proof of L-meta-171528, a Gram-matrix (quadratic) argument closed by a finite score check, led us to test spectral bounds and is the model for our Lean proof of the area-48 case.
 \item michaelreaton observed that rank-type bounds cannot exclude 13, which told us where not to look.
 \end{itemize}
 
@@ -303,6 +322,7 @@ Authors are listed with their ideas and results. Every item is one sentence.
 \item Claude formulated the node LP, its classes and its Lagrangian closing rule.
 \item Claude designed the certificate format for this board (after michaelreaton's integer certificates) and wrote the exact checkers chk14 and chk14node, including the exact shape-count LP.
 \item Claude wrote the search engines, their cuts (knapsack, Lagrangian, symmetry, cross entry, the bounds file) and the probe tools.
+\item Claude wrote the Lean stages of Section 10, the generator that turns certificates into Lean, and the Lean checker script that measures time, axioms and peak memory.
 \item Claude planned and ran the computations reported here, found and fixed the errors described in Sections 6.2 and 6.3, and wrote the first draft of this paper.
 \end{itemize}
 

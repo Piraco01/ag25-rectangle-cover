@@ -5,7 +5,7 @@
 ¹ Independent contributors, pequalnp proof fleet (GitHub accounts Piraco01, michaelreaton, coolman-377)
 ² Claude, an AI system made by Anthropic (Claude Opus 5.5 in the final sessions), working as a research collaborator
 
-Draft of 10 December 2026. Preprint for the pequalnp community; comments are welcome in the AG(2,5) megathread.
+Draft of 11 December 2026. Preprint for the pequalnp community; comments are welcome in the AG(2,5) megathread.
 
 *Note on authorship.* michaelreaton and coolman-377 are listed for the ideas of theirs this paper builds on; their
 authorship is pending their confirmation (coolman-377 agreed in principle on 2026-12-10, subject to
@@ -33,6 +33,9 @@ node emits a certificate that a separately written integer-arithmetic checker ve
 certificates.
 (4) An exhaustive search shows that no 14-cover is invariant under the scaling x ↦ 2x about a point.
 (5) We report, with measured effect sizes, the search cuts and certificates that helped and the ones that did not.
+(6) We report a Lean proof in progress of the area-48 case. The residual frame, the score bounds and the excess caps
+are proved by hand, and the certificate's finite checks are run by the Lean kernel. The frame alone gives total area
+at least 662, and the area-48 case closes at that floor, so this proof needs no floor from outside Lean.
 
 The 14 case is not settled. We describe the remaining cases and a way to share them out as independently checkable
 pieces.
@@ -101,7 +104,8 @@ and for a line with excess F,
 
 The denominators are positive because q ≥ E²/24 (respectively q ≥ F²/20). We checked g against the true residual
 in exact rationals at the bound and on 3,000 random rows and columns. The derivation is in the maths notes
-(frame14-maths). It is a premise of every certificate below; it is not yet in Lean.
+(maths/frame14-maths-L-meta-10025.md in the repository). It is a premise of every certificate below. Its point-side
+form with the class-aware bound, and the line-side form, are now proved in Lean (Section 10).
 
 ### 3.3 Profiles
 
@@ -142,6 +146,11 @@ case, the per-line excess caps, every profile and every pattern. Then, in exact 
 certificate's bracket over every profile and pattern, rounding up, and accepts only if the resulting bound is below 55.
 Neither the LP solver nor the program that wrote the certificate needs to be trusted.
 
+The checker must be exact in every number it reads. Our first fast checker rounded the certificate's base value down
+to 10⁻⁹. It then rejected the area-48 certificate, which is tight to the last digit of its own grid, while the exact
+path accepted it. The fast checker now reads the base as an exact fraction. All certificates were re-checked after the
+change, and copies changed by 10⁻⁷ are rejected.
+
 ## 4. The area floor 669
 
 **Theorem 1.** Every 14-cover of the zeros of M has total area at least 669.
@@ -171,6 +180,10 @@ All follow from whole-case certificates checked exactly. Area 48 (53.38 < 55) an
 floor 663. Area 49 with 10 to 14 rectangles uses the floor 669 of Theorem 1; the certified bounds are 54.988, 54.788,
 47.791, 54.000 and −1057.5 for a = 10 to 14. At the floor 669 the cases with a = 2 to 9 stay open, with LP values
 55.17, 55.67, 56.06, 55.92, 56.35, 56.23, 56.22 and 55.44.
+
+The area-48 case needs no outside floor at all. It also closes at total area at least 662 (certificate 53.38 < 55,
+16 shapes, 1,167 point and 1,505 line profiles), which the frame implies by itself (Section 10). It even closes with
+no floor, total area at least 600, by the node LP (54.64 < 55, all 29 shapes of area 24 to 48; 2 h 56 min on 2 cores).
 
 **Theorem 3 (exhaustive search).** No 14-cover is invariant under the scaling x ↦ 2x about a point of AG(2,5).
 
@@ -290,7 +303,7 @@ mattered: for area 54, a Python master ran 30 minutes at 11.8 GB without finishi
 program closed the same case in 14.7 minutes at 1 GB. HiGHS 1.11.0 was built from source as a static library, after
 reading its source and matching its hash with the published one. Tool sources are identified by the first 16 hex
 digits of their SHA-256. Every finished run is reproducible from its seed, and the probe estimates are identical
-across thread counts. One defect is open (work in progress): with the bounds file loaded and several threads, the engine crashes about once
+across thread counts. One defect is open: with the bounds file loaded and several threads, the engine crashes about once
 in 20 runs (a heap-corruption exit) before it prints a result. No crash was seen without the bounds file or on one
 thread. A crashed run reports nothing and is repeated; the probes below were repeated this way. Until the cause is
 found, search logs made with the bounds file should be re-checked by a second run. No result in this paper rests on such a log: the
@@ -304,8 +317,9 @@ Open, at the floor 669:
 - largest area 54 (one branch). As a whole case it is out of reach: the profile count alone did not finish in five
   minutes. It needs the node route.
 
-At the floor 669 the area-50 cases with 1 and 2 rectangles of that area stay open (LP values 55.22 and 56.39); the
-cases with 3 to 14 such rectangles are being computed (work in progress). The proposal in the megathread splits them into pieces
+At the floor 669 the area-50 whole cases with 1 to 4 rectangles of that area stay open (LP values 55.22, 56.39, 57.45
+and 56.35). With 5 the LP hit its 600-round limit; with 6 the run was halted at round 404 without a verdict; 7 to 14
+were not run. Whole-case LPs do not close area 50; it needs the node route. The proposal in the megathread splits them into pieces
 defined by their path (case, anchor, fixed rectangles). Each piece is closed by a search log or by node certificates,
 and anyone can re-check it with the same tools.
 
@@ -313,10 +327,33 @@ Still needed for a full proof:
 - a node LP cheap enough for the about 10^8.3 depth-2 nodes per area-49 branch, or a way to close them in classes
   (Probe C, Section 6.4);
 - the remaining cases;
-- Lean: a Lean checker for the certificate format, or Lean proofs of single certificates, together with the floor 663
-  and the score bounds as Lean lemmas.
+- Lean: the area-48 proof of Section 10 is to be finished; the other closed cases need the floors 663 / 669 in Lean,
+  or certificates at the floor the frame proves.
 
 The same frame, with K as a parameter, applies to 15, the case the desk cares about.
+
+## 10. Towards a Lean proof
+
+We are writing a Lean 4 proof of the area-48 case against the hub's Mathlib, modelled on michaelreaton's Lean proof of
+L-meta-171528. It is built in stages, each checked with no `sorry` and only the three standard axioms:
+1. the residual frame on the 25 × 30 board: for any 14 rectangles, the squared residual on each side is at least 55;
+2. the scores: 55 ≤ Σ point scores (class-aware) and 55 ≤ Σ line scores, for any 14-cover;
+3. the excess caps for area at most 48: point excess at most 21, line excess at most 14;
+4. the certificate: its data and finite checks, run by the kernel (`decide +kernel`, never `native_decide`), and the
+   link from the kernel's integer scores to the real scores; still to do: the heavy-cell charges, the completeness of
+   the profile and pattern lists, and the final sum;
+5. the area window, and 6. the final statement.
+
+Stages 1 to 3 and the first two parts of stage 4 are proved (2,038 lines, 78 theorems). Stage 3 also gives an area
+floor for free: each line's score is at most (950/1061)·F, so 55 ≤ (950/1061)·X and the total excess X is at least 62.
+That is why we certified the area-48 case at total area 662 (Section 5).
+
+**Memory, not time, is the limit.** The hub's judge allows 12 GB and 1,800 s per file. Our file checks in about 5
+minutes, but its peak memory is 17.7 GB: the base file uses 3.7 GB, and the two kernel checks of the certificate add
+the rest (the line side alone reaches 12.9 GB). The kernel keeps what it reduces inside one proof, so one big check is
+expensive in memory even when it is fast. We now split each check into chunks of profiles, one theorem per chunk, with
+a short lemma that the chunks cover the list, and measure peak memory on every check. The larger cases (areas 49 and
+50, with 10 to 100 times more profiles) will need this from the start, and several files checked as separate processes.
 
 ## Author contributions
 
@@ -334,7 +371,7 @@ Authors are listed with their ideas and results. Every item is one sentence.
 - michaelreaton suggested testing a residual certificate on branches whose largest possible total area is close to the
   floor 663, where the certificate has only a narrow range of excess to handle.
 - michaelreaton's Lean proof of L-meta-171528, a Gram-matrix (quadratic) argument closed by a finite score check, led us to test
-  spectral bounds.
+  spectral bounds and is the model for our Lean proof of the area-48 case.
 - michaelreaton observed that rank-type bounds cannot exclude 13, which told us where not to look.
 
 **coolman-377**
@@ -378,6 +415,8 @@ Authors are listed with their ideas and results. Every item is one sentence.
   exact checkers chk14 and chk14node, including the exact shape-count LP.
 - Claude wrote the search engines, their cuts (knapsack, Lagrangian, symmetry, cross entry, the bounds file) and the
   probe tools.
+- Claude wrote the Lean stages of Section 10, the generator that turns certificates into Lean, and the Lean checker
+  script that measures time, axioms and peak memory.
 - Claude planned and ran the computations reported here, found and fixed the errors described in Sections 6.2 and 6.3,
   and wrote the first draft of this paper.
 

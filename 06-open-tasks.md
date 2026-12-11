@@ -1,4 +1,4 @@
-# Open tasks NOT covered by the work split (draft)
+# Open tasks NOT covered by the work split (updated 2026-12-11)
 
 The split (05-split-proposal.md) covers the search and LP pieces. Everything below is also needed and is free for
 anyone to take; please say in the megathread if you start one.
@@ -9,14 +9,15 @@ anyone to take; please say in the megathread if you start one.
    **WIP (Piraco01)**: Lean proof of the area-48 case (P1), in stages (see lean-feasibility). Stages 1-3 done: the residual
    frame on the 25 × 30 board, the per-point / per-line scores of any 14-cover with the class-aware point bound, and the
    excess caps for area ≤ 48 (lean/ours/AG25_Frame.lean, no `sorry`). Stage 4 is split (lean/LEAN-METHOD.md §7): 4a certificate
-   as data + kernel checks (done), 4b point bound and score link (done, 309 s whole file; memory to be measured), 4c heavy cells, 4d completeness and the sum; then the area
-   window and the final statement. **Memory (2026-12-11): the file peaks at 17.7 GB, over the
-   judge's 12 GB**; the kernel checks must be split into chunks (and big certificates into several files) before
-   submission, and every check must report peak memory. This grows with the higher levels (areas 49, 50). Note: the area-48 certificate is tight to the last digit, so the C++ fast path
+   as data + kernel checks (done), 4b point bound and score link (done, 309 s whole file; peak memory 17.7 GB, see below), 4c heavy cells, 4d completeness and the sum; then the area
+   window and the final statement. The proof will use the certificate at total area ≥ 662 (whole_case/cap48_k14_x62.json),
+   the floor the Lean frame proves itself. **Memory (2026-12-11): the file peaks at 17.7 GB, over the
+   judge's 12 GB**; the kernel checks must be split into chunks (emit_cert.py v2 does this; being measured) and big
+   certificates into several files before submission; check_lean.py now reports peak memory and fails above 12 GB. This grows with the higher levels (areas 49, 50). Note: the area-48 certificate is tight to the last digit, so the C++ fast path
    (rounds the base down) rejects it and the exact path accepts it (53.38 < 55); Lean uses exact fractions. Method, practices and dictionary: lean/LEAN-METHOD.md.
 2. Lean for the area floor 663 (michaelreaton's floors are outside the Lean proof of L-meta-171528) and later 669. For
    area 48 it is not needed: the case also closes at xmin 0 (2026-12-11), and our Lean frame gives xmin 62 by itself.
-3. Lean for the per-line score bounds g (derivation in frame14-maths, so far checked numerically on 702 real covers).
+3. Lean for the per-line score bounds g (derivation in maths/frame14-maths-L-meta-10025.md, so far checked numerically on 702 real covers).
 4. Lean for the symmetric case (cone): today the proof is the search log plus the engine.
 5. A Lean statement of "no 14-cover" (not a desk row today; twin of L-meta-10024).
 6. SAT / cube-and-conquer with LRAT proofs as a Lean-checkable route for the search pieces.
@@ -26,7 +27,7 @@ anyone to take; please say in the megathread if you start one.
 7. Probe C: export the engine's own nodes at depth 2-3 with their Knuth weights, in the node LP's format (built:
    engine mode `export`; done on both area-49 branches, results in 02-status: about 97% of the weight closes two levels down, at about
    10^10.2 thread-seconds per branch node by node, so a cheaper node LP or class-wise closing is needed).
-7a. **WIP (Piraco01)** Engine crash: with the bounds file and several threads, full_minbare crashes about 1 run in 20 (heap corruption)
+7a. **Open (nobody on it now)** Engine crash: with the bounds file and several threads, full_minbare crashes about 1 run in 20 (heap corruption)
    before printing a result. Not seen without the bounds file or on one thread. Find the race; until then re-check
    search logs made with the bounds file by a second run.
 8. Port the last single-thread Python parts: verify14.py's Python path (the C++ path is the default), collect.py and
@@ -38,7 +39,8 @@ anyone to take; please say in the megathread if you start one.
 
 ## Write-up
 
-13. A paper of all findings and methods, including what did not work (the "no gain" list in 04-priority-list.md).
+13. A paper of all findings and methods, including what did not work (the "no gain" list in 04-priority-list.md):
+    paper/paper.md, kept current with every result (last update 2026-12-11); final version waits for its authors.
 14. Keep the megathread status table current.
 
 ## Repo management (Piraco01/ag25-rectangle-cover), one bundle, started 2026-12-10
@@ -48,8 +50,8 @@ anyone to take; please say in the megathread if you start one.
       toolkit and the paper are exceptions until michaelreaton (tools) and all authors (paper) agree. Ask michaelreaton
       (the message is a post, so it needs the user's yes).
     - b. CITATION.cff with the four authors (Piraco01, michaelreaton, coolman-377, Claude), for GitHub's "Cite" button.
-    - c. Tidy-up: move the post drafts (01, 09, 10, 11) into posts/; the top level keeps status, tools, certificates,
-      Lean files and paper.
+    - c. **Done (2026-12-11):** post texts in posts/ (with the posting log), INDEX.md lists every file, maths/ holds
+      the derivation, every certificate is stored and re-checked (certificates/README.md).
     - d. Settings: wiki off, topics (lean4, combinatorics, linear-programming), README line: questions go to the megathread.
     - e. Tags: v1 for the posted state; a new tag at each milestone (a closed case, the cap-50 results).
     - f. Watch issues and pull requests at each report; every reply is shown to the user before posting.

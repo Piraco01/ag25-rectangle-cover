@@ -21,6 +21,12 @@ Every heavy run must:
 
 If a tool you need is single-thread, refactor it first; don't run it as it is.
 
+## Lean checks: memory is the limit
+
+The judge allows 12 GB and 1,800 s per file. A big `decide +kernel` check runs out of memory long before it runs out of
+time (our area-48 file: 309 s but 17.7 GB). Split every big kernel check into chunks, measure peak memory on every
+check (lean/check_lean.py does), and keep each file well under 12 GB.
+
 ## Before running anything
 
 - Check the hash (sha16) of every source against 08-tools.md, and read the code. Don't run binaries you did not build.
