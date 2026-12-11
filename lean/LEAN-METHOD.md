@@ -128,3 +128,56 @@ outside the permitted three; and ends `RESULT PASS` or `FAIL` (exit code 0 / 1).
 | 4d | completeness and the sum: each point's / line's real profile is in the enumerated list (shapes of maximal rectangles of area 39..48, deficit budget 9), then Σ(P) + (S) + (F) with `point_bound` / `line_bound` gives a contradiction | |
 | 5 | the area window: our Lean frame gives total excess ≥ 62 by itself (`line_bound` + `colLin`: (950/1061) X ≥ 55), and the area-48 case closes at xmin 62 (certificates/whole_case/cap48_k14_x62.json, 53.38 < 55, VALID; also passes with S ≥ max(q, E²/6) in Lean `#eval`, counts 1,167 / 1,505 = chk14). Next: swap Cert48 to this certificate and prove X ≥ 62 in Lean | certificate **done**; Lean next |
 | 6 | the final theorem in the exact proposed form (`no_cover14_largest48`), checked against the judge's limits | open |
+
+### 7a. Lessons for stages 4c, 4d and 6 from michaelreaton's proofs (read 2026-12-11; DO NOT start 4c/4d without these)
+
+Source: michaelreaton's L-meta-171528 proof (`lean/open_pr/L_meta_171528.lean`, submitted to the hub) and their repo
+michaelreaton/affine-plane-rectangle-covers (whole capped 25 × 25 case in Lean, a = 0..13; files `METHOD.md`,
+`toolkit/`, `lean/AG25_Capped*.lean`, `lean/AG25_Tier*.lean`, `lean/AG25_CappedAll.lean`). Their repo has **no
+licence**: we adapt the hub-submitted 171528 proof (credited in ATTRIBUTION.md) and learn from the rest; copying their
+newer scripts needs michaelreaton's OK (that question is held by Piraco01).
+
+**Template theorems: adapt, don't invent.** The end game of `L_meta_171528.lean` (lines about 1212-1669) is exactly our
+4c, 4d and 6:
+
+| Our stage | Their theorem(s) | Role |
+|---|---|---|
+| 4c heavy cells | `cellSig`, `cellSig_len`, `entryCredit`, `signedCharge`, `cancel_credits` | each cell's charge, by the signature (sorted shapes) of the rectangles covering it, appears once in its row and once in its column with opposite signs, so the total over both sides is 0 |
+| 4d completeness | `localSig`, `local_widths` (`widths side (localSig sh P i) = 20 + exSum …`), `sig_lemmas`, `sig_sum`, `sig_sub`, `ordered_perm`, `ordered_pairwise`, `sum_positiveCells` | the real profile of a point (line) is the multiset of shapes through it, its widths sum to zeros + excess, so it is in the enumerated list |
+| 4d per-vertex inequality | `local_bound` (side, sh, B, P, Q, width hyps, excess caps `he`/`he'`) | for every real vertex: score + payments − charges ≤ base, from the kernel-checked profile test |
+| 4d the sum | `total_vertex_payments`, `cancel_credits`, then `normalized_impossible` | sum `local_bound` over all vertices, payments regroup per rectangle (slot test (S)), charges cancel, the final budget (F) contradicts the frame |
+| shape lemma | `size_limits` (common zeros of 1, 2, 3 points bound the line count: 20, 16, 13 there), `classify`, `classify_check`, `anchor_cost_check` | which shapes a rectangle of the case can have, from small kernel-checked counts, **without maximality** |
+| 6 final statement | `raw_impossible`, `pullback_card`, `valid_of_cover`, `dual_cover`, the last theorem | from the hub's Finset statement to the normalised one |
+
+**Differences to handle on our board.**
+- Their board is square and self-dual (25 points × 25 lines): they prove one side and get the other with `dual B` and the
+  swap lemmas (`mult_swap`, `excess_swap`, `cellSig_swap`). Ours is 25 × 30 and not self-dual: **every side lemma
+  needs its own point and line version** (zeros 24 vs 20, caps 21 vs 14, different scores).
+- Their heavy cells are the cells covered ≥ 3 times (charges on r ≥ 2); check exactly which cells our certificate charges
+  and that `chargeOf` / the tags match the Lean signature definition before writing `cancel_credits`.
+- Their frame is 40 per side (combined 80); ours is 55 per side, and our certificate weights the two sides (λ₀, λ₁).
+
+**Memory and size (the same wall we hit).**
+- Split kernel checks into many small leaves: their emitter splits along a **prefix tree of shape profiles** (`--leaf`
+  fraction; their a = 6 file has 1,594 theorems). Our `emit_cert.py` v2 chunks by list position; a prefix-tree split keeps
+  related profiles together and may be cheaper.
+- For big certificates: split the file into a **Defs module, K leaf modules (round-robin leaves) and a Main module**,
+  each compiled as a separate process (`toolkit/build_lean.py`); their largest modules peak at about 11 GB.
+  **`lean -j` does not parallelise kernel checks; separate processes do.** So `Elab.async false` is unlikely to matter.
+- Their a = 5 single file: about 400 s, 5.3 GB; a = 3: 40 s, 4.2 GB; full a = 0..13 build: about 30 min on 28 jobs.
+- **Tiered checks for large profile counts** (needed for our areas 49 / 50): store charges per signature length;
+  `lowAt r` = least charge of length r + 1 bounds every profile's charges from below; `worstAt e` is checked once per e;
+  a profile passing `worstAt e ≤ base + payments` needs no partition enumeration; otherwise a partition-free bound
+  (least charge per unit excess, q ≤ e²); only the few profiles failing both get the full check. The kernel's profile
+  enumeration is also pruned by the anchor and cost budgets (at a = 13: 1.5·10¹¹ → 4.6·10⁵).
+
+**Practices worth copying.**
+- The Lean proof is emitted from an accepted file used as a **template**; every textual substitution asserts its
+  occurrence count; re-emitting from the committed certificate gives a byte-identical file.
+- Each count a has its own file with the **same statement up to the count**; the build asserts this, and the combined
+  theorem uses `interval_cases` on the count (`AG25.CappedAll`). For us: one theorem per (largest area, a), combined.
+- Every certificate re-checked by a second, independent exact checker (`slowverify.py` = the original pure-Python
+  checker), besides the Lean kernel.
+- Provenance written down: which generator version made each certificate, and which LP row layout bug the old ones had.
+- A small, simple stage first (a = 0, 1 by area budget alone; a = 2 by an infeasible LP with an elastic certificate).
+
