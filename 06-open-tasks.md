@@ -9,7 +9,7 @@ anyone to take; please say in the megathread if you start one.
    **WIP (Piraco01)**: Lean proof of the area-48 case (P1), in stages (see lean-feasibility). Stages 1-3 done: the residual
    frame on the 25 × 30 board, the per-point / per-line scores of any 14-cover with the class-aware point bound, and the
    excess caps for area ≤ 48 (lean/ours/AG25_Frame.lean, no `sorry`). Stage 4 is split (lean/LEAN-METHOD.md §7): 4a certificate
-   as data + kernel checks (done), 4b point bound and score link (done; whole file now 825 s, peak 9.55 GB), 4c heavy cells, 4d completeness and the sum; then the area
+   as data + kernel checks (done), 4b point bound and score link (done; whole file now 825 s, peak 9.55 GB), 4c heavy cells, 4d completeness and the sum (**WIP (Piraco01), started 2026-12-11**: plan in LEAN-METHOD §7c; board facts, shape classification and profile membership done, lean/ours/wip/); then the area
    window and the final statement. The proof will use the certificate at total area ≥ 662 (whole_case/cap48_k14_x62.json),
    the floor the Lean frame proves itself. **Memory (2026-12-11): was 17.7 GB, over the judge's 12 GB; with
    the 662 certificate in 16 kernel chunks the file passes at 9.55 GB and 825 s; with narrow imports 7.87 GB and 515 s.** Big

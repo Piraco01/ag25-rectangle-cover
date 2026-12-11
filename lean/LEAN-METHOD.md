@@ -240,3 +240,36 @@ Nothing of theirs was run.
 2. Try narrow imports and work-based leaves on the 662 file; keep measuring peak memory.
 3. For areas 49 / 50 in Lean: tiers (7a) + Defs / leaf / Main modules as separate processes.
 
+
+### 7c. The 4c / 4d derivation (written 2026-12-11, before any Lean)
+
+Given: 14 maximal all-zero rectangles `(R k, C k)` covering the zeros, each of area ≤ 48, total area ≥ 662 (stage 5).
+
+**Shapes (4c, part 1).** Each area is ≥ 662 − 13·48 = 38. Board facts (checked by computer, to be kernel-checked on
+sorted tuples): one point has 24 zero lines, two have 19, three have 14 or 15, four have 9, 11 or 12; one line has 20
+zero points, two have 15 or 16, three 10, 12 or 13, four 5, 8, 9, 10 or 11. So with area 38 to 48 the shape (h, w) is
+one of 19 candidates, and three of them are not certificate shapes: 3 × 13 and 4 × 10 are never maximal (a maximal
+rectangle with 3 points has all 14 or 15 common lines, with 4 points 9, 11 or 12), and 12 × 4 does not exist (4 lines
+leave ≤ 11 points). So every rectangle has a shape index `sh k : Fin 16` with `shapes[sh k] = (|R k|, |C k|)`.
+No new certificate is needed; the hub statement already assumes maximality.
+
+**Cells (4c, part 2).** Point profile: `cfgP p i = #{k : p ∈ R k, sh k = i}`; line profile `cfgL l` likewise; cell
+vector `t p l i = #{k : p ∈ R k, l ∈ C k, sh k = i}` (its sum is the multiplicity m). Cell charge
+`h p l = if 3 ≤ m then chargeOf (key (t p l)) else 0`. Cancellation is `Σ_p Σ_l h = Σ_l Σ_p h` (Finset.sum_comm).
+
+**One point (4d).** (i) `(cfgP p, E_p) ∈ profiles 0`: widths sum to 24 + E_p, E_p ≤ 21 (caps48), cost sum ≤ 10,
+count ≤ 14 (lemma `mem_profiles`, induction over the fold). (ii) The heavy pattern (weights m − 1 of the cells with
+m ≥ 3, sorted descending) is in `pats avail E E 13`: each weight ≤ 13 has a fitting tag (the cell vector: it is in
+`subs cfg`, m ≥ 3, m − 1 ≤ E, its line-side width ≤ 20 + F_l ≤ 34), sum ≤ E, length ≤ 13. (iii) `ones = E − Σ pt`
+is the number of cells with excess 1, so `length + ones ≤ 24` and `q = ones + Σ w² = qP`. (iv) `bestTags` gives, per
+weight, a value ≥ the tag of every fitting sub-multiset, so `U ≥ Σ_l h p l`. (v) `checkProfile` and `ineq_of_int`:
+`λ0 · score_p ≤ bn0/bd0 + P_p − Σ_l h p l`. Lines the same with `−h`: `λ1 · score_l ≤ bn1/bd1 + P_l + Σ_p h p l`.
+
+**The sum (4d).** Add all 55 inequalities; the charges cancel; `Σ_p P_p + Σ_l P_l = Σ_k (pay0 h_k + pay1 w_k)
+≤ 14 slot` by (S); so `λ0 Σ score_p + λ1 Σ score_l ≤ 25 bn0/bd0 + 30 bn1/bd1 + 14 slot < 55 (λ0 + λ1)` by (F),
+against `55 ≤ Σ score_p` (point_bound_max) and `55 ≤ Σ score_l` (line_bound), with λ ≥ 0. Contradiction.
+
+**Lean pieces, in order:** L1 board facts (kernel, sorted tuples, bit masks) · L2 classify · L3 `mem_profiles` ·
+L4 `subs` membership and the `bestTags` bound · L5 `pats` membership · L6 one point / one line · L7 the sum ·
+L8 stage 5 (total area ≥ 662) and stage 6 (the hub statement). Work file: the proof file with the 16 chunk
+theorems as `sorry`, compiled once to an .olean; new parts in a second file that imports it.
