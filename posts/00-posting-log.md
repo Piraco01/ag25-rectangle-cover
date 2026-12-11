@@ -23,6 +23,8 @@ where. Every post, reply, edit or hub proposal is made only on Piraco01's explic
 - Pointer comment B https://github.com/open-goat/pequalnp-proofs/discussions/153099#discussioncomment-20298501
 - Pointer comment C https://github.com/open-goat/pequalnp-proofs/discussions/222581#discussioncomment-20298502
 - Reply to coolman-377 under the megathread post: 2026-12-10 22:57
+- 2026-12-11 15:59 area-48 Lean comment https://github.com/open-goat/pequalnp-proofs/discussions/222671#discussioncomment-20321754 (text: 12-comment-area48-lean.md)
+- 2026-12-11 17:28 EDITS (Piraco01: "update 3"): main post (area-48 line: hub declined, Lean held privately, general-q frame; Lean WIP line: area-49 certificate at 662) and comment 20321754 (update note at top). Both read back live and match.
 
 ## Keeping the repository current
 

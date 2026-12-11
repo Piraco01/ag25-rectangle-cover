@@ -5,6 +5,14 @@ anyone to take; please say in the megathread if you start one.
 
 ## Proofs and Lean
 
+0. **FIRST (moved up by Piraco01, 2026-12-11): rebuild the Lean proofs as separate pieces for OpenGoat v2**, so each
+   author is credited and cited for their own piece (lizthegrey on Discord: the new mechanism imports proofs piece by
+   piece and gives credit/citation for depending on another piece, but the whole hierarchy has to be re-created in v2).
+   Pieces, bottom up: the residual frame (general q), the area floors (michaelreaton's 663; coolman-377's), each case
+   (area 48, then area 49 with one 7 × 7) importing them, and the no-14-cover theorem on top. Step 1 (read-only): learn
+   how v2 imports and cites a piece (og, hub docs) before writing more Lean, so area 49 is built as pieces from the
+   start. Nothing is submitted by Piraco01 (proofs go to each case's author); the Lean stays in the private repo.
+
 1. A Lean checker for our certificate format (chk14 / chk14node logic), or Lean proofs of single certificates.
    **Area-48 case (P1): PROVED in Lean 2026-12-11.** Built in stages (see lean-feasibility). Stages 1-3 done: the residual
    frame on the 25 × 30 board, the per-point / per-line scores of any 14-cover with the class-aware point bound, and the
