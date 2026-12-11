@@ -15,9 +15,16 @@ anyone to take; please say in the megathread if you start one.
    the 662 certificate in 16 kernel chunks the file passes at 9.55 GB and 825 s; with narrow imports 7.87 GB and 515 s.** Big
    certificates into several files before submission; check_lean.py now reports peak memory and fails above 12 GB. This grows with the higher levels (areas 49, 50). Note: the area-48 certificate is tight to the last digit, so the C++ fast path
    (rounds the base down) rejects it and the exact path accepts it (53.38 < 55); Lean uses exact fractions. Method, practices and dictionary: lean/LEAN-METHOD.md.
+1a. **Next Lean case: largest area 49 with exactly one 7 × 7** (2 branches; closed by certificate cap49_a1_k14.json,
+    but at total area ≥ 663). Step 1: re-run its LP at total area ≥ 662, the floor Lean proves (one run, needs
+    Piraco01's yes). Step 2: the area-48 pipeline with the new certificate (classification for areas up to 49, the
+    one-7 × 7 class, chunked kernel checks). If it does not close at 662, it needs item 2 (floor 663) first.
+1b. Lean for largest area 49 with 10 to 14 rectangles of area 49: rests on floor 669 (item 2); re-certifying at 662
+    probably fails (bounds up to 54.99 at 669).
 2. Lean for the area floor 663 (michaelreaton's floors are outside the Lean proof of L-meta-171528) and later 669. For
    area 48 it is not needed: the case also closes at xmin 0 (2026-12-11), and our Lean frame gives xmin 62 by itself.
-3. Lean for the per-line score bounds g (derivation in maths/frame14-maths-L-meta-10025.md, so far checked numerically on 702 real covers).
+3. Lean for the per-line score bounds g: **done** for K = 14 (stage 2 of AG25_Frame.lean: point scores class-aware, line
+   scores g_col); derivation in maths/frame14-maths-L-meta-10025.md.
 4. Lean for the symmetric case (cone): today the proof is the search log plus the engine.
 5. A Lean statement of "no 14-cover" (not a desk row today; twin of L-meta-10024).
 6. SAT / cube-and-conquer with LRAT proofs as a Lean-checkable route for the search pieces.
