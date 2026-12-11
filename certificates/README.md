@@ -2,7 +2,9 @@
 
 Every certificate our runs produced, with the input and result files next to it. Checkers are in `tools/search/frame14/`:
 whole-case certificates (`.json`) with `verify14.py` (exact; C++ path `chk14.cpp`, v2 = exact base fractions since
-2026-12-11); node certificates (`.certs`, `.cert`) with `chk14node.cpp`. Re-check any of them before relying on it.
+2026-12-11); node certificates (`.certs`, `.cert`) with `chk14node.cpp`. Re-check any of them before relying on it. Re-checked 2026-12-11 01:00 with the current checkers: every node certificate
+here closes what it claims (Probe B 71 + 69 nodes, Probe C 279 / 376 / 315 / 382 nodes, floor 668 caps 48/49/50/54,
+floor 669 cap 49 a = 10..14, cap 48 xmin 0 and 63).
 
 | Folder | What | Checker | Status |
 |---|---|---|---|
@@ -13,7 +15,8 @@ whole-case certificates (`.json`) with `verify14.py` (exact; C++ path `chk14.cpp
 | floor669_cap50/ | area 50 at floor 669: results only (no case closed, so no certificates); README there | - | open / undecided |
 | probeB/ | Probe B (area 49, a = 2, floor 663): engine-like node samples, node certificates of the closed nodes | chk14node | closed nodes VALID (see 02-status) |
 | probeC/ | Probe C (area 49, a = 2 .. 9, floor 669): depth 1 and 2 nodes of b49_0 / b49_1, inputs (`.nodes`, `.export`), results (`.jsonl`), certificates (`.certs`), driver probeC.py | chk14node | closed nodes VALID; the branches are not closed (sample only) |
-| xmin_tests/ | area 48 node LP at xmin 0 (`c0`) and 63 (`c63`): test runs for the floor-free route | chk14node | VALID |
+| xmin_tests/ | area 48 node LP at xmin 63 (`c63`): test run for the floor-free route (the final floor-free certificate is whole_case/cap48_xmin0.*) | chk14node | VALID |
 
 A node certificate closes only its node; a branch or case is closed only when every node in it is (see 02-status.md).
-Deliberately broken copies used to test the checkers are not stored.
+Deliberately broken copies used to test the checkers are not stored, and neither is a first xmin-0 test that used the
+wrong shape list (the checker rejects it, as it should).

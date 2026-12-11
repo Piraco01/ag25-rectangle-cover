@@ -10,7 +10,9 @@ anyone to take; please say in the megathread if you start one.
    frame on the 25 × 30 board, the per-point / per-line scores of any 14-cover with the class-aware point bound, and the
    excess caps for area ≤ 48 (lean/ours/AG25_Frame.lean, no `sorry`). Stage 4 is split (lean/LEAN-METHOD.md §7): 4a certificate
    as data + kernel checks (done), 4b point bound and score link (done, 309 s whole file; memory to be measured), 4c heavy cells, 4d completeness and the sum; then the area
-   window and the final statement. Note: the area-48 certificate is tight to the last digit, so the C++ fast path
+   window and the final statement. **Memory (2026-12-11): the file peaks at 17.7 GB, over the
+   judge's 12 GB**; the kernel checks must be split into chunks (and big certificates into several files) before
+   submission, and every check must report peak memory. This grows with the higher levels (areas 49, 50). Note: the area-48 certificate is tight to the last digit, so the C++ fast path
    (rounds the base down) rejects it and the exact path accepts it (53.38 < 55); Lean uses exact fractions. Method, practices and dictionary: lean/LEAN-METHOD.md.
 2. Lean for the area floor 663 (michaelreaton's floors are outside the Lean proof of L-meta-171528) and later 669. For
    area 48 it is not needed: the case also closes at xmin 0 (2026-12-11), and our Lean frame gives xmin 62 by itself.

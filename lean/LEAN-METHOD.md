@@ -14,6 +14,13 @@ pull request.
 - Axioms: only `propext`, `Classical.choice`, `Quot.sound`. So: no `sorry`, no own `axiom`, and **no
   `native_decide`** (it adds an axiom); use `decide +kernel`.
 - Limits: 1800 s and 12 GB per check (3600 s for a split proof), and a size limit.
+- **Memory is the binding limit, not time (found 2026-12-11).** Our file with the area-48 certificate checks in 261-314 s
+  but peaks at **17.7 GB** of memory (measured: peak working set of `lean`), over the 12 GB limit. The kernel keeps
+  everything it reduces inside one `decide +kernel` proof, so one big check is expensive in memory even when it is fast.
+  This will get worse at higher levels (area 49 / 50 certificates have 10-100× more profiles), so every certificate
+  check must be **split into many small theorems** (chunks of profiles), and big certificates into several files run
+  as separate processes (michaelreaton's `build_lean.py` route; 3600 s allowed for a split proof). Measure peak memory
+  on every check, not only time.
 
 ## 2. The workflow (one stage at a time)
 
@@ -57,6 +64,9 @@ pull request.
 - **Zero warnings:** the linters (unused `simp` arguments, `<;>` that could be `;`) are fixed, so a new warning is
   always visible.
 - **`decide +kernel`, never `native_decide`.**
+- **Memory budget per theorem:** keep each kernel check well under 12 GB (target ≤ 6 GB, to leave room for the rest
+  of the file); split a `List.all` check into chunks (`(l.drop i).take n`) with one theorem per chunk and a short lemma
+  that the chunks cover the list.
 - **Split a sum with an explicit equation** (`have h := Finset.add_sum_erase univ f (mem_univ x)`) and finish with
   `linarith`; rewriting with `rw [← Finset.add_sum_erase _ _ _]` (function left open) and `nlinarith` on large goals
   timed out (stage 3).

@@ -11,6 +11,7 @@ import sys, json
 from fractions import Fraction as Fr
 
 C = json.load(open(sys.argv[1])); out = sys.argv[2]; NAME = sys.argv[3] if len(sys.argv) > 3 else 'Cert48'
+CH = [int(sys.argv[4]) if len(sys.argv) > 4 else 150, int(sys.argv[5]) if len(sys.argv) > 5 else 200]   # v2: profiles per kernel chunk (points, lines)
 fr = lambda s: Fr(*map(int, s.split('/')))
 K, cap, xmin, need = C['K'], C['cap'], C['xmin'], C['need']
 assert C.get('c2', cap) == cap and C.get('alo', 1) == 1 and C.get('ahi', K) == K, 'plain cap model only'
@@ -23,6 +24,16 @@ base = [fr(v) * 10 ** 6 for v in C['base']]
 ch = sorted((sum(c << (4 * i) for i, c in enumerate(t)), u6(v)) for t, v in C['charges'])
 assert all(max(t) < 16 for t, _ in C['charges']) and len(set(k for k, _ in ch)) == len(ch)
 budget = K * cap - 600 - xmin
+def nprof(s):
+    zs = 24 if s == 0 else 20; em = C['emax'][s]; cnt = 0
+    def rec(i, w, c, m):
+        nonlocal cnt
+        if i == n: cnt += (w >= zs); return
+        hw = sh[i]; wd = hw[1] if s == 0 else hw[0]; co = cap - hw[0] * hw[1]; v = 0
+        while w + v * wd <= zs + em and c + v * co <= budget and m + v <= K:
+            rec(i + 1, w + v * wd, c + v * co, m + v); v += 1
+    rec(0, 0, 0, 0); return cnt
+NP = [nprof(0), nprof(1)]; NK = [-(-NP[s] // CH[s]) for s in range(2)]
 
 def tree(items, ind):
     if not items: return '0'
@@ -32,6 +43,24 @@ def tree(items, ind):
     return ('if k < %d then\n%s(%s)\n%selse\n%s(%s)' % (k0, ind + '  ', tree(items[:mid], ind + '  '), ind, ind + '  ', tree(items[mid:], ind + '  ')))
 def lit(v): return '(%d)' % v if v < 0 else '%d' % v
 def ilist(xs): return '[' + ', '.join(lit(x) for x in xs) + ']'
+
+def thms():
+    t = ['theorem checkMeta_ok : checkMeta = true := by decide +kernel', 'theorem checkS_ok : checkS = true := by decide +kernel',
+         'theorem checkF_ok : checkF = true := by decide +kernel', '']
+    for s in (1, 0):
+        for j in range(NK[s]):
+            t.append('theorem chunk%d_%d : checkChunk %d %d = true := by decide +kernel' % (s, j, s, j))
+        t.append('')
+        t.append('/-- (P) for all %d %s profiles (%d kernel chunks of %d). -/' % (NP[s], 'point' if s == 0 else 'line', NK[s], CH[s]))
+        t.append('theorem checkSide%d_ok : checkSide %d = true :=' % (s, s))
+        t.append('  all_of_chunks _ (chunkSize %d) %d (profiles %d) (by decide +kernel) (by' % (s, NK[s], s))
+        t.append('    intro j hj')
+        t.append('    interval_cases j')
+        for j in range(NK[s]):
+            t.append('    · exact chunk%d_%d' % (s, j))
+        t.append('    )')
+        t.append('')
+    return chr(10).join(t)
 
 L = []
 L.append('''/-! ## Stage 4a: the %(name)s certificate as data, and its finite checks by the kernel
@@ -156,6 +185,37 @@ def checkProfile (s : ℕ) (cfg : List ℕ) (e : ℕ) : Bool :=
 
 def checkSide (s : ℕ) : Bool := (profiles s).all fun pr => checkProfile s pr.1 pr.2
 
+/-- Chunks of the profile list (v2): one kernel check per chunk keeps the memory of each check small. -/
+def chunkSize (s : ℕ) : ℕ := if s = 0 then %(c0)d else %(c1)d
+def checkChunk (s j : ℕ) : Bool :=
+  (((profiles s).drop (j * chunkSize s)).take (chunkSize s)).all fun pr => checkProfile s pr.1 pr.2
+
+/-- If every chunk of a list passes, the whole list passes. -/
+theorem all_of_chunks {α : Type} (f : α → Bool) (n : ℕ) :
+    ∀ (k : ℕ) (l : List α), l.length ≤ k * n → (∀ j < k, ((l.drop (j * n)).take n).all f = true) →
+      l.all f = true
+  | 0, l, hl, _ => by
+      have : l = [] := List.eq_nil_of_length_eq_zero (by omega)
+      simp [this]
+  | k + 1, l, hl, h => by
+      have h0 := h 0 (by omega)
+      simp only [Nat.zero_mul, List.drop_zero] at h0
+      have hrest : (l.drop n).all f = true := by
+        apply all_of_chunks f n k (l.drop n)
+        · simp only [List.length_drop]
+          rw [Nat.succ_mul] at hl
+          omega
+        · intro j hj
+          have hj1 := h (j + 1) (by omega)
+          have e : (l.drop n).drop (j * n) = l.drop ((j + 1) * n) := by
+            rw [List.drop_drop]
+            congr 1
+            ring
+          rw [e]
+          exact hj1
+      rw [← List.take_append_drop n l, List.all_append, h0, hrest]
+      rfl
+
 /-- (S): every shape's pays fit the slot. -/
 def checkS : Bool :=
   (List.zip shapes (List.zip pay0 pay1)).all fun x => decide (x.2.1 * x.1.1 + x.2.2 * x.1.2 ≤ slot)
@@ -167,7 +227,8 @@ def checkF : Bool :=
 def checkMeta : Bool :=
   decide (shapes.length = %(n)d ∧ pay0.length = %(n)d ∧ pay1.length = %(n)d ∧ 0 < bd0 ∧ 0 < bd1 ∧ 0 ≤ lam0 ∧ 0 ≤ lam1)
 
+%(thms)s
 end %(name)s
-''' % dict(cap=cap, K=K, need=need, n=n, name=NAME))
+''' % dict(cap=cap, K=K, need=need, n=n, name=NAME, c0=CH[0], c1=CH[1], thms=thms()))
 open(out, 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
 print('wrote', out, 'charges', len(ch), 'budget', budget)
