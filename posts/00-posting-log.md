@@ -25,6 +25,7 @@ where. Every post, reply, edit or hub proposal is made only on Piraco01's explic
 - Reply to coolman-377 under the megathread post: 2026-12-10 22:57
 - 2026-12-11 15:59 area-48 Lean comment https://github.com/open-goat/pequalnp-proofs/discussions/222671#discussioncomment-20321754 (text: 12-comment-area48-lean.md)
 - 2026-12-11 17:28 EDITS (Piraco01: "update 3"): main post (area-48 line: hub declined, Lean held privately, general-q frame; Lean WIP line: area-49 certificate at 662) and comment 20321754 (update note at top). Both read back live and match.
+- 2026-12-11 21:26 split-attempt comment discussioncomment-20327770 on #222671 (the split attempt: pieces, status, hub outcome; text posts/13-comment-split-attempt.md; read back, matches). Piraco01: "Yep".
 
 ## Keeping the repository current
 
@@ -32,4 +33,3 @@ After editing any file, run `sh update.sh "what changed"`: it rebuilds the paper
 Tectonic) and explainer.html and commits everything; then `git push origin main`. Every commit is pushed at once
 (the repository is the safekeeping copy). Commits use Piraco01 and GitHub's noreply address, never a personal email.
 Posts in threads are separate: each needs its own yes.
-- 2026-12-11 21:26 UTC: comment discussioncomment-20327770 on #222671 (the split attempt: pieces, status, hub outcome; text posts/13-comment-split-attempt.md; read back, matches). Piraco01: "Yep".
