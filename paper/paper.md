@@ -147,9 +147,9 @@ certificate's bracket over every profile and pattern, rounding up, and accepts o
 Neither the LP solver nor the program that wrote the certificate needs to be trusted.
 
 The checker must be exact in every number it reads. Our first fast checker rounded the certificate's base value down
-to 10⁻⁹. It then rejected the area-48 certificate, which is tight to the last digit of its own grid, while the exact
+to 10^(−9). It then rejected the area-48 certificate, which is tight to the last digit of its own grid, while the exact
 path accepted it. The fast checker now reads the base as an exact fraction. All certificates were re-checked after the
-change, and copies changed by 10⁻⁷ are rejected.
+change, and copies changed by 10^(−7) are rejected.
 
 ## 4. The area floor 669
 
