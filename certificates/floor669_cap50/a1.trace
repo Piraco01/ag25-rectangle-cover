@@ -1,0 +1,49 @@
+case K 14 cap 50 c2 49 a 1..1 X 69..87 need 55 emax 36/30: profiles 40165 / 49442, partitions 13542 / 4691
+setup 3.7s, 1 nodes
+[c50_a1] classes 2, initial columns 80: allowed 0.0s, initial 0.2s
+[c50_a1] round 1: value 47.3649, cols 480 (+400), tags 184, LP 0.0s, price 0.2s, add 0.0s, 0s
+[c50_a1] round 2: value 45.5505, cols 880 (+400), tags 186, LP 0.0s, price 0.4s, add 0.0s, 1s
+[c50_a1] round 3: value 37.8758, cols 1280 (+400), tags 204, LP 0.0s, price 0.6s, add 0.0s, 1s
+[c50_a1] round 4: value 4.0760, cols 1680 (+400), tags 219, LP 0.0s, price 0.9s, add 0.0s, 1s
+[c50_a1] round 5: value 2.7377, cols 2080 (+400), tags 219, LP 0.0s, price 1.1s, add 0.0s, 1s
+[c50_a1] round 6: value 2.7377, cols 2480 (+400), tags 304, LP 0.0s, price 1.3s, add 0.0s, 2s
+[c50_a1] round 7: value 2.7377, cols 2880 (+400), tags 482, LP 0.0s, price 1.6s, add 0.0s, 2s
+[c50_a1] round 8: value 2.7377, cols 3280 (+400), tags 582, LP 0.0s, price 1.8s, add 0.0s, 2s
+[c50_a1] round 9: value 14.2714, cols 3680 (+400), tags 582, LP 0.1s, price 2.1s, add 0.0s, 3s
+[c50_a1] round 10: value 14.2714, cols 4080 (+400), tags 582, LP 0.0s, price 2.4s, add 0.0s, 3s
+[c50_a1] round 11: value 31.4072, cols 4480 (+400), tags 588, LP 0.0s, price 2.6s, add 0.0s, 3s
+[c50_a1] round 12: value 31.4072, cols 4880 (+400), tags 686, LP 0.0s, price 2.9s, add 0.0s, 3s
+[c50_a1] round 13: value 31.4072, cols 5280 (+400), tags 687, LP 0.0s, price 3.2s, add 0.1s, 4s
+[c50_a1] round 14: value 35.6982, cols 5680 (+400), tags 688, LP 0.0s, price 3.5s, add 0.1s, 4s
+[c50_a1] round 15: value 34.2056, cols 6080 (+400), tags 698, LP 0.0s, price 3.7s, add 0.1s, 4s
+[c50_a1] round 16: value 37.1712, cols 6480 (+400), tags 698, LP 0.1s, price 4.0s, add 0.1s, 5s
+[c50_a1] round 17: value 37.1712, cols 6880 (+400), tags 698, LP 0.0s, price 4.3s, add 0.1s, 5s
+[c50_a1] round 18: value 41.4483, cols 7280 (+400), tags 698, LP 0.0s, price 4.6s, add 0.1s, 5s
+[c50_a1] round 19: value 41.4483, cols 7680 (+400), tags 705, LP 0.0s, price 4.9s, add 0.1s, 6s
+[c50_a1] round 20: value 40.9889, cols 8080 (+400), tags 705, LP 0.1s, price 5.2s, add 0.1s, 6s
+[c50_a1] round 21: value 40.2901, cols 8480 (+400), tags 705, LP 0.0s, price 5.6s, add 0.1s, 6s
+[c50_a1] round 22: value 40.3063, cols 8880 (+400), tags 705, LP 0.0s, price 5.9s, add 0.1s, 7s
+[c50_a1] round 23: value 40.3063, cols 9280 (+400), tags 859, LP 0.0s, price 6.2s, add 0.1s, 7s
+[c50_a1] round 24: value 34.3742, cols 9680 (+400), tags 859, LP 0.2s, price 6.5s, add 0.1s, 7s
+[c50_a1] round 25: value 34.3742, cols 10080 (+400), tags 883, LP 0.0s, price 6.8s, add 0.1s, 8s
+[c50_a1] round 26: value 32.2257, cols 10480 (+400), tags 883, LP 0.0s, price 7.1s, add 0.1s, 8s
+[c50_a1] round 27: value 30.0656, cols 10880 (+400), tags 1063, LP 0.0s, price 7.4s, add 0.1s, 9s
+[c50_a1] round 28: value 15.1062, cols 11280 (+400), tags 1063, LP 0.2s, price 7.7s, add 0.1s, 9s
+[c50_a1] round 29: value 15.1062, cols 11680 (+400), tags 1063, LP 0.0s, price 8.1s, add 0.1s, 9s
+[c50_a1] round 30: value 15.1139, cols 12080 (+400), tags 1063, LP 0.0s, price 8.4s, add 0.1s, 10s
+[c50_a1] round 31: value 15.1307, cols 12480 (+400), tags 1113, LP 0.0s, price 8.7s, add 0.1s, 10s
+[c50_a1] round 32: value 39.3014, cols 12880 (+400), tags 1113, LP 0.5s, price 9.1s, add 0.1s, 11s
+[c50_a1] round 33: value 39.3014, cols 13280 (+400), tags 1115, LP 0.0s, price 9.4s, add 0.1s, 11s
+[c50_a1] round 34: value 39.3014, cols 13680 (+400), tags 1116, LP 0.0s, price 9.8s, add 0.1s, 12s
+[c50_a1] round 35: value 39.7336, cols 14080 (+400), tags 1125, LP 0.1s, price 10.1s, add 0.1s, 12s
+[c50_a1] round 36: value 39.8544, cols 14480 (+400), tags 1134, LP 0.1s, price 10.4s, add 0.1s, 13s
+[c50_a1] round 37: value 39.8544, cols 14880 (+400), tags 1222, LP 0.0s, price 10.8s, add 0.1s, 13s
+[c50_a1] round 38: value 43.8443, cols 15280 (+400), tags 1223, LP 0.2s, price 11.2s, add 0.2s, 14s
+[c50_a1] round 39: value 44.7658, cols 15680 (+400), tags 1223, LP 0.1s, price 11.5s, add 0.2s, 14s
+[c50_a1] round 40: value 52.7189, cols 16080 (+400), tags 1223, LP 0.3s, price 11.9s, add 0.2s, 15s
+[c50_a1] round 41: value 52.8455, cols 16480 (+400), tags 1223, LP 0.2s, price 12.3s, add 0.2s, 15s
+[c50_a1] round 42: value 52.8455, cols 16880 (+400), tags 1223, LP 0.0s, price 12.6s, add 0.2s, 16s
+[c50_a1] round 43: value 52.8455, cols 17280 (+400), tags 1223, LP 0.0s, price 13.0s, add 0.2s, 16s
+[c50_a1] round 44: value 54.3891, cols 17680 (+400), tags 1223, LP 0.2s, price 13.4s, add 0.2s, 17s
+[c50_a1] round 45: value 55.2201, cols 18080 (+400), tags 1233, LP 0.1s, price 13.7s, add 0.2s, 17s
+RESULT nodes 1: closed 0, open 1, other 0, real-cover violations 0 (must be 0), 20.8s, 10 threads

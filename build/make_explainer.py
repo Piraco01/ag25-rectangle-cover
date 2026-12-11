@@ -120,7 +120,7 @@ table{{border-collapse:collapse;width:100%;font-size:.95rem}}th,td{{text-align:l
 <tr><td>Largest area 49, two 7 × 7</td><td><span class="tag t-open">open</span></td><td>140 of 144 sampled nodes closed by exact certificates (floor 663); Probe C at floor 669: 47 of 48 sampled nodes two levels down close on each branch, but node by node it is too costly</td></tr>
 <tr><td>Largest area 49, three to nine 7 × 7</td><td><span class="tag t-open">open</span></td><td>included in Probe C (done); still open</td></tr>
 <tr><td>Largest area 49, ten or more 7 × 7</td><td><span class="tag t-ok">closed</span></td><td>exact certificates (floor 669)</td></tr>
-<tr><td>Largest area 50 (3 branches)</td><td><span class="tag t-open">open</span></td><td><b>WIP (Piraco01)</b>: whole cases at floor 669 running; coolman-377 working from the area-49 side</td></tr>
+<tr><td>Largest area 50 (3 branches)</td><td><span class="tag t-open">open</span></td><td>whole cases at floor 669: a = 1 to 4 open, 5 and 6 undecided, 7 to 14 not run (halted); coolman-377 working from the area-49 side</td></tr>
 <tr><td>Largest area 54</td><td><span class="tag t-open">open</span></td><td>too large as a whole case; needs the node route</td></tr>
 <tr><td>Area floor 669, our own reproduction</td><td><span class="tag t-ok">reproduced</span></td><td>exact certificates for all four largest areas</td></tr>
 </table>

@@ -1,0 +1,1 @@
+{"id":"c50_a5","tcover":nan,"violation":0,"case":0,"fixed":0,"status":"limit","value":30.492890,"upper":99.577743,"need":55,"rounds":600,"classes":2,"cols":202648,"tags":14988,"secs":7972.01,"init_cols":80,"t_allow":0.02,"t_init":3.35,"t_lp":1021.95,"t_price":6913.79,"t_add":9.38}
