@@ -168,7 +168,9 @@ one of area c, and total area in [663, 668], and checked its certificate exactly
 
 Every certified bound is below 55, so no 14-cover has total area 663 … 668. ∎
 
-The bound agrees with coolman-377's. The tightest case, area 54, closes with a margin of 0.19. Raising the floor
+The bound agrees with coolman-377's. coolman-377 has since raised the floor further, to 670, 671, 672 and, on
+11 December, 673: all 469 aggregate cases at total area 672 are excluded by exact integer certificates, with an
+independent replay. We have not reproduced the steps beyond 669; our tools use 669. The tightest case, area 54, closes with a margin of 0.19. Raising the floor
 narrows every later case: with two 7 × 7 rectangles, the cap-49 case keeps 9 of its 17 shapes.
 
 ## 5. Closed cases of the 14 problem
@@ -382,7 +384,11 @@ Authors are listed with their ideas and results. Every item is one sentence.
 - coolman-377 raised the area floor from 663 to 664 (point-side Σ s_m² ≥ q, integer convexity and a global q-matching), to 668
   (the rectangle-pair inequality a + b ≤ ab + 1 for an a × b overlap, summed over all pairs) and to 669
   (cell-multiplicity histograms matched between points and lines, with exact aggregation of the cells covered three and
-  four times).
+  four times), and then to 670, 671, 672 and 673.
+- coolman-377 proved that toggling any 20 or fewer entries of the matrix leaves binary rank at least 15, so a 14-cover
+  needs at least 21 cells of odd excess.
+- coolman-377 reduced the ordinary cap-49 profiles from 60,823 to 355 unresolved, and excluded the whole exceptional
+  cap-49 branch.
 - coolman-377's cell-multiplicity matching is the ones row of our LP.
 - coolman-377 closed the area-48 case and the 62 exceptional cap-49 profiles, and found the spectral exclusions for area 49.
 - coolman-377 gave the necessary conditions that every parallel class meets at least 5 rectangles and that some rectangle has

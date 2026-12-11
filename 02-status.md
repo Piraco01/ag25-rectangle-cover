@@ -92,6 +92,70 @@ So the floor 669 holds on our side too (premises: the floor 663 and the g bounds
 tools' default XMIN 69; the engine's floor in each branch is 669 minus the anchor's area, e.g. 620 for area 49).
 At 669 the cases get narrower: cap 49 with two 7 x 7 keeps 9 of its 17 rectangle shapes.
 
+## Results reported in the threads by the other teams (merged 2026-12-11; not reproduced by us unless said)
+
+Everything reported in the 14-cover thread (#222581), the megathread (#222671) and our repository, in order. Each
+result is the reporting team's own, checked by their own tools; "reproduced" means we re-derived it with ours.
+
+**Area floor for a 14-cover (total area of the 14 rectangles, overlaps counted).**
+
+| Floor | Who | When | How | Our check |
+|---|---|---|---|---|
+| 663 | michaelreaton | 12-09 (#222581) | residual frame + scalar-fit bound + a DP over excess allocations (also 669 / 657 / 651 / 646 for K = 13 / 15 / 16 / 17) | rechecked in exact rationals |
+| 664 | coolman-377 | 12-10 15:50 | point side Σ s_m² ≥ q (class excess sums), integer convexity, global q-matching; combined residual ≤ 109.907138 < 110 at area 663 (8,271,762 abstract profiles) | - |
+| 668 | coolman-377 | 12-10 16:23 | rectangle-pair inequality a + b ≤ ab + 1 for an a × b overlap, summed over the 91 pairs, with block-excess statistics; 164.475638 < 165 (33,574,730 profiles) | - |
+| 669 | coolman-377 | 12-10 16:38 | cell-excess histograms matched between points and lines, exact aggregation of cells covered 3 and 4 times; all 420 aggregate cases at 668 excluded, worst 54.937398 < 55 | **reproduced** (our 4 certificates, cap 54: 54.8068) |
+| 670 | coolman-377 | 12-10 17:19, verified 21:29 | as above | - |
+| 671 | coolman-377 | 12-10 21:29 | all 444 aggregate cases at 670 excluded | - |
+| 672 | coolman-377 | 12-11 07:48 | all cases at 671 excluded (replay "byte-identical") | - |
+| **673** | coolman-377 | 12-11 07:48 (#222671) and PR #1 on this repository | all 469 aggregate cases at 672 excluded; 39,526 histograms and 2,915,087 shape multisets checked by two enumerators each; independent replay | - (PR #1 open; its zip not yet run by us) |
+
+Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
+
+**Other results from coolman-377 (#222581, #222671).**
+- Area 54 (largest rectangle 6 × 9), global shape-linked LP with exact integer certificates: exactly 10 of area 54 and
+  total area ≤ 665: 108.401 < 110; exactly 11, total area ≤ 673: 109.210 < 110 (701 shape profiles, 12-10 10:57).
+  With the block refinement: 9 of area 54 at ≤ 665: 109.203262; 10 at ≤ 670: 108.270009; 11 at ≤ 678: 109.855715
+  (12-10 15:50). So area 54 with 9, 10 or 11 rectangles of area 54 is closed (as reported).
+- Area 49: of 60,823 shape profiles, 59,094 excluded, leaving 1,667 ordinary and 62 exceptional (12-10 10:57); the
+  exceptional ones all have two 3 × 14 rectangles; 58 of 62 fall to the floor 668 and the other 4 plus all 18 area-668
+  profiles with two 3 × 14 are excluded by certificates (worst 108.207576 < 110); the whole exceptional branch is
+  excluded (12-10 21:29). Above floor 670: 7,751 of the 60,823 profiles remain before other exclusions, 378 with one
+  7 × 7 and 481 with two; every cap-49 cover has at least three rectangles through every point and line. Ordinary
+  ledger: 1,667 → 837 (floor 670) → 649 (floor 671) → **355 unresolved** (floor 673 + their exclusions + our
+  certificates, 12-11 07:48). A fixed-profile residual pilot on 30 ordinary profiles excluded none.
+- Binary-rank lemma (12-11 07:48): toggling any ≤ 20 entries of the matrix leaves binary rank ≥ 15, so a 14-cover
+  needs ≥ 21 cells of odd excess (22 when the total excess is even).
+- Shape-profile counts after the floor 663: 4,344 / 60,823 / 4,275,901 / 68,227,468 for largest area 48 / 49 / 50 /
+  54 (72,568,536 in all; matched exactly by our count). A membership-inventory filter removes 3,460,705 of them but
+  only about 0.0016 orders of weighted rectangle sets, at 0.33× enumeration speed (12-10 08:55).
+- Area 54 symmetry: the anchor's stabiliser has order 12; 107 orbits of a second area-54 rectangle; one or two
+  area-54 rectangles are about 84.7% of the anchored area-floor sets (12-10 09:32).
+- SAT on the area-54 branch (CaDiCaL, 200,000 conflicts, 60 s; 12-10 15:17): no area floor 9,518 variables / 31,036
+  clauses / 3,960 conflicts per s; per-cell floor 518,566 / 2,045,514 / 219; compact binary floor 15,000 / 55,863 /
+  2,989; compact unary floor 16,002 / 127,861 / 2,926. All runs UNKNOWN; three partial UNSAT certificates for
+  lex-minimum rectangle cubes.
+- Our histogram-conditioned directional block refinement gives strictly stronger bounds on 9 of their 218 admissible
+  point-side histogram patterns at area 670 (12-10 17:19).
+- WIP (coolman-377): exact area 673; high-area cap-49 cases from area 681 with symmetry reductions; Lean statements for
+  the floor, the exceptional cap-49 branch and the rectangle-pair lemmas.
+
+**Results from michaelreaton (#222581; repository michaelreaton/affine-plane-rectangle-covers).**
+- The whole area-capped 25 × 25 five-direction case is **proved in Lean** (`AG25.CappedAll`): no 13-cover by
+  maximal rectangles of area ≤ 44, for every count a = 0..13 of area-44 rectangles (certificates 67.664 at a = 3,
+  71.760 at a = 4 = L-meta-171528, 74.766 at a = 5, 76.226 at a = 6 down to 72.794 at a = 13; all < 80) (12-10 05:05).
+- Uncapped five-direction 25 × 25 (one rectangle of area ≥ 45): the profile LP is below 80 for a = 0, 1, 2 and above
+  for a = 3..8 and 12 (a = 9..11 unfinished); annealing's best left 33, 20 and 11 zeros bare with 13, 14 and 15
+  rectangles. Open (12-10 10:41).
+- Rank-type bounds cannot exclude 13 (a real rank-13 matrix with the same zero pattern), and L-meta-10024 already
+  excludes 13 on our matrix (12-09 17:21).
+- Suggestion followed by coolman-377 and by us: certify near the floor, where the excess range is narrow.
+
+**Tool reviews.**
+- motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
+  path; two wrapper bugs: an unknown engine name skips (P) yet can print CERTIFICATE VALID, and a rejected certificate
+  exits with status 0. Reproduced by coolman-377. **Open on our side** (06-open-tasks.md).
+
 ## Search sizes (engine alone, today's cuts; Piraco01 and Claude)
 
 | Branch | Median | Mean | Note |
