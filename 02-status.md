@@ -54,7 +54,7 @@ one fixed 25 × 30 table split into sub-cases; no Lean text in the proposal itse
 floors the house record does not hold; no step towards a floor that grows. The owner asks instead for one closed,
 Mathlib-only statement written into the proposal, together with the growing family it serves (for example a cover
 floor for the family of affine planes).
-Text in posts/11-hub-proposals.md. **New proposal sent 2026-12-11: f0aedbe108f730d3**, the area-48 statement with its Lean text inline, marked as already proved by us (if adopted, we have 30 minutes to hand the proof in). Earlier plan: the area-48 statement with its full Lean proof
+Text in posts/11-hub-proposals.md. **New proposal f0aedbe108f730d3 (area 48, Lean statement inline, proof held) DECLINED 2026-12-11 16:00:** one branch of one fixed 25 × 30 matrix, with its own definitions and a proof of about 8 GB, is beyond a single statement row and the judge, and one finite case does not move the asymptotic question. The owner's invitation: "the frame step, stated for general q as one self-contained Mathlib statement. Send that and it is read the round it arrives." Earlier plan: the area-48 statement with its full Lean proof
 in the text, framed for the family of affine planes (06-open-tasks.md).
 
 ## What is proved in Lean (as of 2026-12-11)

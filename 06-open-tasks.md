@@ -53,7 +53,11 @@ anyone to take; please say in the megathread if you start one.
     exact histogram grouping), so "ours is faster" is not established. Two small checks, each needing Piraco01's yes:
     (a) our LP once at total area 669, case area 54 (~15 min, 10 cores); (b) read coolman-377's replay scripts (not run)
     to estimate their runtime and whether they are multicore.
-12c. **SENT 2026-12-11 as proposal f0aedbe108f730d3** (area 48, Lean statement inline, `--mine`). Watch for adoption:
+12c. **Next hub proposal (the owner's own suggestion): the residual frame for general q**, as one self-contained
+    Mathlib statement (points and lines of AG(2, q) as vectors with Gram matrix qI; a K-cover has rank ≤ K; the residual
+    bound per side). The owner: "Send that and it is read the round it arrives." Our q = 5 frame (AG25_Frame.lean,
+    stage 1) is the template. Sending needs Piraco01's yes. History: proposal f0aedbe108f730d3 (area 48) was
+    DECLINED 16:00 (one finite case of a fixed matrix; ~8 GB proof beyond a statement row). Earlier: **SENT 2026-12-11 as proposal f0aedbe108f730d3** (area 48, Lean statement inline, `--mine`). Watch for adoption:
     then hand in lean/ours/AG25_NoCover14_Largest48.lean with og submit within 30 minutes (check that the task's
     statement and namespace match the file first). Original note: **A new hub proposal** (the four of 2026-12-10 were declined; reasons in 02-status.md): one closed, Mathlib-only
     statement with its Lean proof in the proposal text, framed for the family of affine planes (for example a cover

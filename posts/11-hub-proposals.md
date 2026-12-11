@@ -13,6 +13,8 @@ https://github.com/Piraco01/ag25-rectangle-cover/blob/main/lean/ours/AG25_cases_
 
 ## New proposal, 2026-12-11 (Piraco01 and Claude; the user: "draft and send")
 
+**Outcome: DECLINED 2026-12-11 16:00 (two minutes after sending).** Reason: one branch of one fixed 25 × 30 matrix, with its own definitions and a proof of about 8 GB, is beyond a single statement row and the judge, and one finite case does not move the asymptotic question. The owner's invitation: "the frame step, stated for general q as one self-contained Mathlib statement. Send that and it is read the round it arrives."
+
 **P1b. Largest area 48, with the proof held.** *Sent 2026-12-11 as proposal f0aedbe108f730d3 on task 2e45c5225a30
 (og 2.3.23, `--mine`): the owner lead-not-equal decides; not adopted within 14 days it expires. If adopted, the new task
 is reserved for Piraco01 for 30 minutes from its opening: the proof must be handed in (`og submit`) within that window,
