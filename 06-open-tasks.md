@@ -7,8 +7,8 @@ anyone to take; please say in the megathread if you start one.
 
 00. **Hub proposals pending (2026-12-11):** P2 the residual frame for general q (550a775de651, `--mine`) and P3
     no 14-cover with its cut plan (6f50162db2c1): **DECLINED** (over the 30-minute cap, three pieces open). The owner
-    invites each open piece (largest 50, largest 54, area 49 with 2-9 of area 49) as its own closed statement; sending
-    needs Piraco01's yes. P2 still pending. The megathread is updated after the outcome (Piraco01).
+    invited each open piece as its own closed statement: **sent 2026-12-11** as P4 largest 50 (bd1375ee0d4a), P5 largest
+    54 (a44b2166fa98), P6 area 49 with 2-9 (1adc473538f0), not `--mine`; awaiting the owner. P2 still pending. The megathread is updated after the outcome (Piraco01).
     coolman-377's PR #3 (area floor 676, opened 15:41 UTC): open; merging needs Piraco01's yes (the zip is not
     downloaded or run).
 0. **FIRST (moved up by Piraco01, 2026-12-11): rebuild the Lean proofs as separate pieces for OpenGoat v2**, so each

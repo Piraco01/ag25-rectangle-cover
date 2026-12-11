@@ -111,3 +111,57 @@ Statement:
   let cov : Prop := (∀ r ∈ L, ∀ i ∈ r.1, ∀ j ∈ r.2, z i j) ∧ ∀ i j, z i j → ∃ r ∈ L, i ∈ r.1 ∧ j ∈ r.2;
   ¬ (L.length ≤ 14 ∧ cov)
 ```
+
+## Proposals P4-P6: the three open pieces, 2026-12-11 18:33 UTC (the user: "Yes, propose them")
+
+*As the owner asked when declining P3. Not `--mine` (the pieces are open). On task 2e45c5225a30.*
+
+### P4 Largest50: proposal bd1375ee0d4af8d346c8802f8587c7628c08cfed73f562be8e99b0dc1f084e1b
+
+```
+One open piece of "no 14-cover" for the AG(2,5) non-incidence matrix (25 points × 30 lines; L-meta-10025 asks for 15), proposed on its own as the owner asked when declining 6f50162db2c1. The cut of no 14-cover into this and its sibling pieces is proved in Lean (held). Case split by largest maximal area: coolman-377 and michaelreaton (#222581). This piece: no 14-cover by maximal rectangles of area ≤ 50 with at least one of area 50 (5 × 10 or 10 × 5). Known: whole-case charge LPs at total area ≥ 669 do not close it (bounds 55.22 to 57.45 against 55 for one to four rectangles of area 50); a search or a finer split is needed.
+
+Statement:
+∀ L : List (Finset (Fin 25) × Finset (Fin 30)),
+  let M : List ℕ := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032, 68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032, 272670800, 553914433, 538452098, 539017476, 541132296, 545392688];
+  let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val = false;
+  let cov : Prop := (∀ r ∈ L, ∀ i ∈ r.1, ∀ j ∈ r.2, z i j) ∧ ∀ i j, z i j → ∃ r ∈ L, i ∈ r.1 ∧ j ∈ r.2;
+  let maxl : Finset (Fin 25) × Finset (Fin 30) → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧
+    (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2;
+  let ar : Finset (Fin 25) × Finset (Fin 30) → ℕ := fun r => r.1.card * r.2.card;
+  ¬ (L.length = 14 ∧ cov ∧ (∀ r ∈ L, maxl r ∧ ar r ≤ 50) ∧ 1 ≤ (L.filter fun r => ar r = 50).length)
+```
+
+### P5 Largest54: proposal a44b2166fa9851ebe6a326f849378a467e84d0e4472951b50379eee1e218923f
+
+```
+One open piece of "no 14-cover" for the AG(2,5) non-incidence matrix (25 points × 30 lines; L-meta-10025 asks for 15), proposed on its own as the owner asked when declining 6f50162db2c1. The cut of no 14-cover into this and its sibling pieces is proved in Lean (held). Case split by largest maximal area: coolman-377 and michaelreaton (#222581). This piece: no 14-cover by maximal rectangles with at least one of area 54 (6 × 9 or 9 × 6). Known: whole-case charge LPs do not close it; it needs a split below the fixed rectangle.
+
+Statement:
+∀ L : List (Finset (Fin 25) × Finset (Fin 30)),
+  let M : List ℕ := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032, 68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032, 272670800, 553914433, 538452098, 539017476, 541132296, 545392688];
+  let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val = false;
+  let cov : Prop := (∀ r ∈ L, ∀ i ∈ r.1, ∀ j ∈ r.2, z i j) ∧ ∀ i j, z i j → ∃ r ∈ L, i ∈ r.1 ∧ j ∈ r.2;
+  let maxl : Finset (Fin 25) × Finset (Fin 30) → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧
+    (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2;
+  let ar : Finset (Fin 25) × Finset (Fin 30) → ℕ := fun r => r.1.card * r.2.card;
+  ¬ (L.length = 14 ∧ cov ∧ (∀ r ∈ L, maxl r) ∧ 1 ≤ (L.filter fun r => ar r = 54).length)
+```
+
+### P6 Largest49TwoToNine: proposal 1adc473538f067b99053d1281fdfb1745b8f2625200c82b724d1ec7b65cfe50d
+
+```
+One open piece of "no 14-cover" for the AG(2,5) non-incidence matrix (25 points × 30 lines; L-meta-10025 asks for 15), proposed on its own as the owner asked when declining 6f50162db2c1. The cut of no 14-cover into this and its sibling pieces is proved in Lean (held). Case split by largest maximal area: coolman-377 and michaelreaton (#222581). This piece: no 14-cover by maximal rectangles of area ≤ 49 with two to nine of area 49 (7 × 7). Known: one 7 × 7 and ten or more close by exact certificates; two to nine do not close by whole-case LPs.
+
+Statement:
+∀ L : List (Finset (Fin 25) × Finset (Fin 30)),
+  let M : List ℕ := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032, 68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032, 272670800, 553914433, 538452098, 539017476, 541132296, 545392688];
+  let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val = false;
+  let cov : Prop := (∀ r ∈ L, ∀ i ∈ r.1, ∀ j ∈ r.2, z i j) ∧ ∀ i j, z i j → ∃ r ∈ L, i ∈ r.1 ∧ j ∈ r.2;
+  let maxl : Finset (Fin 25) × Finset (Fin 30) → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧
+    (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2;
+  let ar : Finset (Fin 25) × Finset (Fin 30) → ℕ := fun r => r.1.card * r.2.card;
+  ¬ (L.length = 14 ∧ cov ∧ (∀ r ∈ L, maxl r ∧ ar r ≤ 49) ∧ 2 ≤ (L.filter fun r => ar r = 49).length ∧
+    (L.filter fun r => ar r = 49).length ≤ 9)
+```
+
