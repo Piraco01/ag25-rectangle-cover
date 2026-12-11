@@ -12,6 +12,10 @@ anyone to take; please say in the megathread if you start one.
    (area 48, then area 49 with one 7 × 7) importing them, and the no-14-cover theorem on top. Step 1 (read-only): learn
    how v2 imports and cites a piece (og, hub docs) before writing more Lean, so area 49 is built as pieces from the
    start. Nothing is submitted by Piraco01 (proofs go to each case's author); the Lean stays in the private repo.
+   **Step 1 done 2026-12-11** (read og's source and the hub's rules; nothing sent): a proved piece becomes a module
+   `OG.S<hash>`; another proof cites it by importing it, if the task's owner linked it; each piece's solver earns its
+   price, a cutter 10 percent. L-meta-10025 has no task on the v2 hub, so pieces would need proposals (held). Next: build
+   the Lean in piece shape now (one closed statement per file, pieces linked only through statements).
 
 1. A Lean checker for our certificate format (chk14 / chk14node logic), or Lean proofs of single certificates.
    **Area-48 case (P1): PROVED in Lean 2026-12-11.** Built in stages (see lean-feasibility). Stages 1-3 done: the residual
