@@ -93,6 +93,8 @@ Statement:
 
 ## Proposal P3: no 14-cover, with the cut plan, 2026-12-11 18:21 UTC (the user: "Send it now")
 
+**Outcome: DECLINED 2026-12-11 (seen at the status check).** Owner's reason: "Not as one row: the whole no-14-cover case for the order-five affine plane is far over the 30 minute cap and three of its pieces are still open. Propose each open piece (largest area 50, largest 54, two to nine of area 49) as its own closed statement and I will read each; the general-order frame is where this bears on lower bounds."
+
 *Sent as proposal 6f50162db2c161eab494ac8950e0a048d8648583d44dbf8085ff33dbce687eef on task 2e45c5225a30 (og 2.3.23,
 not `--mine`: the parent is open). If adopted, the cut (two levels of four children, proved in Lean, held privately)
 is handed in with `og add <task> --split`, which needs Piraco01's yes; each child then becomes its own task.*
