@@ -355,7 +355,8 @@ minutes, but its peak memory is 17.7 GB: the base file uses 3.7 GB, and the two 
 the rest (the line side alone reaches 12.9 GB). The kernel keeps what it reduces inside one proof, so one big check is
 expensive in memory even when it is fast. We now split each check into chunks of profiles, one theorem per chunk, with
 a short lemma that the chunks cover the list, and measure peak memory on every check. With the certificate at total
-area 662 in 16 chunks, the whole file passes in 825 s at a peak of 9.55 GB. The larger cases (areas 49 and
+area 662 in 16 chunks, the whole file passes in 825 s at a peak of 9.55 GB; importing only the 11 Mathlib modules it
+uses brings this to 515 s and 7.87 GB. The larger cases (areas 49 and
 50, with 10 to 100 times more profiles) will need this from the start, and several files checked as separate processes.
 
 ## Author contributions

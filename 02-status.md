@@ -12,8 +12,9 @@ result here is a computer result, not Lean (see 06-open-tasks.md).
   The proof will use the certificate at total area ≥ 662 (certificates/whole_case/cap48_k14_x62.json), so it needs
   no floor from outside Lean.
 - **Lean memory: solved for area 48** (2026-12-11 11:15). With the certificate at total area ≥ 662 and its kernel checks
-  split into 8 + 8 chunks (emit_cert.py v2), the whole file passes check_lean: 825 s, **peak 9.55 GB** (limits 1,800 s,
-  12 GB), no sorry, only the three standard axioms. Before chunking it peaked at 17.7 GB.
+  split into 8 + 8 chunks (emit_cert.py v2), the whole file passes check_lean: 825 s, peak 9.55 GB (limits 1,800 s,
+  12 GB), no sorry, only the three standard axioms. Before chunking it peaked at 17.7 GB. With 11 narrow Mathlib
+  imports instead of all of Mathlib (michaelreaton's 9 + IntervalCases + FieldSimp): **515 s, peak 7.87 GB**.
 - **Nothing else is running.** Area 50 at floor 669 halted 2026-12-11 00:41 (results below); Probe C done; the
   direction-type trial (dirprof) is parked (its exact mode is too slow; it needs a redesign).
 - Open defect, not being worked on now: the engine crashes about 1 run in 20 with the bounds file and several threads
@@ -62,7 +63,7 @@ ff6c6ca4ddcfb34a, symmetric case 519c9cb4fdf21cb1 (all four still "proposed" on 
 | A cover by ≤ 18 rectangles exists (L-meta-10027) | **proved, merged** | JusLarsen | PR #15900 |
 | Affine plane definitions (AffinePlane.lean) | merged (definitions) | LiorDagan | main |
 | L-meta-171528 (25 × 20, 13 maximal rectangles of area ≤ 44, four of area 44) | Lean file submitted, **not merged** | michaelreaton | PR #222332 (open) |
-| Residual frame on the 25 × 30 board, 14 rectangles (stage 1), the scores of any 14-cover: 55 ≤ Σ point scores (class-aware) and 55 ≤ Σ line scores (stage 2), and the excess caps for area ≤ 48: point excess ≤ 21, line excess ≤ 14 (stage 3), and the area-48 certificate's finite checks by the kernel (stage 4a), the point bound the certificate uses and the link from the kernel's integer scores to the real ones (stage 4b; whole file 825 s, peak 9.55 GB, certificate at total area ≥ 662 in 16 kernel chunks) — stages 1-4b of a Lean proof of the area-48 case | **proved** (no `sorry`; axioms propext, Classical.choice, Quot.sound; Lean 4.36.0 + the hub's Mathlib) | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof | bundle lean/ours/AG25_Frame.lean |
+| Residual frame on the 25 × 30 board, 14 rectangles (stage 1), the scores of any 14-cover: 55 ≤ Σ point scores (class-aware) and 55 ≤ Σ line scores (stage 2), and the excess caps for area ≤ 48: point excess ≤ 21, line excess ≤ 14 (stage 3), and the area-48 certificate's finite checks by the kernel (stage 4a), the point bound the certificate uses and the link from the kernel's integer scores to the real ones (stage 4b; whole file 515 s, peak 7.87 GB with narrow imports, certificate at total area ≥ 662 in 16 kernel chunks) — stages 1-4b of a Lean proof of the area-48 case | **proved** (no `sorry`; axioms propext, Classical.choice, Quot.sound; Lean 4.36.0 + the hub's Mathlib) | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof | bundle lean/ours/AG25_Frame.lean |
 | Area floor 663 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: michaelreaton | bundle lean/ours |
 | Area floor 669 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: coolman-377, reproduced by us | bundle lean/ours |
 | Each case above (largest area 48; 49 with one; 49 with ten or more; symmetric; and the open ones) | stated in Lean only (`sorry`) | statements: Piraco01 and Claude; results: as credited in the cases table | bundle lean/ours/AG25_cases_statements.lean |

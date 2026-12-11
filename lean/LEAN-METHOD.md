@@ -17,7 +17,8 @@ pull request.
 - **Memory is the binding limit, not time (found 2026-12-11).** Our file with the area-48 certificate checks in 261-314 s
   but peaks at **17.7 GB** of memory (measured: peak working set of `lean`), over the 12 GB limit. The kernel keeps
   everything it reduces inside one `decide +kernel` proof, so one big check is expensive in memory even when it is fast.
-  **Fixed for area 48:** the 662 certificate in 8 + 8 chunks → whole file 825 s, peak 9.55 GB, PASS (2026-12-11).
+  **Fixed for area 48:** the 662 certificate in 8 + 8 chunks → whole file 825 s, peak 9.55 GB, PASS (2026-12-11);
+  with 11 narrow imports (michaelreaton's 9 + `Tactic.IntervalCases` + `Tactic.FieldSimp`): 515 s, 7.87 GB.
   This will get worse at higher levels (area 49 / 50 certificates have 10-100× more profiles), so every certificate
   check must be **split into many small theorems** (chunks of profiles), and big certificates into several files run
   as separate processes (michaelreaton's `build_lean.py` route; 3600 s allowed for a split proof). Measure peak memory
