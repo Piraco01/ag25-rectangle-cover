@@ -32,3 +32,4 @@ After editing any file, run `sh update.sh "what changed"`: it rebuilds the paper
 Tectonic) and explainer.html and commits everything; then `git push origin main`. Every commit is pushed at once
 (the repository is the safekeeping copy). Commits use Piraco01 and GitHub's noreply address, never a personal email.
 Posts in threads are separate: each needs its own yes.
+- 2026-12-11 21:26 UTC: comment discussioncomment-20327770 on #222671 (the split attempt: pieces, status, hub outcome; text posts/13-comment-split-attempt.md; read back, matches). Piraco01: "Yep".
