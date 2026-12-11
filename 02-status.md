@@ -154,7 +154,10 @@ Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
   path; two wrapper bugs: an unknown engine name skips (P) yet can print CERTIFICATE VALID, and a rejected certificate
-  exits with status 0. Reproduced by coolman-377. **Open on our side** (06-open-tasks.md).
+  exits with status 0. Reproduced by coolman-377, and by us. **Fixed 2026-12-11 (verify14.py v3)**: unknown engines
+  are refused (exit 2), (P) must have run on both sides, any rejection exits 1; a tampered certificate exits 1, and all
+  8 whole-case certificates re-checked VALID (exit 0), the slow Python path too on floor668_cap48. chk14node already
+  exits nonzero on any unverified, tampered or missing input.
 
 ## Search sizes (engine alone, today's cuts; Piraco01 and Claude)
 

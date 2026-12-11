@@ -11,6 +11,11 @@ import sys, json, itertools, functools
 from fractions import Fraction as Fr
 
 def fr(s): p, q = s.split('/'); return Fr(int(p), int(q))
+# v3 (2026-12-11, after motoki317's review): the engine must be 'cpp' or 'py', checked before anything else; an unknown
+# name used to skip (P) and could still print VALID. Every exit is nonzero unless the certificate is VALID.
+ENGINE = sys.argv[2] if len(sys.argv) > 2 else 'cpp'
+if len(sys.argv) < 2 or ENGINE not in ('cpp', 'py'):
+    print('usage: verify14.py CERT.json [cpp|py] [CORESFILE]; engine %r refused' % ENGINE); print('RESULT: NOT CHECKED'); sys.exit(2)
 C = json.load(open(sys.argv[1])); K = C['K']; cap = C['cap']; need = C['need']; xmin = C['xmin']; xmax = C['xmax']
 c2 = C.get('c2', cap); alo = C.get('alo', 1); ahi = C.get('ahi', K)   # split: alo..ahi of area cap, the others <= c2
 ok = True
@@ -117,7 +122,7 @@ check(lam[0] >= 0 and lam[1] >= 0 and lam[0] + lam[1] > 0, 'lam >= 0, not both 0
 cost = [0 if h * w == cap else c2 - h * w for h, w in sh]; topf = [1 if h * w == cap else 0 for h, w in sh]
 def width(i, s): return sh[i][1] if s == 0 else sh[i][0]
 ZER = (24, 20); worst = [None, None]; nprof = [0, 0]
-ENGINE = sys.argv[2] if len(sys.argv) > 2 else 'cpp'   # default = multithreaded C++ (rule: no single-thread heavy steps); 'py' = slow reference path
+# ENGINE (set at the top): default 'cpp' = multithreaded C++ (rule: no single-thread heavy steps); 'py' = slow reference path
 CORES_DEFAULT = __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'chk14.cores')   # live cores file when argv[3] is not given
 if ENGINE == 'cpp':   # exact C++ check of (P) (chk14.exe, multithreaded; cores file = argv[3])
     import os, subprocess
@@ -140,6 +145,9 @@ if ENGINE == 'cpp':   # exact C++ check of (P) (chk14.exe, multithreaded; cores 
         if line.startswith('SIDE'):
             v = line.split(); check(v[6] == 'ok', 'side %s: all %s profiles x all %s heavy-cell patterns satisfy (P) exactly (C++; worst LHS - base %s; %s threads)' % (v[1], v[3], v[5], v[8], v[10]))
     check(out.stdout.count('SIDE') == 2 and out.returncode == 0, 'C++ checker ran to the end')
+P_CHECKED = [False, False]   # v3: set when side s's (P) was actually checked
+if ENGINE == 'cpp':
+    P_CHECKED = [('SIDE %d' % s) in out.stdout for s in range(2)] if 'out' in globals() else [False, False]
 for s in (range(2) if ENGINE == 'py' else []):
     o = 1 - s; sgn = -1 if s == 0 else 1; top = ZER[s] + emax[s]
     def gen(k, cfg, w, c, m, nt):
@@ -170,9 +178,12 @@ for s in (range(2) if ENGINE == 'py' else []):
             v = lam[s] * sc + sum(bw[w] for w in pt) - pays
             if best is None or v > best: best = v
         if worst[s] is None or best > worst[s]: worst[s] = best
+    P_CHECKED[s] = True
     check(worst[s] <= base[s], 'side %d: all %d profiles x all heavy-cell patterns satisfy (P) (max %.6f <= base %.6f)' % (s, nprof[s], float(worst[s]), float(base[s])))
 check(all(pay[0][i] * h + pay[1][i] * w <= slot + A * (h * w) + anc * (1 if h * w == cap else 0) for i, (h, w) in enumerate(sh)), '(S) for all %d shapes' % n)
 lhs = 25 * base[0] + 30 * base[1] + K * slot + max(A * (600 + xmin), A * (600 + xmax)) + max(anc * alo, anc * ahi)
 rhs = need * (lam[0] + lam[1])
 check(lhs < rhs, '(F) %.6f < %.6f' % (float(lhs), float(rhs)))
+check(all(P_CHECKED), '(P) was checked on both sides by the %s engine' % ENGINE)
 print('RESULT:', 'CERTIFICATE VALID: no %d-cover by maximal rectangles of area <= %d with %s of area %d%s (given the area floor and the g bounds)' % (K, cap, '%d..%d' % (alo, ahi) if alo < ahi else str(alo), cap, (' and the others <= %d' % c2 if c2 < cap else '') + (' and total area <= %d' % (600 + xmax) if xmax < xfull else '')) if ok else 'CERTIFICATE REJECTED')
+sys.exit(0 if ok else 1)   # v3: a rejected certificate exits nonzero

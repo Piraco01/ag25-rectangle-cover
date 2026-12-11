@@ -192,11 +192,12 @@ Nothing of theirs was run.
   `score ≤ base + Σ payments + Σ minCharge(p, r)`, where `minCharge p r` is the **least charge over all sub-multisets
   of the profile of size r + 1** (the shapes that could cover a cell r + 1 times). In the proof, a real cell's charge is
   the charge of its actual signature, which is one of those sub-multisets, so it is ≥ minCharge: the real vertex
-  inequality follows with no need to know which pattern occurs. **Our Cert48 tests (profile, pattern) pairs with tags
-  instead; before 4d, check that every real vertex's heavy cells give a pattern the kernel checked, or switch to the
-  partition + minCharge form, which makes completeness automatic.**
-- Charges only on cells covered ≥ 3 times (r ≥ 2; minCharge = 0 for r ≤ 1). Ours charge cells covered ≥ 2 times
-  (coolman-377's ones row). The Lean definition of a cell's signature must match the certificate exactly.
+  inequality follows with no need to know which pattern occurs. **Checked 2026-12-11: our Cert48 already has this form.**
+  `bestTags` takes, per heavy weight w = m − 1, the worst signed charge over all sub-multisets of the profile with m ≥ 3
+  that fit one opposite line, and `pats` enumerates the partitions of the excess into those weights (verify14's Python
+  path does the same). So the real vertex inequality follows from the kernel check as in their proof; no switch needed.
+- Charges only on cells covered ≥ 3 times (r ≥ 2; minCharge = 0 for r ≤ 1); ours too (m ≥ 3). The Lean definition of a
+  cell's signature (sorted shape counts of the rectangles covering it) must match `key` / `chargeOf` exactly.
 - **Profiles enumerated structurally in Lean** (`enumProfile side m lo cap`: sorted shape lists with width ≤ cap), not
   as an opaque list; the split lemma `checkFrom_split` shows a prefix's check follows from its children's. So
   completeness (every real profile is checked) comes from the shape of the enumeration, by induction. Our
@@ -233,8 +234,7 @@ Nothing of theirs was run.
   profile LP" is needed there. Expect the same wall for our areas 50 and 54.
 
 **What this changes in our plan.**
-1. Before 4d: decide pattern form vs. partition + minCharge form (the latter makes completeness and the sum follow
-   their proof almost line by line); if we switch, cert14 / chk14 / emit_cert change together, with tamper tests.
+1. Our certificate already has their form (see above), so 4c / 4d can follow their proof almost line by line.
 2. Try narrow imports and work-based leaves on the 662 file; keep measuring peak memory.
 3. For areas 49 / 50 in Lean: tiers (7a) + Defs / leaf / Main modules as separate processes.
 

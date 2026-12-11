@@ -38,7 +38,7 @@ anyone to take; please say in the megathread if you start one.
 12. Independent review of every tool by someone who did not write it; please report leaks and fixes.
 12a. **verify14.py wrapper bugs** (found by motoki317, 2026-12-11, reproduced by coolman-377): restrict the engine to
     `cpp` or `py` before any check, and exit nonzero whenever validation fails; then tamper-test and re-check every
-    certificate. Open.
+    certificate. **Done 2026-12-11** (verify14.py v3; all 8 whole-case certificates VALID again).
 12b. coolman-377's PR #1 (area floor 673): review, decide on merging (needs Piraco01's yes); re-derive 670-673 with our
     own LP if we want them as premises.
 

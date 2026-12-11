@@ -2,7 +2,8 @@
 
 Every certificate our runs produced, with the input and result files next to it. Checkers are in `tools/search/frame14/`:
 whole-case certificates (`.json`) with `verify14.py` (exact; C++ path `chk14.cpp`, v2 = exact base fractions since
-2026-12-11); node certificates (`.certs`, `.cert`) with `chk14node.cpp`. Re-check any of them before relying on it. Re-checked 2026-12-11 01:00 with the current checkers: every node certificate
+2026-12-11); node certificates (`.certs`, `.cert`) with `chk14node.cpp`. Re-check any of them before relying on it. Whole-case certificates re-checked again 2026-12-11 with verify14.py v3 (after motoki317's review): all 8 VALID,
+exit 0. Re-checked 2026-12-11 01:00 with the current checkers: every node certificate
 here closes what it claims (Probe B 71 + 69 nodes, Probe C 279 / 376 / 315 / 382 nodes, floor 668 caps 48/49/50/54,
 floor 669 cap 49 a = 10..14, cap 48 xmin 0 and 63).
 
