@@ -37,7 +37,7 @@ certificates.
 are proved by hand, and the certificate's finite checks are run by the Lean kernel. The frame alone gives total area
 at least 662, and the area-48 case closes at that floor, so this proof needs no floor from outside Lean.
 
-(7) We state a conjecture for every order q: the fewest rectangles grows linearly, 2q + 3 ≤ k(q) ≲ 3q + 3 for
+(7) We state a conjecture for every order q: the fewest rectangles grows linearly, 2q + 3 ≤ k(q) ≤ about 3q + 3 for
 q ≥ 3 (Section 11).
 
 The 14 case is not settled. We describe the remaining cases and a way to share them out as independently checkable
@@ -375,7 +375,7 @@ collinear). The biggest rectangles we found at q = 4 and 5 are the largest arcs,
 missing it (area 30 and 54). If that stays true, area alone gives k(q) ≥ 2q²(q − 1)/((q + 1)(q − 2)) ≈ 2q (11.1 at
 q = 5); we have not proved that the largest arc is the biggest rectangle.
 
-**Conjecture (a guess from three exact values, not a result):** k(q) grows linearly in q, with 2q + 3 ≤ k(q) ≲ 3q + 3
+**Conjecture (a guess from three exact values, not a result):** k(q) grows linearly in q, with 2q + 3 ≤ k(q) ≤ about 3q + 3
 for q ≥ 3. 2q + 3 fits q = 3 and 4 exactly; at q = 5 it gives 13, already impossible, so order 5 breaks the small
 pattern (odd orders have no hyperovals), and the likely value there is 14 or 15. The overlap waste at the best covers
 grows with q (0, 20%, 27%, at least 21%), so k(q)/2q probably creeps up slowly. Since y − x = q, the guess also reads
