@@ -5,16 +5,46 @@ All results here are computer results. "Exact certificate" = a list of numbers t
 resumed and re-checked. The area-48 case is also proved in Lean (see below); every other
 result here is a computer result, not Lean (see 06-open-tasks.md).
 
-## Work in progress now (WIP, Piraco01), 2026-12-11
+## Work in progress now (WIP, Piraco01), 2026-12-11 evening: splitting "no 14-cover" into pieces for the hub
 
-- **Lean: the area-48 case is PROVED** (2026-12-11; AG25_NoCover14_Largest48.lean (held privately since 2026-12-11; see lean/ours/PROOFS-HELD-PRIVATELY.md)): one self-contained file proves the hub statement
-  `no_cover14_largest48` (no 14-cover by maximal rectangles of area ≤ 48). check_lean PASS: 698 s, peak 8.02 GB, no `sorry`, only the three standard axioms; tamper tests fail as they should
-  (checks summarised in lean/ours/PROOFS-HELD-PRIVATELY.md). It needs no floor from outside Lean: the frame itself gives total area ≥ 662,
-  and the certificate is the one at 662. Not proposed to the hub yet (needs Piraco01's yes; 06-open-tasks.md 12c).
-- **Nothing else is running.** Area 50 at floor 669 halted 2026-12-11 00:41 (results below); Probe C done; the
-  direction-type trial (dirprof) is parked (its exact mode is too slow; it needs a redesign).
-- Open defect, not being worked on now: the engine crashes about 1 run in 20 with the bounds file and several threads
-  (06-open-tasks.md 7a); crashed runs are repeated.
+**What we are attempting.** "No 14-cover" is far too large for one hand-in on the OpenGoat hub (a proof must check in
+30 minutes and 12 GB). So we are splitting it into small closed Lean statements (Mathlib only, at most 2,000
+characters each, no definitions of our own), which anyone can take and prove on their own. The split follows the case
+split of coolman-377 and michaelreaton by the largest rectangle's area. We claim no piece: each is open to anyone.
+
+**The cut is proved in Lean** (Piraco01 and Claude; held privately for now, see lean/ours/PROOFS-HELD-PRIVATELY.md;
+check_lean PASS, 25 s, 3.32 GB): every rectangle of a cover can be enlarged to a maximal one, so
+
+- no 14-cover ⇐ Shape + Largest ≤ 49 + Largest 50 + Largest 54, and
+- Largest ≤ 49 ⇐ Largest 48 + Largest 49 with one 7 × 7 + Largest 49 with two to nine + Largest 49 with ten or more.
+
+Tamper tests (a count or an area changed in a statement) make the cut fail, as they should.
+
+| Piece (closed Lean statement) | What it says | Status |
+|---|---|---|
+| Floor 662 | 14 rectangles covering all 600 zeros have total area ≥ 662 | **proved in Lean** (held privately; 28 s, 3.93 GB); method michaelreaton's frame |
+| Frame for every order q | the residual frame bound for every finite field, rank ≤ 14 | **proved in Lean** (held privately; 25 s, 3.43 GB) |
+| Shape | a maximal all-zero rectangle with area > 48 has area 49, 50 or 54 | true (exhaustive computer check); **not yet in Lean** |
+| Largest 48 | no 14-cover by maximal rectangles of area ≤ 48 | **proved in Lean on the floor piece** (held privately; 829 s, 9.70 GB); first closed by coolman-377 |
+| Largest 49, one 7 × 7 | as above, exactly one of area 49 | closed by computer (exact certificate at floor 662, 54.085 < 55); not yet in Lean |
+| Largest 49, two to nine | as above, 2 to 9 of area 49 | **open** |
+| Largest 49, ten or more | as above, at least 10 of area 49 | closed by computer at floor 669 (needs floor 669 in Lean first) |
+| Largest 50 | maximal rectangles of area ≤ 50, at least one of 50 | **open** (a = 1 to 4 still open even at floor 676) |
+| Largest 54 | maximal rectangles, at least one of area 54 | **open**. Closed by computer at total area up to 669 (our LP: 663 to 668 on 12-10, exactly 669 today, 54.807547 < 55, verified, certificates/floor669_cap54/); coolman-377's floors exclude 670 to 675; 9, 10 or 11 rectangles of area 54 closed by coolman-377 (reported); open at 676 and above |
+
+**Status with the hub (2026-12-11).**
+
+- Area 48 as one row (f0aedbe108f7): **declined** (one fixed matrix, too large for one row).
+- The whole cut as one row (6f50162db2c1): **declined**: far over the 30-minute cap and three pieces still open. The
+  owner asked instead for each open piece as its own closed statement.
+- Sent as asked: the frame for every q (550a775de651), Largest 50 (bd1375ee0d4a), Largest 54 (a44b2166fa98) and
+  Largest 49 with two to nine (1adc473538f0). **They have left the direction's pending list without a decline or an
+  adoption**; the direction task is now closed to takes. We asked the OpenGoat team privately whether they are truly
+  expired and which task should take them (21:10 UTC); waiting for the answer.
+- The Lean proofs stay private until the credit question is settled; each is shared with the authors of its case.
+
+Nothing is running now. Open defect, not being worked on: the engine crashes about 1 run in 20 with the bounds file
+and several threads (06-open-tasks.md 7a); crashed runs are repeated.
 
 Premises used everywhere: the area floor 663 for a 14-cover (michaelreaton; rechecked in exact rationals by Piraco01
 and Claude), raised to 669 (coolman-377; reproduced by Piraco01 and Claude with exact certificates, see below), and
@@ -67,6 +97,8 @@ in the text, framed for the family of affine planes (06-open-tasks.md).
 | L-meta-171528 (25 × 20, 13 maximal rectangles of area ≤ 44, four of area 44) | Lean file submitted, **not merged** | michaelreaton | PR #222332 (open) |
 | Residual frame on the 25 × 30 board, 14 rectangles (stage 1), the scores of any 14-cover: 55 ≤ Σ point scores (class-aware) and 55 ≤ Σ line scores (stage 2), and the excess caps for area ≤ 48: point excess ≤ 21, line excess ≤ 14 (stage 3), and the area-48 certificate's finite checks by the kernel (stage 4a), the point bound the certificate uses and the link from the kernel's integer scores to the real ones (stage 4b; whole file 515 s, peak 7.87 GB with narrow imports, certificate at total area ≥ 662 in 16 kernel chunks) — stages 1-4b of a Lean proof of the area-48 case | **proved** (no `sorry`; axioms propext, Classical.choice, Quot.sound; Lean 4.36.0 + the hub's Mathlib) | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof | bundle lean/ours/AG25_Frame.lean |
 | **No 14-cover by maximal rectangles of area ≤ 48** (`no_cover14_largest48`, the hub's exact statement; frame, board facts, shape classification, certificate, the sum and the area window X ≥ 62, all in one file) | **proved** (check_lean PASS, 698 s, 8.02 GB; not submitted) | Piraco01 and Claude; method and certificate format adapted from michaelreaton | bundle lean/ours/AG25_NoCover14_Largest48.lean |
+| Hub pieces (2026-12-11): Floor 662; the cut (no 14-cover from Shape, Largest ≤ 49, 50 and 54; Largest ≤ 49 from its four area-49 pieces); Largest 48 resting on Floor 662 | **proved** (check_lean PASS each; held privately) | Piraco01 and Claude; case split coolman-377 and michaelreaton; frame method michaelreaton; area 48 first closed by coolman-377 | private repository (see lean/ours/PROOFS-HELD-PRIVATELY.md) |
+| Residual frame for every order q (`affine_frame`: every finite field, every real matrix) | **proved** (check_lean PASS; held privately) | Piraco01 and Claude; method michaelreaton | private repository |
 | Area floor 663 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: michaelreaton | bundle lean/ours |
 | Area floor 669 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: coolman-377, reproduced by us | bundle lean/ours |
 | Each case above (largest area 49 with one; 49 with ten or more; symmetric; and the open ones) | stated in Lean only (`sorry`) | statements: Piraco01 and Claude; results: as credited in the cases table | bundle lean/ours/AG25_cases_statements.lean |
