@@ -41,12 +41,23 @@ anyone to take; please say in the megathread if you start one.
     certificate. **Done 2026-12-11** (verify14.py v3; all 8 whole-case certificates VALID again).
 12b. coolman-377's PR #1 (area floor 673) and PR #2 (area floor 675): **both merged 2026-12-11** (contrib/coolman-377/).
     Open: re-derive 670-675 with our own LP if we want them as premises (our tools use 669).
+    Note (2026-12-11): our LP has only been run up to 669 (hardest case, area 54 at total area 668: 54.81, margin 0.19);
+    670+ needs ingredients ours lacks (rectangle-pair inequalities, the >= 21 odd-excess cells rule, the shape-pair table,
+    exact histogram grouping), so "ours is faster" is not established. Two small checks, each needing Piraco01's yes:
+    (a) our LP once at total area 669, case area 54 (~15 min, 10 cores); (b) read coolman-377's replay scripts (not run)
+    to estimate their runtime and whether they are multicore.
 12c. **A new hub proposal** (the four of 2026-12-10 were declined; reasons in 02-status.md): one closed, Mathlib-only
     statement with its Lean proof in the proposal text, framed for the family of affine planes (for example a cover
     floor that grows with q). Candidate: the area-48 case once its single-file check passes. Sending needs Piraco01's yes.
 
 ## Write-up
 
+12d. **Layer-stack shape of covers (queue rank 4: after closing area 48 in Lean, the new hub proposal and the two
+    small floor checks of 12b).** Nerve of a cover (rectangles, overlapping pairs, triples, ...) and its holes, with
+    persistence over layers 1..K. Cheap first test: the 702 real covers and the best covers at q = 3, 4, 5. Goal: a
+    construction recipe across orders q (upper side of the conjecture, and a growing family for 12c); a long shot: a
+    non-area lower-bound obstruction. Needs Piraco01's yes to run. Ranked above the parked search work because it is
+    minutes of computing and feeds the hub's request for a growing family.
 13. A paper of all findings and methods, including what did not work (the "no gain" list in 04-priority-list.md):
     paper/paper.md, kept current with every result (last update 2026-12-11); final version waits for its authors.
 14. Keep the megathread status table current.
