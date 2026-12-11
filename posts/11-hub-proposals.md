@@ -20,7 +20,7 @@ https://github.com/Piraco01/ag25-rectangle-cover/blob/main/lean/ours/AG25_cases_
 is reserved for Piraco01 for 30 minutes from its opening: the proof must be handed in (`og submit`) within that window,
 or it opens to everyone.* It answers the decline of the four: the Lean statement is in the text (Mathlib only), no
 floor from outside (the proof proves total area ≥ 662 itself), and it names the family (k(q) for AG(2, q)). The hub
-limits a proposal to 2,000 characters, so the prose is short; the proof is lean/ours/AG25_NoCover14_Largest48.lean.
+limits a proposal to 2,000 characters, so the prose is short; the proof is lean/ours/AG25_NoCover14_Largest48.lean (held privately since 2026-12-11).
 
 ```
 CLOSED, PROOF HELD. No 14-cover of the AG(2,5) 25x30 non-incidence matrix (L-meta-10024/10027) by maximal all-zero rectangles of area <=48. Mathlib only; Lean below. Our proof: one file, no outside floor (total area >=662 proved inside); 698 s, 8.02 GB, no sorry/native_decide, standard axioms; tampered copies fail.

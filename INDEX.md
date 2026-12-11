@@ -39,7 +39,7 @@ stands, including the work in progress now). Hashes of every tool: [08-tools.md]
 | [lean/](lean/) | every Lean file for the problem, with authors in [ATTRIBUTION.md](lean/ATTRIBUTION.md); how we write and check Lean in [LEAN-METHOD.md](lean/LEAN-METHOD.md) |
 | &nbsp;&nbsp;lean/desk/ | merged desk proofs: L-meta-10024 (no 13-cover, lvndrpup), L-meta-10027 (an 18-cover, JusLarsen), AffinePlane definitions (LiorDagan) |
 | &nbsp;&nbsp;lean/open_pr/ | L-meta-171528 (michaelreaton, PR #222332, open) |
-| &nbsp;&nbsp;lean/ours/ | `AG25_NoCover14_Largest48.lean`: **our Lean proof of the area-48 case** (one file, PASS 698 s / 8.02 GB), its parts in `area48-parts/` (with the checks and tamper tests in its README) and `AG25_Frame.lean` (stages 1-4b); `affine-frame/AffineFrame_GeneralQ.lean`: **the residual frame for every AG(2, q)** (every finite field, PASS 25 s / 3.43 GB, not sent to the hub); `AG25_cases_statements.lean`, `NoFourteenCover_statements.lean`: statements only (`sorry`) |
+| &nbsp;&nbsp;lean/ours/ | **Our Lean proofs are held privately since 2026-12-11** (the area-48 case, PASS 698 s / 8.02 GB, and the residual frame for every AG(2, q), PASS 27 s / 3.43 GB): results, checks and authors by role in `PROOFS-HELD-PRIVATELY.md`; `AG25_cases_statements.lean`, `NoFourteenCover_statements.lean`: statements only (`sorry`) |
 | &nbsp;&nbsp;lean/*.py | `check_lean.py` (judge-like check incl. peak memory), `emit_cert.py` (certificate → Lean data with chunked kernel checks) |
 | [tools/](tools/) | sources of every tool in 08-tools.md |
 | &nbsp;&nbsp;tools/search/ | the search engine `full_minbare.cpp`, the symmetric search `cone_minbare2.cpp`, branch builder `full_branch.py`, room bound tools, `bounds14.txt` (closed cases, read by the engine) |

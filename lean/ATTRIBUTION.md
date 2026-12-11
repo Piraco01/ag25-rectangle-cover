@@ -22,6 +22,9 @@ request or made the commit. If any of this is wrong, please tag @Piraco01 in the
 
 Every proof file of ours names its authors by role in a header block (rule: LEAN-METHOD.md §0, from 2026-12-11).
 
+**Held privately since 2026-12-11** (see ours/PROOFS-HELD-PRIVATELY.md): the files below are no longer in this
+repository's current tree; they remain in its history. The credit below stands.
+
 | File | Contents | Authors | sha16 |
 |---|---|---|---|
 | ours/AG25_NoCover14_Largest48.lean | **The area-48 case, proved**: `no_cover14_largest48` in the hub's exact form, one self-contained file (AG25_Frame.lean + area48-parts/S4cB.lean + area48-parts/S4all.lean; 3,584 lines, 285 theorems; check_lean PASS 698 s, peak 8.02 GB; no floor from outside Lean). Method and certificate format adapted from michaelreaton's L-meta-171528 proof and toolkit | First proof of the case: **coolman-377** (exact casework). Method: **michaelreaton** (frame embeddings, L-meta-171528 Lean proof; profile LP and charge certificates). Related: **lvndrpup** (L-meta-10024). Adaptation, certificate and Lean: Piraco01 (lead) with Claude (AI). Roles also in the file's header | 91af6c6242ded4d2 |

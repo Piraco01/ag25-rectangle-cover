@@ -26,4 +26,4 @@ In words:
    handed to the node LP. A closed node writes a certificate that chk14node checks exactly.
 5. Lean: proofs of single certificates. emit_cert.py turns a certificate into Lean data whose finite checks the kernel
    runs (`decide +kernel`, in chunks so each check stays under the judge's 12 GB); the frame, scores and caps are
-   proved by hand (lean/ours/AG25_Frame.lean, area 48 in progress, see lean/LEAN-METHOD.md).
+   proved by hand (AG25_Frame.lean, now held privately; the area-48 proof is done, see lean/LEAN-METHOD.md).

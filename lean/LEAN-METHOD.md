@@ -6,6 +6,9 @@ accepts. It builds on methods that already passed the judge, mainly michaelreato
 L-meta-10024 (lvndrpup) and L-meta-10027 (JusLarsen). Written by Piraco01 and Claude, 2026-12-10; please improve it by
 pull request.
 
+> **Note (2026-12-11):** the proof files this document refers to (`ours/AG25_Frame.lean`, the area-48 file and its
+> parts, the general-q frame) are held privately for now; see `ours/PROOFS-HELD-PRIVATELY.md`.
+
 ## 0. MUST: every proof file names its authors by role
 
 Piraco01, 2026-12-11: "add the authors to the proof accordingly to their role. Also add this as a must on all proofs."

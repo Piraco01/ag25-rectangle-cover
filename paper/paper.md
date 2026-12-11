@@ -352,7 +352,8 @@ L-meta-171528. It is built in stages, each checked with no `sorry` and only the 
 5. the area window, and 6. the final statement.
 
 All six stages are proved, in one self-contained file of 3,584 lines and 285 theorems
-(`lean/ours/AG25_NoCover14_Largest48.lean`). It passes our judge-like check in 698 s at a peak of 8.02 GB, with no
+(`AG25_NoCover14_Largest48.lean`, held privately since 2026-12-11 until the credit question on the hub is
+settled). It passes our judge-like check in 698 s at a peak of 8.02 GB, with no
 `sorry`, no `native_decide` and only the three standard axioms. Two tampered copies, one with a certificate value
 lowered and one with a single bit of the board changed, fail at the expected checks. Stage 3 also gives an area
 floor for free: each line's score is at most (950/1061)·F, so 55 ≤ (950/1061)·X and the total excess X is at least 62.

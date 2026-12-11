@@ -8,7 +8,7 @@ anyone to take; please say in the megathread if you start one.
 1. A Lean checker for our certificate format (chk14 / chk14node logic), or Lean proofs of single certificates.
    **Area-48 case (P1): PROVED in Lean 2026-12-11.** Built in stages (see lean-feasibility). Stages 1-3 done: the residual
    frame on the 25 × 30 board, the per-point / per-line scores of any 14-cover with the class-aware point bound, and the
-   excess caps for area ≤ 48 (lean/ours/AG25_Frame.lean, no `sorry`). Stage 4 is split (lean/LEAN-METHOD.md §7): 4a certificate
+   excess caps for area ≤ 48 (AG25_Frame.lean, no `sorry`; held privately). Stage 4 is split (lean/LEAN-METHOD.md §7): 4a certificate
    as data + kernel checks (done), 4b point bound and score link (done; whole file now 825 s, peak 9.55 GB), 4c heavy cells, 4d completeness and the sum (**DONE 2026-12-11**: the complete one-file proof of the hub statement no_cover14_largest48, lean/ours/AG25_NoCover14_Largest48.lean, passes check_lean, 698 s, 8.02 GB; tamper tests fail as they should; review of statement and trust surface done); then the area
    window and the final statement. The proof will use the certificate at total area ≥ 662 (whole_case/cap48_k14_x62.json),
    the floor the Lean frame proves itself. **Memory (2026-12-11): was 17.7 GB, over the judge's 12 GB; with
@@ -54,13 +54,13 @@ anyone to take; please say in the megathread if you start one.
     (a) our LP once at total area 669, case area 54 (~15 min, 10 cores); (b) read coolman-377's replay scripts (not run)
     to estimate their runtime and whether they are multicore.
 12c. **PROVED in Lean 2026-12-11, NOT sent to the hub** (Piraco01: "dont send to hub please"): `affine_frame` in
-    lean/ours/affine-frame/AffineFrame_GeneralQ.lean, every finite field, PASS 25 s / 3.43 GB, tamper tests in its README.
+    AffineFrame_GeneralQ.lean (held privately since 2026-12-11; see lean/ours/PROOFS-HELD-PRIVATELY.md), every finite field, PASS 25 s / 3.43 GB, tamper tests passed.
     Earlier plan: **Next hub proposal (the owner's own suggestion): the residual frame for general q**, as one self-contained
     Mathlib statement (points and lines of AG(2, q) as vectors with Gram matrix qI; a K-cover has rank ≤ K; the residual
     bound per side). The owner: "Send that and it is read the round it arrives." Our q = 5 frame (AG25_Frame.lean,
     stage 1) is the template. Sending needs Piraco01's yes. History: proposal f0aedbe108f730d3 (area 48) was
     DECLINED 16:00 (one finite case of a fixed matrix; ~8 GB proof beyond a statement row). Earlier: **SENT 2026-12-11 as proposal f0aedbe108f730d3** (area 48, Lean statement inline, `--mine`). Watch for adoption:
-    then hand in lean/ours/AG25_NoCover14_Largest48.lean with og submit within 30 minutes (check that the task's
+    then hand in AG25_NoCover14_Largest48.lean with og submit within 30 minutes (check that the task's
     statement and namespace match the file first). Original note: **A new hub proposal** (the four of 2026-12-10 were declined; reasons in 02-status.md): one closed, Mathlib-only
     statement with its Lean proof in the proposal text, framed for the family of affine planes (for example a cover
     floor that grows with q). Candidate: the area-48 case once its single-file check passes. Sending needs Piraco01's yes.

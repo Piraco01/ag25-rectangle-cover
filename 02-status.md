@@ -7,9 +7,9 @@ result here is a computer result, not Lean (see 06-open-tasks.md).
 
 ## Work in progress now (WIP, Piraco01), 2026-12-11
 
-- **Lean: the area-48 case is PROVED** (2026-12-11; lean/ours/AG25_NoCover14_Largest48.lean): one self-contained file proves the hub statement
+- **Lean: the area-48 case is PROVED** (2026-12-11; AG25_NoCover14_Largest48.lean (held privately since 2026-12-11; see lean/ours/PROOFS-HELD-PRIVATELY.md)): one self-contained file proves the hub statement
   `no_cover14_largest48` (no 14-cover by maximal rectangles of area ≤ 48). check_lean PASS: 698 s, peak 8.02 GB, no `sorry`, only the three standard axioms; tamper tests fail as they should
-  (lean/ours/area48-parts/README.md). It needs no floor from outside Lean: the frame itself gives total area ≥ 662,
+  (checks summarised in lean/ours/PROOFS-HELD-PRIVATELY.md). It needs no floor from outside Lean: the frame itself gives total area ≥ 662,
   and the certificate is the one at 662. Not proposed to the hub yet (needs Piraco01's yes; 06-open-tasks.md 12c).
 - **Nothing else is running.** Area 50 at floor 669 halted 2026-12-11 00:41 (results below); Probe C done; the
   direction-type trial (dirprof) is parked (its exact mode is too slow; it needs a redesign).
