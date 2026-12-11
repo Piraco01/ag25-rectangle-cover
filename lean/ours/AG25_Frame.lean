@@ -1950,4 +1950,89 @@ theorem checkSide0_ok : checkSide 0 = true := by decide +kernel
 
 end Cert48
 
+/-! ## Stage 4b: the point bound the certificate uses, and the kernel's integer scores
+
+* `SP_ge_q`: the per-direction sum is at least `q` (the square of a sum of naturals is at least the sum of squares).
+* `point_score_max`: a point's score is at most its value at `S = max(q, E²/6)`, the bound the certificate checks use
+  (for the area-48 certificate only 352 point patterns need more than `E²/6`, and all of them have ≤ 6 excess cells,
+  where the class-packing minimum equals `q`).
+* `Cert48.score_point`, `Cert48.score_line`: the integer pairs `score` that the kernel checks are exactly these scores.
+* `Cert48.ineq_of_int`: one passed integer test gives the real inequality (P).
+-/
+
+section Stage4b
+
+variable {R : Fin 14 → Finset (Fin 25)} {C : Fin 14 → Finset LIx}
+
+theorem SP_ge_q (p : Fin 25) : (qP R C p : ℝ) ≤ (SP R C p : ℝ) := by
+  have h : qP R C p ≤ SP R C p := by
+    unfold qP SP
+    rw [Fintype.sum_prod_type]
+    apply Finset.sum_le_sum
+    intro d _
+    rw [sq, Finset.sum_mul_sum]
+    apply Finset.sum_le_sum
+    intro c _
+    exact Finset.single_le_sum (f := fun c' => ex R C p (d, c) * ex R C p (d, c'))
+      (fun _ _ => Nat.zero_le _) (Finset.mem_univ c)
+  exact_mod_cast h
+
+/-- The point bound used by the certificate: score at `S = max(q, E²/6)`. -/
+theorem point_score_max (p : Fin 25) :
+    scoreP (EP R C p) (qP R C p) (SP R C p) ≤
+      scoreP (EP R C p) (qP R C p) (max (qP R C p : ℝ) ((EP R C p : ℝ) ^ 2 / 6)) :=
+  scoreP_anti (max_le (SP_ge_q p) (SP_ge p)) (lt_of_lt_of_le (by norm_num) (dP_ge p))
+
+/-- Points: 55 ≤ Σ of the scores at `S = max(q, E²/6)`, for any 14-cover. -/
+theorem point_bound_max (R : Fin 14 → Finset (Fin 25)) (C : Fin 14 → Finset LIx) (hc : GoodCover R C) :
+    (55 : ℝ) ≤ ∑ p, scoreP (EP R C p) (qP R C p) (max (qP R C p : ℝ) ((EP R C p : ℝ) ^ 2 / 6)) :=
+  (point_bound R C hc).trans (Finset.sum_le_sum fun p _ => point_score_max p)
+
+end Stage4b
+
+namespace Cert48
+
+theorem score_point (e q : ℕ) :
+    ((score 0 e q).1 : ℝ) / ((score 0 e q).2 : ℝ) = scoreP e q (max (q : ℝ) ((e : ℝ) ^ 2 / 6)) := by
+  simp only [score, ↓reduceIte]
+  split_ifs with h
+  · have hr : (e : ℝ) ^ 2 / 6 ≤ q := by
+      have := (Int.cast_le (R := ℝ)).mpr h
+      push_cast at this
+      nlinarith
+    rw [max_eq_left hr]
+    unfold scoreP
+    push_cast
+    congr 1 <;> ring
+  · have hr : (q : ℝ) ≤ (e : ℝ) ^ 2 / 6 := by
+      have := (Int.cast_lt (R := ℝ)).mpr (not_le.mp h)
+      push_cast at this
+      nlinarith
+    rw [max_eq_right hr]
+    unfold scoreP
+    push_cast
+    congr 1 <;> ring
+
+theorem score_line (e q : ℕ) :
+    ((score 1 e q).1 : ℝ) / ((score 1 e q).2 : ℝ) = scoreL e q := by
+  simp only [score, one_ne_zero, ↓reduceIte]
+  unfold scoreL
+  push_cast
+  congr 1 <;> ring
+
+/-- A passed integer test `(λ g₁ + (U − P) g₂) bd ≤ bn g₂` with `g₂, bd > 0` is the real inequality (P). -/
+theorem ineq_of_int {lam g1 g2 U P bn bd : ℤ} (h2 : 0 < g2) (hd : 0 < bd)
+    (h : (lam * g1 + (U - P) * g2) * bd ≤ bn * g2) :
+    (lam : ℝ) * ((g1 : ℝ) / g2) + ((U : ℝ) - P) ≤ (bn : ℝ) / bd := by
+  have hg : (0 : ℝ) < g2 := by exact_mod_cast h2
+  have hb : (0 : ℝ) < bd := by exact_mod_cast hd
+  have hr := (Int.cast_le (R := ℝ)).mpr h
+  push_cast at hr
+  have e : (lam : ℝ) * ((g1 : ℝ) / g2) + ((U : ℝ) - P) = ((lam : ℝ) * g1 + ((U : ℝ) - P) * g2) / g2 := by
+    field_simp
+  rw [e, div_le_div_iff₀ hg hb]
+  linarith
+
+end Cert48
+
 end PEqualNP.Outside.AG25Frame
