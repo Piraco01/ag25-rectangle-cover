@@ -110,7 +110,7 @@ result is the reporting team's own, checked by their own tools; "reproduced" mea
 | 664 | coolman-377 | 12-10 15:50 | point side Σ s_m² ≥ q (class excess sums), integer convexity, global q-matching; combined residual ≤ 109.907138 < 110 at area 663 (8,271,762 abstract profiles) | - |
 | 668 | coolman-377 | 12-10 16:23 | rectangle-pair inequality a + b ≤ ab + 1 for an a × b overlap, summed over the 91 pairs, with block-excess statistics; 164.475638 < 165 (33,574,730 profiles) | - |
 | 669 | coolman-377 | 12-10 16:38 | cell-excess histograms matched between points and lines, exact aggregation of cells covered 3 and 4 times; all 420 aggregate cases at 668 excluded, worst 54.937398 < 55 | **reproduced** (our 4 certificates, cap 54: 54.8068) |
-| 670 | coolman-377 | 12-10 17:19, verified 21:29 | as above | - |
+| 670 | coolman-377 | 12-10 17:19, verified 21:29 | as above | our LP, partial (2026-12-11): area 54, the hardest case at 668, also closes at exactly 669 (54.807547 < 55, verified; certificates/floor669_cap54/); caps 48, 49, 50 at 669 not run |
 | 671 | coolman-377 | 12-10 21:29 | all 444 aggregate cases at 670 excluded | - |
 | 672 | coolman-377 | 12-11 07:48 | all cases at 671 excluded (replay "byte-identical") | - |
 | 673 | coolman-377 | 12-11 07:48 (#222671) and PR #1 on this repository | all 469 aggregate cases at 672 excluded; 39,526 histograms and 2,915,087 shape multisets checked by two enumerators each; independent replay | - (merged as PR #1, 2026-12-11: contrib/coolman-377/area-floor-673/; file checksums match; their replay not run by us) |

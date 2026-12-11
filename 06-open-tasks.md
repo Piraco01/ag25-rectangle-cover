@@ -67,9 +67,12 @@ anyone to take; please say in the megathread if you start one.
     Open: re-derive 670-676 with our own LP if we want them as premises (our tools use 669).
     Note (2026-12-11): our LP has only been run up to 669 (hardest case, area 54 at total area 668: 54.81, margin 0.19);
     670+ needs ingredients ours lacks (rectangle-pair inequalities, the >= 21 odd-excess cells rule, the shape-pair table,
-    exact histogram grouping), so "ours is faster" is not established. Two small checks, each needing Piraco01's yes:
-    (a) our LP once at total area 669, case area 54 (~15 min, 10 cores); (b) read coolman-377's replay scripts (not run)
-    to estimate their runtime and whether they are multicore.
+    exact histogram grouping), so "ours is faster" is not established. Two small checks (done 2026-12-11 on Piraco01's yes):
+    (a) **our LP closes area 54 at total area 669**: node LP v6 whole case, window X = 69 only (premise our floor 669),
+    10 threads, 1,587 s: certified bound 54.807547 < 55, VERIFIED by chk14node (certificates/floor669_cap54/; a copy
+    with the window widened to 668 is rejected at 62.03). So the hardest case at 668 also closes at 669; a full floor 670
+    of our own would also need caps 48, 49 and 50 at 669 (not run). (b) coolman-377's replay scripts, read not run: at
+    most 3 checks at once, each single-thread Python plus single-thread C++; no network, no deletes; no timings logged.
 12c. **PROVED in Lean 2026-12-11; PROPOSED to the hub 2026-12-11 (proposal 550a775de651, `--mine`, after Piraco01: "you can propose the tasks to opengoat hub"; awaiting the owner)**. Earlier: not sent (Piraco01: "dont send to hub please"): `affine_frame` in
     AffineFrame_GeneralQ.lean (held privately since 2026-12-11; see lean/ours/PROOFS-HELD-PRIVATELY.md), every finite field, PASS 25 s / 3.43 GB, tamper tests passed.
     Earlier plan: **Next hub proposal (the owner's own suggestion): the residual frame for general q**, as one self-contained

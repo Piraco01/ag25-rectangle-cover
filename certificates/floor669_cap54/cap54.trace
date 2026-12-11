@@ -1,0 +1,3 @@
+case K 14 cap 54 c2 54 a 1..14 X 69..69 need 55 emax 18/11: profiles 1523840 / 323403, partitions 373 / 56
+setup 4.0s, 1 nodes
+RESULT nodes 1: closed 1, open 0, other 0, real-cover violations 0 (must be 0), 1587.4s, 10 threads
