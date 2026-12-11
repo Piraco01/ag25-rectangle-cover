@@ -1,15 +1,18 @@
-# Stages 4c / 4d, work in progress (Piraco01 and Claude)
+# Stages 4c to 6, work in progress (Piraco01 and Claude) — ON HOLD (2026-12-11)
 
-WIP (Piraco01). These files are built on top of `../AG25_Frame.lean` and will be merged into it (or split into modules)
-when 4c / 4d are complete. Plan: `../../LEAN-METHOD.md` §7c.
+WIP (Piraco01). Plan and derivation: `../../LEAN-METHOD.md` §7c.
 
-To compile them: compile `AG25_Frame.lean` as module `FrameBase` (the 16 certificate chunks may be skipped while
-developing), then `S4cB.lean`, then the others, which import it.
+**`AG25_P1_full.lean`** (sha16 091253fd4e84751e, 3,584 lines, 285 theorems): one self-contained file, the frame file
+`../AG25_Frame.lean` followed by `S4cB.lean` and `S4all.lean`. It proves the hub's statement
+`no_cover14_largest48` (definitions copied verbatim from `../AG25_cases_statements.lean`).
+`check_lean.py` on 2026-12-11: **PASS**, 698 s, peak 8.02 GB, 0 errors, 0 warnings, no `sorry`, no `native_decide`,
+only the three standard axioms in all 285 theorems.
 
-| file | what | status |
-|---|---|---|
-| `S4cB.lean` | board facts by bit masks: common zero lines of 1-4 points (24; 19; 14 or 15; 9, 11 or 12), common zero points of 1-4 lines (≤ 20, 16, 13, 11); 110 small kernel checks, one per first index | checked: 225 s, peak 4.20 GB, no sorry, standard axioms |
-| `S4c2.lean` | the same facts for any point or line set; `classify`: every maximal all-zero rectangle of area 38-48 has one of the 16 certificate shapes | compiles (against S4cB) |
-| `S4d1.lean` | `mem_profiles`: a count vector with total width in [zeros, zeros + emax], deficit ≤ budget and ≤ 14 rectangles is in the kernel's profile list | compiles |
+**Not done yet (on hold):** tamper tests (lower one certificate base; flip one board-mask bit; each must fail), a
+second review of the new parts, then moving it out of wip/, updating ATTRIBUTION, status, paper and index, and any
+hub proposal (needs Piraco01's yes).
 
-Next: `subs` membership and the `bestTags` bound, `pats` membership, one point / one line, the sum.
+| file | what |
+|---|---|
+| `S4cB.lean` | board facts by bit masks: common zero lines of 1-4 points, common zero points of 1-4 lines; 110 small kernel checks (alone: 225 s, 4.20 GB) |
+| `S4all.lean` | the same facts for any set; `classify` (every maximal rectangle of area 38-48 has a certificate shape); `mem_profiles`, `mem_subs`, `bestTags_ge`, `mem_pats`; `vertex_ineq` (inequality (P) at one point or line); `no_cover_core` (the sum); `excess_ge_62` (stage 5); `no_cover48_frame`; stage 6 `no_cover14_largest48` |
