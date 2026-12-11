@@ -110,8 +110,8 @@ checked by exact programs, **not Lean**. The statements type-check against the r
 
 ## Area floor 669 (result of coolman-377; reproduced by Piraco01 and Claude, 2026-12-10)
 
-coolman-377 raised the area floor for a 14-cover from 663 to 669, and on 2026-12-10 17:19 reported 670 (not yet
-reproduced by us; our tools use 669). On 2026-12-10 21:29 (#222581, #222671) coolman-377 reported: 670 verified; total
+coolman-377 raised the area floor for a 14-cover from 663 to 669, and on 2026-12-10 17:19 reported 670 (reproduced by
+us on 2026-12-11 with our own LP, certificates/floor670/; our tools still use 669 as their premise). On 2026-12-10 21:29 (#222581, #222671) coolman-377 reported: 670 verified; total
 area 670 excluded in all 444 aggregate cases, so floor 671 (their replay passed, independent audit pending); the whole
 exceptional cap-49 branch excluded; the ordinary cap-49 ledger cut from 1,667 to 837 profiles (649 with 671). Not
 reproduced by us. coolman-377 will propose Lean statements for the floor, the exceptional cap-49 branch and
@@ -142,7 +142,7 @@ result is the reporting team's own, checked by their own tools; "reproduced" mea
 | 664 | coolman-377 | 12-10 15:50 | point side Σ s_m² ≥ q (class excess sums), integer convexity, global q-matching; combined residual ≤ 109.907138 < 110 at area 663 (8,271,762 abstract profiles) | - |
 | 668 | coolman-377 | 12-10 16:23 | rectangle-pair inequality a + b ≤ ab + 1 for an a × b overlap, summed over the 91 pairs, with block-excess statistics; 164.475638 < 165 (33,574,730 profiles) | - |
 | 669 | coolman-377 | 12-10 16:38 | cell-excess histograms matched between points and lines, exact aggregation of cells covered 3 and 4 times; all 420 aggregate cases at 668 excluded, worst 54.937398 < 55 | **reproduced** (our 4 certificates, cap 54: 54.8068) |
-| 670 | coolman-377 | 12-10 17:19, verified 21:29 | as above | our LP, partial (2026-12-11): area 54, the hardest case at 668, also closes at exactly 669 (54.807547 < 55, verified; certificates/floor669_cap54/); caps 48, 49, 50 at 669 not run |
+| 670 | coolman-377 | 12-10 17:19, verified 21:29 | as above | **reproduced by Piraco01 and Claude** (2026-12-11): every case at total area exactly 669 excluded by our node LP, each certificate verified by chk14node (areas 48, 49, 50: certificates/floor670/; area 54: certificates/floor669_cap54/) |
 | 671 | coolman-377 | 12-10 21:29 | all 444 aggregate cases at 670 excluded | - |
 | 672 | coolman-377 | 12-11 07:48 | all cases at 671 excluded (replay "byte-identical") | - |
 | 673 | coolman-377 | 12-11 07:48 (#222671) and PR #1 on this repository | all 469 aggregate cases at 672 excluded; 39,526 histograms and 2,915,087 shape multisets checked by two enumerators each; independent replay | - (merged as PR #1, 2026-12-11: contrib/coolman-377/area-floor-673/; file checksums match; their replay not run by us) |

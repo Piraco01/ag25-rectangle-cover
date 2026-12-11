@@ -1,0 +1,5 @@
+chk14node: 360905 maximal all-zero rectangles (expect 360905), 33 shapes
+CLOSED x669_cap48 bound 54.371022 < need 55.000000 (lam sum 1.000000; per unit lam 54.371022 < 55; node LP said 54.370956) profiles 102/117 classes 1/1 fixed 0 window X 69..69 threads 10
+CLOSED x669_cap49 bound 53.004589 < need 55.000000 (lam sum 1.000000; per unit lam 53.004589 < 55; node LP said 53.004469) profiles 3875/3254 classes 1/1 fixed 0 window X 69..69 threads 10
+CLOSED x669_cap50 bound 54.485950 < need 55.000000 (lam sum 1.000000; per unit lam 54.485950 < 55; node LP said 54.485899) profiles 64766/31771 classes 1/1 fixed 0 window X 69..69 threads 10
+RESULT closed 3, not verified 0

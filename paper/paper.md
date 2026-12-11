@@ -174,7 +174,7 @@ Every certified bound is below 55, so no 14-cover has total area 663 … 668. �
 
 The bound agrees with coolman-377's. coolman-377 has since raised the floor further, to 670, 671, 672 and, on
 11 December, 673, 675 and then 676: all 507 aggregate cases and 2,270,754 histograms at total area 675 are excluded by
-exact integer certificates (a rank-preserving rescaling adds one new pair of inequalities), with an independent replay. We have not reproduced the steps beyond 669; our tools use 669. The tightest case, area 54, closes with a margin of 0.19. Raising the floor
+exact integer certificates (a rank-preserving rescaling adds one new pair of inequalities), with an independent replay. We reproduced 670 with our own LP (certificates/floor670/); we have not reproduced the steps beyond 670. The tightest case, area 54, closes with a margin of 0.19. Raising the floor
 narrows every later case: with two 7 × 7 rectangles, the cap-49 case keeps 9 of its 17 shapes.
 
 ## 5. Closed cases of the 14 problem

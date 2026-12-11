@@ -67,7 +67,8 @@ anyone to take; please say in the megathread if you start one.
     `cpp` or `py` before any check, and exit nonzero whenever validation fails; then tamper-test and re-check every
     certificate. **Done 2026-12-11** (verify14.py v3; all 8 whole-case certificates VALID again).
 12b. coolman-377's PR #1 (area floor 673), PR #2 (675) and PR #3 (676): **all merged 2026-12-11** (contrib/coolman-377/).
-    Open: re-derive 670-676 with our own LP if we want them as premises (our tools use 669).
+    670 is now reproduced with our own LP (certificates/floor670/, 2026-12-11). Open: re-derive 671-676 with our own LP
+    if we want them as premises.
     Note (2026-12-11): our LP has only been run up to 669 (hardest case, area 54 at total area 668: 54.81, margin 0.19);
     670+ needs ingredients ours lacks (rectangle-pair inequalities, the >= 21 odd-excess cells rule, the shape-pair table,
     exact histogram grouping), so "ours is faster" is not established. Two small checks (done 2026-12-11 on Piraco01's yes):
