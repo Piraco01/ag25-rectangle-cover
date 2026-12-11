@@ -10,9 +10,9 @@ below-normal priority (see 07-instructions.md).
 | search/full_branch.py | 28dfce9ad4131376 | builds the 15 branches (anchor, maps, files) | python orchestration only | - | timing to check |
 | search/frame14/nodelp.cpp (v6: a running node follows the cores file each pricing round) | 59a30ab17c43e401 | node LP and whole-case LP (C++ + HiGHS 1.11 static); the LP is michaelreaton's charge-certificate design; code adapted from michaelreaton's toolkit (rescert.py, certgen.py) | gen / solve NODEFILE CORESFILE OUT [rounds] / check; writes OUT.certs | 4 known cap-49 nodes: 3 closed, 1 open | inner threads only when nodes < cores |
 | search/frame14/chk14node.cpp | a8b0065d07d43463 | exact checker of node and whole-case certificates | chk14node CERTFILE CORESFILE | the 3 known closures verify; tampered copies rejected | - |
-| search/frame14/chk14.cpp | fc9a7f27b16357a7 | exact checker of whole-case certificates (old format) | via verify14.py | cap-48 certificate VALID | reads cores file once |
+| search/frame14/chk14.cpp | 531d84b5937bd5c5 | exact checker of whole-case certificates; v2 (2026-12-11): the base is read as an exact fraction (v1 rounded it down to 1e-9 and wrongly rejected certificates tight to the last digit, e.g. cap48_k14.json) | via verify14.py | v2: the 7 whole-case certificates VALID (cap 48 ×4, floor-668 caps 48/49/50, cap 49 a = 1); 2 tampered copies (base −1e-7, one charge +0.05) REJECTED | reads cores file once |
 | search/frame14/price14.cpp | f44a3c8c9ff335a5 | pricing helper for lp14mt | - | - | retire with lp14mt |
-| search/frame14/verify14.py | af8cfdf27e1351e5 | runs chk14 on a certificate | default engine cpp | - | Python path is single-thread (not default) |
+| search/frame14/verify14.py | 7e25abb7ef9d9d3e | runs chk14 on a certificate (v2: passes the exact base fraction) | default engine cpp | - | Python path is single-thread (not default) |
 | search/frame14/bounds14.py | e99e515c916e5f76 | writes bounds14.txt from checker-valid certificates only | - | - | - |
 | search/frame14/lp14.py, lp14mt.py | 3dcb08194ae72ef7, c5df497448f7006f | old whole-case LP (Python master), written after michaelreaton's rescert.py | legacy | - | single-thread master; replaced by nodelp |
 | search/roomtab.cpp | def0d608575e6fad | room tables | - | - | - |

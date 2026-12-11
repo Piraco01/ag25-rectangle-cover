@@ -3,7 +3,7 @@
 // by explicit enumeration of sub-multisets, patterns by recursion over available weights, the class-packing minimum
 // class by class (memoised), and every comparison in exact 128-bit integers.
 // Input file: "K cap budget emax0 emax1 n" / n x "h w" / "L0 L1" (lam in 1e-6) / 2 lines of n pays (1e-6) /
-//             "B0 B1" (base in 1e-9) / "T" / T x "charge(1e-6) c_1..c_n".   argv[2] = cores file.
+//             "BN0 BD0 BN1 BD1" (v2: base[s] * 1e6 = BN/BD exactly, BD > 0) / "T" / T x "charge(1e-6) c_1..c_n".   argv[2] = cores file.
 // Output: per side "SIDE s profiles P patterns Q ok|FAIL worst W" (W = max of (P) LHS - base, as a double).
 // Checked per point / line: every multiset cfg of shapes through it (count <= K, deficit <= budget, widths in
 // [zeros, zeros + emax]); every multiset of heavy cells (weight w = m - 1 >= 2, m <= K, each with a tag = sub-multiset
@@ -15,10 +15,14 @@
 #endif
 using namespace std;
 typedef long long ll; typedef __int128 LL;
-static int K, CAP, C2, BUD, EM[2], NS, ALO, AHI; static vector<int> HH, WW; static ll LAM[2], BASE[2]; static vector<ll> PAY[2];
+static int K, CAP, C2, BUD, EM[2], NS, ALO, AHI; static vector<int> HH, WW; static ll LAM[2]; static LL BN[2], BD[2]; static vector<ll> PAY[2];
 static const int Z[2] = {24, 20};
 static map<vector<int>, ll> CH;   // charge per tag (1e-6 units)
 static string CORES;
+static LL parseLL(const char* t) { bool neg = *t == '-'; if (neg || *t == '+') t++; if (!*t) { fprintf(stderr, "chk14: bad number\n"); exit(2); } LL v = 0;
+    for (; *t; t++) { if (*t < '0' || *t > '9') { fprintf(stderr, "chk14: bad number\n"); exit(2); } v = v * 10 + (*t - '0');
+        if (v > ((LL)1 << 100)) { fprintf(stderr, "chk14: number too large\n"); exit(2); } }
+    return neg ? -v : v; }   // v2: exact 128-bit base fractions
 static int wd(int i, int s) { return s == 0 ? WW[i] : HH[i]; }
 // ---- class-packing minimum: classes one at a time, each takes <= 4 cells; memo on (remaining multiset, classes left)
 static map<pair<vector<int>, int>, ll> MEMO;
@@ -72,9 +76,9 @@ static void checkProfile(int s, const vector<int>& cfg, int e, Res& R) {
             else gCol(e, q, num, den);
             R.patterns++;
             { if (den <= 0) { R.fails++; goto next; }
-              LL lhs = (LL)1000 * LAM[s] * num + (LL)1000 * (U - P) * den, rhs = (LL)BASE[s] * den;
+              LL lhs = ((LL)LAM[s] * num + (LL)(U - P) * den) * BD[s], rhs = BN[s] * den;   // v2: exact, no rounding
               if (lhs > rhs) R.fails++;
-              long double v = (long double)LAM[s] * (long double)num / (1e6L * (long double)den) + (long double)(U - P) / 1e6L - (long double)BASE[s] / 1e9L;
+              long double v = (long double)LAM[s] * (long double)num / (1e6L * (long double)den) + (long double)(U - P) / 1e6L - (long double)BN[s] / ((long double)BD[s] * 1e6L);
               if (v > R.worst) R.worst = v; }
         }
         next:
@@ -92,7 +96,8 @@ int main(int argc, char** argv) {
     HH.resize(NS); WW.resize(NS); for (int i = 0; i < NS; i++) if (fscanf(f, "%d %d", &HH[i], &WW[i]) != 2) return 2;
     if (fscanf(f, "%lld %lld", &LAM[0], &LAM[1]) != 2) return 2;
     for (int s = 0; s < 2; s++) { PAY[s].resize(NS); for (int i = 0; i < NS; i++) if (fscanf(f, "%lld", &PAY[s][i]) != 1) return 2; }
-    if (fscanf(f, "%lld %lld", &BASE[0], &BASE[1]) != 2) return 2;
+    for (int s = 0; s < 2; s++) { char a[64], b[64]; if (fscanf(f, "%63s %63s", a, b) != 2) return 2; BN[s] = parseLL(a); BD[s] = parseLL(b);
+        if (BD[s] <= 0) { fprintf(stderr, "chk14: base denominator must be > 0\n"); return 2; } }
     int T; if (fscanf(f, "%d", &T) != 1) return 2;
     for (int t = 0; t < T; t++) { ll v; vector<int> c(NS); if (fscanf(f, "%lld", &v) != 1) return 2; for (int i = 0; i < NS; i++) if (fscanf(f, "%d", &c[i]) != 1) return 2; CH[c] = v; }
     fclose(f);

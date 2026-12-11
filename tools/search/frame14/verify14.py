@@ -125,16 +125,14 @@ if ENGINE == 'cpp':   # exact C++ check of (P) (chk14.exe, multithreaded; cores 
     check(grid_ok, 'lam, pay and charges on the 1e-6 grid (needed by the C++ path; else use the Python path)')
     if not grid_ok: print('RESULT: CERTIFICATE REJECTED (C++ path)'); sys.exit(1)
     def units(v, d): return int(v * d)
-    def floor9(v): return (v.numerator * 10 ** 9) // v.denominator   # base rounded DOWN: a stricter check
     inp = sys.argv[1] + '.chk.txt'
-    for s_ in range(2):
-        if (base[s_] * 10 ** 9).denominator != 1: print('  note: base[%d] is not on the 1e-9 grid; the C++ path rounds it DOWN (stricter); a cert tight to the last digit can fail here and pass in the Python path' % s_)
     with open(inp, 'w') as f:
         f.write('%d %d %d %d %d %d %d %d %d\n' % (K, cap, c2, budget, emax[0], emax[1], n, alo, ahi))
         for h, w in sh: f.write('%d %d\n' % (h, w))
         f.write('%d %d\n' % (units(lam[0], 10 ** 6), units(lam[1], 10 ** 6)))
         for s in range(2): f.write(' '.join(str(units(v, 10 ** 6)) for v in pay[s]) + '\n')
-        f.write('%d %d\n%d\n' % (floor9(base[0]), floor9(base[1]), len(charge)))
+        b6 = [v * 10 ** 6 for v in base]   # v2: exact fractions, no rounding (chk14 v2)
+        f.write('%d %d %d %d\n%d\n' % (b6[0].numerator, b6[0].denominator, b6[1].numerator, b6[1].denominator, len(charge)))
         for t, v in charge.items(): f.write('%d ' % units(v, 10 ** 6) + ' '.join(map(str, t)) + '\n')
     exe = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chk14.exe')
     out = subprocess.run([exe, inp, (sys.argv[3] if len(sys.argv) > 3 else CORES_DEFAULT)], capture_output=True, text=True); print(out.stderr.strip())
