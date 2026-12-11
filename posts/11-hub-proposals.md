@@ -65,3 +65,28 @@ AG(2,5) 25x30 non-incidence matrix: prove no_symmetric_cover14, that no cover by
 **P5. Area floor 663.** Result of michaelreaton (residual-frame bound, exact rational computation); rechecked in exact rationals by Piraco01 and Claude. Statement area_floor_663 in the same file. Premise of P1 to P3.
 
 **P6. Area floor 669.** Result of coolman-377 (670 reported since); reproduced independently by Piraco01 and Claude with four exact LP certificates (michaelreaton's charge-certificate method, adapted). Statement area_floor_669 in the same file. Premise of P3.
+
+## Proposal P2: the residual frame for general q, 2026-12-11 17:59 UTC (the user: "you can propose the tasks to opengoat hub")
+
+*Sent as proposal 550a775de651464068ee47a31de99b89e092be22366d3421614158e12bd9a144 on task 2e45c5225a30 (og 2.3.23, `--mine`):
+the owner lead-not-equal decides; not adopted within 14 days it expires. If adopted, the task is reserved for Piraco01 for
+30 minutes from its opening; handing in the proof (`og submit`) needs Piraco01's yes. This is the step the owner invited
+when declining P1b. The fixed-board pieces (floor 662, area 48, area 49 with one 7 × 7) are not proposed: the owner
+declined that kind twice. The statement is proved by `affine_frame` (FrameStmtTest; a tampered weight fails).*
+
+```
+Residual frame of AG(2, q) for every finite field: the frame step for general q, as invited on 2026-12-11. Z is the non-incidence matrix of AG(2, q) (points F×F; lines y = mx + c and x = c), M any real matrix on the same index sets, X = M − Z. Then the point-side, line-side and Frobenius residuals of X are each at least q(q² − rank M). A cover of the zeros by K rectangles is such an M of rank ≤ K (X = its overlap excess), so every K-cover pays residual ≥ q(q² − K): one floor for the whole family of affine planes. At q = 5 it gives total area ≥ 662 for 14-covers of the 25 × 30 board (L-meta-10025). Method: michaelreaton's residual frame (L-meta-171528, PR #222332); related: lvndrpup's L-meta-10024. Generalisation and Lean: Piraco01 with Claude. Proof held (--mine): one file, Mathlib only, 613 lines, 27 s, 3.4 GB, standard axioms, tamper-tested.
+
+Statement:
+∀ (F : Type) [Field F] [Fintype F] [DecidableEq F] (M : Matrix (F × F) (Option F × F) ℝ),
+  let q : ℝ := Fintype.card F
+  let Z : Matrix (F × F) (Option F × F) ℝ := fun p l => match l with
+    | (some m, c) => if p.2 = m * p.1 + c then 0 else 1
+    | (none, c) => if p.1 = c then 0 else 1
+  let X : Matrix (F × F) (Option F × F) ℝ := M - Z
+  (q * (q ^ 2 - M.rank) ≤ ∑ p, ((∑ l, X p l ^ 2) - (∑ d, (∑ c, X p (d, c)) ^ 2) / q
+      + (∑ l, X p l) ^ 2 / (q * (q ^ 2 - 1) ^ 2))) ∧
+  (q * (q ^ 2 - M.rank) ≤ ∑ l, ((∑ p, X p l ^ 2) - (∑ p, X p l) ^ 2 / q ^ 2
+      + (∑ p, X p l) ^ 2 / ((q + 1) * q ^ 2 * (q - 1) ^ 2))) ∧
+  (q * (q ^ 2 - M.rank) ≤ ∑ p, ∑ l, X p l ^ 2)
+```

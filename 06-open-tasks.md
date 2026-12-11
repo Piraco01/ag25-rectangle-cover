@@ -65,7 +65,7 @@ anyone to take; please say in the megathread if you start one.
     exact histogram grouping), so "ours is faster" is not established. Two small checks, each needing Piraco01's yes:
     (a) our LP once at total area 669, case area 54 (~15 min, 10 cores); (b) read coolman-377's replay scripts (not run)
     to estimate their runtime and whether they are multicore.
-12c. **PROVED in Lean 2026-12-11, NOT sent to the hub** (Piraco01: "dont send to hub please"): `affine_frame` in
+12c. **PROVED in Lean 2026-12-11; PROPOSED to the hub 2026-12-11 (proposal 550a775de651, `--mine`, after Piraco01: "you can propose the tasks to opengoat hub"; awaiting the owner)**. Earlier: not sent (Piraco01: "dont send to hub please"): `affine_frame` in
     AffineFrame_GeneralQ.lean (held privately since 2026-12-11; see lean/ours/PROOFS-HELD-PRIVATELY.md), every finite field, PASS 25 s / 3.43 GB, tamper tests passed.
     Earlier plan: **Next hub proposal (the owner's own suggestion): the residual frame for general q**, as one self-contained
     Mathlib statement (points and lines of AG(2, q) as vectors with Gram matrix qI; a K-cover has rank ≤ K; the residual
