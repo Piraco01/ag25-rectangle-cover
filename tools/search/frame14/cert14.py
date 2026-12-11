@@ -1,3 +1,4 @@
+# v4 (2026-12-11): --c2 and --a for the split by the number of largest rectangles (v3 kept as cert14_v3_pre_split.py).
 # Exact certificate generator for "no 14-cover with all maximal rectangles of area <= CAP" (L-meta-10025).
 # Solves lp14 (min form, class-aware point bound), takes the duals, rounds them to rationals (denominator DEN) and
 # repairs the certificate exactly so every inequality holds by construction; verify14.py checks it independently.
@@ -54,9 +55,10 @@ def side_max(M, opts, side, cfg, e, lam, pay, charge, sgn):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('cap', type=int); ap.add_argument('--den', type=int, default=10 ** 6)
     ap.add_argument('--out', required=True); ap.add_argument('--xmin', type=int, default=69); ap.add_argument('--threads', type=int, default=3)
+    ap.add_argument('--c2', type=int, default=None); ap.add_argument('--a', type=int, default=None)   # v4: split (exactly a of area cap, others <= c2)
     a = ap.parse_args()   # v3 (2026-12-11): --xmin (the floor as total excess) and --threads (HiGHS) on the command line
     t0 = time.time(); lp14.ROWCLS[0] = True
-    M = Model(a.cap, 14, a.xmin); C = CG(M, 'min', threads=a.threads, verbose=False); r = C.run()
+    M = Model(a.cap, 14, a.xmin, c2=a.c2, alo=a.a if a.a else 1, ahi=a.a if a.a else None); C = CG(M, 'min', threads=a.threads, verbose=False); r = C.run()
     print('LP value %.6f (need %d), columns %d, tags %d  %.1fs' % (r['value'], M.need, len(C.cols), len(C.slots), time.time() - t0), flush=True)
     y = list(C.H.getSolution().row_dual); N = C.N; D = a.den
     lam = [rat(y[C.R_SC[0]], D), rat(y[C.R_SC[1]], D)]
@@ -71,15 +73,15 @@ def main():
         base.append(max(side_max(M, C.opts[s][cfg], s, cfg, e, lam[s], pay[s], charge, sgn) for cfg, e in C.prof[s]))
     slot = max(pay[0][i] * h + pay[1][i] * w - A * (h * w) - anc * (1 if h * w == M.cap else 0) for i, (h, w) in enumerate(M.sh))
     amin, amax = 600 + M.XMIN, 600 + M.XMAX
-    lhs = 25 * base[0] + 30 * base[1] + M.K * slot + max(A * amin, A * amax) + max(anc, anc * M.K)
+    lhs = 25 * base[0] + 30 * base[1] + M.K * slot + max(A * amin, A * amax) + max(anc * M.alo, anc * M.ahi)
     rhs = M.need * (lam[0] + lam[1])
     print('exact: lam %s; base %.6f %.6f; slot %.6f; A %s anc %s' % ([float(v) for v in lam], float(base[0]), float(base[1]), float(slot), float(A), float(anc)))
     print('final: LHS %.6f vs need*(lam0+lam1) = %.6f -> %s' % (float(lhs), float(rhs), 'CERTIFICATE OK' if lhs < rhs else 'FAILS'), flush=True)
     S = lambda v: '%d/%d' % (v.numerator, v.denominator)
     cert = {'problem': 'L-meta-10025: no cover of the 600 zeros of the 25x30 AG(2,5) non-incidence matrix by K maximal all-zero '
-                       'rectangles with all areas <= cap (premises: frame need per side, total excess in [xmin, xmax], '
+                       'rectangles with all areas <= cap, alo..ahi of them of area cap and the others of area <= c2 (premises: frame need per side, total excess in [xmin, xmax], '
                        'per-line excess caps; see frame14-maths-L-meta-10025.md)',
-            'K': M.K, 'cap': M.cap, 'need': M.need, 'xmin': M.XMIN, 'xmax': M.XMAX, 'emax': M.em,
+            'K': M.K, 'cap': M.cap, 'c2': M.c2, 'alo': M.alo, 'ahi': M.ahi, 'need': M.need, 'xmin': M.XMIN, 'xmax': M.XMAX, 'emax': M.em,
             'shapes': [list(t) for t in M.sh], 'lam': [S(v) for v in lam], 'pay': [[S(v) for v in p] for p in pay],
             'charges': [[list(h), S(v)] for h, v in sorted(charge.items())], 'A': S(A), 'anc': S(anc),
             'base': [S(v) for v in base], 'slot': S(slot), 'lhs': S(lhs), 'rhs': S(rhs), 'lp_value': r['value'],

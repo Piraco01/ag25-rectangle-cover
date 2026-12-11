@@ -16,8 +16,8 @@ anyone to take; please say in the megathread if you start one.
    certificates into several files before submission; check_lean.py now reports peak memory and fails above 12 GB. This grows with the higher levels (areas 49, 50). Note: the area-48 certificate is tight to the last digit, so the C++ fast path
    (rounds the base down) rejects it and the exact path accepts it (53.38 < 55); Lean uses exact fractions. Method, practices and dictionary: lean/LEAN-METHOD.md.
 1a. **Next Lean case: largest area 49 with exactly one 7 × 7** (2 branches; closed by certificate cap49_a1_k14.json,
-    but at total area ≥ 663). Step 1: re-run its LP at total area ≥ 662, the floor Lean proves (one run, needs
-    Piraco01's yes). Step 2: the area-48 pipeline with the new certificate (classification for areas up to 49, the
+    but at total area ≥ 663). Step 1 **DONE 2026-12-11**: it closes at total area ≥ 662 (certificates/whole_case/cap49_a1_k14_x62.json,
+    sha16 36eead90e8ba10b1, 54.085139 < 55, VALID; tampered copies rejected; cert14.py v4). Step 2: the area-48 pipeline with the new certificate (classification for areas up to 49, the
     one-7 × 7 class, chunked kernel checks). If it does not close at 662, it needs item 2 (floor 663) first.
 1b. Lean for largest area 49 with 10 to 14 rectangles of area 49: rests on floor 669 (item 2); re-certifying at 662
     probably fails (bounds up to 54.99 at 669).
