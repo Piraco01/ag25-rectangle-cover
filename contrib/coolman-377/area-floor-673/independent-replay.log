@@ -1,0 +1,22 @@
+Checked checkpoint.py
+Authenticated exact671 checkpoint. Full replay byte-identical.
+PASS: unrestricted total area 671 excluded. New floor for fourteen maximal rectangles: 672.
+Checked histogram_audit.py
+469 aggregates; 211 after integer prices; 427 point histograms; 45 strict improvements.
+Independent minima verified for 39526 full histograms and all conditional clean counts for 139 frontier histograms.
+Checked structure.py
+Histograms entering geometry 139 surviving 76 slack slots {'three disjoint pairs': 1460, 'None': 661, 'two distinct triangles': 389, 'triangle forces at most one weak position': 11, 'private edges and triangles': 52}
+Odd-excess counts among surviving histograms [(2, 1), (4, 4), (6, 6), (8, 10), (10, 13), (12, 10), (14, 10), (16, 7), (18, 5), (20, 5), (22, 4), (24, 1)]
+Checked rank_audit.py 16 17 18
+Independent physical syndrome and quotient check: 16 changes, 1 of 1 residual inventories excluded.
+Independent physical syndrome and quotient check: 17 changes, 8 of 8 residual inventories excluded.
+Independent physical syndrome and quotient check: 18 changes, 37 of 37 residual inventories excluded.
+Checked inventory_check.py
+Both shape enumerators checked 2915087 profiles and reproduced all 155 pair bounds.
+Checked ledger.py
+counts {'integer prices': 258, 'complete histogram': 121, 'terminal lemmas': 90}
+terminal_counts {'clean positions': 63, 'disjoint pair dimensions': 10, 'three-direction rank': 12, 'checkpoint rank': 54}
+elementary_route {'disjoint pair dimensions': 102, 'binary rank through 16': 37}
+census_route {'exact shape multisets': 135, 'checkpoint rank': 4}
+469 EXCLUDED; zero unresolved area-672 aggregates.
+PASS: unrestricted total area 672 excluded. Floor for fourteen maximal rectangles: 673.
