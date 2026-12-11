@@ -27,9 +27,19 @@ def main():
     raw = open(a.file, 'rb').read()
     src = raw.decode('utf-8')
     code = strip_comments(src)
-    ns = re.findall(r'^namespace (\S+)', code, re.M)
-    thms = re.findall(r'^theorem (\S+)', code, re.M)
-    full = [(ns[0] + '.' + t) if ns and not t.startswith(ns[0]) else t for t in thms]
+    # full names: follow nested `namespace X` / `end X` (sections do not change names)
+    stack, kinds, thms, full = [], [], [], []
+    for line in code.split('\n'):
+        m = re.match(r'^namespace (\S+)', line)
+        if m: stack.append(m.group(1)); kinds.append('ns'); continue
+        m = re.match(r'^(?:noncomputable )?section(?:\s|$)', line)
+        if m: kinds.append('sec'); continue
+        if re.match(r'^end(?:\s|$)', line) and kinds:
+            if kinds.pop() == 'ns': stack.pop()
+            continue
+        m = re.match(r'^theorem (\S+)', line)
+        if m:
+            t = m.group(1); thms.append(t); full.append('.'.join(stack + [t]) if stack else t)
     sorries = [i + 1 for i, l in enumerate(code.split('\n')) if re.search(r'\bsorry\b', l)]
     natives = [i + 1 for i, l in enumerate(code.split('\n')) if 'native_decide' in l]
     axioms = re.findall(r'^axiom (\S+)', code, re.M)

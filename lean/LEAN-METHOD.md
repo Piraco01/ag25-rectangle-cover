@@ -60,6 +60,9 @@ pull request.
 - **Split a sum with an explicit equation** (`have h := Finset.add_sum_erase univ f (mem_univ x)`) and finish with
   `linarith`; rewriting with `rw [← Finset.add_sum_erase _ _ _]` (function left open) and `nlinarith` on large goals
   timed out (stage 3).
+- **Generated data:** emit certificate sections from the certificate file with a script (`lean/emit_cert.py`), check the counts
+  against the C++ checker with `#eval`, and test tampered copies evaluate to `false`, before any `decide +kernel`.
+- **Nested namespaces:** `check_lean.py` follows `namespace X` / `end X`, so `#print axioms` gets full names.
 - **`push_neg` is deprecated** at this pin: use `Nat.lt_of_not_le` / `not_le.mp` (or `push Not`).
 - **Finite tests with a parameter** (`capOKP xmax emax`): one `Bool` function over `List.range`, a soundness theorem
   for all parameters, and one `decide +kernel` per instance (`capOKP_48`).
@@ -109,8 +112,8 @@ outside the permitted three; and ends `RESULT PASS` or `FAIL` (exit code 0 / 1).
 | 1 | frame lemmas on the 25 × 30 board (both sides, ≥ 55) | **done** (`AG25_Frame.lean`) |
 | 2 | cover → scores per point and line; class-aware point bound; g_row, g_col | **done** (same file) |
 | 3 | monotonicity in q, linear bounds, total area = 600 + excess, excess caps (21 / 14 for area 48) | **done** (same file) |
-| 4a | the area-48 certificate as data (15 shapes, λ, pays, 292 charges, bases as exact fractions) and Lean functions that redo chk14 / verify14: every point profile (924) and line profile (1166) × every heavy-cell pattern (35,646 / 18,544) satisfies (P), plus (S) and (F); all proved `= true` by `decide +kernel` | **WIP (Piraco01)** |
-| 4b | the class-packing bound: for any point, Σ_d (excess per direction)² ≥ packMin of its excess cells (≤ 4 cells per direction, since a point has 4 zero lines per direction) | next |
+| 4a | the area-48 certificate as data (15 shapes, λ, pays, 292 charges as a balanced decision tree, bases as exact fractions) and Lean functions that redo chk14 / verify14 in integers; counts match chk14 exactly (924 / 1,166 profiles, 35,646 / 18,544 patterns); tampered copies (base −1e-7, one charge +0.05) evaluate to `false`; all checks `= true` by `decide +kernel` (about 5 min). Point scores use S ≥ max(q, E²/6): only 352 point patterns need more than E²/6 and all have ≤ 6 cells, where the packing minimum equals q | **done** (`AG25_Frame.lean`, `lean/emit_cert.py`) |
+| 4b | the point bound actually used: S ≥ q (square of a sum ≥ sum of squares) together with S ≥ E²/6 (`SP_ge`), so the score at S = max(q, E²/6) bounds the real one (`scoreP_anti`); no packing table needed for area 48 | next |
 | 4c | heavy cells: the rectangles through a cell all contain its point and its line, so their tag is part of the point's profile and their heights fit the line (≤ 20 + 14) | |
 | 4d | completeness and the sum: each point's / line's real profile is in the enumerated list (shapes of maximal rectangles of area 39..48, deficit budget 9), then Σ(P) + (S) + (F) with `point_bound` / `line_bound` gives a contradiction | |
 | 5 | the area window. The case closes without michaelreaton's floor (xmin 0, 2026-12-11), but that certificate is large (3.7M / 648k profiles). Cheaper: our own frame already gives total excess ≥ 62 (`line_bound` + `colLin`: (950/1061) X ≥ 55), so a certificate at xmin 62 needs no outside floor | open |
