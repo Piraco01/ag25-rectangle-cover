@@ -1,6 +1,6 @@
 # The residual frame for every affine plane AG(2, q), in Lean
 
-`AffineFrame_GeneralQ.lean` (sha16 af37057defc71f2d; 598 lines, 37 theorems; Mathlib only) proves `affine_frame`:
+`AffineFrame_GeneralQ.lean` (sha16 4df1cdf656cd535b; 598 lines, 37 theorems; Mathlib only) proves `affine_frame`:
 for **every finite field F** with q elements and **every real matrix M** on the points × lines of AG(2, F), the
 difference X = M − Z from the non-incidence matrix Z satisfies
 
@@ -39,3 +39,8 @@ Tampered copies, each must fail:
 | C | point bound raised by 1/1000 | fails at the final inequality of `point_frame` (and so `affine_frame`) |
 
 **Not sent to the hub** (Piraco01, 2026-12-11: "dont send to hub please").
+
+## Authors block (2026-12-11)
+
+An `Authors and roles` comment block was added after the import (rule: `../../LEAN-METHOD.md` §0); re-checked:
+**PASS**, 27 s, peak 3.43 GB, 0 errors, 0 warnings (sha16 4df1cdf656cd535b).

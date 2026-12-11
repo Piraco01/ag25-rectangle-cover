@@ -1,6 +1,21 @@
 import Mathlib
 
 /-!
+## Authors and roles
+
+* **Statement asked for.** The owner of the hub task (lead-not-equal), when declining our area-48 proposal on
+  2026-12-11: "the frame step, stated for general q as one self-contained Mathlib statement".
+* **Method.** michaelreaton: the residual-frame embeddings and frame bounds of the Lean proof of L-meta-171528
+  (open-goat/pequalnp-proofs, PR #222332), generalised here to every q.
+* **Related earlier result.** lvndrpup: the spectral proof of L-meta-10024 (no 13-cover of the AG(2,5) board),
+  PR #20737.
+* **Generalisation and formalisation.** Piraco01 (lead: direction, decisions, review) with Claude (Anthropic's AI
+  model: maths write-up and Lean text): the general-q weights, the incidence facts for every field and this file.
+
+If a role here is wrong or missing, please say so in discussion #222671 of open-goat/pequalnp-proofs.
+-/
+
+/-!
 # The residual frame for every affine plane AG(2, F)
 
 Piraco01 and Claude, 2026-12-11. The general-q form of stage 1 of our Lean proof of `no_cover14_largest48`

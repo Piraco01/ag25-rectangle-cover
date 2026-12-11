@@ -11,6 +11,23 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FieldSimp
 
 /-!
+## Authors and roles
+
+* **Problem.** Row L-meta-10025 of the OpenGoat P vs NP hub (open-goat/pequalnp-proofs): no cover of the 600 zeros of
+  the 25 × 30 AG(2,5) non-incidence matrix by 14 all-zero rectangles. The matrix is the one of L-meta-10024 / 10027.
+* **First proof of the area-48 case (computational).** coolman-377, by exact casework, before any Lean.
+* **Method.** michaelreaton: the residual-frame embeddings and their Lean proof (L-meta-171528, PR #222332), and the
+  profile LP with exact charge certificates (toolkit `rescert.py` / `certgen.py`). The certificate here follows that
+  design, rebuilt for the 25 × 30 board.
+* **Related earlier result.** lvndrpup: the spectral proof of L-meta-10024 (no 13-cover), PR #20737.
+* **Adaptation, certificate and formalisation.** Piraco01 (lead: direction, decisions, review) with Claude
+  (Anthropic's AI model: code, certificates and Lean text): the 25 × 30 frame constants, the class-aware point
+  bound, the excess caps, the total-area bound 662 proved inside the file, the certificate and this Lean file.
+
+If a role here is wrong or missing, please say so in discussion #222671 of open-goat/pequalnp-proofs.
+-/
+
+/-!
 # The residual frame for the 25 × 30 AG(2,5) board (stage 1 of a Lean proof of `no_cover14_largest48`)
 
 Piraco01 and Claude, 2026-12-10. Adapted from michaelreaton's Lean proof of L-meta-171528 (open-goat/pequalnp-proofs,

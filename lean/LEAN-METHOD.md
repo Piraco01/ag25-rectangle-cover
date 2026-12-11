@@ -6,6 +6,25 @@ accepts. It builds on methods that already passed the judge, mainly michaelreato
 L-meta-10024 (lvndrpup) and L-meta-10027 (JusLarsen). Written by Piraco01 and Claude, 2026-12-10; please improve it by
 pull request.
 
+## 0. MUST: every proof file names its authors by role
+
+Piraco01, 2026-12-11: "add the authors to the proof accordingly to their role. Also add this as a must on all proofs."
+Every Lean proof file we write (and every part file of one) starts, right after its imports, with a module doc block
+`/-! ## Authors and roles ... -/` that names each contributor with what they did:
+
+- **Problem**: the hub row or task, and where its statement comes from.
+- **First proof** of the case, if someone closed it before us (computational or by hand), with how.
+- **Method**: whose ideas, tools or Lean proofs ours is built on or adapted from (with PR / row numbers).
+- **Related earlier results** the proof extends.
+- **Adaptation and formalisation**: Piraco01 (lead: direction, decisions, review) with Claude (Anthropic's AI model),
+  and what exactly that part was.
+- A last line asking for corrections in discussion #222671.
+
+The block is a comment only: after adding or changing it, check that removing it gives the checked file back, or
+re-run `check_lean.py`; then update the file's sha16 everywhere it is quoted (ATTRIBUTION.md, READMEs). Files we
+copy from others (desk/, open_pr/) stay unchanged: their credit goes in ATTRIBUTION.md. Credit never goes only to the
+hand-in: what someone else established first is named first.
+
 ## 1. What the judge accepts (the target)
 
 - One file that compiles on the pinned library: **Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`**
