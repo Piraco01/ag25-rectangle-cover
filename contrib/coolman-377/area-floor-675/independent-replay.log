@@ -1,0 +1,24 @@
+Checked verify.py 674
+Authenticated predecessor; area 674 local states by shore [792, 819]
+Aggregates 494 histograms 2042987 stage totals {'singleton': 314866, 'rank': 1713310, 'negative slack': 13866, 'shape bound': 945}
+Validated 30 price pairs and 14811 individual terminal decisions.
+Open histograms 0 open aggregates 0
+Checked subtree.py 674
+Grouped integer-partition verification: {'terminal nodes': 21152, 'individual terminals': 7124, 'multiple-completion terminals': 14028, 'accounted histograms': 2042987}
+Aggregates: 494 open histograms: 0
+Checked grouping_check.py
+Independent bounded knapsack verified 14811 exact records. {'negative slack': 5616, 'shape test': 78, 'shore infeasible': 9117}
+Largest slack bound 10 smallest geometric margin 4
+Largest P+4b 164
+Checked native_budget.py
+Exact pair minima: 14811 histograms; 78 survive the unconstrained shape-free pair budget.
+Checked reconcile.py
+Pinned exact673 SHA256 4d56efda3f3a33a26c0665d16be8ea8d96a28890fb4561231780cc5a36724768
+Point and line moment filters and both complete local-state tables agree.
+Authenticated shape profiles: 2273101 at 674; P+4U floor: 164
+All three routes reconcile across 494 aggregates. Partition coefficient: 2042987
+Checked transfer_prices.py 674
+Revalidated 30 pairs at area 674
+Checked cheap.py
+Relaxed merge-price screen: grouping, pair-budget and shape exclusions [8322, 5867, 378] remaining 244
+PASS. Area 674 excluded; floor 675 for fourteen maximal rectangles.
