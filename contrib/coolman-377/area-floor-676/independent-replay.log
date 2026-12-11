@@ -1,0 +1,26 @@
+Checked certificate_check.py
+Authenticated exact674 and supplied frontier; all 30 coefficient pairs agree.
+Area 675 only: [1059, 1094] local groups; 2270754 histograms; 507 aggregates.
+Transferred exclusions: {'singleton': 406153, 'negative slack': 23790, 'rank': 1838602, 'shape bound': 1461, 'OPEN': 748} remaining aggregates 161
+One new price pair; exact local domain sizes and intercepts [[1059, -1093905745], [1094, -193928111]]
+Of 748 supplied cases: {'negative slack': 423, 'shape bound': 325} smallest geometric margin 1
+Total 2270754 histograms, 507 aggregates, 0 unresolved. Unrestricted floor 676.
+Checked native_budget.py
+Exact pair minima: 748 histograms; 52 survive the unconstrained shape-free pair budget.
+Checked grouping_check.py
+Independent bounded knapsack verified 748 exact records. {'negative slack': 594, 'shape test': 52, 'shore infeasible': 102}
+Largest slack bound 15 smallest geometric margin -12
+Largest P+4b 182
+Checked rescale.py 5/3 3/2 2
+Constant gain 5/3 open 0 []
+Constant gain 3/2 open 0 []
+Constant gain 2 open 0 []
+Checked tilt_audit.py
+Exact gain 5/3 independently checked on 15 histograms: {'shape bound': 12, 'empty shore': 3} smallest finite shape margin 3
+Exact gain 3/2 independently checked on 15 histograms: {'shape bound': 14, 'empty shore': 1} smallest finite shape margin 1
+Exact gain 2 independently checked on 15 histograms: {'shape bound': 13, 'empty shore': 2} smallest finite shape margin 3
+Checked reconcile.py
+Two moment filters and two local score implementations agree, including all three rescalings.
+Grouping route: {'ordinary slack': 594, 'new fit': 15, 'ordinary geometry': 37, 'ordinary grouping': 102}
+Grouping and shared-price proofs agree on every supplied histogram.
+PASS. Unrestricted area 675 excluded. Floor 676 for fourteen maximal rectangles.
