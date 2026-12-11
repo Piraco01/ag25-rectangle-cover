@@ -9,8 +9,7 @@ anyone to take; please say in the megathread if you start one.
     no 14-cover with its cut plan (6f50162db2c1): **DECLINED** (over the 30-minute cap, three pieces open). The owner
     invited each open piece as its own closed statement: **sent 2026-12-11** as P4 largest 50 (bd1375ee0d4a), P5 largest
     54 (a44b2166fa98), P6 area 49 with 2-9 (1adc473538f0), not `--mine`; awaiting the owner. P2 still pending. The megathread is updated after the outcome (Piraco01).
-    coolman-377's PR #3 (area floor 676, opened 15:41 UTC): open; merging needs Piraco01's yes (the zip is not
-    downloaded or run).
+    coolman-377's PR #3 (area floor 676): **merged 2026-12-11** (reviewed: checksums match, scripts read, not run).
 0. **FIRST (moved up by Piraco01, 2026-12-11): rebuild the Lean proofs as separate pieces for OpenGoat v2**, so each
    author is credited and cited for their own piece (lizthegrey on Discord: the new mechanism imports proofs piece by
    piece and gives credit/citation for depending on another piece, but the whole hierarchy has to be re-created in v2).
@@ -64,8 +63,8 @@ anyone to take; please say in the megathread if you start one.
 12a. **verify14.py wrapper bugs** (found by motoki317, 2026-12-11, reproduced by coolman-377): restrict the engine to
     `cpp` or `py` before any check, and exit nonzero whenever validation fails; then tamper-test and re-check every
     certificate. **Done 2026-12-11** (verify14.py v3; all 8 whole-case certificates VALID again).
-12b. coolman-377's PR #1 (area floor 673) and PR #2 (area floor 675): **both merged 2026-12-11** (contrib/coolman-377/).
-    Open: re-derive 670-675 with our own LP if we want them as premises (our tools use 669).
+12b. coolman-377's PR #1 (area floor 673), PR #2 (675) and PR #3 (676): **all merged 2026-12-11** (contrib/coolman-377/).
+    Open: re-derive 670-676 with our own LP if we want them as premises (our tools use 669).
     Note (2026-12-11): our LP has only been run up to 669 (hardest case, area 54 at total area 668: 54.81, margin 0.19);
     670+ needs ingredients ours lacks (rectangle-pair inequalities, the >= 21 odd-excess cells rule, the shape-pair table,
     exact histogram grouping), so "ours is faster" is not established. Two small checks, each needing Piraco01's yes:

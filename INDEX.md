@@ -47,7 +47,7 @@ stands, including the work in progress now). Hashes of every tool: [08-tools.md]
 | &nbsp;&nbsp;tools/probeC/ | `probeC.py`: Probe C orchestration (engine export → node LP → checker) |
 | &nbsp;&nbsp;tools/highs_build/ | our plain CMake file for building HiGHS 1.11.0 |
 | [paper/](paper/) | the paper: `paper.md` (source), `paper.tex` and `paper.pdf` (built by update.sh), `md2tex.py`; `paper_v1_two_authors.md` is the earlier draft kept for the record |
-| [contrib/](contrib/) | contributions by others, each in its own folder: `coolman-377/area-floor-673/` and `coolman-377/area-floor-675/` (the floors 673 and 675: README, checksums, replay log and their proof archive each; their results, not reproduced by us) |
+| [contrib/](contrib/) | contributions by others, each in its own folder: `coolman-377/area-floor-673/`, `area-floor-675/` and `area-floor-676/` (the floors 673, 675 and 676: README, checksums, replay log and their proof archive each; their results, not reproduced by us) |
 | [posts/](posts/) | texts of the megathread post, its comments and the hub proposals; `00-posting-log.md` = what was posted where and when |
 | build/ | `make_explainer.py`, which builds explainer.html |
 

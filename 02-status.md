@@ -116,7 +116,7 @@ result is the reporting team's own, checked by their own tools; "reproduced" mea
 | 673 | coolman-377 | 12-11 07:48 (#222671) and PR #1 on this repository | all 469 aggregate cases at 672 excluded; 39,526 histograms and 2,915,087 shape multisets checked by two enumerators each; independent replay | - (merged as PR #1, 2026-12-11: contrib/coolman-377/area-floor-673/; file checksums match; their replay not run by us) |
 | 674 | coolman-377 | 12-11 12:52 (comment on PR #1) | area 673 excluded (their exact673 release, inside the PR #2 archive) | - |
 | 675 | coolman-377 | PR #2 on this repository, merged 2026-12-11 | all 494 aggregate cases and 2,042,987 histograms at total area 674 excluded; two grouping implementations, 30 shared pairs of integer inequalities, a grouped subtree verifier (21,152 terminal checks); all three routes reconcile; independent replay | - (merged as PR #2: contrib/coolman-377/area-floor-675/; file checksums match; their replay not run by us) |
-| **676** | coolman-377 | 12-11 15:37 (#222671, discussioncomment-20321350) | total area 675 excluded, independent replay; a rank-preserving rescaling of the constant component lets one pair of integer inequalities exclude all 748 histograms left | - (reported; not in this repository yet) |
+| **676** | coolman-377 | 12-11 15:37 (#222671, discussioncomment-20321350) and PR #3 on this repository, merged 2026-12-11 | total area 675 excluded, independent replay; a rank-preserving rescaling of the constant component lets one pair of integer inequalities exclude all 748 histograms left | - (merged as PR #3, 2026-12-11: contrib/coolman-377/area-floor-676/; the three file checksums match; their replay scripts read, not run: no network, single-thread Python and C++) |
 
 Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
 
@@ -145,7 +145,7 @@ Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
   lex-minimum rectangle cubes.
 - Our histogram-conditioned directional block refinement gives strictly stronger bounds on 9 of their 218 admissible
   point-side histogram patterns at area 670 (12-10 17:19).
-- WIP (coolman-377): beyond area 675 ("further research is underway"); high-area cap-49 cases from area 681 with symmetry reductions; Lean statements for
+- WIP (coolman-377): beyond area 676; high-area cap-49 cases from area 681 with symmetry reductions; Lean statements for
   the floor, the exceptional cap-49 branch and the rectangle-pair lemmas.
 
 **Results from michaelreaton (#222581; repository michaelreaton/affine-plane-rectangle-covers).**

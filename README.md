@@ -22,7 +22,7 @@ are being worked on now and will change; the current list is at the top of [02-s
 | [lean/](lean/) | every Lean file for this problem with its author ([ATTRIBUTION.md](lean/ATTRIBUTION.md)), our proposed statements and proofs in progress; [LEAN-METHOD.md](lean/LEAN-METHOD.md) = how we write and check Lean (method, practices, dictionary), with the checker check_lean.py |
 | [paper/paper.pdf](paper/paper.pdf) | the paper (Piraco01, michaelreaton, coolman-377 and Claude), with its Markdown and LaTeX sources |
 | [maths/](maths/) | the derivation of the frame constants and score bounds every certificate uses |
-| [contrib/](contrib/) | contributions from others, each in its own folder (coolman-377's area floors 673 and 675) |
+| [contrib/](contrib/) | contributions from others, each in its own folder (coolman-377's area floors 673, 675 and 676) |
 | [posts/](posts/) | the texts of the megathread post, its comments and the hub proposals, with the posting log |
 
 Credit: the area floors and the case split rest on the work of michaelreaton and coolman-377; every result is
