@@ -53,7 +53,13 @@ largest area and mapping its rectangle to an orbit representative (the "anchor")
 
 Hub proposals (2026-12-10, task 2e45c5225a30, each crediting who established and who validated it; the lead decides
 within 14 days): area 48 d41dffdf95f101d1, area 49 with one 8fb2839c96d168f1, area 49 with ten or more
-ff6c6ca4ddcfb34a, symmetric case 519c9cb4fdf21cb1 (all four still "proposed" on 2026-12-11). Text in posts/11-hub-proposals.md.
+ff6c6ca4ddcfb34a, symmetric case 519c9cb4fdf21cb1. **All four DECLINED by the task owner (seen 2026-12-11).** Reasons:
+one fixed 25 × 30 table split into sub-cases; no Lean text in the proposal itself (links are not read); they rest on
+floors the house record does not hold; no step towards a floor that grows. The owner asks instead for one closed,
+Mathlib-only statement written into the proposal, together with the growing family it serves (for example a cover
+floor for the family of affine planes).
+Text in posts/11-hub-proposals.md. Next proposal (needs Piraco01's yes): the area-48 statement with its full Lean proof
+in the text, framed for the family of affine planes (06-open-tasks.md).
 
 ## What is proved in Lean (as of 2026-12-11)
 

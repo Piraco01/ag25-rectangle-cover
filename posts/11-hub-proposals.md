@@ -9,6 +9,8 @@
 Each entry is the text of one `og add 2e45c5225a30 --propose "..."`. Statement file:
 https://github.com/Piraco01/ag25-rectangle-cover/blob/main/lean/ours/AG25_cases_statements.lean
 
+**Outcome (seen 2026-12-11): all four DECLINED by the task owner.** Reasons: one fixed 25 × 30 table split into sub-cases; no Lean text in the proposal itself (links are not read); they rest on floors the house record does not hold; no step towards a floor that grows. The owner asks instead for one closed, Mathlib-only statement written into the proposal, together with the growing family it serves (for example a cover floor for the family of affine planes).
+
 ## Ours (Piraco01 and Claude): all four sent 2026-12-10
 
 **P1. Largest area 48.** *Sent 2026-12-10 as proposal d41dffdf95f101d1 on task 2e45c5225a30 (og 2.3.23); the lead decides within 14 days.*

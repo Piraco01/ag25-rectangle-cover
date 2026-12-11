@@ -41,6 +41,9 @@ anyone to take; please say in the megathread if you start one.
     certificate. **Done 2026-12-11** (verify14.py v3; all 8 whole-case certificates VALID again).
 12b. coolman-377's PR #1 (area floor 673): **merged 2026-12-11** (contrib/coolman-377/area-floor-673/). Open: re-derive
     670-673 with our own LP if we want them as premises (our tools use 669).
+12c. **A new hub proposal** (the four of 2026-12-10 were declined; reasons in 02-status.md): one closed, Mathlib-only
+    statement with its Lean proof in the proposal text, framed for the family of affine planes (for example a cover
+    floor that grows with q). Candidate: the area-48 case once its single-file check passes. Sending needs Piraco01's yes.
 
 ## Write-up
 
