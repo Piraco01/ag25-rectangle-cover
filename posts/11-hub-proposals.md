@@ -171,3 +171,6 @@ P2 (550a775de651), P4 (bd1375ee0d4a), P5 (a44b2166fa98) and P6 (1adc473538f0) ar
 direction task 2e45c5225a30 (state drafted, `open: false`). None was declined or adopted; the list now holds two newer
 proposals by others. `og mine` shows the four as "expired, not adopted". P3 stays DECLINED with the reason above.
 
+
+Asked the OpenGoat team privately (og papercut p_d12089acd18c40bd, 21:10 UTC) whether the four are truly expired and
+which task should take them; direct messages to the owner are switched off on the hub.
