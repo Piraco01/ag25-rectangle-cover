@@ -12,7 +12,8 @@ anyone to take; please say in the megathread if you start one.
    as data + kernel checks (WIP), 4b class-packing bound, 4c heavy cells, 4d completeness and the sum; then the area
    window and the final statement. Note: the area-48 certificate is tight to the last digit, so the C++ fast path
    (rounds the base down) rejects it and the exact path accepts it (53.38 < 55); Lean uses exact fractions. Method, practices and dictionary: lean/LEAN-METHOD.md.
-2. Lean for the area floor 663 (michaelreaton's floors are outside the Lean proof of L-meta-171528) and later 669.
+2. Lean for the area floor 663 (michaelreaton's floors are outside the Lean proof of L-meta-171528) and later 669. For
+   area 48 it is not needed: the case also closes at xmin 0 (2026-12-11), and our Lean frame gives xmin 62 by itself.
 3. Lean for the per-line score bounds g (derivation in frame14-maths, so far checked numerically on 702 real covers).
 4. Lean for the symmetric case (cone): today the proof is the search log plus the engine.
 5. A Lean statement of "no 14-cover" (not a desk row today; twin of L-meta-10024).

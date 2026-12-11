@@ -113,5 +113,5 @@ outside the permitted three; and ends `RESULT PASS` or `FAIL` (exit code 0 / 1).
 | 4b | the class-packing bound: for any point, Σ_d (excess per direction)² ≥ packMin of its excess cells (≤ 4 cells per direction, since a point has 4 zero lines per direction) | next |
 | 4c | heavy cells: the rectangles through a cell all contain its point and its line, so their tag is part of the point's profile and their heights fit the line (≤ 20 + 14) | |
 | 4d | completeness and the sum: each point's / line's real profile is in the enumerated list (shapes of maximal rectangles of area 39..48, deficit budget 9), then Σ(P) + (S) + (F) with `point_bound` / `line_bound` gives a contradiction | |
-| 5 | the area window (floor 663 or a certificate without it; a test is running) | open |
+| 5 | the area window. The case closes without michaelreaton's floor (xmin 0, 2026-12-11), but that certificate is large (3.7M / 648k profiles). Cheaper: our own frame already gives total excess ≥ 62 (`line_bound` + `colLin`: (950/1061) X ≥ 55), so a certificate at xmin 62 needs no outside floor | open |
 | 6 | the final theorem in the exact proposed form (`no_cover14_largest48`), checked against the judge's limits | open |
