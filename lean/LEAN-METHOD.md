@@ -181,3 +181,60 @@ newer scripts needs michaelreaton's OK (that question is held by Piraco01).
 - Provenance written down: which generator version made each certificate, and which LP row layout bug the old ones had.
 - A small, simple stage first (a = 0, 1 by area budget alone; a = 2 by an infeasible LP with an elastic certificate).
 
+### 7b. Lessons from their generators, emitters and dead ends (read in full 2026-12-11)
+
+Read: `toolkit/` (core, rescert, certgen, certfast, emit_capped, emit_tiered, build_lean, slowverify), `uncapped/`
+(README, certu, peel, cpsat13), `scripts/` (sa.c, brank.py), certificates a6 / a13, the Lean files' structure.
+Nothing of theirs was run.
+
+**Design the certificate semantics for the Lean proof, not the other way round (most important for 4c/4d).**
+- Their per-profile test is: for every partition of the excess e into cell excesses r (Σ r = e, score at q = Σ r²),
+  `score ≤ base + Σ payments + Σ minCharge(p, r)`, where `minCharge p r` is the **least charge over all sub-multisets
+  of the profile of size r + 1** (the shapes that could cover a cell r + 1 times). In the proof, a real cell's charge is
+  the charge of its actual signature, which is one of those sub-multisets, so it is ≥ minCharge: the real vertex
+  inequality follows with no need to know which pattern occurs. **Our Cert48 tests (profile, pattern) pairs with tags
+  instead; before 4d, check that every real vertex's heavy cells give a pattern the kernel checked, or switch to the
+  partition + minCharge form, which makes completeness automatic.**
+- Charges only on cells covered ≥ 3 times (r ≥ 2; minCharge = 0 for r ≤ 1). Ours charge cells covered ≥ 2 times
+  (coolman-377's ones row). The Lean definition of a cell's signature must match the certificate exactly.
+- **Profiles enumerated structurally in Lean** (`enumProfile side m lo cap`: sorted shape lists with width ≤ cap), not
+  as an opaque list; the split lemma `checkFrom_split` shows a prefix's check follows from its children's. So
+  completeness (every real profile is checked) comes from the shape of the enumeration, by induction. Our
+  `profiles s` is already a structured fold; prove completeness against it, or rebuild it as `enumProfile`.
+- Budgets in the profile test: anchors (count of largest-area shapes) and a deficit cost, both bounded per profile,
+  prune the enumeration hard (a = 13: 1.5·10¹¹ → 4.6·10⁵ lists).
+
+**Memory: three more levers.**
+- **Narrow imports**: their files import nine Mathlib modules (inner products, projection, trace, sqrt, linarith,
+  positivity, fin_cases, norm_num, ring), not `import Mathlib`. Our base file alone uses 3.7 GB with `import Mathlib`;
+  narrowing the imports should cut that baseline. Try it first: it is free.
+- **Adaptive leaves**: the split is by estimated work (a work tree over prefixes: profiles × partitions), each leaf at
+  most a fraction `--leaf` (0.01-0.05) of the side's total, so leaves have similar cost. Ours split by list position.
+- Charges stored per signature length as binary search trees (`CT`), so the proof can use the length of a charged
+  signature (needed for the tier bound) and lookups stay cheap.
+
+**Generation and checking.**
+- Generator semantics mirror the Lean definitions line by line (stated at the top of `certgen.py`); `check_score_formula`
+  asserts the integer score equals the real formula for all e < 60 before anything else.
+- Scale 1000 (we use 10⁶); after rounding, bases and budgets are recomputed exactly from the rounded numbers (as our
+  cert14 does).
+- Fast generator: one warm-started HiGHS model with appended rows and columns; minCharge from charged signatures plus a
+  vectorised count of uncharged admissible sub-multisets (no enumeration); partitions as a fixed matrix; up to TOPK
+  violated columns per profile per round. Every certificate is also re-checked by the slow original checker.
+- Infeasible LP → elastic LP (penalised slack on the count rows) still gives a valid certificate (their a = 2).
+- Dense profile × signature caches blow up (hundreds of GB at a = 10); keep them as sparse hit lists (density ~0.2%).
+
+**Dead ends they measured (don't repeat).**
+- Sharper per-vertex bound with block excesses (Q ≥ balanced split): valid, LP barely moves (83.078 → 82.980).
+- Peeling the big rectangle (rank ≤ 12 on S − B, Ky Fan threshold): the LP gets worse (109.97 / 101.78).
+- CP-SAT on the uncapped 13 case: no answer in 35 min on 48 workers. Annealing: best 13 / 14 / 15-sets leave 33 / 20 /
+  11 zeros bare (25 × 25, five directions).
+- The profile LP does not close their uncapped case above a = 2: "a stronger lower bound than the residual-frame
+  profile LP" is needed there. Expect the same wall for our areas 50 and 54.
+
+**What this changes in our plan.**
+1. Before 4d: decide pattern form vs. partition + minCharge form (the latter makes completeness and the sum follow
+   their proof almost line by line); if we switch, cert14 / chk14 / emit_cert change together, with tamper tests.
+2. Try narrow imports and work-based leaves on the 662 file; keep measuring peak memory.
+3. For areas 49 / 50 in Lean: tiers (7a) + Defs / leaf / Main modules as separate processes.
+
