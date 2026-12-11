@@ -346,7 +346,7 @@ L-meta-171528. It is built in stages, each checked with no `sorry` and only the 
    the profile and pattern lists, and the final sum;
 5. the area window, and 6. the final statement.
 
-Stages 1 to 3 and the first two parts of stage 4 are proved (2,038 lines, 78 theorems). Stage 3 also gives an area
+Stages 1 to 3 and the first two parts of stage 4 are proved (2,235 lines, 95 theorems). Stage 3 also gives an area
 floor for free: each line's score is at most (950/1061)·F, so 55 ≤ (950/1061)·X and the total excess X is at least 62.
 That is why we certified the area-48 case at total area 662 (Section 5).
 
@@ -354,7 +354,8 @@ That is why we certified the area-48 case at total area 662 (Section 5).
 minutes, but its peak memory is 17.7 GB: the base file uses 3.7 GB, and the two kernel checks of the certificate add
 the rest (the line side alone reaches 12.9 GB). The kernel keeps what it reduces inside one proof, so one big check is
 expensive in memory even when it is fast. We now split each check into chunks of profiles, one theorem per chunk, with
-a short lemma that the chunks cover the list, and measure peak memory on every check. The larger cases (areas 49 and
+a short lemma that the chunks cover the list, and measure peak memory on every check. With the certificate at total
+area 662 in 16 chunks, the whole file passes in 825 s at a peak of 9.55 GB. The larger cases (areas 49 and
 50, with 10 to 100 times more profiles) will need this from the start, and several files checked as separate processes.
 
 ## Author contributions

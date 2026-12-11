@@ -17,6 +17,7 @@ pull request.
 - **Memory is the binding limit, not time (found 2026-12-11).** Our file with the area-48 certificate checks in 261-314 s
   but peaks at **17.7 GB** of memory (measured: peak working set of `lean`), over the 12 GB limit. The kernel keeps
   everything it reduces inside one `decide +kernel` proof, so one big check is expensive in memory even when it is fast.
+  **Fixed for area 48:** the 662 certificate in 8 + 8 chunks → whole file 825 s, peak 9.55 GB, PASS (2026-12-11).
   This will get worse at higher levels (area 49 / 50 certificates have 10-100× more profiles), so every certificate
   check must be **split into many small theorems** (chunks of profiles), and big certificates into several files run
   as separate processes (michaelreaton's `build_lean.py` route; 3600 s allowed for a split proof). Measure peak memory
@@ -126,7 +127,7 @@ outside the permitted three; and ends `RESULT PASS` or `FAIL` (exit code 0 / 1).
 | 4b | the point bound used: S ≥ q (`SP_ge_q`, square of a sum ≥ sum of squares) and S ≥ E²/6, so the score at S = max(q, E²/6) bounds the real one (`point_score_max`, `point_bound_max`); the kernel's integer pairs are the real scores (`Cert48.score_point`, `score_line`) and a passed integer test is the real (P) (`ineq_of_int`) | **done** |
 | 4c | heavy cells (next): the rectangles through a cell all contain its point and its line, so their tag is part of the point's profile and their heights fit the line (≤ 20 + 14) | |
 | 4d | completeness and the sum: each point's / line's real profile is in the enumerated list (shapes of maximal rectangles of area 39..48, deficit budget 9), then Σ(P) + (S) + (F) with `point_bound` / `line_bound` gives a contradiction | |
-| 5 | the area window: our Lean frame gives total excess ≥ 62 by itself (`line_bound` + `colLin`: (950/1061) X ≥ 55), and the area-48 case closes at xmin 62 (certificates/whole_case/cap48_k14_x62.json, 53.38 < 55, VALID; also passes with S ≥ max(q, E²/6) in Lean `#eval`, counts 1,167 / 1,505 = chk14). Next: swap Cert48 to this certificate and prove X ≥ 62 in Lean | certificate **done**; Lean next |
+| 5 | the area window: our Lean frame gives total excess ≥ 62 by itself (`line_bound` + `colLin`: (950/1061) X ≥ 55), and the area-48 case closes at xmin 62 (certificates/whole_case/cap48_k14_x62.json, 53.38 < 55, VALID; also passes with S ≥ max(q, E²/6) in Lean `#eval`, counts 1,167 / 1,505 = chk14). Cert48 swapped to this certificate (2026-12-11; whole file PASS, 825 s, 9.55 GB). Next: prove X ≥ 62 in Lean | certificate **done** and in the file; Lean next |
 | 6 | the final theorem in the exact proposed form (`no_cover14_largest48`), checked against the judge's limits | open |
 
 ### 7a. Lessons for stages 4c, 4d and 6 from michaelreaton's proofs (read 2026-12-11; DO NOT start 4c/4d without these)
