@@ -11,6 +11,39 @@ https://github.com/Piraco01/ag25-rectangle-cover/blob/main/lean/ours/AG25_cases_
 
 **Outcome (seen 2026-12-11): all four DECLINED by the task owner.** Reasons: one fixed 25 × 30 table split into sub-cases; no Lean text in the proposal itself (links are not read); they rest on floors the house record does not hold; no step towards a floor that grows. The owner asks instead for one closed, Mathlib-only statement written into the proposal, together with the growing family it serves (for example a cover floor for the family of affine planes).
 
+## New proposal, 2026-12-11 (Piraco01 and Claude; the user: "draft and send")
+
+**P1b. Largest area 48, with the proof held.** *Sent 2026-12-11 as proposal f0aedbe108f730d3 on task 2e45c5225a30
+(og 2.3.23, `--mine`): the owner lead-not-equal decides; not adopted within 14 days it expires. If adopted, the new task
+is reserved for Piraco01 for 30 minutes from its opening: the proof must be handed in (`og submit`) within that window,
+or it opens to everyone.* It answers the decline of the four: the Lean statement is in the text (Mathlib only), no
+floor from outside (the proof proves total area ≥ 662 itself), and it names the family (k(q) for AG(2, q)). The hub
+limits a proposal to 2,000 characters, so the prose is short; the proof is lean/ours/AG25_NoCover14_Largest48.lean.
+
+```
+CLOSED, PROOF HELD. No 14-cover of the AG(2,5) 25x30 non-incidence matrix (L-meta-10024/10027) by maximal all-zero rectangles of area <=48. Mathlib only; Lean below. Our proof: one file, no outside floor (total area >=662 proved inside); 698 s, 8.02 GB, no sorry/native_decide, standard axioms; tampered copies fail.
+Family: k(q) = fewest all-zero rectangles covering the zeros of the q^2 x (q^2+q) non-incidence matrix of AG(2,q). At q=5, 14<=k<=18 in Lean; this closes 9 of the 15 largest-area branches, a first Lean step to k(5)>=15. The frame part (Gram qI, rank<=K) has the same form for every q; its general form is not yet proved.
+Credit: first closed by coolman-377 (not Lean); Lean proof Piraco01 and Claude; method adapted from michaelreaton (L-meta-171528).
+import Mathlib
+namespace PEqualNP.Outside.AG25
+def M : List ℕ := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032,
+  68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032,
+  272670800, 553914433, 538452098, 539017476, 541132296, 545392688]
+def zero (i : Fin 25) (j : Fin 30) : Prop := (M.getD i.val 0).testBit j.val = false
+abbrev Rect := Finset (Fin 25) × Finset (Fin 30)
+def IsRect (r : Rect) : Prop := ∀ i ∈ r.1, ∀ j ∈ r.2, zero i j
+def IsMaximal (r : Rect) : Prop :=
+  IsRect r ∧ r.1.Nonempty ∧ r.2.Nonempty ∧
+  (∀ i : Fin 25, (∀ j ∈ r.2, zero i j) → i ∈ r.1) ∧ (∀ j : Fin 30, (∀ i ∈ r.1, zero i j) → j ∈ r.2)
+def IsCover (L : List Rect) : Prop :=
+  (∀ r ∈ L, IsRect r) ∧ ∀ (i : Fin 25) (j : Fin 30), zero i j → ∃ r ∈ L, i ∈ r.1 ∧ j ∈ r.2
+def rarea (r : Rect) : ℕ := r.1.card * r.2.card
+theorem no_cover14_largest48 :
+    ¬ ∃ L : List Rect, L.length = 14 ∧ IsCover L ∧ ∀ r ∈ L, IsMaximal r ∧ rarea r ≤ 48 := by
+  sorry
+end PEqualNP.Outside.AG25
+```
+
 ## Ours (Piraco01 and Claude): all four sent 2026-12-10
 
 **P1. Largest area 48.** *Sent 2026-12-10 as proposal d41dffdf95f101d1 on task 2e45c5225a30 (og 2.3.23); the lead decides within 14 days.*
