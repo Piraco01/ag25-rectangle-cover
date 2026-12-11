@@ -372,14 +372,19 @@ paper's work on 14).
 Two bounds hold for every q. One rectangle per point gives k(q) ≤ q², exact at q = 2 and 3. For the lower side,
 h points have at most q² + q − h(q + 1) + h(h − 1)/2 common zero lines, with equality exactly for arcs (no three
 collinear). The biggest rectangles we found at q = 4 and 5 are the largest arcs, an oval or hyperoval times the lines
-missing it (area 30 and 54). If that stays true, area alone gives k(q) ≥ 2q²(q − 1)/((q + 1)(q − 2)) ≈ 2q (11.1 at
-q = 5); we have not proved that the largest arc is the biggest rectangle.
+missing it (area 30 and 54), and there area alone gives k(q) ≥ 2q²(q − 1)/((q + 1)(q − 2)) ≈ 2q (11.1 at
+q = 5). This does not hold for every q. coolman-377 showed, and we checked with our own exact construction, that at
+q = 16 a degree-4 Denniston maximal arc gives a 52 × 51 rectangle (area 2652) against 18 × 119 = 2142 for the
+hyperoval, and that w ≤ (q + 1)(q² − h)/(q + h), rounded down, for h points and the w lines missing them, which makes 2652 the
+exact maximum there. For q = 4^m, maximal arcs of degree √q give area about q³, so area alone only gives k(q) of
+order q. Orders 4 and 5 are not affected (odd orders have no maximal arcs).
 
 **Conjecture (a guess from three exact values, not a result):** k(q) grows linearly in q, with 2q + 3 ≤ k(q) ≤ about 3q + 3
 for q ≥ 3. 2q + 3 fits q = 3 and 4 exactly; at q = 5 it gives 13, already impossible, so order 5 breaks the small
 pattern (odd orders have no hyperovals), and the likely value there is 14 or 15. The overlap waste at the best covers
 grows with q (0, 20%, 27%, at least 21%), so k(q)/2q probably creeps up slowly. Since y − x = q, the guess also reads
-k ≈ 2(y − x) + a small constant. It predicts 17 to 24 at q = 7 (49 × 56), 19 to 27 at q = 8 and 21 to 30 at q = 9.
+k ≈ 2(y − x) + a small constant; after the maximal-arc correction, a lower bound near 2q would need structure
+beyond area. It predicts 17 to 24 at q = 7 (49 × 56), 19 to 27 at q = 8 and 21 to 30 at q = 9.
 For general 0/1 matrices there is no such formula, since the minimum rectangle cover is NP-hard; the guess is only for
 this family. Details: `maths/cover-size-guess.md`.
 
