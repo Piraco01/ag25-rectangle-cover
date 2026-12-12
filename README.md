@@ -16,14 +16,10 @@ are being worked on now and will change; the current list is at the top of [02-s
 | Where | What |
 |---|---|
 | [02-status.md](02-status.md) | every case: closed or open, by what method, checked how; what is in Lean |
-| [03-pipeline.md](03-pipeline.md) | how the tools fit together |
-| [04-priority-list.md](04-priority-list.md) | methods and cuts ranked by what they measurably remove, including what did not help |
-| [05-split-proposal.md](05-split-proposal.md) | the remaining work as checkable pieces anyone can take (no case or area is claimed) |
-| [06-open-tasks.md](06-open-tasks.md) | everything else that is needed (Lean, tool ports, reviews) |
-| [07-instructions.md](07-instructions.md) | instructions for teams and their agents (C++, threads, a live core switch) |
-| [08-tools.md](08-tools.md) and [tools/](tools/) | tool sources with hashes and build lines |
-| [VERSIONS.md](VERSIONS.md), [CHANGELOG.md](CHANGELOG.md) | the version in use of every tool, and what changed in each version |
-| [SEARCH-METHOD.md](SEARCH-METHOD.md) | how we search: checklist before any run, pruning ladder, when not to search, mistakes and their rules |
+| [06-open-tasks.md](06-open-tasks.md) | the work split (the remaining work as checkable pieces anyone can take; no case or area is claimed) and everything else that is needed (Lean, tool ports, reviews) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | how to contribute, and the instructions for teams and their agents (C++, threads, a live core switch) |
+| [VERSIONS.md](VERSIONS.md), [CHANGELOG.md](CHANGELOG.md), [tools/](tools/) | every tool: version in use, source hash, role, usage, sanity check, build lines; what changed in each version; the sources |
+| [SEARCH-METHOD.md](SEARCH-METHOD.md) | how we search: checklist before any run, pruning ladder, when not to search, mistakes and their rules, the pipeline (diagram), methods ranked by what they measurably remove |
 | [09-anchors.md](09-anchors.md) and [anchors/](anchors/) | anchors: saved results with hashes and a check command; re-check without re-running |
 | [certificates/](certificates/) | every certificate file, with its inputs and results; which checker for which, in [certificates/README.md](certificates/README.md) |
 | [explainer.html](explainer.html) | an explainer for people new to the problem (download and open in a browser) |

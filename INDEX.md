@@ -12,18 +12,13 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 | [README.md](README.md) | front page: the problem, where things are, credit, licence |
 | INDEX.md | this file |
 | [02-status.md](02-status.md) | every case: closed or open, by what method, checked how, who established and who validated it; what is in Lean; the work in progress |
-| [03-pipeline.md](03-pipeline.md) | how the tools fit together (diagram + steps), from the matrix to Lean |
-| [04-priority-list.md](04-priority-list.md) | methods and cuts ranked by what they measurably remove, including what did not help |
-| [05-split-proposal.md](05-split-proposal.md) | the remaining work as checkable pieces anyone can take (nothing is claimed) |
-| [06-open-tasks.md](06-open-tasks.md) | everything else that is still open: Lean, tool ports, reviews, write-up, repository |
+| [06-open-tasks.md](06-open-tasks.md) | the work split (search and LP pieces anyone can take; nothing is claimed; was 05-split-proposal.md) and everything else that is still open: Lean, tool ports, reviews, write-up, repository |
 | [06-open-tasks-done.md](06-open-tasks-done.md) | finished open-task items, word for word with their history (moved 2026-12-12) |
-| [07-instructions.md](07-instructions.md) | instructions for teams and their agents: C++, threads, the live core switch, Lean memory, tool versions |
-| [08-tools.md](08-tools.md) | every tool: role, usage, sanity check, known gaps; build lines |
-| [SEARCH-METHOD.md](SEARCH-METHOD.md) | **how we search**: the checklist before any run, the pruning ladder (what to apply first, measured), when not to search, and every mistake with the rule it gave |
+| [SEARCH-METHOD.md](SEARCH-METHOD.md) | **how we search**: the checklist before any run, the pruning ladder (what to apply first, measured), when not to search, every mistake with the rule it gave, the pipeline diagram (was 03-pipeline.md) and the measured effects of each method (was 04-priority-list.md) |
 | [09-anchors.md](09-anchors.md) | **anchors (save states)**: every finished result saved with hashes and a check command that re-verifies it from its certificates, so nothing is re-run to be checked |
-| [VERSIONS.md](VERSIONS.md) | the version in use of every tool, source hash, where the older version is kept |
+| [VERSIONS.md](VERSIONS.md) | every tool: version in use, source hash, where the older version is kept; role, usage, sanity check, known gaps, build lines (was 08-tools.md) |
 | [CHANGELOG.md](CHANGELOG.md) | what changed in each tool version, how it was checked, gain and loss |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | how to contribute (pull requests, contrib/&lt;handle&gt;/, WIP marks) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | how to contribute (pull requests, contrib/&lt;handle&gt;/, WIP marks) and the instructions for teams and their agents: C++, threads, the live core switch, Lean memory, tool versions (was 07-instructions.md) |
 | [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) | Apache-2.0, and its exceptions (tools adapted from michaelreaton's toolkit, the paper, upstream Lean files) |
 | [explainer.html](explainer.html) | explainer for people new to the problem (self-contained; download and open) |
 | update.sh | rebuilds the paper and the explainer and commits (`sh update.sh "what changed"`, then `git push`) |
@@ -73,7 +68,7 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 
 | Folder | Contents |
 |---|---|
-| [paper/](paper/) | `paper.md` (source), `paper.tex` and `paper.pdf` (built by update.sh), `md2tex.py`; `paper_v1_two_authors.md` is the earlier draft kept for the record |
+| [paper/](paper/) | `paper.md` (source), `paper.tex` and `paper.pdf` (built by update.sh), `md2tex.py`; `old/paper_v1_two_authors.md` is the earlier draft kept for the record |
 | [maths/](maths/) | `frame14-maths-L-meta-10025.md` (the residual frame, score bounds, excess caps), `cover-size-guess.md` (how k(q) may grow with q), `tools/maxarc_rect.py` |
 | [posts/](posts/) | texts of the megathread post, its comments and the hub proposals; `00-posting-log.md` = what was posted where and when |
 

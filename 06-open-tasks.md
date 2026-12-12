@@ -1,9 +1,52 @@
-# Open tasks NOT covered by the work split (trimmed 2026-12-12)
+# Open tasks and the work split (trimmed 2026-12-12; the split merged in the same day)
 
 Only what is still open. Finished items, word for word with their history, are in
 [06-open-tasks-done.md](06-open-tasks-done.md); item numbers are kept, so older links still match. The split
-(05-split-proposal.md) covers the search and LP pieces. Everything here is free for anyone to take; please say in the
+of the search and LP pieces is the section "Work split" below (merged in from 05-split-proposal.md). Everything here is free for anyone to take; please say in the
 megathread if you start one. Floors: 02-status.md, "Floors at a glance".
+
+## Work split: the search and LP pieces
+
+(Merged in from 05-split-proposal.md on 2026-12-12, word for word, with a status note after the table.)
+
+This is a proposal, not a claim: we claim no case or area. Items marked **WIP (Piraco01)** are running on our side right now, so you can avoid duplicating them. Please mark your own long runs the same way, **WIP (your-handle)**, in the megathread or in 02-status.md (see CONTRIBUTING.md). Anyone can take any piece. Please say in the megathread
+which piece you are running, so two teams don't do the same work, and post what you find, closed or not. We keep working
+on the pieces too.
+
+### Why it splits well
+
+Every piece is defined by its path: the case (largest area c, number a of that area), the anchor, and the rectangles
+fixed below it. A piece is done when either the search under it finishes (log lines) or each node in it has an exact
+certificate that the checker accepts. Pieces don't overlap, so the results add up, and anyone can re-check anyone's
+piece with the same tools.
+
+### The pieces
+
+| Piece | What | Tools | Size (what we know) |
+|---|---|---|---|
+| P1 | area 49, a = 2: nodes 2 levels below the anchor in b49_0 and b49_1, each closed by node LP + certificate | full_minbare (export), nodelp, chk14node | sample at floor 663: 140 of 144 nodes close at depths 1-3; engine nodes about 10^4.1 at depth 1 and 10^8.3 at depth 2; Probe C (done 2026-12-10) measured the closed share at floor 669 |
+| P2 | area 49, a = 3 .. 9 (a = 10 .. 14 are closed at floor 669) | as P1 | whole-case LP at floor 669: 55.44 .. 56.35; included in Probe C (done; see 02-status.md) |
+| P3 | area 50, three branches | as P1 | coolman-377 is working from the cap-49 side; we hold back to avoid duplication; our whole-case LPs at floor 669 are halted (a = 1 .. 4 open, a = 5 and 6 undecided, a = 7 .. 14 not run; certificates/floor669_cap50/) |
+| P4 | area 54, one branch | as P1 | too large as a whole case at floor 669; node route not started |
+| P5 | floor 669, independent checks | nodelp (whole case, XMAX 68), chk14node | done by us for all four caps (54: 54.8068 < 55) |
+| P6 | re-check of any closed piece | chk14, chk14node, the engine logs | every certificate file is small; checking is minutes |
+
+**Where the pieces stand (2026-12-12; details in 02-status.md):** P1 and P2 moved to coolman-377's shape-profile route:
+area 49, a = 2..9, at floor 669: 8,614 of 8,647 profiles closed with exact certificates, 33 open (results/b49_cuts669).
+P3 (area 50) is item 2 of the agreed queue: 120,849 profiles at floor 679, timing sample running. P4 (area 54, a = 9..11
+closed by coolman-377): 8,625,783 profiles at floor 679, needs a pre-filter first; coolman-377 runs SAT pilots there.
+P5 done. P6 open to anyone.
+
+### How to report a piece
+
+One reply in the megathread with: the piece (case, anchor, path), the tool versions (sha16 of each source), the
+certificate files or logs, the checker's output, and the run time and cores used. Results that are search only (no
+certificate) are welcome too; just say so.
+
+### The same frame for 15, 16, 17
+
+Nothing above is specific to 14: K is a parameter of every tool. Once 14 is settled, the same split, with the
+floor and the case list for K = 15, is how a refutation of L-meta-10025 (no 15-cover) can be shared out.
 
 ## Priority order (Piraco01 with Claude, 2026-12-12)
 
@@ -11,7 +54,7 @@ megathread if you start one. Floors: 02-status.md, "Floors at a glance".
 that closes 14 only by brute force will not survive at 15, where the floor drops (657 for K = 15) and the LP margins
 shrink. So rank 1 is chosen because it is the kind of method that can scale to 15.
 
-The cases themselves (area 49 a = 2..9, area 50, area 54) are in the split, 05-split-proposal.md. Constant-factor
+The cases themselves (area 49 a = 2..9, area 50, area 54) are in the split ("Work split" below). Constant-factor
 speed-ups come last: by SEARCH-METHOD.md they do not bring 10^12 nodes into reach.
 
 Machine: 12 logical cores, 32 GB RAM, CPU only (no GPU). Two kinds of load: **CPU** jobs (search, node LPs) want

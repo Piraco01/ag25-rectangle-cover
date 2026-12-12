@@ -22,11 +22,10 @@ the tail, almost all at a = 8 and 9 (35-90 rounds, 60k-100k columns).
 | `b49_0_bench.nodes` (sha16 bf3a6c1983add403), `b49_1_bench.nodes` (sha16 07608336f82a94bf) | input: `CASE` lines (K, cap, c2, xmin, a range, shapes) and `NODE` lines (id, number of fixed rectangles, then point mask / line mask per fixed rectangle: 25-bit and 30-bit) |
 | `b49_0_expected.jsonl`, `b49_1_expected.jsonl` | Probe C's result for each node (status, value, rounds, columns, seconds) |
 | `rerun/` | the rerun below: result lines, solver trace, certificates (`*.certs`) and the checker's report |
-| `timing.md` | the table below |
 
 ## Commands
 
-Tools (sources in `../../tools/search/frame14/`; build lines in `../../08-tools.md`): `nodelp.cpp` v6 (exe sha16
+Tools (sources in `../../tools/search/frame14/`; build lines in `../../VERSIONS.md`): `nodelp.cpp` v6 (exe sha16
 f6ad7da4a5cf81d1; C++ and HiGHS 1.11, multithreaded; LP design is michaelreaton's charge certificate, our code) and
 `chk14node.cpp` (exact integer checker, written separately from the solver).
 

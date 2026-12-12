@@ -46,7 +46,7 @@ python -I tools/anchors/anchor.py check probeC-depth3       # re-verify one anch
 python -I tools/anchors/anchor.py make NAME --claim TEXT --file F ... --tool T ... [--parent P ...] --check "CMD"
 ```
 
-The check commands need the built checker (`chk14node.exe`; build line in 08-tools.md); set `ANCHOR_BIN` to its
+The check commands need the built checker (`chk14node.exe`; build line in VERSIONS.md); set `ANCHOR_BIN` to its
 folder. `{PY}` and `{BIN}` in a check command stand for the Python interpreter and that folder.
 
 ## Anchors so far

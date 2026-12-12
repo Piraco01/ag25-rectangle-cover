@@ -6,8 +6,8 @@ LP, store, anchors and this method are by Piraco01 with Claude. Written 2026-12-
 with all our learning so we don't make the same mistakes over and over and ensure max pruning". Every rule below comes
 from something that went wrong or something we measured; section 6 lists them.
 
-The companion documents: [09-anchors.md](09-anchors.md) (re-check without re-running), [04-priority-list.md](04-priority-list.md)
-(what each cut removed, measured), [07-instructions.md](07-instructions.md) (cores, threads, priority),
+The companion documents: [09-anchors.md](09-anchors.md) (re-check without re-running), §8 below (the pipeline) and §9
+(what each cut removed, measured), [CONTRIBUTING.md](CONTRIBUTING.md) (cores, threads, priority),
 [lean/LEAN-METHOD.md](lean/LEAN-METHOD.md) (the same for Lean).
 
 ## 1. The rule in one line
@@ -36,7 +36,7 @@ Nothing starts until every line is yes. Say the answers when proposing the run.
 
 ## 3. Maximum pruning: the ladder (apply from the top)
 
-Each rung is applied before the one below it. Effects are measured (04-priority-list.md); a new cut joins the ladder only
+Each rung is applied before the one below it. Effects are measured (§9); a new cut joins the ladder only
 after it is measured alone: orders of magnitude of nodes removed, time per node, and the same answers as before.
 
 | Rung | What | Measured effect | Checked by |
@@ -105,3 +105,76 @@ warm-start lag (2 rounds instead of 7, but 5× more pieces per round: slower); l
 Every run, finished or failed, records: tool version and hash, inputs, scope, cores, wall time, nodes, the result, near
 misses, and what it decides. Probe sizes are written as 10^x with one decimal. Results go to the status files and the
 bundle (02-status.md), the anchor is made, and the bundle is pushed.
+
+## 8. The pipeline
+
+(Merged in from 03-pipeline.md on 2026-12-12; the diagram is redrawn for the profile route, the words are kept and
+step 6 is new. GitHub renders the diagram; explainer.html draws the older picture.)
+
+```mermaid
+flowchart TD
+    M[25 x 30 matrix, AG(2,5)<br/>360,905 maximal all-zero rectangles] --> S[Split by largest area 48 / 49 / 50 / 54<br/>and the count a of that area]
+    S --> W[Whole-case LP per case c, a<br/>michaelreaton's charge-certificate LP, C++ + HiGHS]
+    W -->|bound < 55| CW[Exact certificate] --> K1[chk14 exact checker]
+    W -->|bound >= 55| P[Shape profiles of the case<br/>coolman-377's casework, mkcounts.py]
+    P --> N[Node LP with pinned counts, nodelp v12<br/>local caps, degree rule, saturated pairs]
+    N -->|bound < 55| CN[Node certificate] --> K2[chk14node v6 exact checker]
+    N -->|open| O[open profiles: new cuts, or the engine full_minbare<br/>with fixed rectangles]
+    K1 --> A[Anchor: save state, re-checked from certificates]
+    K2 --> A
+    A --> L[Lean: per-certificate proofs<br/>emit_cert + decide +kernel, chunked<br/>area 48 proved, held privately]
+```
+
+In words:
+1. The matrix has 360,905 maximal all-zero rectangles in 33 shapes; any cover can use maximal ones only.
+2. Split by the largest area and fix its rectangle up to the symmetry group (the anchor).
+3. For each case (largest area c, a rectangles of that area) solve the whole-case LP. If its bound is below 55, write
+   an exact certificate and check it with chk14; the case is closed and goes into bounds14.txt, which the engine reads.
+4. Otherwise search: the engine branches on uncovered zeros, with its cuts; a few levels below the anchor each node is
+   handed to the node LP. A closed node writes a certificate that chk14node checks exactly.
+5. Lean: proofs of single certificates. emit_cert.py turns a certificate into Lean data whose finite checks the kernel
+   runs (`decide +kernel`, in chunks so each check stays under the judge's 12 GB); the frame, scores and caps are
+   proved by hand (AG25_Frame.lean, now held privately; the area-48 proof is done, see lean/LEAN-METHOD.md).
+6. Since 2026-12-12 the main route for open cases is coolman-377's shape-profile casework: each case is split into
+   shape-count profiles (tools/profiles/mkcounts.py), each profile is a node LP with the counts pinned (nodelp v12:
+   coolman-377's local count caps, degree rule and saturated-pair cut), and every closure is a certificate that
+   chk14node v6 checks exactly; finished sets get an anchor (09-anchors.md).
+
+## 9. Measured effects in detail
+
+(Merged in from 04-priority-list.md on 2026-12-12, word for word: ranked by what each method removes, measured on our
+runs; the order is also the order to apply them. Cut = orders of magnitude (log10) of search nodes removed; "closes" =
+removes a whole case with an exact certificate. Later measurements: the ladder in §3 and its no-gain list.)
+
+### Closers (apply first)
+
+| # | Method | Effect (measured) | Checked by |
+|---|---|---|---|
+| 1 | Whole-case profile LP (michaelreaton's charge-certificate method, our 25 x 30 version with the class-aware point bound and the "cells covered twice" row) | closes all 9 area-48 branches (53.38 < 55) and area 49 with a = 1 | chk14 (exact) |
+| 2 | Node LP at engine nodes (the same LP with rectangles fixed: our extension of michaelreaton's method) | area 49, a = 2, floor 663: 140 of 144 sampled nodes closed at depths 1-3 below the anchor; all depth-3 samples closed | chk14node (exact) |
+| 3 | Area floor (663 michaelreaton; 669 and 670 reproduced by us; latest reported floors: 02-status.md, "Floors at a glance") | feeds every LP and the engine; as a node cut alone ~0.1 orders | exact rational recheck |
+
+### Search cuts (inside the engine)
+
+| # | Cut | Effect (measured) | Cost |
+|---|---|---|---|
+| 4 | Largest-area split + anchor | ~3 orders estimated; one branch 10^25.6 -> 10^19.8 | none |
+| 5 | Lag bound (Lagrangian cover bound) | cuts 99.6% of nodes with 8 rectangles left; 0.35 orders in the symmetric search | about 94% of node time |
+| 6 | Anchor stabilizer symmetry | 0.4 orders median, 1.4 mean (b50_0) | ~0.85x speed |
+| 7 | Cross entry (cross-branch symmetry at the root) | with the anchor maps, b50_0: 0.9 median, 2.5 mean | ~1.1x |
+| 8 | Knapsack bound | in the base of every number above | 2.0M cycles per call |
+| 9 | Certified bounds file (cases closed by 1-2) | prunes nodes whose remaining cases are all closed; closed branch b48_0: 10^20.9 -> mean 10^3.1 | reads a file every 10 s |
+
+### Measured and found no gain (skip)
+
+Capped floor with incidence counts; per-class >= 5 and area >= 48 (both implied by the floor); spectral / quadratic
+bound (only excludes 12); brothers and swap cuts; cross bound; warm-start lag; lag below 5 left.
+
+### Speed (no cut, but decides what can run)
+
+| Change | Gain |
+|---|---|
+| C++ threads + live cores file | 10x on 11 threads |
+| Lag speed-ups (counts, TLS fix, masks, block sums) | ~3x, same tree node for node |
+| Node LP v5 (seeded columns, column cap, parallel lists) | 5-10x over v3, same verdicts |
+| Whole-case LP in C++ instead of the Python master | cap 49 floor: 2.5 s; cap 54: the Python master did not finish one LP round in 30 min (11.8 GB) |
