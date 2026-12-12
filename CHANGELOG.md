@@ -6,6 +6,11 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **tools/profiles/mkcases.py v1** (new): writes the CASE lines of the profile route with exactly the shape list the
+  checker derives (area = cap, or c2 - budget .. c2). Written after an inline generator listed every shape when a = K
+  and the checker refused those 15 certificates (results/item2_sample679). Reproduces all 25 case files of the sample.
+- **tools/profiles/boxdrive.py v0** (new, NOT yet tested): driver for boxes of profiles with nodelp v16 (CRANGE nodes),
+  splitting open boxes; nodelp v16 / chk14node v9 are in test and not in the bundle yet.
 - **nodelp v15** (tried, no gain; source in `tools/search/frame14/old/`; no checker change needed, as no certificate
   used it): triple rows, per shore and shape triple sum_v triples(cfg_v) <= M3 N3, M3 = the most positions 3 distinct
   rectangles share (group-reduced search with two witnesses per pair mask). On all 1,672 shape triples of the 33 and of

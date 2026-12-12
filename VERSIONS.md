@@ -20,6 +20,8 @@ Last checked: 2026-12-12.
 | search/frame14/nodelp_v10.cpp (node LP, any q, local count caps under COUNTS) | v10 | 96c44515618650f5 | nodelp_v9.cpp | in use (q = 4 route) |
 | search/frame14/chk14node_v3.cpp (exact node checker, any q via board=q) | v3 | 6f16fd4d9950b375 | chk14node_v2.cpp | replaced by v4 for pinned counts |
 | search/frame14/chk14node_v4.cpp (exact node checker, any q, local count caps under COUNTS) | v4 | d58f9d4495a03092 | chk14node_v3.cpp | in use (q = 4 route) |
+| tools/profiles/mkcases.py (case files by the checker's shape rule) | v1 | c8a4b6184061ed9c | - | in use |
+| tools/profiles/boxdrive.py (boxes of profiles, nodelp v16) | v0 | 251a2f2a90702414 | - | NOT tested yet |
 | tools/profiles/count_profiles.py (profile counts for sizing) | v1 | 6e0cfafe02fe0a7e | - | in use (10-plan-15.md) |
 | search/frame14/nodelp_v11.cpp (node LP + degree rule + pair rows, all-shapes saturation) | v11 | b0dd19baed2e5104 | nodelp_v10.cpp | replaced by v12 |
 | search/frame14/nodelp_v12.cpp (node LP + degree rule + pair rows, saturation per third shape, symmetry) | v12 | 5ccd8de9ac3b6694 | nodelp_v11.cpp | in use (area-49 profiles) |

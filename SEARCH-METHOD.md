@@ -100,6 +100,10 @@ warm-start lag (2 rounds instead of 7, but 5× more pieces per round: slower); l
 | Proof log without symmetry | q = 4 VIPR log by plain LP branch and bound: root LP 8.36 against 11, 20,000 nodes and no leaf closed; HiGHS needed symmetry (5 generators), conflicts and cuts for its 552 nodes; with the anchor cases fixed outside the log (area-30 anchor; area-24 anchors) still 0 and 8 leaves in 20,000 nodes | a proof log for a symmetric problem at the boundary needs certified symmetry breaking or a case split proved outside the log; estimate the tree first (done here, 100 s) |
 | Splitting LP-open profiles by placements | area 49, floor 669, 161 open profiles (coolman-377's casework, michaelreaton's LP): fixing the first 7 × 7 (both orbits) closed 0 of 322; depth 2 is about 1.3 million children, and a sample closed 44-59% below LP 55.01 but 1% above 56.9 (results/b49_split669) | an LP-open profile needs a stronger LP or a class-wise argument; before splitting, sample depth 2 and estimate depth 3 (checklist 5) |
 
+- **Case files written by hand-made scripts.** An inline generator listed every shape for a = K; the checker refused
+  those certificates (results/item2_sample679). Rule: case files come from tools/profiles/mkcases.py, which uses the
+  checker's own shape rule.
+
 ## 7. Reporting a run
 
 Every run, finished or failed, records: tool version and hash, inputs, scope, cores, wall time, nodes, the result, near
