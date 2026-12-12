@@ -1,0 +1,11 @@
+RESULT K=9 case a=0: NO (area: 30a + 24(K-a) = 216 < 240)
+RESULT K=9 case a=1: NO (area: 30a + 24(K-a) = 222 < 240)
+RESULT K=9 case a=2: NO (area: 30a + 24(K-a) = 228 < 240)
+RESULT K=9 case a=3: NO (area: 30a + 24(K-a) = 234 < 240)
+RESULT K=9 case a=4: NO; anchors 1, tasks 7, nodes 7, 4.0s
+RESULT K=9 case a=5: NO; anchors 1, tasks 336, nodes 1248, 4.0s
+RESULT K=9 case a=6: NO; anchors 1, tasks 502, nodes 30083, 4.0s
+RESULT K=9 case a=7: NO; anchors 1, tasks 542, nodes 135935, 4.0s
+RESULT K=9 case a=8: NO; anchors 1, tasks 543, nodes 4994, 4.0s
+RESULT K=9 case a=9: NO; anchors 1, tasks 6, nodes 36, 3.0s
+DONE K=9 all listed cases NO, 23.1s

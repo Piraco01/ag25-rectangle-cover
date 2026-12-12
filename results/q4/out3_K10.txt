@@ -1,0 +1,12 @@
+RESULT K=10 case a=0: NO; anchors 3, tasks 1, nodes 1, 3.0s
+RESULT K=10 case a=1: NO; anchors 1, tasks 330, nodes 5122, 3.0s
+RESULT K=10 case a=2: NO; anchors 1, tasks 502, nodes 384114, 3.0s
+RESULT K=10 case a=3: NO; anchors 1, tasks 542, nodes 4902548, 21.2s
+RESULT K=10 case a=4: NO; anchors 1, tasks 543, nodes 30696476, 112.2s
+RESULT K=10 case a=5: NO; anchors 1, tasks 543, nodes 83766399, 343.4s
+RESULT K=10 case a=6: NO; anchors 1, tasks 543, nodes 189886343, 777.1s
+RESULT K=10 case a=7: NO; anchors 1, tasks 543, nodes 150435390, 673.0s
+RESULT K=10 case a=8: NO; anchors 1, tasks 543, nodes 6996575, 62.5s
+RESULT K=10 case a=9: NO; anchors 1, tasks 543, nodes 83533, 3.0s
+RESULT K=10 case a=10: NO; anchors 1, tasks 6, nodes 313, 3.0s
+DONE K=10 all listed cases NO, 2004.5s

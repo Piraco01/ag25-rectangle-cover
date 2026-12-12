@@ -6,6 +6,18 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **q4cover3 v3** (`tools/q4/q4cover3.cpp`, v2 q4cover.cpp kept; orbits from **q4anchor.py v1**): the cuts of
+  SEARCH-METHOD.md for the order-4 board. Case split by a = number of area-30 rectangles (one orbit of 48; every other
+  maximal rectangle has area at most 24, so the waste budget is 30a + 24(K - a) - 240); a typed gain bound (the top
+  area-30 gains and the top other gains, counted per slot type); anchor by orbit under the full group (5,760): the
+  area-30 representative for a >= 1, the three area-24 orbits for a = 0; sibling bans; tasks after one more level;
+  below-normal priority, live cores file; built with -march=native. Checks: 9 rectangles: no cover in every case,
+  23 s, 172 thousand nodes (v2: 431 thousand, 20 s); 11 rectangles: case a = 6 finds a cover in 4 s, VALID by
+  q4verify.py. Gain: the 10-rectangle search finishes (2,004 s, 11 cores, about 10^8.7 nodes); v2 had finished 0 of
+  41 root branches after 19 min. Node rate about 3.8x v2 (march=native and the typed bound). Loss: none measured.
+- **q4ilp.py v1** (`tools/q4/`): independent cross-check, the plain covering integer program solved by HiGHS
+  (scipy.optimize.milp), no case split, no symmetry, no cuts of ours.
+
 - **Anchors v1** (`tools/anchors/anchor.py`, method in 09-anchors.md): a finished result is saved with the hashes of its
   files and tools, its claim, its parents and a check command that re-verifies it from its certificates; `check` must
   give the recorded result line. Five anchors made (floor669-cap54, floor670, probeC-depth1-2, probeC-depth3,
