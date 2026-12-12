@@ -123,3 +123,15 @@ and caught a loose first draft (bound 360 instead of the true ~ -230 + ...).
    all-zero rectangle has area 54, so the four cases cover every 14-cover. => total area >= 669 (agrees with coolman-377).
 4. From here on, every K = 14 LP and engine run may use xmin = 69 (engine: floor = 669 - anchor area in a branch).
    Certificates written at xmin 63 stay valid (weaker premise).
+
+## General q (2026-12-12): the residual frame for AG(2, q)
+
+michaelreaton's residual frame, with its constants derived for any order q (q^2 points, q^2 + q lines, q + 1
+directions, q^2 - 1 zeros per point, q^2 - q per line). Checked in exact rationals by `tools/frame_q.py` on q = 4 and 5.
+- Rows: centre each direction's q lines, append the row sum / sqrt(c_row), c_row = q (q^2 - 1)^2. Gram = qI.
+  n = q, a = qE/(q^2 - 1), t = Q - m/q + E^2/c_row with m = sum_d s_d^2 >= E^2/(q + 1).
+- Columns: centre over the points, append the column sum / sqrt(c_col), c_col = (q^2 - q)^2 (q + 1). Gram^2 = q Gram
+  (eigenvalues q, q^2 times), norm^2 n = q^2/(q + 1); a = qF/(q^2 - 1), t = Q - F^2/q^2 + F^2/c_col exactly.
+- Need per side for K rectangles: q (q^2 - K): 55 for q = 5, K = 14; **24 for q = 4, K = 10**.
+- Class packing (heavy cells per point): q + 1 bins (directions) of capacity q - 1.
+q = 5 gives back 2880, 2400, 25/6, 5/24, 19/576, 19/480 and 55.
