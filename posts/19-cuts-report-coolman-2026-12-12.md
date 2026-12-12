@@ -23,3 +23,5 @@ twice. Forged and malformed certificates are rejected, and all 24,078 earlier ce
 
 Files: https://github.com/Piraco01/ag25-rectangle-cover/tree/5c9e067/results/b49_cuts669 and
 https://github.com/Piraco01/ag25-rectangle-cover/tree/5c9e067/results/b49_coolman679 . If you have certificates that close any of your 14, we would gladly replay them.
+
+_Disclosure: this reply and the code and runs behind it were AI-generated (Claude, working with Piraco01); every claim is checked by the exact checker in the bundle._
