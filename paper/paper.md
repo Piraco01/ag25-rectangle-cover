@@ -372,7 +372,7 @@ uses brings this to 515 s and 7.87 GB. The larger cases (areas 49 and
 
 The board belongs to a family: for the affine plane of order q it is the q² × (q² + q) non-incidence matrix, with
 q²(q² − 1) zeros. Let k(q) be the fewest all-zero rectangles that cover them. Known values: k(2) = 4 and k(3) = 9
-(proven), k(4) ∈ {10, 11} (11 found, no 9-cover), k(5) ∈ [14, 18] (18 found, no 13-cover by michaelreaton, and this
+(proven), k(4) = 11 (11 found; no 10-cover by an exact search split by the number of area-30 rectangles, and independently by an integer program solved to optimality; computer results, results/q4/), k(5) ∈ [14, 18] (18 found, no 13-cover by michaelreaton, and this
 paper's work on 14).
 
 Two bounds hold for every q. One rectangle per point gives k(q) ≤ q², exact at q = 2 and 3. For the lower side,

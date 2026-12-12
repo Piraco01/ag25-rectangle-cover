@@ -16,7 +16,10 @@ our work log; their dates are the day the version was first used.
   q4verify.py. Gain: the 10-rectangle search finishes (2,004 s, 11 cores, about 10^8.7 nodes); v2 had finished 0 of
   41 root branches after 19 min. Node rate about 3.8x v2 (march=native and the typed bound). Loss: none measured.
 - **q4ilp.py v1** (`tools/q4/`): independent cross-check, the plain covering integer program solved by HiGHS
-  (scipy.optimize.milp), no case split, no symmetry, no cuts of ours.
+  (scipy.optimize.milp), no case split, no symmetry, no cuts of ours. Result: optimum 11, gap 0, 101 s; agrees with
+  q4cover3. **q4anchor_check.py v1**: the check of anchor q4-k11 (rebuilds the board, checks both 11-covers and both
+  verdicts, re-runs no search); an edited verdict fails it. (q4ilp_cases.py, a per-case variant, was dropped: HiGHS did
+  not find a known 11-cover in 5 min with the case constraints.)
 
 - **Anchors v1** (`tools/anchors/anchor.py`, method in 09-anchors.md): a finished result is saved with the hashes of its
   files and tools, its claim, its parents and a check command that re-verifies it from its certificates; `check` must

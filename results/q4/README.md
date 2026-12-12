@@ -16,4 +16,13 @@ one containing the area-30 representative. Tools: tools/q4/ (q4board.py, q4ancho
 Build: `g++ -O2 -march=native -std=c++17 -pthread q4cover3.cpp -o q4cover3.exe`.
 Run: `q4cover3 q4rects.txt q4orbits.txt 10 CORESFILE out.txt`.
 
-Independent cross-check (different solver, no cuts of ours): q4ilp.py, HiGHS integer program. Status: see below.
+**Independent cross-check: done.** q4ilp.py solves the plain covering integer program (6,294 binary variables, one
+row per zero, minimise the number of rectangles) with HiGHS through scipy 1.15.3, with no case split, no symmetry and no
+cuts of ours: **optimum 11, gap 0, 101 s, 552 branch-and-bound nodes** (ilp_full.txt, log ilp_full_log.txt). Its own
+11-cover (ilp_full_cover.txt) is VALID by q4verify.py. HiGHS works in floating point, so this is a second program's
+agreement, not an exact certificate.
+
+| Also | |
+|---|---|
+| ilp_full.txt, ilp_full_log.txt, ilp_full_cover.txt | the integer program's verdict, log and cover |
+| anchor | anchors/q4-k11 (check: `python -I tools/anchors/anchor.py check q4-k11`; rebuilds the board, checks both covers and both verdicts; an edited verdict fails it) |

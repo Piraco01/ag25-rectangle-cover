@@ -1,0 +1,2 @@
+ILP status=0 message=Optimization terminated successfully. (HiGHS Status 7: Optimal); objective 11.000000000000037; dual bound 11.000000000000037; 100.8s
+RESULT K=11 FOUND cover: 6 9 22 23 30 33 1507 1994 2023 2034 2036

@@ -69,13 +69,13 @@ q(q − n + 1)/n − 1 affine lines that miss it. For n = 2 this is the hyperova
 - **Where a zeta function does appear.** The Ihara zeta function of the point-line incidence graph encodes its
   eigenvalues (±√(q² + q), ±√q and 0). The √q eigenvalue gives the rectangle bound above and so the area-only lower
   bound on k(q). That is a bound, not a definition of k(q).
-- **Data.** Three exact values (k(2) = 4, k(3) = 9, k(4) ∈ {10, 11}) cannot test any formula of that kind.
+- **Data.** Three exact values (k(2) = 4, k(3) = 9, k(4) = 11; k(4) by computer, 2026-12-12, results/q4/) cannot test any formula of that kind.
 
 ## The guess
 
 **k(q) grows linearly in q, not like q²:  2q + 3 ≤ k(q) ≲ 3q + 3 for q ≥ 3.**
 
-- 2q + 3 fits q = 3 (9) and q = 4 (11) exactly.
+- 2q + 3 fits q = 3 (9) and q = 4 (11) exactly; k(4) = 11 is now decided (no 10-cover: two independent programs, 2026-12-12).
 - At q = 5, 2q + 3 = 13 is already impossible, so order 5 breaks the small pattern (the "transition at order 5" idea;
   odd q has no hyperovals). The likely value there is 2q + 4 or 2q + 5, i.e. **14 or 15**.
 - Cap-based constructions give about 3q + 3 (18 at q = 5): an upper trend, not a bound.

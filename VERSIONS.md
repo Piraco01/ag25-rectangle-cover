@@ -21,8 +21,8 @@ Last checked: 2026-12-12.
 | tools/probeC/store/store.py, lpkey.py (shortcut store, canonical LP key) | v1 | 42e776a3ed79eaea, 69d4a5560baaee5e | - | in use; data in a local folder (not in the bundle) |
 | lean/check_lean.py (judge-like Lean check) | v1 | 22c40fb1458870f2 | - | in use |
 | lean/emit_cert.py (certificate to Lean) | v2 | 17fbad5ee30b998b | git history | in use |
-| tools/q4/q4cover3.cpp (order-4 cover search with case split, typed bound, orbit anchor) | v3 | 901d07b10698fa42 | q4cover.cpp (v2) | in use; 10 rectangles: no cover in all 11 cases (2026-12-12) |
-| tools/q4/q4anchor.py (orbits by area under the full group), q4ilp.py (integer-program cross-check) | v1 | ae7536d982e0f22a, 86e0a1575189e3bb | - | in use |
+| tools/q4/q4cover3.cpp (order-4 cover search with case split, typed bound, orbit anchor) | v3 | 901d07b10698fa42 | q4cover.cpp (v2) | in use; 10 rectangles: no cover in all 11 cases (2026-12-12), agreed by q4ilp.py |
+| tools/q4/q4anchor.py (orbits by area under the full group), q4ilp.py (integer-program cross-check), q4anchor_check.py (anchor check) | v1 | ae7536d982e0f22a, 86e0a1575189e3bb, 705e65d799388f73 | - | in use |
 | tools/q4/q4cover.cpp (exact cover search, order-4 board) | v2 (root symmetry) | 548e5a79f7262295 | v1 sha16 e9c9256f97667d40 (local q4cover_v1.cpp) | replaced by q4cover3 (v3) |
 | tools/q4/q4board.py, q4verify.py, q4sym.py | v1 | d96bff4a49263b51, 30cf8696e9a4bb1e, 96bc0818fe85ca78 | - | in use |
 | tools/anchors/anchor.py (anchors: make, check, list) | v1 | b79c7a70e189ff6c | - | in use |

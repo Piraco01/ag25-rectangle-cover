@@ -1,0 +1,23 @@
+{
+ "name": "q4-k11",
+ "made": "2026-12-12",
+ "claim": "k(4) = 11: the 240 zeros of the AG(2,4) non-incidence matrix have no cover by 10 all-zero rectangles (q4cover3, all 11 cases; HiGHS integer program, optimum 11, no cuts of ours) and have a cover by 11 (two checked covers). Computer result; the lower bound has no exact certificate: two independent programs agree (HiGHS works in floating point).",
+ "files": {
+  "results/q4/out3_K10.txt": "af7129df836356223e363e474dfb7315dadf1190a2d368206a1e54580fb6ec19",
+  "results/q4/out3_K9.txt": "1b6be239a5c2a1cb89de7a4f90906bf0fc3be581a62425c4f0aa14c83a443103",
+  "results/q4/out3_K11c6_cover.txt": "4ee2e0394c363c997cd77123b8000865fded6d24c05b83613f56f6c06ee1cfb9",
+  "results/q4/ilp_full.txt": "482258e879173cf3c46af657cf908da5ba90d5264f5d9e897da9b1ec702c6993",
+  "results/q4/ilp_full_cover.txt": "a0b09292f1b46bf099605eb889bb7e251202cd4643dd3339117946e3b6241d53"
+ },
+ "tools": {
+  "tools/q4/q4board.py": "d96bff4a49263b51cfab99bd87fad6e3ac6066886e9ead78e4d716339d2a4449",
+  "tools/q4/q4verify.py": "30cf8696e9a4bb1e582a603e17d8a1097eab2c4f58a11489084420a5af461a61",
+  "tools/q4/q4cover3.cpp": "901d07b10698fa428cb7f9be25c8bea28ffe68a9be435204e787200698a06e93",
+  "tools/q4/q4anchor.py": "ae7536d982e0f22ad4406de50f89ef9b94b000209efefd12ee4968a1022de74a",
+  "tools/q4/q4ilp.py": "86e0a1575189e3bb8b0c71a87ad74102b82e8212265f8178edebf36be5e9e68e",
+  "tools/q4/q4anchor_check.py": "705e65d799388f737a4069201556072edc95206fbe59e928b104fce77f08ff0e"
+ },
+ "parents": [],
+ "check": "{PY} tools/q4/q4anchor_check.py",
+ "result": "RESULT q4: board same; 11-covers valid 2/2; q4cover3 K=10 all 11 cases NO True; HiGHS optimum 11 True"
+}

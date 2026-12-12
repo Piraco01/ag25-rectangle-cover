@@ -56,7 +56,8 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 | [tools/probeC/](tools/probeC/) | `probeC_v2.py` (Probe C driver: engine export → node LP v7 → checker, with the shortcut store; v1 `probeC.py` kept), `validate_probeC.py` (re-check a Probe C result from its saved files) |
 | &nbsp;&nbsp;tools/probeC/store/ | the shortcut store: `lpkey.py` (canonical node LP key), `store.py` (lookups, certificate reuse), `check_store.py`, `seed_store.py` |
 | [tools/anchors/](tools/anchors/) | `anchor.py` (make / check / list anchors), `chk_result.py` (checker helper) |
-| [tools/q4/](tools/q4/) | the order-4 board (AG(2,4)): `q4board.py`, `q4cover.cpp` (exact cover search with root symmetry), `q4verify.py` (independent checker), `q4sym.py` (symmetry group, the known 11-cover), `q4root.txt` |
+| [results/q4/](results/q4/) | k(4) = 11: no cover by 10 rectangles (q4cover3, all 11 cases; HiGHS integer program, optimum 11), two checked 11-covers, anchor q4-k11 |
+| [tools/q4/](tools/q4/) | the order-4 board (AG(2,4)): `q4board.py`, `q4cover3.cpp` (v3: case split, typed bound, orbit anchor; orbits from `q4anchor.py`), `q4ilp.py` (integer-program cross-check), `q4anchor_check.py`, `q4cover.cpp` (v2, exact cover search with root symmetry), `q4verify.py` (independent checker), `q4sym.py` (symmetry group, the known 11-cover), `q4root.txt` |
 | [tools/highs_build/](tools/highs_build/) | our plain CMake file for building HiGHS 1.11.0 |
 | [lean/](lean/) | Lean files with authors in [ATTRIBUTION.md](lean/ATTRIBUTION.md); method in [LEAN-METHOD.md](lean/LEAN-METHOD.md); `check_lean.py` (judge-like check incl. peak memory), `emit_cert.py` (certificate → Lean) |
 | &nbsp;&nbsp;lean/desk/ | merged desk proofs: L-meta-10024 (no 13-cover, lvndrpup), L-meta-10027 (an 18-cover, JusLarsen), AffinePlane definitions (LiorDagan) |
