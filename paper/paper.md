@@ -5,11 +5,11 @@
 ¹ Independent contributors, pequalnp proof fleet (GitHub accounts Piraco01, michaelreaton, coolman-377)
 ² Claude, an AI system made by Anthropic (Claude Opus 5.5 in the final sessions), working as a research collaborator
 
-Draft of 11 December 2026. Preprint for the pequalnp community; comments are welcome in the AG(2,5) megathread.
+Draft of 12 December 2026. Preprint for the pequalnp community; comments are welcome in the AG(2,5) megathread.
 
 *Note on authorship.* michaelreaton and coolman-377 are listed for the ideas of theirs this paper builds on; their
 authorship is pending their confirmation (coolman-377 agreed in principle on 2026-12-10, subject to
-reviewing and approving the final manuscript; michaelreaton has not answered yet). The computations of Sections 4-8 (the floor-669 certificates, the profile and node LPs, the
+reviewing and approving the final manuscript; michaelreaton has not answered yet). The computations of Sections 4-8 and 12 (the floor-669 certificates, the profile and node LPs, the
 checkers, the searches and probes) were done by Piraco01 and Claude. The results of michaelreaton and coolman-377 on
 which they rest are reported from their own threads and credited where they appear; see Author contributions.
 
@@ -40,6 +40,12 @@ at least 662, and the area-48 case closes at that floor, so this proof needs no 
 
 (7) We state a conjecture for every order q: the fewest rectangles grows linearly, 2q + 3 ≤ k(q) ≤ about 3q + 3 for
 q ≥ 3 (Section 11).
+
+(8) With coolman-377's shape-profile casework, the node LP with pinned shape counts closes 8,614 of the 8,647
+profiles of the open area-49 cases (2 to 9 rectangles of area 49) at the floor 669, every one with a verified
+certificate; 33 stay open. This uses coolman-377's local count caps, degree rule and saturated-pair cut, with every
+premise computed from the board. Ported to every order q, the same route proves k(4) = 11 by exact certificates,
+independently of the search (Section 12).
 
 The 14 case is not settled. We describe the remaining cases and a way to share them out as independently checkable
 pieces.
@@ -174,7 +180,9 @@ Every certified bound is below 55, so no 14-cover has total area 663 … 668. �
 
 The bound agrees with coolman-377's. coolman-377 has since raised the floor further, to 670, 671, 672 and, on
 11 December, 673, 675 and then 676: all 507 aggregate cases and 2,270,754 histograms at total area 675 are excluded by
-exact integer certificates (a rank-preserving rescaling adds one new pair of inequalities), with an independent replay. We reproduced 670 with our own LP (certificates/floor670/); we have not reproduced the steps beyond 670. The tightest case, area 54, closes with a margin of 0.19. Raising the floor
+exact integer certificates (a rank-preserving rescaling adds one new pair of inequalities), with an independent replay.
+On 12 December coolman-377 reported 677, 678 and 679, with 678 and 679 replayed by them (the floor 679 is used in
+Section 12 only where it is marked). We reproduced 670 with our own LP (certificates/floor670/); we have not reproduced the steps beyond 670. The tightest case, area 54, closes with a margin of 0.19. Raising the floor
 narrows every later case: with two 7 × 7 rectangles, the cap-49 case keeps 9 of its 17 shapes.
 
 ## 5. Closed cases of the 14 problem
@@ -297,6 +305,13 @@ We measured each of the following on the same base and found no gain on top of t
 - "brothers" and swap cuts, and a cross bound inside the search.
 - warm-starting the Lagrangian bound (fewer rounds but five times more pieces per round), and the Lagrangian bound with
   fewer than 5 rectangles left.
+- splitting an LP-open area-49 profile further by fixing rectangles (anchor orbits, then the zero with the fewest
+  candidates): the children stay open at about the parent's value, so the split does not scale.
+- three extensions of the saturated-pair cut of Section 12, each measured at the true LP optimum on the 33 open
+  profiles: the same argument at points of degree 4 (no pair of shapes qualifies, since two large rectangles always
+  cover the other point's pencil together), one combined row for the points and lines a pair shares, and rows for
+  triples of rectangles (three rectangles share as many points as the closest two, so the rows never bind). None
+  changes the optimum.
 
 The floor 663 rejects 1 in 10^6.8 random 14-sets. As a node cut it removes only about 0.1 orders, because the sets the
 search keeps are already made of large rectangles.
@@ -318,10 +333,11 @@ closed cases rest on certificates, and the symmetric search (Theorem 3) uses an 
 ## 9. Open cases and how to share them
 
 Open, at the floor 669:
-- largest area 49 with 2 to 9 rectangles of that area (two branches);
+- largest area 49 with 2 to 9 rectangles of that area (two branches); by profiles, 33 of 8,647 remain (Section 12);
 - largest area 50 (three branches);
 - largest area 54 (one branch). As a whole case it is out of reach: the profile count alone did not finish in five
-  minutes. It needs the node route.
+  minutes. It needs the node route. At the floor 679 its shape profiles number 8,625,783 (with 9, 10 and 11
+  rectangles of area 54 closed by coolman-377), against 120,849 for area 50 (Section 12.3).
 
 At the floor 669 the area-50 whole cases with 1 to 4 rectangles of that area stay open (LP values 55.22, 56.39, 57.45
 and 56.35). With 5 the LP hit its 600-round limit; with 6 the run was halted at round 404 without a verdict; 7 to 14
@@ -372,7 +388,7 @@ uses brings this to 515 s and 7.87 GB. The larger cases (areas 49 and
 
 The board belongs to a family: for the affine plane of order q it is the q² × (q² + q) non-incidence matrix, with
 q²(q² − 1) zeros. Let k(q) be the fewest all-zero rectangles that cover them. Known values: k(2) = 4 and k(3) = 9
-(proven), k(4) = 11 (11 found; no 10-cover by an exact search split by the number of area-30 rectangles, and independently by an integer program solved to optimality; computer results, results/q4/), k(5) ∈ [14, 18] (18 found, no 13-cover by michaelreaton, and this
+(proven), k(4) = 11 (11 found; no 10-cover by an exact search split by the number of area-30 rectangles, and independently by an integer program solved to optimality; computer results, results/q4/; and a third time by exact certificates, Section 12.2), k(5) ∈ [14, 18] (18 found, no 13-cover by michaelreaton, and this
 paper's work on 14).
 
 Two bounds hold for every q. One rectangle per point gives k(q) ≤ q², exact at q = 2 and 3. For the lower side,
@@ -393,6 +409,63 @@ k ≈ 2(y − x) + a small constant; after the maximal-arc correction, a lower b
 beyond area. It predicts 17 to 24 at q = 7 (49 × 56), 19 to 27 at q = 8 and 21 to 30 at q = 9.
 For general 0/1 matrices there is no such formula, since the minimum rectangle cover is NP-hard; the guess is only for
 this family. Details: `maths/cover-size-guess.md`.
+
+## 12. Shape profiles: the open area-49 cases, and order 4 by certificates
+
+This section uses coolman-377's shape-profile casework: a case (largest area c, a rectangles of that area) is split by
+its shape-count vector, how many rectangles of each shape the cover uses, and each vector is closed on its own. For
+each vector we solve the node LP of Section 6.2 with the counts pinned, and every closure writes a certificate that
+the exact checker verifies; the LP and certificates are michaelreaton's method. The floor is our own 669 unless
+marked.
+
+### 12.1 Area 49 with 2 to 9 rectangles of that area
+
+At the floor 669 these cases have 8,647 shape-count vectors (481, 936, 1,046, 1,090, 1,359, 1,360, 1,196 and 1,179 for
+a = 2 to 9). The plain pinned LP closes 8,486. Three cuts by coolman-377 close more:
+- **local count caps:** a point or line profile may use a shape at most as often as the vector does. 111 of the 161
+  open vectors close.
+- **degree rule:** no point or line can have its zeros covered by only two rectangles of the vector's shapes. Both of
+  our tools compute this from the board: at the floors 669 and 679 every point and line needs at least three.
+- **saturated-pair cut:** for two shapes i, j and one side, the pairs of rectangles of these shapes that meet at a
+  point (or line), summed over all points, are at most M·N, where M is the largest overlap of two distinct rectangles
+  of these shapes and N the number of such pairs in the cover. A pair that meets at a point covered exactly three
+  times meets nowhere else on that side when no rectangle of the third shape can contain the point together with the
+  lines through the other meeting point that miss it ("saturated"); such pairs count M times. We test saturation per
+  third shape; requiring every shape of the case to be saturated, as in the first form, fails at the floor 669.
+
+With the caps, 50 vectors stay open; the cut in its first form closes 6 of them and in the per-third-shape form 11 more.
+**8,614 of the 8,647 vectors are closed, 33 open** (LP values 55.004 to 56.115; by a: 3, 5, 8, 6, 7 and 4 for a = 4 to
+9). Measured at the true LP optimum on the 33, the pair rows alone lower it by up to 1.02 and move 20 of them; the
+degree rule alone moves none.
+
+Both the solver and the checker compute every premise of the cuts themselves, with the board's affine group
+x ↦ Ax + b (12,000 maps at q = 5, 2,880 at q = 4), each map checked to send lines to lines: the overlaps M from orbit
+representatives, the two-rectangle test at one point and one line (the group is transitive on both), and saturation by
+brute force. Checks: on 19 real covers of the board (rectangles made maximal, counts pinned) the LP optimum never
+falls below the cover's own value (smallest gap 19.57); on those covers, 106 pairs meet at a point of degree three
+with a saturated third shape and none meets a second time; forged and malformed certificates are rejected; and the
+new checker verifies all 24,078 earlier certificates again.
+
+At coolman-377's floor 679, of the 26 vectors coolman-377 listed for area 49 (a = 7, 8 and 9), the caps close 11, and
+the caps with the two cuts 12; 14 stay open.
+
+### 12.2 Order 4: k(4) = 11 by exact certificates
+
+The frame, the per-point scores, the excess caps and the class packing have the same form for every order q; the LP
+must certify less than q(q² − K), which is 24 for q = 4 and K = 10. We ported the node LP and the checker to every q
+(the checker builds AG(2, q) itself and compares the general formulas with the q = 5 ones). On the order-4 board, all
+15,203 shape-count vectors of a 10-cover close (largest LP value 20.10 < 24), every certificate is verified exactly,
+and independent code confirms that the list of vectors is complete. With the known 11-cover this gives k(4) = 11 a
+third time, now by checkable certificates. One step is not yet a written proof: from the frame inequality, which we
+have proved in Lean for every finite field (held privately for now), to the per-point scores the LP uses at general
+q; it is derived in maths/frame14-maths-L-meta-10025.md and checked in exact rationals at q = 4 and 5. The planted
+11-cover stays open in every node, as it must.
+
+### 12.3 What remains, in profiles
+
+At coolman-377's floor 679 the remaining cases have 120,849 shape-count vectors for area 50 (a = 1 to 14) and
+8,625,783 for area 54 (a = 1 to 8 and 12 to 14). At the area-49 rate (about 0.27 s per vector on 10 threads) area 50
+is hours of computation; area 54 needs a cheaper filter before any LP.
 
 ## Author contributions
 
@@ -434,6 +507,10 @@ Authors are listed with their ideas and results. Every item is one sentence.
 - coolman-377 built a global shape-linked LP with column generation and exact integer certificates and, following
   michaelreaton's near-floor suggestion, closed the area-54 cases with 9, 10 and 11 rectangles of that area.
 - coolman-377 reduced the area-54 case by symmetry and ran the first SAT / cube-and-conquer pilots on this problem.
+- coolman-377 proposed the local count caps, the degree rule and the saturated-pair cut for the pinned-count LP, and
+  listed the 26 open area-49 vectors at the floor 679 (Section 12.1).
+- coolman-377 suggested a checkable proof for order 4, which led to k(4) = 11 by certificates (Section 12.2), and raised
+  the floor to 677, 678 and 679.
 
 **Piraco01**
 - Piraco01 conceived and directed the project and set its research strategy.
@@ -460,6 +537,8 @@ Authors are listed with their ideas and results. Every item is one sentence.
   probe tools.
 - Claude wrote the Lean stages of Section 10, the generator that turns certificates into Lean, and the Lean checker
   script that measures time, axioms and peak memory.
+- Claude ported the frame constants, the node LP and the checkers to every order q, wrote the per-third-shape form of
+  the saturated-pair cut, and made both tools compute every premise of the cuts from the board and its affine group.
 - Claude planned and ran the computations reported here, found and fixed the errors described in Sections 6.2 and 6.3,
   and wrote the first draft of this paper.
 
