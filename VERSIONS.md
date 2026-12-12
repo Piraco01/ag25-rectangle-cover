@@ -21,6 +21,10 @@ Last checked: 2026-12-12.
 | search/frame14/chk14node_v3.cpp (exact node checker, any q via board=q) | v3 | 6f16fd4d9950b375 | chk14node_v2.cpp | replaced by v4 for pinned counts |
 | search/frame14/chk14node_v4.cpp (exact node checker, any q, local count caps under COUNTS) | v4 | d58f9d4495a03092 | chk14node_v3.cpp | in use (q = 4 route) |
 | tools/profiles/count_profiles.py (profile counts for sizing) | v1 | 6e0cfafe02fe0a7e | - | in use (10-plan-15.md) |
+| search/frame14/nodelp_v11.cpp (node LP + degree rule + pair rows, all-shapes saturation) | v11 | b0dd19baed2e5104 | nodelp_v10.cpp | replaced by v12 |
+| search/frame14/nodelp_v12.cpp (node LP + degree rule + pair rows, saturation per third shape, symmetry) | v12 | 5ccd8de9ac3b6694 | nodelp_v11.cpp | in use (area-49 profiles) |
+| search/frame14/chk14node_v5.cpp (exact checker + degree rule + PAIRS, all-shapes saturation) | v5 | 8e0417e6540c7130 | chk14node_v4.cpp | replaced by v6 |
+| search/frame14/chk14node_v6.cpp (exact checker + degree rule + PAIRS per third shape, own automorphism group) | v6 | f5a8d3b6fcb2893a | chk14node_v5.cpp | in use |
 | tools/q4/q4complete.py (completeness of the q = 4 profile list) | v1 | 3c1ee0cd26b614d0 | - | in use |
 | tools/q4/q4nodes.py (q = 4 node files: profiles and planted covers) | v1 | 92bf33c1246fb371 | - | in use |
 | search/frame14/chk14node_v2.cpp (exact node checker, pinned counts) | v2 | 9fc15501e1a699f7 | chk14node.cpp = v1 (a8b0065d07d43463, pinned by older anchors) | in use |

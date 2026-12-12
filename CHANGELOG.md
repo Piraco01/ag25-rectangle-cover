@@ -6,6 +6,21 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **nodelp v11/v12 and chk14node v5/v6** (new files; v10 and v4 kept): coolman-377's degree rule and saturated-pair
+  cut (discussioncomment-20341647). Both tools build the board's maximal rectangles and (v12/v6) its automorphism group
+  x -> Ax + b (12,000 maps at q = 5, 2,880 at q = 4; each checked to send lines to lines; transitive on points and
+  lines) and compute every premise themselves: which 1- or 2-rectangle profiles occur (none at floors 669/679: degree
+  >= 3 holds), the largest overlap M per shape pair and shore (orbit representatives against all rectangles), and
+  saturation per shape (no rectangle of shape k contains a point v and the 5 lines through another point that miss v;
+  lines dually). With pinned counts, one row per shore and shape pair: sum_v pairs_ij(cfg_v) + (M - 1) * (pairs of
+  type ij at degree-3 positions whose third rectangle has a saturated shape) <= M N. Certificates get a PAIRS block
+  (z = minus the row dual, >= 0). v11 needed every case shape saturated and computed facts per case (382 s setup at
+  floor 669); v12 decides per third shape and caches per shape pair (1.9 s). Checks: real covers (19 covers of the
+  25 x 30 board, 76 nodes at the LP optimum, min gap 19.57, 0 violations; the per-third-shape claim re-derived by brute
+  force in Python on those covers: 106 pairs, 0 counterexamples); q = 4 planted cover open; tampers rejected (74 forged
+  onto the planted 11-cover's profile, negative z, no COUNTS, bad index, bad side); v12 = v11 where both apply
+  (coolman-377's 26: 12 closed each; same small-profile facts at q = 4). Gains: floor 669 open area-49 profiles
+  50 -> 33; coolman-377's floor-679 set 15 -> 14. Regression: v6 verifies every older certificate set again (floor 669 a2..a9 8,486; floor 677 261; caps 111; v11 6; coolman-377 v10 11; q = 4 15,203; 0 not verified).
 - **nodelp v9 and chk14node v3** (`search/frame14/nodelp_v9.cpp`, `chk14node_v3.cpp`, new files; v8 and v2 unchanged;
   item 5, the q = 4 route): any order q. A node file may start with `BOARD q`; the checker takes `board=q` and builds
   AG(2,q) itself (q = 5: the fixed incidence rows; q = 4: GF(4); prime q: y = mx + b, x = c), and a certificate must

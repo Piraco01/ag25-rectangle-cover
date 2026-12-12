@@ -10,4 +10,9 @@ Case per a: CASE 14 49 48 79 a a, shapes 4x12 6x8 7x7 8x6 (points x lines; the c
 Result: 11 of 26 closed by the LP and verified exactly (`c26_chk.txt`): the 6 done before and 5 of the 20 open ones
 (profile ids 5, 7, 14, 16, 24). 15 stay open (LP values 55.12 to 56.16 against the need 55):
 ids 1, 2, 3, 4, 6, 8, 10, 11, 12, 13, 15, 19, 20, 21, 22. coolman-377's degree >= 3 and saturated-pair cuts are not
-in the LP yet.
+in that run.
+
+With the two further cuts (coolman-377's degree rule and saturated-pair cut; nodelp v11 = `c26_v11.*`, v12 = `c26_v12.*`,
+checked by chk14node v5 / v6): **12 of 26 closed** (profile 8 too), **14 open**: ids 1, 2, 3, 4, 6, 10, 11, 12, 13, 15,
+19, 20, 21, 22. At floor 679 every case shape is saturated on both shores and no point or line can have only 2
+rectangles (computed by both tools), so the cut acts in full; its gain here is one profile.

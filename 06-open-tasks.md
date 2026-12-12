@@ -75,7 +75,11 @@ checks. Lower or raise a CPU job with its live cores file.
        closes 0 of 322, depth 2 would be about 1.3 million LPs with most staying open (results/b49_split669): needs a
        class-wise argument or a stronger LP; **12-12 later: local count caps (coolman-377's suggestion, nodelp v10 /
        chk14node v4)**: on coolman-377's 26 floor-679 profiles 11 close (5 of their 20 open: ids 5, 7, 14, 16, 24), 15 open
-       (results/b49_coolman679); our 161 open floor-669 profiles: 111 close, **50 open** (results/b49_cap669). Next (item 3):
+       (results/b49_coolman679); our 161 open floor-669 profiles: 111 close, 50 open (results/b49_cap669). **12-12 later: coolman-377's degree
+       rule and saturated-pair cut DONE (nodelp v12 / chk14node v6; premises computed from the board, saturation per third
+       shape)**: floor 669 open 50 -> **33** (results/b49_cuts669), coolman-377's 679 set 15 -> **14**. Next ideas for the 33:
+       (a) pair rows per shape triple at degree-3 positions; (b) the line-shore analogue with M from parallel /
+       intersecting classes; (c) ask coolman-377 which of their certificates close their 14. Earlier plan text (kept):
        add degree >= 3 on both shores and the saturated-pair cut T + (M-1)S <= MN (per shape pair and shore; coefficients
        from the local shape counts) to nodelp, with the same rules in the exact checker; measure on the 15 and the 161;
    7c. **certificate transfer** (a certificate closed its parent node, 54.04 < 55): **WIP, coolman-377's pilot (12-12)**;

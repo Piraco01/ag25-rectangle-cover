@@ -1,0 +1,587 @@
+// v11 (2026-12-12; v10 kept as nodelp_v10.cpp): coolman-377's two further cuts (discussioncomment-20341647), both
+// checked from the board itself (the board and its maximal rectangles are now built here too):
+//  * degree rule: a profile with at most 2 rectangles through the point / line is allowed only if rectangles of exactly
+//    those shapes (distinct, maximal, shapes of the case) can cover all zeros of some point / line;
+//  * saturated pairs, only with pinned counts: for each shore s and shape pair i <= j one row
+//      sum_v pairs_ij(cfg_v) * (1 + (M - 1) [cnt_v = 3]) <= M N,   N = x_i x_j (i < j) or x_i (x_i - 1) / 2,
+//    M = the largest overlap (points for s = 0, lines for s = 1) of two distinct rectangles of shapes i and j. The
+//    degree-3 term is used only if the shore is SATURATED for the case: no rectangle of a case shape contains a point p
+//    and the 5 lines through another point p' that miss p (lines: a line l and the points of another line l' off l);
+//    then two rectangles meeting at a point of degree 3 meet nowhere else on that shore (the third rectangle through it
+//    would need such a shape). A cover may be taken with distinct rectangles (replace a repeat by any other rectangle of
+//    its shape). Env NODELP_NODEG / NODELP_NOPAIRS switch the cuts off. Certificates get a PAIRS block.
+// v10 (2026-12-12; v9 kept as nodelp_v9.cpp): local count caps (coolman-377's suggestion, discussioncomment-20341647):
+// with pinned counts (COUNTS), a point or line may only take a profile whose count of each shape is at most the pinned
+// global count (a point lies on at most x_i rectangles of shape i when the cover has x_i of them). Sound; chk14node v4
+// applies the same cap. Without COUNTS: identical to v9.
+// v9 (2026-12-12, item 5: any order q; v8 kept as nodelp_v8.cpp): an optional first line "BOARD q" sets AG(2,q)
+// (q^2 points, q^2+q lines; need q(q^2-K); the general-q residual frame of maths/frame14 "General q"; class packing
+// q+1 bins of q-1). Without BOARD, or with BOARD 5, every formula is the v8 one, so q = 5 results are unchanged.
+// Certificates of a q != 5 run start with "BOARD q".
+// v8 (2026-12-12, 7b classes): optional "COUNTS n c1..cn" after a NODE pins the shape counts x_i = c_i (a CLASS: every cover of
+// the case with exactly these shape counts); the certificate gets a COUNTS line. Without COUNTS: identical to v7.
+// nodelp: the frame profile LP at engine NODES (some rectangles fixed), C++ + HiGHS 1.11 (static, ../../highs_cpp),
+// multithreaded. L-meta-10025 step 4 ("LP at engine nodes"), v1 2026-12-10. v6: a running node re-reads the cores file each
+// pricing round (v5 fixed its threads when the node started; v5 kept as nodelp_v5.cpp).
+// Model = lp14 / price14 (class-aware point bound, heavy-cell tags matched between points and lines) with, per node:
+//   * one convexity row PER point and PER line (the whole-case LP has one per side);
+//   * point/line v only takes a profile cfg >= F_v (shapes of the fixed rectangles through v), whose free part covers
+//     its bare zeros (width(cfg) - width(F_v) >= u_v) and uses <= L = K - #fixed free rectangles;
+//   * shape counts x_i >= fixed counts; sum x = K; area in [NZT + xmin, NZT + xmax]; alo <= #area-cap <= ahi.
+// Every real cover through the node of the case is a feasible point with t >= 5(25 - K), so a node is CLOSED when the
+// LP value is below that need. Column generation; the value of a node is bounded from above at every round by the
+// Lagrangian bound t <= t_master - sum_v min(0, least reduced cost at v) (convexity rows, rhs 1), so a node can close
+// before the LP converges; it is OPEN as soon as the master (with zero tag slack) reaches the need.
+// Tag rows carry penalty slacks (cost 1e3) so a restricted master is never wrongly infeasible; the bound above holds for
+// the penalised LP, which is a relaxation of the true one. A true infeasibility (no slack can fix it) closes the node.
+// Floating point: exploration and engine cuts; an exact node certificate is a later step (as cert14/verify14).
+//
+// Modes:
+//   nodelp gen RECTS ANCHOR K CAP C2 XMIN ALO AHI DEPTH COUNT SEED     -> node file on stdout (engine-like random dives:
+//        anchor, then repeatedly a bare zero with fewest admissible pieces and a random piece through it)
+//   nodelp solve NODEFILE CORESFILE OUT.jsonl [maxrounds]              -> one JSON line per node, summary on stderr
+// Node file: "CASE K cap c2 xmin alo ahi nsh h1 w1 ... " then "NODE id nfixed pm lm pm lm ..." (pm: 25-bit point mask,
+// lm: 30-bit line mask); several CASE blocks allowed. Threads: one node per worker; with fewer nodes than workers the
+// spare threads price in parallel inside a node. Cores file re-read every 2 s; stop file = OUT.jsonl.stop.
+#include <bits/stdc++.h>
+#include "Highs.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
+using namespace std;
+typedef long long ll;
+static int Q = 5, ZER[2] = {24, 20}, NV[2] = {25, 30}, NZT = 600;
+static double CROW = 2880, CCOL = 2400;
+static void setBoard(int q) { Q = q; ZER[0] = q * q - 1; ZER[1] = q * q - q; NV[0] = q * q; NV[1] = q * q + q; NZT = q * q * (q * q - 1);
+    CROW = (double)q * (q * q - 1) * (q * q - 1); CCOL = (double)(q * q - q) * (q * q - q) * (q + 1); }
+static double Hfit(double n, double a, double t) { return (n * t - a * a) / (n + 2 * a + t); }   // scalar-fit residual
+static double aco() { return Q / (double)(Q * Q - 1); }
+static double gRowPlain(double E, double q) { if (Q != 5) return Hfit(Q, aco() * E, q - E * E * (1.0 / (Q * (Q + 1.0)) - 1.0 / CROW)); return (2880 * q - 120 * E * E) / (2880 + 240 * E + 576 * q - 19 * E * E); }
+static double gColPlain(double F, double q) { if (Q != 5) return Hfit(Q * Q / (Q + 1.0), aco() * F, q - F * F * (1.0 / (Q * Q) - 1.0 / CCOL)); return (12000 * q - 600 * F * F) / (12000 + 1200 * F + 2880 * q - 114 * F * F); }
+static double gRowCls(int E, int q, ll m) { if (Q != 5) return Hfit(Q, aco() * E, q - m / (double)Q + E * (double)E / CROW); double t = q - m / 5.0 + E * (double)E / 2880.0, a = 5.0 * E / 24.0; return (5 * t - a * a) / (5 + 2 * a + t); }
+static double gCol(int F, int q) { if (Q != 5) return Hfit(Q * Q / (Q + 1.0), aco() * F, q - F * (double)F / (Q * Q) + F * (double)F / CCOL); double t = q - F * (double)F / 25.0 + F * (double)F / 2400.0, a = 5.0 * F / 24.0, n = 25.0 / 6.0; return (n * t - a * a) / (n + 2 * a + t); }
+// ---- class-packing minimum (as price14), global memo behind a mutex
+static map<vector<int>, ll> MINSS_MEMO; static mutex MINSS_MU;
+static ll fillOnes(vector<pair<int,int>> bins, int ones) {
+    for (int r = 0; r < ones; r++) { int bi = -1;
+        for (int j = 0; j < Q + 1; j++) if (bins[j].second < Q - 1 && (bi < 0 || bins[j].first < bins[bi].first)) bi = j;
+        if (bi < 0) return LLONG_MAX; bins[bi].first++; bins[bi].second++; }
+    ll s = 0; for (auto& b : bins) s += (ll)b.first * b.first; return s;
+}
+static ll minssRec(const vector<int>& heavy, size_t i, vector<pair<int,int>>& bins, int ones, map<vector<int>, ll>& memo) {
+    if (i == heavy.size()) return fillOnes(bins, ones);
+    vector<int> key; key.push_back((int)i); vector<pair<int,int>> sb = bins; sort(sb.begin(), sb.end());
+    for (auto& b : sb) { key.push_back(b.first); key.push_back(b.second); }
+    auto it = memo.find(key); if (it != memo.end()) return it->second;
+    ll best = LLONG_MAX; set<pair<int,int>> tried;
+    for (int j = 0; j < Q + 1; j++) { if (bins[j].second >= Q - 1 || tried.count(bins[j])) continue; tried.insert(bins[j]);
+        bins[j].first += heavy[i]; bins[j].second++; best = min(best, minssRec(heavy, i + 1, bins, ones, memo)); bins[j].first -= heavy[i]; bins[j].second--; }
+    memo[key] = best; return best;
+}
+static ll MINSS(const vector<int>& heavy, int ones) {
+    vector<int> key = heavy; key.push_back(-ones);
+    { lock_guard<mutex> g(MINSS_MU); auto it = MINSS_MEMO.find(key); if (it != MINSS_MEMO.end()) return it->second; }
+    vector<pair<int,int>> bins(Q + 1, {0, 0}); map<vector<int>, ll> memo; ll v = minssRec(heavy, 0, bins, ones, memo);
+    lock_guard<mutex> g(MINSS_MU); MINSS_MEMO[key] = v; return v;
+}
+static string CORESF; static int HW = 1;
+static bool FULLLP = false; static bool ONESROW = true;   // env NODELP_NOONES=1: v2 model (no ones row)   // env NODELP_FULL=1: no early 'open' (to compare optimal values)
+static int readCores() {
+    int c = HW - 1; if (!CORESF.empty()) { FILE* f = fopen(CORESF.c_str(), "r"); if (f) { int v; if (fscanf(f, "%d", &v) == 1) c = v; fclose(f); } }
+    return max(1, min(c, HW - 1));
+}
+static atomic<int> NACTIVE(0);   // v6: nodes being solved now; a node's inner threads follow the cores file every pricing round
+static int innerNow() { return max(1, readCores() / max(1, NACTIVE.load())); }
+static void parallelFor(int n, int th, const function<void(int)>& fn) {
+    if (th <= 1 || n < 2) { for (int i = 0; i < n; i++) fn(i); return; }
+    atomic<int> nxt(0); vector<thread> T;
+    for (int t = 0; t < min(th, n); t++) T.emplace_back([&]() { for (;;) { int i = nxt++; if (i >= n) break; fn(i); } });
+    for (auto& t : T) t.join();
+}
+// v7 (2026-12-12): bitwise pricing filter. A shape-count vector is packed into 5-bit fields (4 bits count + 1 guard
+// bit, 12 fields per 64-bit word, 3 words) plus a 64-bit support mask; "every count of the tag <= the profile's" is then
+// one AND (support) and one subtract-and-mask per word (SWAR), instead of comparing up to 33 counts. Same answers.
+typedef unsigned long long u64;
+static const int PKW = 3, PKF = 12; static const u64 PKH = 0x0842108421084210ULL;   // guard bit (bit 4) of each of the 12 fields
+static void packCfg(const vector<int>& c, u64* pk, u64& supp) {
+    pk[0] = pk[1] = pk[2] = 0; supp = 0;
+    for (size_t i = 0; i < c.size(); i++) { if (c[i] < 0 || c[i] > 15 || i >= (size_t)(PKW * PKF) || i >= 64) { fprintf(stderr, "packCfg: out of range\n"); exit(3); }
+        pk[i / PKF] |= (u64)c[i] << (5 * (i % PKF)); if (c[i]) supp |= 1ULL << i; } }
+static inline bool fitsPk(const u64* P, const u64* T) {
+    for (int w = 0; w < PKW; w++) if ((((P[w] | PKH) - T[w]) & PKH) != PKH) return false; return true; }
+// ---- v11: the board, its maximal all-zero rectangles, and the local facts the two cuts need
+static const unsigned ROWS5[25] = {34636833u, 35719234u, 37884036u, 42213640u, 50872848u, 69345793u, 71581730u, 76022852u, 83921032u, 68227344u,
+    138938625u, 142643714u, 151068708u, 135413832u, 136578192u, 276906113u, 285345026u, 269748740u, 271061032u, 272670800u,
+    553914433u, 538452098u, 539017476u, 541132296u, 545392688u};   // as chk14node: point i, bit j = point on line j
+static vector<unsigned> BROW, BCOL;   // BROW[p] = lines through p; BCOL[j] = points NOT on line j
+static vector<pair<unsigned,unsigned>> MAXR;   // all maximal all-zero rectangles (points, lines)
+static bool NODEG = false, NOPAIRS = false;
+static void buildBoard() {
+    BROW.assign(NV[0], 0); BCOL.assign(NV[1], 0);
+    if (Q == 5) for (int p = 0; p < 25; p++) BROW[p] = ROWS5[p];
+    else { auto add = [&](int a, int b) { return Q == 4 ? (a ^ b) : (a + b) % Q; };
+        auto mul = [&](int a, int b) { if (Q != 4) return a * b % Q; if (!a || !b) return 0; int lg[4] = {0, 0, 1, 2}, ex[3] = {1, 2, 3}; return ex[(lg[a] + lg[b]) % 3]; };
+        for (int x = 0; x < Q; x++) for (int y = 0; y < Q; y++) { unsigned r = 0;
+            for (int m = 0; m < Q; m++) for (int b = 0; b < Q; b++) if (y == add(mul(m, x), b)) r |= 1u << (m * Q + b);
+            BROW[x * Q + y] = r | 1u << (Q * Q + x); } }
+    for (int j = 0; j < NV[1]; j++) for (int p = 0; p < NV[0]; p++) if (!(BROW[p] >> j & 1)) BCOL[j] |= 1u << p;
+    unordered_set<unsigned> cl; cl.insert((1u << NV[0]) - 1);
+    for (int j = 0; j < NV[1]; j++) { vector<unsigned> ad; for (unsigned S : cl) ad.push_back(S & BCOL[j]); for (unsigned S : ad) cl.insert(S); }
+    MAXR.clear();
+    for (unsigned P : cl) { if (!P) continue; unsigned L = 0; for (int j = 0; j < NV[1]; j++) if ((BCOL[j] & P) == P) L |= 1u << j; if (L) MAXR.push_back({P, L}); }
+    sort(MAXR.begin(), MAXR.end());
+}
+struct Prof { vector<int> cfg; int e, W, cnt; unsigned availMask; vector<ll> nfeas; u64 pk[3] = {0, 0, 0}; u64 supp = 0; bool degOK = true; };
+struct Part { vector<int> parts; int a, len, q; unsigned mask; };
+struct Case {
+    int K, CAP, C2, XMIN, XMAX, BUDGET, ALO, AHI, NSH, EMAX[2], XMAXO = -1; double NEED; int LIM[3] = {-1, -1, -1};   // test-only caps: emax0 emax1 max heavy weight   // v5: XMAXO = window top from an XMAX line (floor tests)
+    vector<int> H, W, COST, TOP; vector<Prof> PR[2];
+    vector<vector<int>> MPAIR[2]; bool SAT[2] = {false, false}; set<vector<int>> REAL2[2]; size_t NCR = 0;   // v11
+    void localFacts(int th) {   // v11: case rectangles, realizable profiles with <= 2 rectangles, overlaps M, saturation
+        vector<pair<unsigned,unsigned>> R; vector<int> sh;
+        for (auto& r : MAXR) { int h = __builtin_popcount(r.first), w = __builtin_popcount(r.second);
+            for (int i = 0; i < NSH; i++) if (H[i] == h && W[i] == w) { R.push_back(r); sh.push_back(i); break; } }
+        NCR = R.size(); int m = (int)R.size();
+        for (int s = 0; s < 2; s++) {
+            MPAIR[s].assign(NSH, vector<int>(NSH, 0)); vector<vector<vector<int>>> part(th, vector<vector<int>>(NSH, vector<int>(NSH, 0)));
+            atomic<int> nx(0); vector<thread> T;
+            for (int t = 0; t < th; t++) T.emplace_back([&, t] { for (;;) { int a = nx++; if (a >= m) break; unsigned oa = s == 0 ? R[a].first : R[a].second;
+                for (int b = a + 1; b < m; b++) { int ov = __builtin_popcount(oa & (s == 0 ? R[b].first : R[b].second)); int i = min(sh[a], sh[b]), j = max(sh[a], sh[b]);
+                    if (ov > part[t][i][j]) part[t][i][j] = ov; } } });
+            for (auto& t : T) t.join();
+            for (int t = 0; t < th; t++) for (int i = 0; i < NSH; i++) for (int j = 0; j < NSH; j++) MPAIR[s][i][j] = max(MPAIR[s][i][j], part[t][i][j]);
+            // realizable profiles with 1 or 2 rectangles: at some point (line) v, distinct case rectangles of these shapes cover Z_v
+            vector<set<vector<int>>> rs(NV[s]);
+            parallelFor(NV[s], th, [&](int v) { unsigned Z = s == 0 ? (((1u << NV[1]) - 1) & ~BROW[v]) : BCOL[v]; vector<pair<unsigned,int>> th_;
+                for (int a = 0; a < m; a++) { bool in = s == 0 ? (R[a].first >> v & 1) : (R[a].second >> v & 1); if (in) th_.push_back({s == 0 ? R[a].second : R[a].first, sh[a]}); }
+                for (size_t a = 0; a < th_.size(); a++) { if ((th_[a].first & Z) == Z) { vector<int> c(NSH, 0); c[th_[a].second]++; rs[v].insert(c); }
+                    for (size_t b = a + 1; b < th_.size(); b++) if (((th_[a].first | th_[b].first) & Z) == Z) { vector<int> c(NSH, 0); c[th_[a].second]++; c[th_[b].second]++; rs[v].insert(c); } } });
+            REAL2[s].clear(); for (auto& x : rs) REAL2[s].insert(x.begin(), x.end());
+            // saturation of the shore
+            bool sat = true;
+            for (int v = 0; v < NV[s] && sat; v++) for (int w = 0; w < NV[s] && sat; w++) { if (v == w) continue;
+                unsigned S = s == 0 ? (BROW[w] & ~BROW[v]) : ((((1u << NV[0]) - 1) & ~BCOL[w]) & BCOL[v]);
+                for (int a = 0; a < m && sat; a++) { bool in = s == 0 ? (R[a].first >> v & 1) : (R[a].second >> v & 1); unsigned o = s == 0 ? R[a].second : R[a].first;
+                    if (in && (o & S) == S) sat = false; } }
+            SAT[s] = sat;
+            for (auto& p : PR[s]) p.degOK = NODEG || p.cnt >= 3 || REAL2[s].count(p.cfg) > 0;
+        }
+    } vector<Part> PARTS[2]; vector<vector<double>> SCORE0;
+    int width(int i, int s) const { return s == 0 ? W[i] : H[i]; }
+    int members(int i, int s) const { return s == 0 ? H[i] : W[i]; }
+    void genProf(int s, int k, vector<int>& cfg, int w, int cost, int cnt, int nt) {
+        if (k == NSH) { if (w >= ZER[s]) { Prof p; p.cfg = cfg; p.e = w - ZER[s]; p.W = w; p.cnt = cnt; packCfg(cfg, p.pk, p.supp); PR[s].push_back(p); } return; }
+        int wk = width(k, s);
+        for (int v = 0; w + v * wk <= ZER[s] + EMAX[s] && cost + v * COST[k] <= BUDGET && cnt + v <= K && nt + v * TOP[k] <= AHI; v++) {
+            cfg.push_back(v); genProf(s, k + 1, cfg, w + v * wk, cost + v * COST[k], cnt + v, nt + v * TOP[k]); cfg.pop_back(); }
+    }
+    void genParts(int s, int rem, int mx, vector<int>& acc, int a) {
+        Part p; p.parts = acc; p.a = a; p.len = (int)acc.size(); p.q = 0; p.mask = 0;
+        for (int w : acc) { p.q += w * w; p.mask |= 1u << w; }
+        if (p.len <= ZER[s]) PARTS[s].push_back(p); else return;
+        for (int w = min(rem, mx); w >= 2; w--) { acc.push_back(w); genParts(s, rem - w, w, acc, a + w); acc.pop_back(); }
+    }
+    void feasCounts(int s, Prof& p) {
+        int o = 1 - s, lim = ZER[o] + EMAX[o];
+        vector<vector<ll>> dp(K + 1, vector<ll>(lim + 1, 0)); dp[0][0] = 1;
+        for (int i = 0; i < NSH; i++) { if (!p.cfg[i]) continue; int wo = width(i, o);
+            vector<vector<ll>> nd(K + 1, vector<ll>(lim + 1, 0));
+            for (int m = 0; m <= K; m++) for (int x = 0; x <= lim; x++) if (dp[m][x])
+                for (int v = 0; v <= p.cfg[i] && m + v <= K && x + v * wo <= lim; v++) nd[m + v][x + v * wo] += dp[m][x];
+            dp.swap(nd); }
+        p.nfeas.assign(K + 1, 0); p.availMask = 0;
+        for (int m = 3; m <= K; m++) { int w = m - 1; if (w > p.e || w >= 16) break; for (int x = 0; x <= lim; x++) p.nfeas[w] += dp[m][x]; if (p.nfeas[w]) p.availMask |= 1u << w; }
+    }
+    int emaxLin(int side) const {   // linear route (lp14.Model.emax_lin), with a margin that can only make the cap larger
+        double sl = 0; for (int e = 1; e < 300; e++) sl = max(sl, (side ? gColPlain(e, e * (double)e) : gRowPlain(e, e * (double)e)) / e);
+        int best = 0;
+        for (int e = 0; e <= XMAX; e++) { double g = side ? gColPlain(e, e * (double)e) : gRowPlain(e, e * (double)e);
+            if (!(g + sl * (XMAX - e) < NEED - 1e-9)) best = e; }
+        return best;
+    }
+    void setup(int th, bool lp = true) {
+        NEED = (double)Q * (Q * Q - K); int xfull = AHI * CAP + (K - AHI) * C2 - NZT; XMAX = XMAXO >= 0 ? min(XMAXO, xfull) : xfull; BUDGET = xfull - XMIN;   // v5: the budget never shrinks with the window
+        COST.resize(NSH); TOP.resize(NSH);
+        for (int i = 0; i < NSH; i++) { int ar = H[i] * W[i]; TOP[i] = ar == CAP; COST[i] = TOP[i] ? 0 : C2 - ar; }
+        EMAX[0] = emaxLin(0); EMAX[1] = emaxLin(1);
+        if (LIM[0] >= 0) { EMAX[0] = min(EMAX[0], LIM[0]); EMAX[1] = min(EMAX[1], LIM[1]); }
+        for (int s = 0; s < 2; s++) { vector<int> cfg; genProf(s, 0, cfg, 0, 0, 0, 0); }
+        if (!lp) return;   // check mode: profiles only
+        localFacts(th);   // v11
+        for (int s = 0; s < 2; s++) { vector<int> acc; genParts(s, EMAX[s], min(LIM[2] >= 0 ? LIM[2] : K - 1, 15), acc, 0); }
+        int n0 = (int)PR[0].size(), n1 = (int)PR[1].size();
+        parallelFor(n0 + n1, th, [&](int j) { if (j < n0) feasCounts(0, PR[0][j]); else feasCounts(1, PR[1][j - n0]); });
+        SCORE0.assign(PARTS[0].size(), {});
+        parallelFor((int)PARTS[0].size(), th, [&](int pi) {
+            const Part& P = PARTS[0][pi]; int maxOnes = min(EMAX[0] - P.a, ZER[0] - P.len);
+            SCORE0[pi].assign(max(0, EMAX[0] - P.a) + 1, NAN);
+            for (int ones = 0; ones <= maxOnes; ones++) { ll m = MINSS(P.parts, ones); if (m == LLONG_MAX) continue;
+                SCORE0[pi][ones] = P.a + ones == 0 ? 0.0 : gRowCls(P.a + ones, P.q + ones, m); } });
+    }
+};
+struct Tag { vector<int> c; int m, oppw[2]; double y; u64 pk[3] = {0, 0, 0}; u64 supp = 0; };
+struct Best { double val, rc; int pi, sq; vector<int> chosen; };
+static bool containsV(const vector<int>& cfg, const vector<int>& sub) { for (size_t i = 0; i < cfg.size(); i++) if (sub[i] > cfg[i]) return false; return true; }
+// best pattern of profile idx: max beta*score + sum of tag values (price14.priceOne with cnt = 0)
+static void priceOne(const Case& C, int s, int idx, double beta, const vector<double>& inc, const vector<Tag>& tags, Best* out, double yOnes = 0, const vector<double>* padd = nullptr) {
+    const Prof& p = C.PR[s][idx]; int o = 1 - s; double sgn = s ? 1.0 : -1.0; int lim = ZER[o] + C.EMAX[o];
+    double bw[16]; int bt[16]; ll seenCnt[16];
+    for (int w = 0; w < 16; w++) { bw[w] = -1e300; bt[w] = -2; seenCnt[w] = 0; }
+    for (size_t t = 0; t < tags.size(); t++) { const Tag& T = tags[t]; int w = T.m - 1;
+        if (w < 2 || w >= 16 || w > p.e || T.oppw[o] > lim || (T.supp & ~p.supp) || !fitsPk(p.pk, T.pk)) continue;
+        seenCnt[w]++; double u = sgn * T.y; if (u > bw[w]) { bw[w] = u; bt[w] = (int)t; } }
+    unsigned avail = 0;
+    for (int w = 2; w <= min(p.e, min(C.K - 1, 15)); w++) {
+        if (p.nfeas[w] > seenCnt[w] && 0.0 > bw[w]) { bw[w] = 0.0; bt[w] = -1; }
+        if (bt[w] != -2) avail |= 1u << w; }
+    double incs = 0; for (int i = 0; i < C.NSH; i++) incs += p.cfg[i] * inc[i];
+    if (padd) incs += (*padd)[idx];   // v11: pair rows
+    double best = -1e300; int bp = -1, bsq = 0;
+    for (size_t pi = 0; pi < C.PARTS[s].size(); pi++) {
+        const Part& P = C.PARTS[s][pi]; if (P.a > p.e || (P.mask & ~avail)) continue;
+        int ones = p.e - P.a; if (P.len + ones > ZER[s]) continue;
+        double sc = s == 0 ? (ones < (int)C.SCORE0[pi].size() ? C.SCORE0[pi][ones] : NAN) : gCol(p.e, P.q + ones);
+        if (sc != sc) continue;
+        double v = beta * sc + (s == 0 ? 1.0 : -1.0) * yOnes * ones; for (int w : P.parts) v += bw[w];   // v3: ones row (+ points, - lines)
+        if (v > best) { best = v; bp = (int)pi; bsq = P.q + ones; } }
+    out->pi = bp; out->val = best + incs; out->rc = -best - incs; out->sq = bsq; out->chosen.clear();
+    if (bp >= 0) for (int w : C.PARTS[s][bp].parts) out->chosen.push_back(bt[w]);
+}
+static bool findUnseen(const Case& C, int s, const Prof& p, int w, const set<vector<int>>& seen, vector<int>& sub, int i, int m, int x) {
+    int o = 1 - s, lim = ZER[o] + C.EMAX[o];
+    if (i == C.NSH) return m == w + 1 && !seen.count(sub);
+    for (int v = 0; v <= p.cfg[i] && m + v <= w + 1 && x + v * C.width(i, o) <= lim; v++) {
+        sub[i] = v; if (findUnseen(C, s, p, w, seen, sub, i + 1, m + v, x + v * C.width(i, o))) return true; }
+    sub[i] = 0; return false;
+}
+// the real cover's own objective t* = min(sum over points, sum over lines) of the score of its TRUE pattern (the LP
+// column it uses): the node LP value, and every upper bound, must be >= t* at any node cut from that cover (test).
+static double coverT(const vector<pair<unsigned, unsigned>>& cv) {
+    int M[25][30] = {}; for (auto& r : cv) for (int p = 0; p < NV[0]; p++) if (r.first >> p & 1) for (int l = 0; l < NV[1]; l++) if (r.second >> l & 1) M[p][l]++;
+    double tot[2] = {0, 0};
+    for (int s = 0; s < 2; s++) for (int v = 0; v < NV[s]; v++) {
+        int E = 0, q = 0, ones = 0; vector<int> heavy;
+        for (int o = 0; o < NV[1 - s]; o++) { int m = s == 0 ? M[v][o] : M[o][v]; if (m < 2) continue; int w = m - 1; E += w; q += w * w; if (w == 1) ones++; else heavy.push_back(w); }
+        if (E == 0) continue; sort(heavy.rbegin(), heavy.rend());
+        tot[s] += s == 0 ? gRowCls(E, q, MINSS(heavy, ones)) : gCol(E, q); }
+    return min(tot[0], tot[1]);
+}
+struct NodeRes { string status; double value = NAN, upper = NAN; int rounds = 0, classes = 0; size_t cols = 0, tags = 0; double secs = 0;
+    double tAllow = 0, tInit = 0, tLP = 0, tPrice = 0, tAdd = 0; size_t nInit = 0; string cert; };   // v4: per-phase timers (seconds), initial column count
+static double CLOSEMARGIN = 1e-6;   // v8: env NODELP_MARGIN (default 1e-6, as v7): close only with this much room, so rounding to the certificate grid keeps the bound below the need
+static bool TRACE = false; static int SEEDK = 40, CAPC = 200; static const double PEN = 1e3;   // v5: env NODELP_SEED (0 = v4 full seeding), NODELP_CAPC (0 = no cap)
+static FILE* CERTF = nullptr; static mutex CERTMU;   // v5: certificates of closed nodes (OUT.certs)   // env NODELP_TRACE=1: one stderr line per round
+// the node rule for point/line v of side s (shared by solve and check)
+static bool allowedRule(const Case& C, const Prof& p, const vector<int>& Fv, int Fw, int Fc, int u, int L, const vector<int>& xc = {}) {
+    if (p.W - Fw < u || p.cnt - Fc > L) return false;
+    if (!xc.empty()) for (int i = 0; i < C.NSH; i++) if (p.cfg[i] > xc[i]) return false;   // v10: local count cap
+    if (!p.degOK) return false;   // v11: degree rule
+    for (int i = 0; i < C.NSH; i++) if (p.cfg[i] < Fv[i]) return false;
+    return true;
+}
+static NodeRes solveNode(const Case& C, const vector<pair<unsigned, unsigned>>& fixed, int inner, int maxRounds, const string& nid = "", const vector<int>& xc = {}) {
+    auto t0 = chrono::steady_clock::now(); NodeRes R;
+    auto secs = [&]() { return chrono::duration<double>(chrono::steady_clock::now() - t0).count(); };
+    double tMark = 0; auto lap = [&]() { double t = secs(), d = t - tMark; tMark = t; return d; };
+    int n = C.NSH; vector<int> fixcnt(n, 0); int ntop = 0;
+    vector<vector<vector<int>>> F(2); F[0].assign(NV[0], vector<int>(n, 0)); F[1].assign(NV[1], vector<int>(n, 0));
+    vector<unsigned> covP(NV[0], 0), covL(NV[1], 0);
+    for (auto& r : fixed) {
+        int h = __builtin_popcount(r.first), w = __builtin_popcount(r.second), i = -1;
+        for (int k = 0; k < n; k++) if (C.H[k] == h && C.W[k] == w) i = k;
+        if (i < 0) { R.status = "closed"; R.value = -INFINITY; R.upper = -INFINITY; R.secs = secs(); return R; }   // shape outside the case
+        fixcnt[i]++; ntop += C.TOP[i];
+        for (int p = 0; p < NV[0]; p++) if (r.first >> p & 1) { F[0][p][i]++; covP[p] |= r.second; }
+        for (int l = 0; l < NV[1]; l++) if (r.second >> l & 1) { F[1][l][i]++; covL[l] |= r.first; }
+    }
+    if (!xc.empty()) { bool bad = (int)xc.size() != n; for (int i = 0; !bad && i < n; i++) if (xc[i] < fixcnt[i]) bad = true;
+        if (bad) { R.status = "closed"; R.value = R.upper = -INFINITY; R.secs = secs(); return R; } }   // v8: counts below the fixed ones
+    int L = C.K - (int)fixed.size();
+    if (L < 0 || ntop > C.AHI) { R.status = "closed"; R.value = R.upper = -INFINITY; R.secs = secs(); return R; }
+    vector<int> u[2]; for (int p = 0; p < NV[0]; p++) u[0].push_back(ZER[0] - __builtin_popcount(covP[p]));
+    for (int l = 0; l < NV[1]; l++) u[1].push_back(ZER[1] - __builtin_popcount(covL[l]));
+    // v2: points (lines) with the same fixed shapes F_v and the same bare count u_v are interchangeable (every other
+    // row only sees sums over v), so they form one CLASS with a convexity row of right-hand side = class size. Same LP
+    // value (split a class solution equally over its members); with nothing fixed this is the whole-case LP.
+    vector<vector<int>> allowed[2]; vector<int> ccount[2]; lap();
+    for (int s = 0; s < 2; s++) {
+        map<pair<vector<int>, int>, int> cid; vector<int> rep;
+        for (int v = 0; v < NV[s]; v++) { auto key = make_pair(F[s][v], u[s][v]); auto it = cid.find(key);
+            if (it == cid.end()) { cid[key] = (int)rep.size(); rep.push_back(v); ccount[s].push_back(1); } else ccount[s][it->second]++; }
+        int nc = (int)rep.size(); vector<int> Fw(nc, 0), Fc(nc, 0);
+        for (int c = 0; c < nc; c++) for (int i = 0; i < n; i++) { Fw[c] += F[s][rep[c]][i] * C.width(i, s); Fc[c] += F[s][rep[c]][i]; }
+        allowed[s].assign(C.PR[s].size(), {}); vector<char> any(nc, 0);
+        parallelFor((int)C.PR[s].size(), innerNow(), [&](int j) { const Prof& p = C.PR[s][j];   // v5: in parallel (each j writes only its own list)
+            for (int c = 0; c < nc; c++) if (allowedRule(C, p, F[s][rep[c]], Fw[c], Fc[c], u[s][rep[c]], L, xc)) allowed[s][j].push_back(c); });
+        for (size_t j = 0; j < C.PR[s].size(); j++) for (int c : allowed[s][j]) any[c] = 1;
+        for (int c = 0; c < nc; c++) if (!any[c]) { R.status = "closed"; R.value = R.upper = -INFINITY; R.secs = secs(); return R; }
+    }
+    R.classes = (int)(ccount[0].size() + ccount[1].size()); R.tAllow = lap();
+    // rows
+    int NC0 = (int)ccount[0].size(), NC1 = (int)ccount[1].size();
+    int R_INC[2] = {0, n}, R_CONV[2] = {2 * n, 2 * n + NC0}, b = 2 * n + NC0 + NC1, R_SUMX = b, R_AREA = b + 1, R_CAP = b + 2, R_SC[2] = {b + 3, b + 4}, R_ONES = b + 5;
+    int nrows = b + 6;   // v3: R_ONES = sum_points (cells covered exactly twice) - sum_lines (same) = 0
+    Highs h; h.setOptionValue("output_flag", false); h.setOptionValue("threads", 1); h.setOptionValue("solver", "simplex");
+    { vector<double> lo(nrows, 0), up(nrows, 0);
+      for (int s = 0; s < 2; s++) for (size_t c = 0; c < ccount[s].size(); c++) lo[R_CONV[s] + c] = up[R_CONV[s] + c] = ccount[s][c];
+      lo[R_SUMX] = up[R_SUMX] = C.K; lo[R_AREA] = NZT + C.XMIN; up[R_AREA] = NZT + C.XMAX; lo[R_CAP] = C.ALO; up[R_CAP] = C.AHI;
+      for (int s = 0; s < 2; s++) { lo[R_SC[s]] = 0; up[R_SC[s]] = kHighsInf; }
+      lo[R_ONES] = up[R_ONES] = 0;
+      vector<HighsInt> st(nrows + 1, 0); h.addRows(nrows, lo.data(), up.data(), 0, st.data(), nullptr, nullptr); }
+    // v11: pair rows (pinned counts only): row k = (side, i, j, M, coefficient per profile computed in pcoef)
+    struct PRow { int s, i, j, M, row; long long N; }; vector<PRow> prows;
+    auto pairsOf = [&](const vector<int>& c, int i, int j) -> int { return i == j ? c[i] * (c[i] - 1) / 2 : c[i] * c[j]; };
+    auto pcoef = [&](const PRow& r, const Prof& p) -> int { int pr = pairsOf(p.cfg, r.i, r.j); if (!pr) return 0;
+        return pr * (1 + ((C.SAT[r.s] && p.cnt == 3) ? r.M - 1 : 0)); };
+    if (!xc.empty() && !NOPAIRS) for (int s = 0; s < 2; s++) for (int i = 0; i < n; i++) for (int j = i; j < n; j++) {
+        long long N = i == j ? (long long)xc[i] * (xc[i] - 1) / 2 : (long long)xc[i] * xc[j]; if (N <= 0) continue;
+        PRow r{s, i, j, C.MPAIR[s][i][j], nrows++, N}; HighsInt st0 = 0; h.addRow(-kHighsInf, (double)r.M * N, 0, &st0, nullptr); prows.push_back(r); }
+    for (int i = 0; i < n; i++) {
+        vector<HighsInt> ix = {R_INC[0] + i, R_INC[1] + i, R_SUMX, R_AREA}; vector<double> vv = {(double)-C.members(i, 0), (double)-C.members(i, 1), 1.0, (double)(C.H[i] * C.W[i])};
+        if (C.TOP[i]) { ix.push_back(R_CAP); vv.push_back(1); }
+        double xlo = fixcnt[i], xhi = C.K; if (!xc.empty()) xlo = xhi = xc[i];   // v8
+        h.addCol(0, xlo, xhi, (HighsInt)ix.size(), ix.data(), vv.data()); }
+    { HighsInt ix[2] = {R_SC[0], R_SC[1]}; double vv[2] = {-1, -1}; h.addCol(-1, -kHighsInf, kHighsInf, 2, ix, vv); }
+    map<vector<int>, int> slot; vector<vector<int>> slotKey; set<tuple<int,int,int,int,vector<int>>> seenCol; size_t ncols = 0;
+    vector<int> slackCols;   // column indices of tag slacks
+    int ncolIdx = n + 1;
+    if (ONESROW) for (double sg : {1.0, -1.0}) { HighsInt ix = R_ONES; double vv = sg; h.addCol(1e3, 0, kHighsInf, 1, &ix, &vv); slackCols.push_back(ncolIdx++); }   // v3: penalty slacks, like the tag rows
+    auto tagRow = [&](const vector<int>& sub) {
+        auto it = slot.find(sub); if (it != slot.end()) return it->second;
+        int r = nrows++; HighsInt st0 = 0; h.addRow(0, 0, 0, &st0, nullptr); slot[sub] = r; slotKey.push_back(sub);
+        for (double sg : {1.0, -1.0}) { HighsInt ix = r; double vv = sg; h.addCol(1e3, 0, kHighsInf, 1, &ix, &vv); slackCols.push_back(ncolIdx++); }
+        return r; };
+    auto addPattern = [&](int s, int j, const vector<int>& vs, const Best& B, const vector<Tag>& tags, const set<vector<int>>& seenTags) {
+        const Prof& p = C.PR[s][j]; const Part& P = C.PARTS[s][B.pi]; int ones = p.e - P.a;
+        double sc = s == 0 ? C.SCORE0[B.pi][ones] : gCol(p.e, P.q + ones);
+        vector<vector<int>> subs;
+        for (size_t k = 0; k < P.parts.size(); k++) {
+            vector<int> sub;
+            if (B.chosen[k] >= 0) sub = tags[B.chosen[k]].c;
+            else { sub.assign(n, 0); if (!findUnseen(C, s, p, P.parts[k], seenTags, sub, 0, 0, 0)) return 0; }
+            subs.push_back(sub); }
+        map<int, int> ent; for (auto& sb : subs) ent[tagRow(sb)]++;
+        vector<int> key; for (auto& e : ent) { key.push_back(e.first); key.push_back(e.second); }
+        int added = 0;
+        for (int v : vs) {
+            auto kk = make_tuple(s, v, j, B.sq, key); if (seenCol.count(kk)) continue; seenCol.insert(kk);
+            vector<HighsInt> ix = {R_CONV[s] + v, R_SC[s]}; vector<double> vv = {1.0, sc};
+            if (ones && ONESROW) { ix.push_back(R_ONES); vv.push_back(s == 0 ? ones : -ones); }
+            for (int i = 0; i < n; i++) if (p.cfg[i]) { ix.push_back(R_INC[s] + i); vv.push_back(p.cfg[i]); }
+            for (auto& e : ent) { ix.push_back(e.first); vv.push_back(s ? e.second : -e.second); }
+            for (auto& r : prows) if (r.s == s) { int a = pcoef(r, p); if (a) { ix.push_back(r.row); vv.push_back(a); } }   // v11
+            h.addCol(0, 0, kHighsInf, (HighsInt)ix.size(), ix.data(), vv.data()); ncolIdx++; ncols++; added++; }
+        return added; };
+    // v5: with SEEDK > 0 the master starts small: every class row and every shape-incidence row gets penalised slacks
+    // (cost PEN; the master is then a relaxation, so the Lagrangian bound below stays valid, and only the column-free x rows
+    // can make it infeasible: that is a real contradiction), and each class gets the SEEDK best columns at zero prices.
+    if (SEEDK > 0) {
+        for (int s = 0; s < 2; s++) for (size_t c = 0; c < ccount[s].size(); c++) { HighsInt ix = R_CONV[s] + (int)c; double vv = 1.0; h.addCol(PEN, 0, kHighsInf, 1, &ix, &vv); slackCols.push_back(ncolIdx++); }
+        for (int s = 0; s < 2; s++) for (int i = 0; i < n; i++) for (double sg : {1.0, -1.0}) { HighsInt ix = R_INC[s] + i; double vv = sg; h.addCol(PEN, 0, kHighsInf, 1, &ix, &vv); slackCols.push_back(ncolIdx++); }
+    }
+    // initial columns: each profile's best-score pattern, for every allowed point/line (v4), or each class's SEEDK best (v5)
+    { vector<double> inc0(n, 0); vector<Tag> none; set<vector<int>> seen0; vector<Best> B[2];
+      for (int s = 0; s < 2; s++) { B[s].resize(C.PR[s].size());
+          parallelFor((int)C.PR[s].size(), innerNow(), [&](int j) { if (!allowed[s][j].empty()) priceOne(C, s, j, 1.0, inc0, none, &B[s][j]); else B[s][j].pi = -1; });
+          if (SEEDK <= 0) { for (size_t j = 0; j < C.PR[s].size(); j++) if (B[s][j].pi >= 0) R.nInit += addPattern(s, (int)j, allowed[s][j], B[s][j], none, seen0); }
+          else {
+              vector<vector<pair<double,int>>> cand(ccount[s].size());
+              for (size_t j = 0; j < C.PR[s].size(); j++) if (B[s][j].pi >= 0) for (int c : allowed[s][j]) cand[c].push_back({-B[s][j].val, (int)j});
+              map<int, vector<int>> pick;
+              for (size_t c = 0; c < cand.size(); c++) { auto& v = cand[c]; size_t k = min((size_t)SEEDK, v.size());
+                  partial_sort(v.begin(), v.begin() + k, v.end()); for (size_t a = 0; a < k; a++) pick[v[a].second].push_back((int)c); }
+              for (auto& pj : pick) R.nInit += addPattern(s, pj.first, pj.second, B[s][pj.first], none, seen0);
+          } } }
+    R.tInit = lap();
+    if (TRACE) fprintf(stderr, "[%s] classes %d, initial columns %zu: allowed %.1fs, initial %.1fs\n", nid.c_str(), R.classes, R.nInit, R.tAllow, R.tInit);
+    double best_upper = INFINITY;
+    for (int it = 0; it < maxRounds; it++) {
+        lap(); h.run(); double dLP = lap(); R.tLP += dLP; HighsModelStatus ms = h.getModelStatus(); R.rounds = it + 1;
+        if (ms == HighsModelStatus::kInfeasible) { R.status = "closed"; R.value = R.upper = -INFINITY; break; }
+        if (ms != HighsModelStatus::kOptimal) { R.status = "error:" + h.modelStatusToString(ms); break; }
+        const HighsSolution& sol = h.getSolution(); const vector<double>& y = sol.row_dual;
+        double obj = h.getInfo().objective_function_value; double slackSum = 0;
+        for (int c : slackCols) slackSum += sol.col_value[c];
+        double tval = sol.col_value[n];
+        // duals for pricing
+        vector<Tag> tags(slotKey.size());
+        for (size_t t = 0; t < slotKey.size(); t++) { Tag& T = tags[t]; T.c = slotKey[t]; T.y = y[slot[slotKey[t]]]; T.m = 0; T.oppw[0] = T.oppw[1] = 0;
+            for (int i = 0; i < n; i++) { T.m += T.c[i]; T.oppw[0] += T.c[i] * C.width(i, 0); T.oppw[1] += T.c[i] * C.width(i, 1); }
+            packCfg(T.c, T.pk, T.supp); }
+        set<vector<int>> seenTags(slotKey.begin(), slotKey.end());
+        vector<Best> B[2]; double sumMin = 0; int added = 0;
+        for (int s = 0; s < 2; s++) {
+            vector<double> inc(n); for (int i = 0; i < n; i++) inc[i] = y[R_INC[s] + i];
+            double beta = y[R_SC[s]]; B[s].resize(C.PR[s].size());
+            double yo = ONESROW ? y[R_ONES] : 0.0;
+            vector<double> padd(C.PR[s].size(), 0.0);   // v11: pair-row duals per profile
+            for (auto& r : prows) if (r.s == s && y[r.row] != 0) for (size_t j = 0; j < C.PR[s].size(); j++) { int a = pcoef(r, C.PR[s][j]); if (a) padd[j] += y[r.row] * a; }
+            lap(); parallelFor((int)C.PR[s].size(), innerNow(), [&](int j) { if (!allowed[s][j].empty()) priceOne(C, s, j, beta, inc, tags, &B[s][j], yo, &padd); else B[s][j].pi = -1; });
+            R.tPrice += lap();
+            vector<double> minrc(ccount[s].size(), 0.0); vector<vector<pair<double,int>>> cand(ccount[s].size());
+            for (size_t j = 0; j < C.PR[s].size(); j++) { if (B[s][j].pi < 0) continue;
+                for (int v : allowed[s][j]) { double rc = B[s][j].rc - y[R_CONV[s] + v]; minrc[v] = min(minrc[v], rc); if (rc < -1e-7) cand[v].push_back({rc, (int)j}); } }
+            map<int, vector<int>> pick;   // v5: per class only the CAPC most negative (CAPC = 0: all, as v4)
+            for (size_t c = 0; c < cand.size(); c++) { auto& v = cand[c]; size_t k = CAPC > 0 ? min((size_t)CAPC, v.size()) : v.size();
+                if (k < v.size()) partial_sort(v.begin(), v.begin() + k, v.end()); for (size_t a = 0; a < k; a++) pick[v[a].second].push_back((int)c); }
+            for (auto& pj : pick) added += addPattern(s, pj.first, pj.second, B[s][pj.first], tags, seenTags);
+            for (size_t c = 0; c < ccount[s].size(); c++) sumMin += ccount[s][c] * minrc[c];   // block rhs = class size
+            R.tAdd += lap();
+        }
+        if (TRACE) fprintf(stderr, "[%s] round %d: value %.4f, cols %zu (+%d), tags %zu, LP %.1fs, price %.1fs, add %.1fs, %.0fs\n", nid.c_str(), it + 1,
+                           sol.col_value[n], ncols, added, slotKey.size(), dLP, R.tPrice, R.tAdd, secs());
+        double upper = -(obj + sumMin);   // t <= -(penalised LP optimum) <= -(master obj + sum of least reduced costs)
+        best_upper = min(best_upper, upper); R.upper = best_upper; R.value = tval;
+        if (best_upper < C.NEED - CLOSEMARGIN) { R.status = "closed";
+            if (CERTF) {   // v5: certificate (checked by chk14node.exe, which recomputes everything else itself)
+                auto r6 = [](double v) { return (long long)llround(v * 1e6); }; string o;
+                char b[256]; if (Q != 5) o += "BOARD " + to_string(Q) + "\n"; snprintf(b, sizeof b, "NODECERT %s\nCASEC %d %d %d %d %d %d %d\nSHAPES %d", nid.c_str(), C.K, C.CAP, C.C2, C.ALO, C.AHI, C.XMIN, C.XMAX, n); o += b;
+                for (int i = 0; i < n; i++) { snprintf(b, sizeof b, " %d %d", C.H[i], C.W[i]); o += b; }
+                snprintf(b, sizeof b, "\nFIXED %zu", fixed.size()); o += b;
+                for (auto& r : fixed) { snprintf(b, sizeof b, " %u %u", r.first, r.second); o += b; }
+                if (!xc.empty()) { snprintf(b, sizeof b, "\nCOUNTS %d", n); o += b; for (int c : xc) { snprintf(b, sizeof b, " %d", c); o += b; } }   // v8
+                snprintf(b, sizeof b, "\nLAM %lld %lld", r6(y[R_SC[0]]), r6(y[R_SC[1]])); o += b;
+                for (int s = 0; s < 2; s++) { snprintf(b, sizeof b, "\nPAY%d", s); o += b; for (int i = 0; i < n; i++) { snprintf(b, sizeof b, " %lld", r6(y[R_INC[s] + i])); o += b; } }
+                snprintf(b, sizeof b, "\nMU %lld\nA %lld\nANC %lld", ONESROW ? r6(y[R_ONES]) : 0LL, r6(y[R_AREA]), r6(y[R_CAP])); o += b;
+                vector<pair<long long, const vector<int>*>> ch;
+                for (size_t t = 0; t < slotKey.size(); t++) { long long v = r6(y[slot[slotKey[t]]]); if (v) ch.push_back({v, &slotKey[t]}); }
+                snprintf(b, sizeof b, "\nCHARGES %zu", ch.size()); o += b;
+                for (auto& c : ch) { snprintf(b, sizeof b, "\n%lld", c.first); o += b; for (int x : *c.second) { snprintf(b, sizeof b, " %d", x); o += b; } }
+                if (!prows.empty()) { vector<const PRow*> nz; for (auto& r : prows) if (r6(-y[r.row]) != 0) nz.push_back(&r);   // v11: z = -dual >= 0
+                    snprintf(b, sizeof b, "\nPAIRS %zu", nz.size()); o += b;
+                    for (auto* r : nz) { snprintf(b, sizeof b, "\n%d %d %d %lld", r->s, r->i, r->j, r6(-y[r->row])); o += b; } }
+                snprintf(b, sizeof b, "\nUPPER %.9f\nEND\n", best_upper); o += b;
+                R.cert = o; }
+            break; }
+        if (!FULLLP && slackSum < 1e-9 && tval >= C.NEED - 1e-9) { R.status = "open"; break; }   // FULLLP: run to the optimum
+        if (added == 0) { R.status = slackSum < 1e-9 ? (tval < C.NEED - 1e-6 ? "closed" : "open") : "open?slack"; break; }
+        R.status = "limit";
+    }
+    R.cols = ncols; R.tags = slotKey.size(); R.secs = secs(); return R;
+}
+// ---------------- node generation (engine-like dives)
+static int genMode(int argc, char** argv) {
+    if (argc < 13) { fprintf(stderr, "usage: nodelp gen RECTS ANCHOR K CAP C2 XMIN ALO AHI DEPTH COUNT SEED\n"); return 1; }
+    FILE* f = fopen(argv[2], "rb"); if (!f) return 1; int nr; if (fread(&nr, 4, 1, f) != 1) return 1;
+    vector<unsigned> PM(nr), LM(nr); for (int i = 0; i < nr; i++) { unsigned a[2]; if (fread(a, 4, 2, f) != 2) return 1; PM[i] = a[0]; LM[i] = a[1]; } fclose(f);
+    int anchor = atoi(argv[3]); Case C; C.K = atoi(argv[4]); C.CAP = atoi(argv[5]); C.C2 = atoi(argv[6]); C.XMIN = atoi(argv[7]); C.ALO = atoi(argv[8]); C.AHI = atoi(argv[9]);
+    int depth = atoi(argv[10]), count = atoi(argv[11]); mt19937_64 rng(atoll(argv[12]));
+    C.XMAX = C.AHI * C.CAP + (C.K - C.AHI) * C.C2 - NZT; C.BUDGET = C.XMAX - C.XMIN;
+    set<pair<int,int>> shapes; bool between = false;
+    for (int i = 0; i < nr; i++) { int hh = __builtin_popcount(PM[i]), ww = __builtin_popcount(LM[i]), ar = hh * ww;
+        if (ar == C.CAP || (ar <= C.C2 && C.C2 - ar <= C.BUDGET)) shapes.insert({hh, ww}); if (ar > C.C2 && ar < C.CAP) between = true; }
+    if (between) fprintf(stderr, "WARNING: a maximal shape has area strictly between c2 and cap\n");
+    auto admissible = [&](int i) { int ar = __builtin_popcount(PM[i]) * __builtin_popcount(LM[i]); return ar == C.CAP || (ar <= C.C2 && C.C2 - ar <= C.BUDGET); };
+    vector<vector<int>> through(NV[0] * NV[1]);
+    for (int i = 0; i < nr; i++) if (admissible(i)) for (int p = 0; p < NV[0]; p++) if (PM[i] >> p & 1) for (int l = 0; l < NV[1]; l++) if (LM[i] >> l & 1) through[p * NV[1] + l].push_back(i);
+    printf("CASE %d %d %d %d %d %d %zu", C.K, C.CAP, C.C2, C.XMIN, C.ALO, C.AHI, shapes.size()); for (auto& s : shapes) printf(" %d %d", s.first, s.second); printf("\n");
+    int made = 0, tries = 0;
+    while (made < count && tries < count * 50) { tries++;
+        vector<int> ch = {anchor}; vector<char> cov(NV[0] * NV[1], 0); int deficit = 0, ntop = 0;
+        auto place = [&](int i) { int ar = __builtin_popcount(PM[i]) * __builtin_popcount(LM[i]); if (ar == C.CAP) ntop++; else deficit += C.C2 - ar;
+            for (int p = 0; p < NV[0]; p++) if (PM[i] >> p & 1) for (int l = 0; l < NV[1]; l++) if (LM[i] >> l & 1) cov[p * NV[1] + l] = 1; };
+        place(anchor); bool dead = false;
+        for (int d = 0; d < depth && !dead; d++) {
+            int bz = -1; size_t bc = SIZE_MAX; vector<int> cand;
+            for (int z = 0; z < NV[0] * NV[1]; z++) { if (cov[z] || through[z].empty()) continue;
+                vector<int> c; for (int i : through[z]) { int ar = __builtin_popcount(PM[i]) * __builtin_popcount(LM[i]);
+                    if (ar == C.CAP ? ntop + 1 <= C.AHI : deficit + C.C2 - ar <= C.BUDGET) c.push_back(i); }
+                if (c.size() < bc) { bc = c.size(); bz = z; cand = c; } }
+            if (bz < 0 || cand.empty()) { dead = true; break; }
+            int pick = cand[rng() % cand.size()]; ch.push_back(pick); place(pick); }
+        if (dead) continue;
+        printf("NODE %d %zu", made, ch.size()); for (int i : ch) printf(" %u %u", PM[i], LM[i]); printf("\n"); made++; }
+    fprintf(stderr, "gen: %d nodes (depth %d after the anchor), %d tries, %zu shapes\n", made, depth, tries, shapes.size());
+    return 0;
+}
+// check mode: each NODE followed by "COVER k pm lm ..." (the full real cover it was cut from). Checks that every point
+// and line of the cover has its true profile among the enumerated ones AND allowed by the node rule (the only new
+// constraints of the node LP), and that the cover meets the case rows (sum K, area range, a range).
+static int checkMode(const char* path) {
+    ifstream in(path); string tok; unique_ptr<Case> C; vector<pair<unsigned,unsigned>> fx; string id; long nodes = 0, bad = 0;
+    while (in >> tok) {
+        if (tok == "BOARD") { int q; in >> q; setBoard(q); continue; }
+        if (tok == "CASE") { C = make_unique<Case>(); in >> C->K >> C->CAP >> C->C2 >> C->XMIN >> C->ALO >> C->AHI >> C->NSH;
+            C->H.resize(C->NSH); C->W.resize(C->NSH); for (int i = 0; i < C->NSH; i++) in >> C->H[i] >> C->W[i]; C->setup(readCores(), false); }
+        else if (tok == "NODE") { int k; in >> id >> k; fx.resize(k); for (auto& r : fx) in >> r.first >> r.second; }
+        else if (tok == "COVER") { int k; in >> k; vector<pair<unsigned,unsigned>> cv(k); for (auto& r : cv) in >> r.first >> r.second;
+            nodes++; int n = C->NSH; auto shapeOf = [&](pair<unsigned,unsigned> r) { int hh = __builtin_popcount(r.first), ww = __builtin_popcount(r.second);
+                for (int i = 0; i < n; i++) if (C->H[i] == hh && C->W[i] == ww) return i; return -1; };
+            int area = 0, ntop = 0; bool ok = k == C->K;
+            for (auto& r : cv) { int i = shapeOf(r); if (i < 0) { ok = false; continue; } area += C->H[i] * C->W[i]; ntop += C->TOP[i]; }
+            ok = ok && area >= NZT + C->XMIN && area <= NZT + C->XMAX && ntop >= C->ALO && ntop <= C->AHI;
+            int L = C->K - (int)fx.size();
+            for (int s = 0; s < 2; s++) for (int v = 0; v < NV[s]; v++) {
+                auto through = [&](pair<unsigned,unsigned> r) { return s == 0 ? (r.first >> v & 1) : (r.second >> v & 1); };
+                vector<int> cfg(n, 0), Fv(n, 0); int Fw = 0, Fc = 0; unsigned cov = 0;
+                for (auto& r : cv) if (through(r)) cfg[shapeOf(r)]++;
+                for (auto& r : fx) if (through(r)) { int i = shapeOf(r); Fv[i]++; Fw += C->width(i, s); Fc++; cov |= s == 0 ? r.second : r.first; }
+                int u = ZER[s] - __builtin_popcount(cov); const Prof* hit = nullptr;
+                for (auto& p : C->PR[s]) if (p.cfg == cfg) { hit = &p; break; }
+                if (!hit) { ok = false; fprintf(stderr, "%s: %s %d true profile not enumerated\n", id.c_str(), s ? "line" : "point", v); continue; }
+                if (!allowedRule(*C, *hit, Fv, Fw, Fc, u, L)) { ok = false; fprintf(stderr, "%s: %s %d true profile REJECTED by the node rule\n", id.c_str(), s ? "line" : "point", v); } }
+            if (!ok) bad++; }
+    }
+    fprintf(stderr, "CHECK RESULT: %ld nodes of real covers, %ld with a true profile rejected or outside the case (must be 0)\n", nodes, bad);
+    return bad ? 2 : 0;
+}
+int main(int argc, char** argv) {
+#ifdef _WIN32
+    SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS);
+#endif
+    HW = max(2, (int)thread::hardware_concurrency());
+    FULLLP = getenv("NODELP_FULL") != nullptr; ONESROW = getenv("NODELP_NOONES") == nullptr; TRACE = getenv("NODELP_TRACE") != nullptr; if (getenv("NODELP_MARGIN")) CLOSEMARGIN = atof(getenv("NODELP_MARGIN")); if (getenv("NODELP_SEED")) SEEDK = atoi(getenv("NODELP_SEED")); if (getenv("NODELP_CAPC")) CAPC = atoi(getenv("NODELP_CAPC"));
+    if (argc >= 2 && !strcmp(argv[1], "gen")) return genMode(argc, argv);
+    if (argc >= 3 && !strcmp(argv[1], "check")) return checkMode(argv[2]);
+    if (argc < 5 || strcmp(argv[1], "solve")) { fprintf(stderr, "usage: nodelp gen ... | nodelp solve NODEFILE CORESFILE OUT.jsonl [maxrounds]\n"); return 1; }
+    CORESF = argv[3]; string outp = argv[4], stopf = outp + ".stop"; int maxRounds = argc > 5 ? atoi(argv[5]) : 200;
+    ifstream in(argv[2]); string tok; vector<unique_ptr<Case>> cases; struct Job { int c; string id; vector<pair<unsigned,unsigned>> fx, cover; vector<int> xc; }; vector<Job> jobs;
+    while (in >> tok) {
+        if (tok == "BOARD") { int q; in >> q; setBoard(q); continue; }
+        if (tok == "CASE") { auto C = make_unique<Case>(); in >> C->K >> C->CAP >> C->C2 >> C->XMIN >> C->ALO >> C->AHI >> C->NSH;
+            C->H.resize(C->NSH); C->W.resize(C->NSH); for (int i = 0; i < C->NSH; i++) in >> C->H[i] >> C->W[i]; cases.push_back(move(C)); }
+        else if (tok == "LIMITS") { in >> cases.back()->LIM[0] >> cases.back()->LIM[1] >> cases.back()->LIM[2]; }
+        else if (tok == "COUNTS") { int k; in >> k; jobs.back().xc.resize(k); for (auto& c : jobs.back().xc) in >> c; }   // v8
+        else if (tok == "XMAX") { in >> cases.back()->XMAXO; }   // v5: floor tests (claim only for X <= XMAX)   // TEST ONLY (real-cover soundness)
+        else if (tok == "COVER") { int k; in >> k; jobs.back().cover.resize(k); for (auto& r : jobs.back().cover) in >> r.first >> r.second; }
+        else if (tok == "NODE") { Job j; j.c = (int)cases.size() - 1; int k; in >> j.id >> k; j.fx.resize(k); for (auto& r : j.fx) in >> r.first >> r.second; jobs.push_back(j); }
+    }
+    NODEG = getenv("NODELP_NODEG") != nullptr; NOPAIRS = getenv("NODELP_NOPAIRS") != nullptr;   // v11
+    auto t0 = chrono::steady_clock::now(); buildBoard(); fprintf(stderr, "board q=%d: %zu maximal rectangles\n", Q, MAXR.size());
+    for (auto& C : cases) { C->setup(readCores());
+        fprintf(stderr, "  local facts: %zu case rectangles; saturated points %d lines %d; profiles with <= 2 rectangles realizable %zu / %zu\n", C->NCR, (int)C->SAT[0], (int)C->SAT[1], C->REAL2[0].size(), C->REAL2[1].size());
+        fprintf(stderr, "case K %d cap %d c2 %d a %d..%d X %d..%d need %.0f emax %d/%d: profiles %zu / %zu, partitions %zu / %zu\n", C->K, C->CAP, C->C2, C->ALO, C->AHI,
+                C->XMIN, C->XMAX, C->NEED, C->EMAX[0], C->EMAX[1], C->PR[0].size(), C->PR[1].size(), C->PARTS[0].size(), C->PARTS[1].size()); }
+    fprintf(stderr, "setup %.1fs, %zu nodes\n", chrono::duration<double>(chrono::steady_clock::now() - t0).count(), jobs.size());
+    FILE* out = fopen(outp.c_str(), "w"); CERTF = fopen((outp + ".certs").c_str(), "w"); mutex mu; atomic<int> nxt(0), active(0); int nclosed = 0, nopen = 0, nother = 0, nviol = 0;   // v5: OUT.certs
+    int th = readCores(); vector<thread> T;
+    for (int w = 0; w < th; w++) T.emplace_back([&, w]() {
+        for (;;) {
+            while (w >= readCores()) { if (FILE* s = fopen(stopf.c_str(), "r")) { fclose(s); return; } this_thread::sleep_for(chrono::seconds(2)); }
+            if (FILE* s = fopen(stopf.c_str(), "r")) { fclose(s); return; }
+            int j = nxt++; if (j >= (int)jobs.size()) return;
+            int left = (int)jobs.size() - j; int inner = max(1, readCores() / max(1, min(left, readCores())));
+            active++; NACTIVE++; NodeRes r = solveNode(*cases[jobs[j].c], jobs[j].fx, inner, maxRounds, jobs[j].id, jobs[j].xc); NACTIVE--; active--;
+            double tc = jobs[j].cover.empty() ? NAN : coverT(jobs[j].cover);
+            bool viol = tc == tc && (r.upper < tc - 1e-6 || (FULLLP && r.status != "limit" && r.value < tc - 1e-6) || r.status == "closed");
+            lock_guard<mutex> g(mu);
+            if (CERTF && r.status == "closed" && r.cert.empty()) {   // v5: closed by structure (no duals): the checker must find the contradiction itself
+                const Case& CC = *cases[jobs[j].c]; string o; char b[256];
+                if (Q != 5) o += "BOARD " + to_string(Q) + "\n"; snprintf(b, sizeof b, "NODECERT %s\nCASEC %d %d %d %d %d %d %d\nSHAPES %d", jobs[j].id.c_str(), CC.K, CC.CAP, CC.C2, CC.ALO, CC.AHI, CC.XMIN, CC.XMAX, CC.NSH); o += b;
+                for (int i = 0; i < CC.NSH; i++) { snprintf(b, sizeof b, " %d %d", CC.H[i], CC.W[i]); o += b; }
+                snprintf(b, sizeof b, "\nFIXED %zu", jobs[j].fx.size()); o += b;
+                for (auto& rr : jobs[j].fx) { snprintf(b, sizeof b, " %u %u", rr.first, rr.second); o += b; }
+                if (!jobs[j].xc.empty()) { snprintf(b, sizeof b, "\nCOUNTS %zu", jobs[j].xc.size()); o += b; for (int c : jobs[j].xc) { snprintf(b, sizeof b, " %d", c); o += b; } }   // v8
+                o += "\nSTRUCT\nEND\n"; r.cert = o; }
+            if (CERTF && !r.cert.empty()) { fputs(r.cert.c_str(), CERTF); fflush(CERTF); }
+            fprintf(out, "{\"id\":\"%s\",\"tcover\":%.6f,\"violation\":%d,\"case\":%d,\"fixed\":%zu,\"status\":\"%s\",\"value\":%.6f,\"upper\":%.6f,\"need\":%.0f,\"rounds\":%d,\"classes\":%d,\"cols\":%zu,\"tags\":%zu,\"secs\":%.2f,\"init_cols\":%zu,\"t_allow\":%.2f,\"t_init\":%.2f,\"t_lp\":%.2f,\"t_price\":%.2f,\"t_add\":%.2f}\n",
+                    jobs[j].id.c_str(), tc, (int)viol, jobs[j].c, jobs[j].fx.size(), r.status.c_str(), r.value, r.upper, cases[jobs[j].c]->NEED, r.rounds, r.classes, r.cols, r.tags, r.secs,
+                    r.nInit, r.tAllow, r.tInit, r.tLP, r.tPrice, r.tAdd); fflush(out);
+            if (viol) { nviol++; fprintf(stderr, "VIOLATION %s: tcover %.6f value %.6f upper %.6f status %s\n", jobs[j].id.c_str(), tc, r.value, r.upper, r.status.c_str()); }
+            if (r.status == "closed") nclosed++; else if (r.status == "open") nopen++; else nother++;
+        } });
+    for (auto& t : T) t.join(); fclose(out); if (CERTF) fclose(CERTF);
+    fprintf(stderr, "RESULT nodes %zu: closed %d, open %d, other %d, real-cover violations %d (must be 0), %.1fs, %d threads\n", jobs.size(), nclosed, nopen, nother, nviol,
+            chrono::duration<double>(chrono::steady_clock::now() - t0).count(), th);
+    return 0;
+}

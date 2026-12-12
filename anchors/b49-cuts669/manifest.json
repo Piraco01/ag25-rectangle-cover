@@ -1,0 +1,22 @@
+{
+ "name": "b49-cuts669",
+ "made": "2026-12-12",
+ "claim": "Largest area 49, a = 2..9, floor 669: of the 50 profiles left open by b49-cap669, 6 closed with coolman-377's degree rule and saturated-pair cut (nodelp v11) and 11 more with saturation per third shape (nodelp v12); every certificate verified exactly by chk14node v6, which computes the cuts' premises from the board itself. 33 open. With the parents: 8,614 of 8,647 profiles closed.",
+ "files": {
+  "results/b49_cuts669/open50.nodes": "a4dcca7c9c0352c7206888450176e9a75daf218b6061713edd0aae6bde47fc64",
+  "results/b49_cuts669/v11_50.certs.gz": "52860e0934dd2e4e9a888eb7cb1249da01662bfb82855acf5bbf6fd3af56a068",
+  "results/b49_cuts669/open44.nodes": "bff63f0d5e31e1bfdab3afd05b0befc340c761dab218c8f34cb0207fcfa372f3",
+  "results/b49_cuts669/v12_44.certs.gz": "8f22a1c32066f96a2cecf298d063c9c7b7fb7e8d0056bda999d03278f0b19e99",
+  "results/b49_cuts669/open33.txt": "956ea2cc5beb1ee06774059e834b0503106fcba446aeac5cbbc1868636e7ce33"
+ },
+ "tools": {
+  "tools/search/frame14/chk14node_v6.cpp": "f5a8d3b6fcb2893a6d5f3356b8071d822c7828496ede00f76e25cc332e1586bf",
+  "tools/search/frame14/nodelp_v11.cpp": "b0dd19baed2e51043e7f0e1554e8b06f4e36f7d4a579d0d7d7e061e4020b6dbb",
+  "tools/search/frame14/nodelp_v12.cpp": "5ccd8de9ac3b669435e63ab012e192301b0f0fe9c0754fd4240e554a638650e6"
+ },
+ "parents": [
+  "b49-cap669"
+ ],
+ "check": "gzip -dc results/b49_cuts669/v11_50.certs.gz > a.certs; gzip -dc results/b49_cuts669/v12_44.certs.gz > b.certs; {BIN}/chk14node_v6.exe a.certs CORES; {BIN}/chk14node_v6.exe b.certs CORES",
+ "result": "RESULT closed 6, not verified 0 | RESULT closed 11, not verified 0"
+}
