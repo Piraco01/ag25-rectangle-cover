@@ -27,6 +27,7 @@ where. Every post, reply, edit or hub proposal is made only on Piraco01's explic
 - 2026-12-11 17:28 EDITS (Piraco01: "update 3"): main post (area-48 line: hub declined, Lean held privately, general-q frame; Lean WIP line: area-49 certificate at 662) and comment 20321754 (update note at top). Both read back live and match.
 - 2026-12-11 21:26 split-attempt comment discussioncomment-20327770 on #222671 (the split attempt: pieces, status, hub outcome; text posts/13-comment-split-attempt.md; read back, matches). Piraco01: "Yep".
 - 2026-12-12 01:22 Probe C comment discussioncomment-20331373 on #222671 (depth 3: every sampled node closed; gains v7, store, anchors; needs: node count, classes, certificate transfer, cheaper LP; text posts/14-comment-probeC-depth3.md; read back, matches). Same time: post body WIP line on Probe C replaced and WIP date set to 2026-12-12 (read back, matches). Piraco01: "update the status for probC on megathread thread and todo list by posting the changes, gains and needs".
+- 2026-12-12 10:25 reply to coolman-377 discussioncomment-20337540 on #222671 (private repo files, expired proposals, floors 677/678, certificate-transfer pilot left to them, shape-membership exclusions; text posts/15-reply-coolman-2026-12-12.md; read back, matches). Reviewed first; Largest48Full roles header added and pushed before posting. Piraco01: "Post it as is once the header is pushed."
 
 ## Keeping the repository current
 
