@@ -194,8 +194,8 @@ Every certified bound is below 55, so no 14-cover has total area 663 … 668. �
 The bound agrees with coolman-377's. coolman-377 has since raised the floor further, to 670, 671, 672 and, on
 11 December, 673, 675 and then 676: all 507 aggregate cases and 2,270,754 histograms at total area 675 are excluded by
 exact integer certificates (a rank-preserving rescaling adds one new pair of inequalities), with an independent replay.
-On 12 December coolman-377 reported 677, 678 and 679, with 678 and 679 replayed by them (the floor 679 is used in
-Section 12 only where it is marked). We reproduced 670 with our own LP (certificates/floor670/); we have not reproduced the steps beyond 670. The tightest case, area 54, closes with a margin of 0.19. Raising the floor
+On 12 December coolman-377 reported 677, 678 and 679, with 678 and 679 replayed by them, and then 680, independently
+verified by them (the floors 679 and 680 are used in Section 12 only where they are marked). We reproduced 670 with our own LP (certificates/floor670/); we have not reproduced the steps beyond 670. The tightest case, area 54, closes with a margin of 0.19. Raising the floor
 narrows every later case: with two 7 × 7 rectangles, the cap-49 case keeps 9 of its 17 shapes.
 
 ## 5. Closed cases of the 14 problem
@@ -365,8 +365,9 @@ Open, at the floor 669:
 - largest area 49 with 2 to 9 rectangles of that area (two branches); by profiles, 33 of 8,647 remain (Section 12);
 - largest area 50 (three branches);
 - largest area 54 (one branch). As a whole case it is out of reach: the profile count alone did not finish in five
-  minutes. It needs the node route. At the floor 679 its shape profiles number 8,625,783 (with 9, 10 and 11
-  rectangles of area 54 closed by coolman-377), against 120,849 for area 50 (Section 12.3).
+  minutes. It needs the node route. At the floor 679 its shape profiles number 8,625,783 (leaving out 9, 10 and 11
+  rectangles of area 54, which coolman-377 closed only up to total areas 665, 670 and 678; above those totals they
+  are still open, 250,488 shape inventories at the floor 680), against 120,849 for area 50 (Section 12.3).
 
 At the floor 669 the area-50 whole cases with 1 to 4 rectangles of that area stay open (LP values 55.22, 56.39, 57.45
 and 56.35). With 5 the LP hit its 600-round limit; with 6 the run was halted at round 404 without a verdict; 7 to 14
@@ -505,7 +506,8 @@ with a saturated third shape and none meets a second time; forged and malformed 
 new checker verifies all 24,078 earlier certificates again.
 
 At coolman-377's floor 679, of the 26 vectors coolman-377 listed for area 49 (a = 7, 8 and 9), the caps close 11, and
-the caps with the two cuts 12; 14 stay open.
+the caps with the two cuts 12; 14 stay open. coolman-377's floor 680 removes the five of them at total area 679,
+leaving nine (six at 680, three at 681); their list matches ours exactly.
 
 ### 12.2 Order 4: k(4) = 11 by exact certificates
 
@@ -522,7 +524,8 @@ q; it is derived in maths/frame14-maths-L-meta-10025.md and checked in exact rat
 ### 12.3 What remains, in profiles
 
 At coolman-377's floor 679 the remaining cases have 120,849 shape-count vectors for area 50 (a = 1 to 14) and
-8,625,783 for area 54 (a = 1 to 8 and 12 to 14). At the area-49 rate (about 0.27 s per vector on 10 threads) area 50
+8,625,783 for area 54 (a = 1 to 8 and 12 to 14; a = 9 to 11 above the certified totals are still open). At the floor
+680 the area-50 count drops to 92,921 (coolman-377). At the area-49 rate (about 0.27 s per vector on 10 threads) area 50
 is hours of computation; area 54 needs a cheaper filter before any LP.
 
 ## Author contributions
@@ -563,7 +566,7 @@ Authors are listed with their ideas and results. Every item is one sentence.
   area at least 48.
 - coolman-377 proved the 25 × 20 lower bound of 10 and stated L-meta-171528, which brought this row family to the desk.
 - coolman-377 built a global shape-linked LP with column generation and exact integer certificates and, following
-  michaelreaton's near-floor suggestion, closed the area-54 cases with 9, 10 and 11 rectangles of that area.
+  michaelreaton's near-floor suggestion, closed the area-54 cases with 9, 10 and 11 rectangles of that area up to total areas 665, 670 and 678.
 - coolman-377 reduced the area-54 case by symmetry and ran the first SAT / cube-and-conquer pilots on this problem.
 - coolman-377 proposed the local count caps, the degree rule and the saturated-pair cut for the pinned-count LP, and
   listed the 26 open area-49 vectors at the floor 679 (Section 12.1).

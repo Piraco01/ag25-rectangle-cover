@@ -33,8 +33,8 @@ piece with the same tools.
 
 **Where the pieces stand (2026-12-12; details in 02-status.md):** P1 and P2 moved to coolman-377's shape-profile route:
 area 49, a = 2..9, at floor 669: 8,614 of 8,647 profiles closed with exact certificates, 33 open (results/b49_cuts669).
-P3 (area 50) is item 2 of the agreed queue: 120,849 profiles at floor 679, timing sample running. P4 (area 54, a = 9..11
-closed by coolman-377): 8,625,783 profiles at floor 679, needs a pre-filter first; coolman-377 runs SAT pilots there.
+P3 (area 50) is item 2 of the agreed queue: 120,849 profiles at floor 679 (92,921 at floor 680), full run under way. P4 (area 54; a = 9..11 closed by coolman-377 only up to total areas 665 / 670 / 678,
+higher totals open, 250,488 inventories at floor 680): 8,625,783 profiles at floor 679 without them, needs a pre-filter first; coolman-377 runs SAT pilots there.
 P5 done. P6 open to anyone.
 
 **Coming: work packets** ([11-work-packets.md](11-work-packets.md), design 2026-12-12, not built yet): the pieces
