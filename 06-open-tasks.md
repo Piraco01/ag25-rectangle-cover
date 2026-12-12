@@ -37,6 +37,10 @@ P3 (area 50) is item 2 of the agreed queue: 120,849 profiles at floor 679, timin
 closed by coolman-377): 8,625,783 profiles at floor 679, needs a pre-filter first; coolman-377 runs SAT pilots there.
 P5 done. P6 open to anyone.
 
+**Coming: work packets** ([11-work-packets.md](11-work-packets.md), design 2026-12-12, not built yet): the pieces
+below become claimable packets with a lease, a fixed check and a ledger per case. Until the tools exist, report as
+below.
+
 ### How to report a piece
 
 One reply in the megathread with: the piece (case, anchor, path), the tool versions (sha16 of each source), the

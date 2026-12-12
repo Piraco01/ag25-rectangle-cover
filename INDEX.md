@@ -9,6 +9,7 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 | File | What it is |
 |---|---|
 | [10-plan-15.md](10-plan-15.md) | plan for no 15-cover (refuting L-meta-10025): sizing (10^10.4 profiles at floor 657), phases P0-P6, risks, first steps |
+| [11-work-packets.md](11-work-packets.md) | how work is shared out to the fleet: packets (about 1 h on 8 cores), claims by issue with a 24 h lease, results by pull request, verified by a second party, ledger per case; tools to build; pilot on area 54 at floor 679 |
 | [README.md](README.md) | front page: the problem, where things are, credit, licence |
 | INDEX.md | this file |
 | [02-status.md](02-status.md) | every case: closed or open, by what method, checked how, who established and who validated it; what is in Lean; the work in progress |
