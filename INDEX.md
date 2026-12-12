@@ -57,6 +57,8 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 | [results/q4/](results/q4/) | k(4) = 11: no cover by 10 rectangles (q4cover3, all 11 cases; HiGHS integer program, optimum 11), two checked 11-covers, anchor q4-k11 |
 | [certificates/q4_k10_profiles/](certificates/q4_k10_profiles/) | k(4) >= 11 with exact certificates: 15,203 profiles closed and verified (nodelp v10, chk14node v4 board=4), list complete (q4complete.py); anchor q4-k10-profiles |
 | [results/q4_frame/](results/q4_frame/) | tests of the any-q tools at q = 4: planted 11-cover, tampers, timing sample |
+| [results/area50_679/](results/area50_679/) | area 50 at floor 679, the full profile run: one case per a, certificates (exact check, chk14node v6), live table in its README |
+| [results/item2_split679/](results/item2_split679/) | the split of areas 50 and 54 at floor 679 into profiles (node files, case lines) |
 | [results/b49_coolman679/](results/b49_coolman679/) | coolman-377's 26 area-49 profiles at floor 679 with local count caps: 11 closed, 15 open |
 | [tools/q4/](tools/q4/) | the order-4 board (AG(2,4)): `q4nodes.py` (node files for the profile route), `q4complete.py` (completeness check), `q4board.py`, `q4cover3.cpp` (v3: case split, typed bound, orbit anchor; orbits from `q4anchor.py`), `q4ilp.py` (integer-program cross-check), `q4anchor_check.py`, `q4cover.cpp` (v2, exact cover search with root symmetry), `q4verify.py` (independent checker), `q4sym.py` (symmetry group, the known 11-cover), `q4root.txt` |
 | [tools/highs_build/](tools/highs_build/) | our plain CMake file for building HiGHS 1.11.0 |

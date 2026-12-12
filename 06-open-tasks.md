@@ -88,6 +88,7 @@ which arrived 12-12 (discussioncomment-20342083), so it can start after item 3.
 | 7 | 12b our own floors 671+ | only if a case needs them as premises | desk (new constraint families), then CPU 10 cores, nodelp | days of coding; area 54 alone took 1,587 s on 10 threads at 669 |
 | 8 | 7d, 7e cheaper LP, bitwise engine | constant factors | desk, then CPU 4-10 cores for the benchmark | a day of coding each; benchmark about 5 min |
 | 9 | 8 to 11 small ports and audits | housekeeping | 1 core, minutes | an hour or two in all |
+| queued (yes 12-12) | symsearch at q = 7 and 8: GF(7/8/9) arithmetic, wider masks, large-rectangle pools; symmetric covers as upper bounds / data points for the conjecture (after the q = 5 K = 16 scaling run) | k(7), k(8) data; even recipe 2q + 3 at q = 8 | desk half a day, then CPU 1-3 cores | minutes per run once built |
 | watch | 7c (coolman-377's pilot), 0 (waits for a hub task) | others first | nothing here | - |
 | ongoing | 13 paper, 14 megathread table | with every result | desk | minutes per result |
 | on Piraco01's word | 12d layer-stack shape, 15 repo management | need a yes | 12d: 1-2 cores, Python, minutes; 15: desk | 12d minutes; 15 about an hour |
