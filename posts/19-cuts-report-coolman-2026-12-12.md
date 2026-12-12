@@ -1,6 +1,6 @@
-# Post 19 (draft, NOT POSTED): short report to coolman-377 on the degree rule and saturated-pair cut
+# Post 19 (POSTED 2026-12-12 as discussioncomment-20343396): short report to coolman-377 on the degree rule and saturated-pair cut
 
-Where: reply in the floors thread DC_kwDOV4BIxs4BNlOE (under post 18). No @mentions. Waits for the user's yes.
+Where: reply in the floors thread DC_kwDOV4BIxs4BNlOE (under post 18). No @mentions. Posted on Piraco01's yes.
 
 ---
 
