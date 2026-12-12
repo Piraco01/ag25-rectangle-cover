@@ -21,12 +21,15 @@ Last checked: 2026-12-12.
 | search/frame14/chk14node_v3.cpp (exact node checker, any q via board=q) | v3 | 6f16fd4d9950b375 | chk14node_v2.cpp | replaced by v4 for pinned counts |
 | search/frame14/chk14node_v4.cpp (exact node checker, any q, local count caps under COUNTS) | v4 | d58f9d4495a03092 | chk14node_v3.cpp | in use (q = 4 route) |
 | tools/profiles/mkcases.py (case files by the checker's shape rule) | v1 | c8a4b6184061ed9c | - | in use |
-| tools/profiles/boxdrive.py (boxes of profiles, nodelp v16) | v0 | 251a2f2a90702414 | - | NOT tested yet |
+| tools/profiles/boxdrive.py (boxes of profiles, nodelp v16) | v1 | 4a4e16d39e0af2cd | - | tested on q = 4 (results/boxes_q4test) |
+| tools/profiles/to_boxes.py, tamper_box.py (box tests) | v1 | 33ccee1cad31e306, 8980e363fb48124f | - | test helpers |
 | tools/profiles/count_profiles.py (profile counts for sizing) | v1 | 6e0cfafe02fe0a7e | - | in use (10-plan-15.md) |
 | search/frame14/nodelp_v11.cpp (node LP + degree rule + pair rows, all-shapes saturation) | v11 | b0dd19baed2e5104 | nodelp_v10.cpp | replaced by v12 |
 | search/frame14/nodelp_v12.cpp (node LP + degree rule + pair rows, saturation per third shape, symmetry) | v12 | 5ccd8de9ac3b6694 | nodelp_v11.cpp | in use (area-49 profiles) |
 | search/frame14/chk14node_v5.cpp (exact checker + degree rule + PAIRS, all-shapes saturation) | v5 | 8e0417e6540c7130 | chk14node_v4.cpp | replaced by v6 |
+| search/frame14/nodelp_v16.cpp (v12 + boxes: CRANGE nodes, McCormick pair rows PAIRSB) | v16 | db6c60991c19a12b | nodelp_v12.cpp | tested, sound; slower than single profiles (results/boxes_q4test) |
 | search/frame14/chk14node_v6.cpp (exact checker + degree rule + PAIRS per third shape, own automorphism group) | v6 | f5a8d3b6fcb2893a | chk14node_v5.cpp | in use |
+| search/frame14/chk14node_v9.cpp (v6 + boxes: CRANGE / PAIRSB, exact DP over the box) | v9 | 5e2c6612210d2e67 | chk14node_v6.cpp | tested: same verdicts as v6 on all 32 bundle files; box tampers refused |
 | search/frame14/old/nodelp_v15.cpp (triple rows) | v15 | - | v12 | tried, no gain (12-12) |
 | search/frame14/old/nodelp_v14.cpp, old/chk14node_v8.cpp (cross-shore pair rows) | v14 / v8 | - | v12 / v6 | tried, no gain (12-12) |
 | search/frame14/old/nodelp_v13.cpp, old/chk14node_v7.cpp (degree-4 saturated pairs) | v13 / v7 | - | v12 / v6 | tried, no gain (12-12) |

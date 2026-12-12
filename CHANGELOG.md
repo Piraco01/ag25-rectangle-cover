@@ -9,8 +9,15 @@ our work log; their dates are the day the version was first used.
 - **tools/profiles/mkcases.py v1** (new): writes the CASE lines of the profile route with exactly the shape list the
   checker derives (area = cap, or c2 - budget .. c2). Written after an inline generator listed every shape when a = K
   and the checker refused those 15 certificates (results/item2_sample679). Reproduces all 25 case files of the sample.
-- **tools/profiles/boxdrive.py v0** (new, NOT yet tested): driver for boxes of profiles with nodelp v16 (CRANGE nodes),
-  splitting open boxes; nodelp v16 / chk14node v9 are in test and not in the bundle yet.
+- **nodelp v16** (from v12) and **chk14node v9** (from v6), ours: boxes of profiles. `CRANGE n lo.. hi..` nodes, local
+  caps from hi, McCormick pair rows (`PAIRSB`), x bounds [max(lo, fixed), hi]; the checker maximises the count part
+  exactly over all integer vectors in the box (DP over shapes, count, area, area-cap count). On COUNTS nodes v16 = v12
+  (certificates identical) and v9 = v6 (all 32 bundle files, same verdicts). Box soundness: 76 real-cover boxes stay
+  open; 155 q = 4 box certificates verify; 318 forged or malformed refused. Slower than single profiles on q = 4
+  (results/boxes_q4test).
+- **tools/profiles/boxdrive.py v1** (new): driver for boxes of profiles; splits the profiles into boxes of at most
+  `startsize` before the first LP (a single wide box covers the whole case and is too slow), accepts a BOARD line.
+  Test helpers to_boxes.py and tamper_box.py.
 - **nodelp v15** (tried, no gain; source in `tools/search/frame14/old/`; no checker change needed, as no certificate
   used it): triple rows, per shore and shape triple sum_v triples(cfg_v) <= M3 N3, M3 = the most positions 3 distinct
   rectangles share (group-reduced search with two witnesses per pair mask). On all 1,672 shape triples of the 33 and of

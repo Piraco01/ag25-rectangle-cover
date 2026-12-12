@@ -1,0 +1,34 @@
+SAME certificates/b49_profiles_669/a2.certs.gz | v6: RESULT closed 480, not verified 0 | v9: RESULT closed 480, not verified 0
+SAME certificates/b49_profiles_669/a3.certs.gz | v6: RESULT closed 931, not verified 0 | v9: RESULT closed 931, not verified 0
+SAME certificates/b49_profiles_669/a4.certs.gz | v6: RESULT closed 1037, not verified 0 | v9: RESULT closed 1037, not verified 0
+SAME certificates/b49_profiles_669/a5.certs.gz | v6: RESULT closed 1071, not verified 0 | v9: RESULT closed 1071, not verified 0
+SAME certificates/b49_profiles_669/a6.certs.gz | v6: RESULT closed 1319, not verified 0 | v9: RESULT closed 1319, not verified 0
+SAME certificates/b49_profiles_669/a7.certs.gz | v6: RESULT closed 1318, not verified 0 | v9: RESULT closed 1318, not verified 0
+SAME certificates/b49_profiles_669/a8.certs.gz | v6: RESULT closed 1160, not verified 0 | v9: RESULT closed 1160, not verified 0
+SAME certificates/b49_profiles_669/a9.certs.gz | v6: RESULT closed 1170, not verified 0 | v9: RESULT closed 1170, not verified 0
+SAME certificates/b49_profiles_677/counts_all.jsonl.certs | v6: RESULT closed 261, not verified 0 | v9: RESULT closed 261, not verified 0
+SAME certificates/floor669_cap49/cap49.jsonl.certs | v6: RESULT closed 5, not verified 0 | v9: RESULT closed 5, not verified 0
+SAME certificates/probeB/b49_0.jsonl.certs | v6: RESULT closed 71, not verified 0 | v9: RESULT closed 71, not verified 0
+SAME certificates/probeB/b49_1.jsonl.certs | v6: RESULT closed 69, not verified 0 | v9: RESULT closed 69, not verified 0
+SAME certificates/probeC/b49_0_d1.jsonl.certs | v6: RESULT closed 279, not verified 0 | v9: RESULT closed 279, not verified 0
+SAME certificates/probeC/b49_0_d2.jsonl.certs | v6: RESULT closed 376, not verified 0 | v9: RESULT closed 376, not verified 0
+SAME certificates/probeC/b49_1_d1.jsonl.certs | v6: RESULT closed 315, not verified 0 | v9: RESULT closed 315, not verified 0
+SAME certificates/probeC/b49_1_d2.jsonl.certs | v6: RESULT closed 382, not verified 0 | v9: RESULT closed 382, not verified 0
+SAME certificates/probeC_d3/b49_0_d3.jsonl.certs | v6: RESULT closed 384, not verified 0 | v9: RESULT closed 384, not verified 0
+SAME certificates/probeC_d3/b49_1_d3.jsonl.certs | v6: RESULT closed 384, not verified 0 | v9: RESULT closed 384, not verified 0
+SAME certificates/q4_k10_profiles/k10.certs.gz | v6: RESULT closed 15203, not verified 0 | v9: RESULT closed 15203, not verified 0
+SAME certificates/whole_case/cap48_xmin0.certs | v6: RESULT closed 1, not verified 0 | v9: RESULT closed 1, not verified 0
+SAME certificates/xmin_tests/c63.jsonl.certs | v6: RESULT closed 1, not verified 0 | v9: RESULT closed 1, not verified 0
+SAME results/b49_cap669/cap161.certs.gz | v6: RESULT closed 111, not verified 0 | v9: RESULT closed 111, not verified 0
+SAME results/b49_coolman679/c26.jsonl.certs | v6: RESULT closed 11, not verified 0 | v9: RESULT closed 11, not verified 0
+SAME results/b49_coolman679/c26_v11.certs.gz | v6: RESULT closed 12, not verified 0 | v9: RESULT closed 12, not verified 0
+SAME results/b49_coolman679/c26_v12.certs.gz | v6: RESULT closed 12, not verified 0 | v9: RESULT closed 12, not verified 0
+SAME results/b49_cuts669/v11_50.certs.gz | v6: RESULT closed 6, not verified 0 | v9: RESULT closed 6, not verified 0
+SAME results/b49_cuts669/v12_44.certs.gz | v6: RESULT closed 11, not verified 0 | v9: RESULT closed 11, not verified 0
+SAME results/item2_sample679/s50.certs.gz | v6: RESULT closed 168, not verified 15 | v9: RESULT closed 168, not verified 15
+SAME results/item2_sample679/s50_a14fix.certs.gz | v6: RESULT closed 15, not verified 0 | v9: RESULT closed 15, not verified 0
+SAME results/q4_frame/sample10.jsonl.certs | v6: RESULT closed 101, not verified 0 | v9: RESULT closed 101, not verified 0
+SAME results/q4_frame/tamper/forged.certs | v6: RESULT closed 0, not verified 79 | v9: RESULT closed 0, not verified 79
+SAME results/q4_frame/tamper/zeroed.certs | v6: RESULT closed 44, not verified 41 | v9: RESULT closed 44, not verified 41
+
+[exited with code 0]
