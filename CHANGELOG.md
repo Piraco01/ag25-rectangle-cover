@@ -6,6 +6,10 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **nodelp v13 / chk14node v7** (tried, no gain; sources in `tools/search/frame14/old/`): coolman-377's saturated-pair
+  argument extended to positions of degree 4 (the other two rectangles must jointly cover the pencil). Measured on the
+  33 open floor-669 profiles and coolman-377's 26: LP values identical to v12, nothing new closed (no shape pair is
+  certified). v12 / v6 stay in use.
 - **nodelp v11/v12 and chk14node v5/v6** (new files; v10 and v4 kept): coolman-377's degree rule and saturated-pair
   cut (discussioncomment-20341647). Both tools build the board's maximal rectangles and (v12/v6) its automorphism group
   x -> Ax + b (12,000 maps at q = 5, 2,880 at q = 4; each checked to send lines to lines; transitive on points and
