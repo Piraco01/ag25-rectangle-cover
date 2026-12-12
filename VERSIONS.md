@@ -17,9 +17,10 @@ Last checked: 2026-12-12.
 | search/frame14/chk14.cpp (exact whole-case checker) | v2 | 531d84b5937bd5c5 | git history (v1) | in use |
 | search/frame14/cert14.py (whole-case certificates) | v4 | 0abffff4b99e5c9e | git history | in use |
 | search/frame14/verify14.py | v3 | 98d85bce0a898421 | git history | in use |
-| tools/probeC/probeC.py (Probe C driver) | v1 | 7c7ab9711f2b0754 | - | in use |
+| tools/probeC/probeC_v2.py (Probe C driver, node LP v7, shortcut store) | v2 | b9f7f26130174312 | probeC.py (v1, 7c7ab9711f2b0754) | in use (depth 3 running) |
+| tools/probeC/store/store.py, lpkey.py (shortcut store, canonical LP key) | v1 | 42e776a3ed79eaea, 69d4a5560baaee5e | - | in use; data in a local folder (not in the bundle) |
 | lean/check_lean.py (judge-like Lean check) | v1 | 22c40fb1458870f2 | - | in use |
 | lean/emit_cert.py (certificate to Lean) | v2 | 17fbad5ee30b998b | git history | in use |
-| tools/q4/q4cover.cpp (exact cover search, order-4 board) | v2 (root symmetry) | 548e5a79f7262295 | v1 sha16 e9c9256f97667d40 (local q4cover_v1.cpp) | in use (10-cover search running) |
+| tools/q4/q4cover.cpp (exact cover search, order-4 board) | v2 (root symmetry) | 548e5a79f7262295 | v1 sha16 e9c9256f97667d40 (local q4cover_v1.cpp) | 10-cover search suspended (cores to Probe C) |
 | tools/q4/q4board.py, q4verify.py, q4sym.py | v1 | d96bff4a49263b51, 30cf8696e9a4bb1e, 96bc0818fe85ca78 | - | in use |
 | Lean proof files (Floor662, Cut14, Largest48, Shape, ...) | see lean/ours/PROOFS-HELD-PRIVATELY.md | - | private repository | held privately |

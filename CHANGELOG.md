@@ -6,6 +6,16 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **probeC_v2.py** (`tools/probeC/`, v1 kept) with a **shortcut store** (`tools/probeC/store/`: lpkey.py, store.py):
+  node LP v7; engine exports kept and reused; node LP results kept by a canonical LP key (case, fixed shape counts, and
+  the multiset of (shapes through v, bare count of v) over points and over lines: equal keys give the same LP). A stored
+  closure is reused by writing the new node's id and fixed rectangles into the certificate; chk14node re-checks it
+  exactly, and a reuse that fails is just solved. Checks: replay of a depth-2 sample (b49_1, 384 node LPs) gives the
+  identical result (380 verified, 46/48 nodes closed, same open nodes) in 29 s instead of 560 s (19×), 239 closures from
+  the store, 0 failed; tampered reused certificates (case window, payments zeroed, λ split) are rejected. Store seeded
+  from the verified Probe C depth-1/2 results (874 LPs; keys repeat across the two branches). Loss: none measured; the
+  store grows about 3 KB per closed LP. Stored open results are never a claim (off by default).
+- **q4cover**: the 10-rectangle run is suspended in memory (not stopped) to free cores for Probe C.
 - **nodelp v7** (`search/frame14/nodelp_v7.cpp`): bitwise pricing filter. Shape counts packed into 5-bit fields
   (4 bits + guard bit, 12 per 64-bit word) with a support mask; the test "tag fits in profile" is one AND plus a
   subtract-and-mask per word instead of up to 33 comparisons. Probe C benchmark (b49_1, 7 nodes, 4 threads): pricing
