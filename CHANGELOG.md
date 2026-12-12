@@ -21,7 +21,8 @@ our work log; their dates are the day the version was first used.
   the store, 0 failed; tampered reused certificates (case window, payments zeroed, λ split) are rejected. Store seeded
   from the verified Probe C depth-1/2 results (874 LPs; keys repeat across the two branches). Loss: none measured; the
   store grows about 3 KB per closed LP. Stored open results are never a claim (off by default).
-- **q4cover**: the 10-rectangle run is suspended in memory (not stopped) to free cores for Probe C.
+- **q4cover**: the 10-rectangle run was suspended to free cores for Probe C, then stopped (the user): 19 min on 10 cores,
+  75 million nodes, 0 of 41 root branches finished, no cover found. Undecided.
 - **nodelp v7** (`search/frame14/nodelp_v7.cpp`): bitwise pricing filter. Shape counts packed into 5-bit fields
   (4 bits + guard bit, 12 per 64-bit word) with a support mask; the test "tag fits in profile" is one AND plus a
   subtract-and-mask per word instead of up to 33 comparisons. Probe C benchmark (b49_1, 7 nodes, 4 threads): pricing

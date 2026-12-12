@@ -21,7 +21,7 @@ Last checked: 2026-12-12.
 | tools/probeC/store/store.py, lpkey.py (shortcut store, canonical LP key) | v1 | 42e776a3ed79eaea, 69d4a5560baaee5e | - | in use; data in a local folder (not in the bundle) |
 | lean/check_lean.py (judge-like Lean check) | v1 | 22c40fb1458870f2 | - | in use |
 | lean/emit_cert.py (certificate to Lean) | v2 | 17fbad5ee30b998b | git history | in use |
-| tools/q4/q4cover.cpp (exact cover search, order-4 board) | v2 (root symmetry) | 548e5a79f7262295 | v1 sha16 e9c9256f97667d40 (local q4cover_v1.cpp) | 10-cover search suspended (cores to Probe C) |
+| tools/q4/q4cover.cpp (exact cover search, order-4 board) | v2 (root symmetry) | 548e5a79f7262295 | v1 sha16 e9c9256f97667d40 (local q4cover_v1.cpp) | in use; the 10-cover search was stopped 2026-12-12 after 19 min, 75M nodes, no cover found, not finished |
 | tools/q4/q4board.py, q4verify.py, q4sym.py | v1 | d96bff4a49263b51, 30cf8696e9a4bb1e, 96bc0818fe85ca78 | - | in use |
 | tools/anchors/anchor.py (anchors: make, check, list) | v1 | b79c7a70e189ff6c | - | in use |
 | tools/probeC/validate_probeC.py, store/check_store.py (re-check from saved files) | v1 | d71bcca32713d183, 23c228481271b1b2 | - | in use |
