@@ -78,3 +78,4 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 The 360,905 maximal rectangles and the 15 branch files (about 2 GB) are rebuilt by `tools/search/full_branch.py`.
 Search logs of the long engine runs, built executables and deliberately broken test copies are not stored. The live
 shortcut store grows during runs; its snapshots are in anchors/probeC-store/.
+| [maths/literature-check.md](maths/literature-check.md) | literature check (2026-12-12): no published value of k(q) found; two sources not readable |
