@@ -25,6 +25,7 @@ Last checked: 2026-12-12.
 | search/frame14/nodelp_v12.cpp (node LP + degree rule + pair rows, saturation per third shape, symmetry) | v12 | 5ccd8de9ac3b6694 | nodelp_v11.cpp | in use (area-49 profiles) |
 | search/frame14/chk14node_v5.cpp (exact checker + degree rule + PAIRS, all-shapes saturation) | v5 | 8e0417e6540c7130 | chk14node_v4.cpp | replaced by v6 |
 | search/frame14/chk14node_v6.cpp (exact checker + degree rule + PAIRS per third shape, own automorphism group) | v6 | f5a8d3b6fcb2893a | chk14node_v5.cpp | in use |
+| search/frame14/old/nodelp_v15.cpp (triple rows) | v15 | - | v12 | tried, no gain (12-12) |
 | search/frame14/old/nodelp_v14.cpp, old/chk14node_v8.cpp (cross-shore pair rows) | v14 / v8 | - | v12 / v6 | tried, no gain (12-12) |
 | search/frame14/old/nodelp_v13.cpp, old/chk14node_v7.cpp (degree-4 saturated pairs) | v13 / v7 | - | v12 / v6 | tried, no gain (12-12) |
 | tools/q4/q4complete.py (completeness of the q = 4 profile list) | v1 | 3c1ee0cd26b614d0 | - | in use |

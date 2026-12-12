@@ -6,6 +6,11 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **nodelp v15** (tried, no gain; source in `tools/search/frame14/old/`; no checker change needed, as no certificate
+  used it): triple rows, per shore and shape triple sum_v triples(cfg_v) <= M3 N3, M3 = the most positions 3 distinct
+  rectangles share (group-reduced search with two witnesses per pair mask). On all 1,672 shape triples of the 33 and of
+  coolman-377's 26, M3 equals the smallest of the three pair maxima, so the rows add nothing; true optimum on the 33
+  unchanged, coolman-377's 26 still 12 closed; real covers: 76 nodes, 0 violations.
 - **nodelp v14 / chk14node v8** (tried, no gain; sources in `tools/search/frame14/old/`): cross-shore pair rows (two
   distinct rectangles share p points and l lines; the board bounds a p + b l per shape pair, computed with the group;
   certificate codes 2..4). True LP optimum (NODELP_FULL) on the 33 open floor-669 profiles identical to v12; coolman-377's

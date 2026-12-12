@@ -79,8 +79,8 @@ checks. Lower or raise a CPU job with its live cores file.
        rule and saturated-pair cut DONE (nodelp v12 / chk14node v6; premises computed from the board, saturation per third
        shape)**: floor 669 open 50 -> **33** (results/b49_cuts669), coolman-377's 679 set 15 -> **14**. On the 33, the pair rows alone lower the true LP optimum by
        0 to 1.023 (20 of 33 move); the degree rule alone moves none. Tried 12-12, no gain: degree-4 saturated pairs (v13),
-       cross-shore pair rows (v14). Left: (a) pair rows per shape triple at degree-3 positions; (c) ask coolman-377 which
-       of their certificates close their 14 (post 19 draft). Earlier plan text (kept):
+       cross-shore pair rows (v14), triple rows (v15: M3 = smallest pair M on every triple). **Item 3 paused 12-12**: asked
+       coolman-377 for certificates closing their 14 (post 19, discussioncomment-20343396); resume on their answer. Next: item 2. Earlier plan text (kept):
        add degree >= 3 on both shores and the saturated-pair cut T + (M-1)S <= MN (per shape pair and shore; coefficients
        from the local shape counts) to nodelp, with the same rules in the exact checker; measure on the 15 and the 161;
    7c. **certificate transfer** (a certificate closed its parent node, 54.04 < 55): **WIP, coolman-377's pilot (12-12)**;
