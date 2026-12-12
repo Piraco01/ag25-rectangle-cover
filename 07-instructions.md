@@ -48,3 +48,8 @@ checker, or search only.
 
 Every change to a tool: keep the old source, add an entry to CHANGELOG.md (what changed, how it was checked, gain and
 loss) and update its row in VERSIONS.md, in the same commit.
+
+## Before any search
+
+Go through the checklist in SEARCH-METHOD.md §2 and apply the pruning ladder in §3, top first. A blind search is the
+last tool: at the boundary (one below the true minimum) use a certificate method.

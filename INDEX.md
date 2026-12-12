@@ -17,6 +17,7 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 | [06-open-tasks.md](06-open-tasks.md) | everything else that is needed: Lean, tool ports, reviews, write-up, repository |
 | [07-instructions.md](07-instructions.md) | instructions for teams and their agents: C++, threads, the live core switch, Lean memory, tool versions |
 | [08-tools.md](08-tools.md) | every tool: role, usage, sanity check, known gaps; build lines |
+| [SEARCH-METHOD.md](SEARCH-METHOD.md) | **how we search**: the checklist before any run, the pruning ladder (what to apply first, measured), when not to search, and every mistake with the rule it gave |
 | [09-anchors.md](09-anchors.md) | **anchors (save states)**: every finished result saved with hashes and a check command that re-verifies it from its certificates, so nothing is re-run to be checked |
 | [VERSIONS.md](VERSIONS.md) | the version in use of every tool, source hash, where the older version is kept |
 | [CHANGELOG.md](CHANGELOG.md) | what changed in each tool version, how it was checked, gain and loss |

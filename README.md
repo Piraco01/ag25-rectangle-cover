@@ -23,6 +23,7 @@ are being worked on now and will change; the current list is at the top of [02-s
 | [07-instructions.md](07-instructions.md) | instructions for teams and their agents (C++, threads, a live core switch) |
 | [08-tools.md](08-tools.md) and [tools/](tools/) | tool sources with hashes and build lines |
 | [VERSIONS.md](VERSIONS.md), [CHANGELOG.md](CHANGELOG.md) | the version in use of every tool, and what changed in each version |
+| [SEARCH-METHOD.md](SEARCH-METHOD.md) | how we search: checklist before any run, pruning ladder, when not to search, mistakes and their rules |
 | [09-anchors.md](09-anchors.md) and [anchors/](anchors/) | anchors: saved results with hashes and a check command; re-check without re-running |
 | [certificates/](certificates/) | every certificate file, with its inputs and results; which checker for which, in [certificates/README.md](certificates/README.md) |
 | [explainer.html](explainer.html) | an explainer for people new to the problem (download and open in a browser) |

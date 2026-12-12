@@ -1,0 +1,103 @@
+# Search method: how we search, prune and check (all lessons so far)
+
+Authors and roles: the closing LP is michaelreaton's charge-certificate method; the area floors are michaelreaton's
+(663) and coolman-377's (669-676); the case split by largest area is coolman-377's and michaelreaton's; the engine, node
+LP, store, anchors and this method are by Piraco01 with Claude. Written 2026-12-12 after the user asked: "a search method
+with all our learning so we don't make the same mistakes over and over and ensure max pruning". Every rule below comes
+from something that went wrong or something we measured; section 6 lists them.
+
+The companion documents: [09-anchors.md](09-anchors.md) (re-check without re-running), [04-priority-list.md](04-priority-list.md)
+(what each cut removed, measured), [07-instructions.md](07-instructions.md) (cores, threads, priority),
+[lean/LEAN-METHOD.md](lean/LEAN-METHOD.md) (the same for Lean).
+
+## 1. The rule in one line
+
+**Prove before you search, estimate before you run, prune with everything we know, and save every result so it is
+checked, never re-run.** A blind search is the last tool, never the first.
+
+## 2. Before any run: the checklist
+
+Nothing starts until every line is yes. Say the answers when proposing the run.
+
+| # | Question | Why (what went wrong without it) |
+|---|---|---|
+| 1 | Has the user said an explicit yes to exactly this run (scope, cases, cores)? | Interest is not a yes; extra "sanity" runs on the way were never agreed. |
+| 2 | Is it our case, not someone else's? | Runs of another person's case were started on a generic "run it". |
+| 3 | Can a certificate method (LP, floor, counting) settle it instead? Try that first (§3, rung 1). | At the boundary, search does not prune (§4). |
+| 4 | Does the search carry every finding we recorded (one model, all cuts of §3)? | Separate searches each carrying one idea wasted days. |
+| 5 | Is the tree size estimated (Knuth probes, `est` mode) and does the estimate fit the budget? | The q = 4 10-rectangle search ran 19 min on 10 cores without finishing 1 of 41 branches. |
+| 6 | Is it validated on cases with a known answer: a known cover must be found (planted test), the level below must say "no", and fixed known covers must be accepted? | A cut that removes real covers is a wrong proof. |
+| 7 | Is it C++ with threads, a live cores file, below-normal priority, at least one core free, no GPU? | Single-thread Python steps were caught again and again. |
+| 8 | Does it log near misses (pieces as point mask + line mask, not pool ids), progress, and a stop file? | Near misses were lost when the pool order changed. |
+| 9 | Does every closure come with a certificate an exact checker verifies, and is the checker tamper-tested? | A rounding checker rejected a correct tight certificate. |
+| 10 | Does it use the shortcut store and end with an anchor (§5)? | So nothing is re-run to be checked. |
+| 11 | What is the stop rule (time, nodes, or a measured share), and what will the result decide? | Long runs with no decision attached prove little. |
+
+## 3. Maximum pruning: the ladder (apply from the top)
+
+Each rung is applied before the one below it. Effects are measured (04-priority-list.md); a new cut joins the ladder only
+after it is measured alone: orders of magnitude of nodes removed, time per node, and the same answers as before.
+
+| Rung | What | Measured effect | Checked by |
+|---|---|---|---|
+| 1. Closers | whole-case profile LP (michaelreaton's charge certificate, our 25 × 30 version) | closes all area-48 branches and area 49 with a = 1 | chk14 / verify14 (exact) |
+| | node LP at engine nodes (rectangles fixed) | Probe C: ~97% of nodes closed at depth 2, every sample at depth 3 | chk14node (exact) |
+| | area floors (663 → 670) | feed every LP and the engine | exact recheck |
+| 2. Split | largest-area split + anchor (the largest rectangle fixed, its symmetry class chosen) | ~3 orders; one branch 10^25.6 → 10^19.8 | by construction |
+| 3. Known results | certified bounds file: nodes whose remaining cases are all closed are cut | closed branch 10^20.9 → mean 10^3.1 | certificates of the cases |
+| 4. Symmetry | anchor stabiliser; cross entry at the root; root orbits (one branch per orbit, earlier orbits banned) | 0.4-2.5 orders (q = 5); q = 4: 543 → 41 branches, 6× faster | maps checked as bijections |
+| 5. Bounds | Lagrangian cover bound (lag), knapsack on areas, floor slack | lag cuts 99.6% of nodes with 8 left | re-check a sample of cuts with the bounds off |
+| 6. Branching | branch on the zero with the fewest candidates; ban earlier siblings | standard; keeps the tree narrow | - |
+| 7. Reuse | shortcut store (canonical LP key), certificate transfer to related nodes | replay 19× faster; a certificate closed its parent node | chk14node on every reuse |
+
+**Measured and found no gain (do not retry without a new reason):** capped floor with incidence counts; per-class ≥ 5
+and area ≥ 48 (implied by the floor); spectral / quadratic bound (only excludes 12); brothers and swap cuts; cross bound;
+warm-start lag (2 rounds instead of 7, but 5× more pieces per round: slower); lag below 5 rectangles left.
+
+## 4. When not to search
+
+- **At the boundary.** When K is one below the true minimum (q = 4 with 10, q = 5 with 14), almost every partial cover
+  stays feasible until the last levels, so the bounds cut late and the tree explodes. Finding nothing in a few minutes
+  means nothing. Use a certificate method there (LP bound, floor), and search only inside cases the certificates leave.
+- **When the estimate does not fit.** Probe C showed depth-2 nodes close, but there are 10^8.3 of them per branch (10^12 at
+  depth 3). Estimate the count before planning to close nodes one by one; then look for class-wise closing instead.
+- **When a faster tool only gives a constant.** Bitwise code and threads give 2-10×; a tree that is 10^6 too big needs a
+  stronger cut, not faster code.
+
+## 5. Save states and checks
+
+- **Shortcut store** (tools/probeC/store/): every node LP result by canonical key; a stored closure is reused only after
+  chk14node re-checks it on the new node. Stored open results are estimates, never claims.
+- **Anchors** ([09-anchors.md](09-anchors.md)): every finished result is saved with hashes and a check command; an
+  end-to-end check walks the anchors, never the tree.
+- **Versions** ([VERSIONS.md](VERSIONS.md), [CHANGELOG.md](CHANGELOG.md)): old sources are kept; every change records how
+  it was checked and its gain and loss.
+- **Exact checkers**: integers or exact fractions only; every checker is shown to reject tampered copies; after a checker
+  change every published certificate is re-checked; a fast path that disagrees with the exact path is a bug to fix,
+  not a reason to switch paths.
+
+## 6. Mistakes we made, and the rule each one gave
+
+| Mistake | What happened | Rule now |
+|---|---|---|
+| Blind search at the boundary | q = 4, 10 rectangles: 19 min, 75 M nodes, 0 of 41 branches; stopped undecided | §4; checklist 3 and 5 |
+| Runs without the recorded findings | five times on 2026-12-06 | checklist 4: one model with every finding |
+| Unagreed or someone else's runs | extra "sanity" runs; another person's case run on a generic "run it" | checklist 1 and 2 |
+| Single-thread steps | room table build; an integer program rebuilt 140 times in Python; a cores file at 1; a Python prototype | checklist 7: C++ threads from the start |
+| Python master LP | did not finish one round in 30 min (11.8 GB) at area 54 | heavy loops in C++ (whole case now seconds to minutes) |
+| Lost near misses | saved as pool ids; the pool order changed | checklist 8: pieces as masks |
+| thread_local in hot loops | MinGW static builds emulate it: lag setup 36.7 M → 7.8 M cycles once removed | no thread_local lookups inside hot loops |
+| Coarse stop checks | stop/progress every 4,096 nodes: a "60 s" test ran 154 s | check every 64 nodes |
+| Cores file ignored | node LP v5 fixed a node's threads at its start | re-read the cores file every round (v6) |
+| Rounding checker | chk14 v1 rounded the base and rejected a correct tight certificate | exact fractions; tamper tests (§5) |
+| Wrong shape lists | floor 670 first try used a superset of shapes; the checker refused it | derive inputs by the checker's own rule |
+| Engine crash (open) | with the bounds file and threads, about 1 run in 20 crashes before printing | retry; never rely on a crashed run |
+| One huge kernel check (Lean) | 22 GB for the Shape facts | split into small slices (LEAN-METHOD) |
+| Re-running to check | validation used to mean running again | anchors (§5) |
+| Ideas not measured | warm-start lag looked good on paper, was slower | measure every cut alone (§3) |
+
+## 7. Reporting a run
+
+Every run, finished or failed, records: tool version and hash, inputs, scope, cores, wall time, nodes, the result, near
+misses, and what it decides. Probe sizes are written as 10^x with one decimal. Results go to the status files and the
+bundle (02-status.md), the anchor is made, and the bundle is pushed.
