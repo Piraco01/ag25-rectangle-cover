@@ -20,7 +20,7 @@ Let M be the 25 $\times$ 30 point--line non-incidence matrix of the affine plane
 
 (1) We give an independent proof, by four exact linear-programming certificates, that every 14-cover has total rectangle area at least 669, confirming a bound first reported by coolman-377. (2) We adapt michaelreaton's residual-frame charge certificate to the 25 $\times$ 30 board, as a profile linear program with a class-aware point bound and coolman-377's matching of the cells covered exactly twice on both sides. It closes every 14-cover whose largest rectangle has area 48, and those with exactly one 7 $\times$ 7 rectangle. (3) We extend the linear program to search nodes. Each node with rectangles fixed gets its own LP, and every closed node emits a certificate that a separately written integer-arithmetic checker verifies. In the open case with two 7 $\times$ 7 rectangles, 140 of 144 sampled nodes one to three levels below the fixed rectangle close, all with verified certificates. (4) An exhaustive search shows that no 14-cover is invariant under the scaling x $\mapsto$ 2x about a point. (5) We report, with measured effect sizes, the search cuts and certificates that helped and the ones that did not. (6) We prove the area-48 case in Lean: no 14-cover by maximal rectangles of area at most 48, in the exact form of the statement we proposed. The residual frame, the score bounds, the excess caps, the board facts and the final sum are proved by hand, and the certificate's finite checks are run by the Lean kernel. The frame alone gives total area at least 662, and the area-48 case closes at that floor, so this proof needs no floor from outside Lean.
 
-(7) We state a conjecture for every order q: the fewest rectangles grows linearly, 2q + 3 $\le$ k(q) $\le$ about 3q + 3 for q $\ge$ 3 (Section 11).
+(7) We state a conjecture for every order q: the fewest rectangles grows linearly, 2q + 3 $\le$ k(q) $\le$ about 3q + 3 for q $\ge$ 3, with different structure for even and odd q: stars and hyperovals give 2q + 3 at q = 4, while odd q has no hyperovals and the evidence at q = 5 points above 15 (Section 11).
 
 (8) With coolman-377's shape-profile casework, the node LP with pinned shape counts closes 8,614 of the 8,647 profiles of the open area-49 cases (2 to 9 rectangles of area 49) at the floor 669, every one with a verified certificate; 33 stay open. This uses coolman-377's local count caps, degree rule and saturated-pair cut, with every premise computed from the board. Ported to every order q, the same route proves k(4) = 11 by exact certificates, independently of the search (Section 12).
 
@@ -48,6 +48,10 @@ L-meta-10025 & a cover with $\le$ 15 rectangles exists & open; the desk asks for
 \end{center}
 
 So the minimum lies in [14, 18]. Searches by several contributors found no cover with 15, 16 or 17 rectangles (motoki317 and Fabnil, jr2macdo, Piraco01; see the references). This paper is about the lower end. "No 14-cover" is not yet a desk row; it is the natural twin of L-meta-10024 and the first step towards refuting L-meta-10025.
+
+Two results from that side constrain any 15-cover. motoki317 (\#37904) found no star cover (the q + 1 rectangles of the lines through a point, plus any others) with 15 or 16 rectangles, and showed that a 15-cover has no symmetry of prime order except in nine undecided orbit forms (SAT answers without checked certificates). Fabnil (\#37904) showed that the sets of rectangles through the points form an antichain, that S(p) ⊆ S(q) ∪ S(r) forces p, q, r to be collinear, and that in any 15-cover at least 16 of the 25 points lie in three or more rectangles.
+
+\emph{Literature.} The minimum number of all-zero rectangles covering the zeros of a 0/1 matrix is its Boolean rank, also called the biclique cover number or bipartite dimension of the bipartite graph of its zeros; it is NP-hard to compute in general (Orlin, 1977), and the standard lower-bound tools are fooling sets and rank-type bounds. A web search (2026-12-12) found no published value or bound for the non-incidence matrices of finite planes; such a search is not exhaustive, and we would welcome a reference.
 
 \section*{2. Structure we use}
 
@@ -240,7 +244,12 @@ We measured each of the following on the same base and found no gain on top of t
 \item warm-starting the Lagrangian bound (fewer rounds but five times more pieces per round), and the Lagrangian bound with fewer than 5 rectangles left.
 \item splitting an LP-open area-49 profile further by fixing rectangles (anchor orbits, then the zero with the fewest candidates): the children stay open at about the parent's value, so the split does not scale.
 \item three extensions of the saturated-pair cut of Section 12, each measured at the true LP optimum on the 33 open profiles: the same argument at points of degree 4 (no pair of shapes qualifies, since two large rectangles always cover the other point's pencil together), one combined row for the points and lines a pair shares, and rows for triples of rectangles (three rectangles share as many points as the closest two, so the rows never bind). None changes the optimum.
+\item rows from inclusion-exclusion over the layers of a cover (excess E, cells shared by pairs S2 and by triples S3, with S2 $-$ S3 $\le$ E $\le$ S2). They are implied: the LP already matches the whole histogram of cell multiplicities between points and lines (charge tags for cells covered three or more times, coolman-377's row for cells covered twice), and E, S2 and S3 are linear in that histogram. Measured on the 1,532 known covers, the best ones (K = 18) cover no cell four times and exactly 32 cells three times.
+\item boxes of profiles (one LP and one certificate for every count vector in a box, with McCormick bounds for the pair rows and an exact maximisation over the box in the checker). Sound in every test (real covers stay open, forged box certificates are refused, old certificates verify unchanged), but slower than single profiles: a box of about ten order-4 profiles took 41 s on median.
+\item integrality. Solving each open node's final LP again with whole-number choices (only the columns the LP generated) leaves 10 of the 33 open profiles at a value of 55 or more, so no rounding cut on this model can close those; the other 23 drop below 55, which is inconclusive.
+\item raising the floor with our LP: at total area exactly 679, three area-49 cases and ten area-50 cases stay open (55.8 to 57.5 against 55), so floor 680 is out of reach for this LP; floors above 670 are coolman-377's, by their cell-histogram method.
 \end{itemize}
+The full ledger, with what works, what does not and what is untried, is CUTS.md in the bundle.
 
 The floor 663 rejects 1 in $10^{6.8}$ random 14-sets. As a node cut it removes only about 0.1 orders, because the sets the search keeps are already made of large rectangles.
 
@@ -289,7 +298,16 @@ The board belongs to a family: for the affine plane of order q it is the q\texts
 
 Two bounds hold for every q. One rectangle per point gives k(q) $\le$ q\textsuperscript{2}, exact at q = 2 and 3. For the lower side, h points have at most q\textsuperscript{2} + q $-$ h(q + 1) + h(h $-$ 1)/2 common zero lines, with equality exactly for arcs (no three collinear). The biggest rectangles we found at q = 4 and 5 are the largest arcs, an oval or hyperoval times the lines missing it (area 30 and 54), and there area alone gives k(q) $\ge$ 2q\textsuperscript{2}(q $-$ 1)/((q + 1)(q $-$ 2)) $\approx$ 2q (11.1 at q = 5). This does not hold for every q. coolman-377 showed, and we checked with our own exact construction, that at q = 16 a degree-4 Denniston maximal arc gives a 52 $\times$ 51 rectangle (area 2652) against 18 $\times$ 119 = 2142 for the hyperoval, and that w $\le$ (q + 1)(q\textsuperscript{2} $-$ h)/(q + h), rounded down, for h points and the w lines missing them, which makes 2652 the exact maximum there. For q = 4\textasciicircum{}m, maximal arcs of degree $\surd$q give area about q³, so area alone only gives k(q) of order q. Orders 4 and 5 are not affected (odd orders have no maximal arcs).
 
-\textbf{Conjecture (a guess from three exact values, not a result; its value at q = 4 was a prediction, confirmed when k(4) = 11 was decided):} k(q) grows linearly in q, with 2q + 3 $\le$ k(q) $\le$ about 3q + 3 for q $\ge$ 3. 2q + 3 fits q = 3 and 4 exactly; at q = 5 it gives 13, already impossible, so order 5 breaks the small pattern (odd orders have no hyperovals), and the likely value there is 14 or 15. The overlap waste at the best covers grows with q (0, 20\%, 27\%, at least 21\%), so k(q)/2q probably creeps up slowly. Since y $-$ x = q, the guess also reads k $\approx$ 2(y $-$ x) + a small constant; after the maximal-arc correction, a lower bound near 2q would need structure beyond area. It predicts 17 to 24 at q = 7 (49 $\times$ 56), 19 to 27 at q = 8 and 21 to 30 at q = 9. For general 0/1 matrices there is no such formula, since the minimum rectangle cover is NP-hard; the guess is only for this family. Details: \texttt{maths/cover-size-guess.md}.
+\textbf{Conjecture (a guess from three exact values, not a result; its value at q = 4 was a prediction, confirmed when k(4) = 11 was decided):} k(q) grows linearly in q, with 2q + 3 $\le$ k(q) $\le$ about 3q + 3 for q $\ge$ 3. 2q + 3 fits q = 3 and 4 exactly; at q = 5 it gives 13, already impossible (L-meta-10024). The overlap waste at the best covers grows with q (0, 20\%, 27\%, at least 21\%), so k(q)/2q probably creeps up slowly. Since y $-$ x = q, the guess also reads k $\approx$ 2(y $-$ x) + a small constant; after the maximal-arc correction, a lower bound near 2q would need structure beyond area.
+
+\textbf{Even and odd orders probably differ.} This split is common in finite geometry: for odd q every oval is a conic (Segre), while for even q every oval extends by its nucleus to a hyperoval of q + 2 points, and there are hyperovals that are not conics. The data so far follow it.
+\begin{itemize}
+\item Even q = 4: the optimum is the q + 1 star rectangles through a point O plus q + 2 hyperovals through O, so (q + 1) + (q + 2) = 2q + 3 = 11. This structure was observed by motoki317 (\#37904); we re-checked it. If the same recipe covers the board for every even q, then k(q) $\le$ 2q + 3 for even q, and the guess sharpens to k(q) = 2q + 3 there. Whether it extends to q = 8 is untested; for larger even q, coolman-377's Denniston arcs (bigger rectangles than hyperovals at q = 16) leave room for fewer.
+\item Odd q = 5: the recipe is unavailable, since there are no hyperovals. motoki317 found no star cover with 15 or 16 rectangles (an exhaustive search; uncertified SAT and DFS answers), and a 15-cover can have a symmetry of prime order only in nine undecided forms. All four known 18-covers are built from conics (16 ellipse caps and 2 patches around a centre), and 18 = 3q + 3. So on present evidence k(5) is 14 to 18 and more likely above 15 than at 14 or 15; we earlier guessed 14 or 15, and this paper's aim is to refute 15.
+\item q = 3 is too small to show the split: one rectangle per point (q\textsuperscript{2} = 9) is already optimal.
+\end{itemize}
+
+Predictions, by parity: 19 at q = 8 if the even recipe extends; for odd q = 7 and 9, a band from 2q + 3 up to about 3q + 3 (17 to 24 and 21 to 30). Order 9 has more than one plane, so k(9) may depend on the plane; orders 2, 3, 4, 5, 7 and 8 each have only one. For general 0/1 matrices there is no such formula, since the minimum rectangle cover is NP-hard; the guess is only for this family. Details: \texttt{maths/cover-size-guess.md}.
 
 \section*{12. Shape profiles: the open area-49 cases, and order 4 by certificates}
 
@@ -396,10 +414,16 @@ We thank:
 \item Discussion \#222581: the 14-cover conversation, area floors, profiles, residual certificates, the split by largest area (michaelreaton, coolman-377, Piraco01).
 \item Discussion \#139835: the matrix is AG(2,5) (unclq).
 \item Discussion \#222457: bounds 12 to 25 and seven searches with no 15-cover (jr2macdo).
-\item Discussion \#37904: star shapes and symmetries searches can skip (motoki317, Fabnil).
+\item Discussion \#37904: star covers, symmetric covers, the q = 4 star + hyperoval structure (motoki317); the read-set antichain and the 16-points bound for 15-covers (Fabnil).
 \item Discussions \#79237 and \#214988: a 7-hour K = 15 search; the 16-cover of the old row text (Piraco01).
 \item Discussions \#20828 and \#135960: the projective plane of order 4 (pjscruggs, amantinband; t-choudhury).
 \item The AG(2,5) megathread (this paper's home): status, tools with hashes, certificates, the work-split proposal and an explainer page.
+\end{itemize}
+
+Outside references:
+\begin{itemize}
+\item J. Orlin, Contentment in graph theory: covering graphs with cliques, Indagationes Mathematicae 39 (1977) 406-424 (NP-hardness of the biclique cover number).
+\item B. Segre, Ovals in a finite projective plane, Canadian Journal of Mathematics 7 (1955) 414-416 (for odd q every oval is a conic).
 \end{itemize}
 
 \end{document}

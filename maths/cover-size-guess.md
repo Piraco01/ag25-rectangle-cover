@@ -80,6 +80,9 @@ q(q − n + 1)/n − 1 affine lines that miss it. For n = 2 this is the hyperova
   decided on 2026-12-12 (no 10-cover, two independent programs; results/q4/), so the guess passed its first real test.
 - At q = 5, 2q + 3 = 13 is already impossible, so order 5 breaks the small pattern (the "transition at order 5" idea;
   odd q has no hyperovals). The likely value there is 2q + 4 or 2q + 5, i.e. **14 or 15**.
+  *Revised 2026-12-12:* motoki317's results (no star cover with 15 or 16; a 15-cover has no prime-order symmetry except
+  in nine undecided forms) and the conic structure of all known 18-covers now point above 15; see paper Section 11,
+  which splits the guess by parity (even q: stars + hyperovals give 2q + 3 at q = 4; odd q: no hyperovals).
 - Cap-based constructions give about 3q + 3 (18 at q = 5): an upper trend, not a bound.
 - The overlap loss at the best covers grows with q (0, 20%, 27%, at least 21% at q = 5), so k(q) / 2q probably
   creeps up slowly rather than settling at 2q + constant.
