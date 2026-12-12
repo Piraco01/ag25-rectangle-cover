@@ -32,6 +32,7 @@ Nothing starts until every line is yes. Say the answers when proposing the run.
 | 9 | Does every closure come with a certificate an exact checker verifies, and is the checker tamper-tested? | A rounding checker rejected a correct tight certificate. |
 | 10 | Does it use the shortcut store and end with an anchor (§5)? | So nothing is re-run to be checked. |
 | 11 | What is the stop rule (time, nodes, or a measured share), and what will the result decide? | Long runs with no decision attached prove little. |
+| 12 | For a small exact question (thousands of variables), has an off-the-shelf integer-program solver been tried first, as a timed trial and as an independent cross-check? | q = 4: HiGHS (in scipy, already installed) proved k(4) = 11 in 101 s on one core; our own search took 2,004 s on 11 cores. |
 
 ## 3. Maximum pruning: the ladder (apply from the top)
 
@@ -95,6 +96,7 @@ warm-start lag (2 rounds instead of 7, but 5× more pieces per round: slower); l
 | One huge kernel check (Lean) | 22 GB for the Shape facts | split into small slices (LEAN-METHOD) |
 | Re-running to check | validation used to mean running again | anchors (§5) |
 | Ideas not measured | warm-start lag looked good on paper, was slower | measure every cut alone (§3) |
+| Custom search before a stock solver | q = 4: 33 min on 11 cores for what HiGHS did in 101 s on 1 | checklist item 12 |
 
 ## 7. Reporting a run
 
