@@ -40,7 +40,8 @@ Tamper tests (a count or an area changed in a statement) make the cut fail, as t
 - Sent as asked: the frame for every q (550a775de651), Largest 50 (bd1375ee0d4a), Largest 54 (a44b2166fa98) and
   Largest 49 with two to nine (1adc473538f0). **They have left the direction's pending list without a decline or an
   adoption**; the direction task is now closed to takes. We asked the OpenGoat team privately whether they are truly
-  expired and which task should take them (21:10 UTC); waiting for the answer.
+  expired and which task should take them (21:10 UTC; no answer yet). On 2026-12-12 the hub lists all four as
+  "expired, not adopted: its task was settled without it".
 - The Lean proofs stay private until the credit question is settled; each is shared with the authors of its case.
 
 Nothing is running now. Open defect, not being worked on: the engine crashes about 1 run in 20 with the bounds file

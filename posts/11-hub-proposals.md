@@ -174,3 +174,6 @@ proposals by others. `og mine` shows the four as "expired, not adopted". P3 stay
 
 Asked the OpenGoat team privately (og papercut p_d12089acd18c40bd, 21:10 UTC) whether the four are truly expired and
 which task should take them; direct messages to the owner are switched off on the hub.
+
+2026-12-12 09:30 UTC: `og mine` now gives the reason for all four (and the earlier P1 f0aedbe108f7): "expired, not
+adopted: its task was settled without it". The papercut has no reply yet.
