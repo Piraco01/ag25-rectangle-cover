@@ -21,6 +21,21 @@ floor 669 cap 49 a = 10..14, cap 48 xmin 0 and 63).
 | floor676_cap50/ | area 50, a = 1-4, at total area ≥ 676: results only (all open) | - | open |
 | probeC_d3/ | Probe C depth 3 (2026-12-12): b49_0 / b49_1, 48 nodes each, cases a = 2 .. 9: exports, node files, results, certificates, summaries | chk14node | all 768 VALID (anchor probeC-depth3) |
 | xmin_tests/ | area 48 node LP at xmin 63 (`c63`): test run for the floor-free route (the final floor-free certificate is whole_case/cap48_xmin0.*) | chk14node | VALID |
+| b49_profiles_669/ | area 49, a = 2 .. 9, at total area ≥ 669: shape profiles closed by pinned-count LPs (coolman-377's casework; 33 stay open, open_profiles.txt) | chk14node | closed profiles VALID |
+| b49_profiles_677/ | the same at total area ≥ 677 | chk14node | closed profiles VALID |
+| q4_k10_profiles/ | k(4) ≥ 11: every 10-rectangle profile of the order-4 board excluded | chk14node (board 4) | VALID |
+
+**Certificates stored with their results** (one copy only, in the results folder; listed here so this page is complete):
+
+| Folder | What | Checker | Status |
+|---|---|---|---|
+| [../results/area50_679/](../results/area50_679/README.md) | area 50 at floor 679, the full profile run, one file set per case a (certificates in parts of 5,000) | chk14node v6 | <!--a50c-->a = 14, 13, 12, 11 published and VALID (every closed profile verified); open profiles so far: 39; still to run: a = 10, 1, 2, 3, 4, 9, 8, 7, 6, 5<!--/a50c--> |
+| [../results/item2_sample679/](../results/item2_sample679/) | timing sample: area 50 and 54 profiles at floor 679 | chk14node | closed ones VALID |
+| [../results/b49_cap669/](../results/b49_cap669/) | 161 open area-49 profiles at floor 669 rerun with local count caps | chk14node | closed ones VALID |
+| [../results/b49_cuts669/](../results/b49_cuts669/) | area-49 profiles with the degree rule and saturated-pair cut (v11, v12) | chk14node | closed ones VALID |
+| [../results/b49_coolman679/](../results/b49_coolman679/) | coolman-377's 26 area-49 profiles at floor 679 with local count caps | chk14node | 11 closed VALID, 15 open |
+| [../results/boxes_q4test/](../results/boxes_q4test/) | box certificates (order 4, planted case), 155 closed boxes, plus tamper tests | chk14node v9 | VALID; forged ones refused |
+| [../results/q4_frame/](../results/q4_frame/) | order-4 tests of the general-q node LP | chk14node (board 4) | VALID |
 
 A node certificate closes only its node; a branch or case is closed only when every node in it is (see 02-status.md).
 Deliberately broken copies used to test the checkers are not stored, and neither is a first xmin-0 test that used the
