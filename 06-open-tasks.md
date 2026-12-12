@@ -31,7 +31,8 @@ which arrived 12-12 (discussioncomment-20342083), so it can start after item 3.
 
 | Rank | Item | Why now | Needs (hardware / software) | Est. run time |
 |---|---|---|---|---|
-| 1 | 7b close area-49 profiles (item 3: stronger profile LP) | the only listed route that can finish area 49, a = 2..9, and the kind of method that could scale to 15; at q = 4 the same route closed everything | desk (cuts in nodelp v10 and chk14node v4), then CPU 10 cores | coding about a session; each measure seconds to minutes |
+| 1 | item 2: area 50 / 54 profiles at floor 679 (coolman-377's profile casework; nodelp v12 / chk14node v6) | next in the agreed queue; item 3 is paused | CPU 10 cores; Python only lists profiles | being sized 12-12 (profile counts first) |
+| 1b | 7b close area-49 profiles (item 3: stronger profile LP) | PAUSED 12-12: 33 open at floor 669, 14 of coolman-377's at 679; v13, v14, v15 cuts gave nothing; waits for coolman-377's answer to post 19 | desk, then CPU 10 cores | seconds per measure |
 | 2 | 1a Lean: area 49 with one 7 × 7 | certificate and pipeline both exist: a sure next piece | Lean 4.36 + Mathlib: 1 core, 8-10 GB (cap 12) | writing about 1 session; each full check 10-15 min (area 48: 825 s, 9.55 GB) |
 | 3 | 2 Lean: floor 663, then 669 | unlocks 1b and every piece above floor 662 | Lean: 1 core, unknown memory (the DP over excess allocations is the heavy part) | unknown until sized; likely several checks of 10-15 min |
 | 4 | 7a engine crash | the correctness of search logs made with the bounds file | CPU 10 cores, full_minbare + bounds file; no memory checker installed (would need its own yes) | hours: about 1 crash in 20 runs, so 20-40 runs to reproduce |
