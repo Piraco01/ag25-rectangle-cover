@@ -154,7 +154,7 @@ added here the same day, with its link, and the other files point here instead o
 | Proved in Lean | 662 | our Lean frame, Stage 3 (private repo) |
 | Reproduced with our own tools | 670 (all four caps; area 54 at 669) | certificates/floor670/, certificates/floor669_cap54/ |
 | Premise our tools use | 669 | LP default XMIN 69 |
-| Best replayed by its authors | 679 | coolman-377, 12-12 (floors 678 and 679 replayed; discussioncomment-20338084) |
+| Best replayed by its authors | 680 | coolman-377, 12-12 20:39 ("floor 680 is now independently verified"; discussioncomment-20349333) |
 | Reported, replay pending | - | - |
 
 | Floor | Who | When | How | Our check |
@@ -173,6 +173,7 @@ added here the same day, with its link, and the other files point here instead o
 | **677** | coolman-377 | 12-12 09:15 (#222671, discussioncomment-20336708) | total area 676 excluded; replayed independently by coolman-377 | - |
 | 678 | coolman-377 (first computed with their AI assistant Astra) | 12-12 09:15 (same comment); replayed 12-12 10:41 (discussioncomment-20338084) | total area 677 excluded; independently replayed by coolman-377 | - |
 | **679** | coolman-377 | 12-12 10:41 (#222671, discussioncomment-20338084) | total area 678 excluded: all six stages passed, 64 exact integer certificates, zero unresolved cases; replayed independently by coolman-377. Consequence (theirs): largest area 49 with at most six 7 × 7 is excluded by area alone; their area-49 ledger has 12 profiles at total area 679, 8 at 680, 6 at 681 | - |
+| **680** | coolman-377 | 12-12 20:39 (#222671, discussioncomment-20349333) | total area 679 excluded, after replaying the 12 cap-49 certificates of our cut ledger (including ID 8); independently verified by coolman-377. Consequences (theirs): five area-49 profiles open at 679 are excluded, nine remain (six at 680, three at 681; their CSV); the area-50 census drops from 120,849 to 92,921 profiles | - (our area-50 run uses 679) |
 
 Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
 
