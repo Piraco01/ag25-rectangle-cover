@@ -14,7 +14,8 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 | [03-pipeline.md](03-pipeline.md) | how the tools fit together (diagram + steps), from the matrix to Lean |
 | [04-priority-list.md](04-priority-list.md) | methods and cuts ranked by what they measurably remove, including what did not help |
 | [05-split-proposal.md](05-split-proposal.md) | the remaining work as checkable pieces anyone can take (nothing is claimed) |
-| [06-open-tasks.md](06-open-tasks.md) | everything else that is needed: Lean, tool ports, reviews, write-up, repository |
+| [06-open-tasks.md](06-open-tasks.md) | everything else that is still open: Lean, tool ports, reviews, write-up, repository |
+| [06-open-tasks-done.md](06-open-tasks-done.md) | finished open-task items, word for word with their history (moved 2026-12-12) |
 | [07-instructions.md](07-instructions.md) | instructions for teams and their agents: C++, threads, the live core switch, Lean memory, tool versions |
 | [08-tools.md](08-tools.md) | every tool: role, usage, sanity check, known gaps; build lines |
 | [SEARCH-METHOD.md](SEARCH-METHOD.md) | **how we search**: the checklist before any run, the pruning ladder (what to apply first, measured), when not to search, and every mistake with the rule it gave |
