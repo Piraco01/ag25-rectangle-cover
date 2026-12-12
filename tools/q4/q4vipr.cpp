@@ -1,3 +1,4 @@
+// q4vipr v2 (v1 kept as git history; v2 adds case fixings: case=FILE with lines "fix j v")
 // q4vipr v1 (Piraco01 with Claude, 2026-12-12): a VIPR 1.1 certificate that the plain covering integer program of the
 // order-4 board (240 zeros, 6,294 maximal all-zero rectangles, minimise the number of rectangles) has optimum exactly 11.
 // Idea of a checkable proof log: coolman-377 (#222671). Format and checker: VIPR by K. Cheung, A. Gleixner, D. Steffy
@@ -33,7 +34,8 @@ static const ll D = 1LL << 32; static const double PRUNE = 10.0 + 1e-5;
 static string CORES; static atomic<ll> NODES(0), LEAVES(0), UNCOV(0), MAXN(LLONG_MAX); static atomic<bool> FOUND10(false);
 static int cores_now() { FILE* f = fopen(CORES.c_str(), "r"); int c = 1; if (f) { if (fscanf(f, "%d", &c) != 1) c = 1; fclose(f); } return max(1, c); }
 static string i128s(i128 v) { if (v == 0) return "0"; bool neg = v < 0; if (neg) v = -v; string s; while (v) { s += char('0' + int(v % 10)); v /= 10; } if (neg) s += '-'; reverse(s.begin(), s.end()); return s; }
-struct Fix { int j; int v; };   // x_j fixed to v (0 or 1) by an asm line at this depth
+struct Fix { int j; int v; };
+static vector<int> LO0, UP0;   // case fixings (model bounds): default 0 / 1   // x_j fixed to v (0 or 1) by an asm line at this depth
 // A worker: one HiGHS instance; solves a subtree in DFS order; writes the subtree in preorder to a fragment:
 //   "B j" branch on x_j (child x_j<=0 first, then x_j>=1), "L p ref:lam ..." leaf; refs: g<i> global index, a<d> the
 //   asm line at depth d of the path (whatever its sense, fixed by the path), "c" the cutoff line.
@@ -45,10 +47,10 @@ struct Worker {
         lp.row_lower_.assign(NZ, 1.0); lp.row_upper_.assign(NZ, kHighsInf); lp.a_matrix_.format_ = MatrixFormat::kColwise;
         lp.a_matrix_.start_.push_back(0);
         for (int j = 0; j < N; j++) { for (int z : RZ[j]) { lp.a_matrix_.index_.push_back(z); lp.a_matrix_.value_.push_back(1.0); } lp.a_matrix_.start_.push_back((int)lp.a_matrix_.index_.size()); }
-        h.passModel(lp); lo.assign(N, 0); up.assign(N, 1);
+        h.passModel(lp); lo = LO0; up = UP0; for (int j = 0; j < N; j++) if (lo[j] != 0 || up[j] != 1) h.changeColBounds(j, lo[j], up[j]);
     }
     void setfix(int j, int v) { if (v == 0) up[j] = 0; else lo[j] = 1; h.changeColBounds(j, lo[j], up[j]); }
-    void unfix(int j) { lo[j] = 0; up[j] = 1; h.changeColBounds(j, 0, 1); }
+    void unfix(int j) { lo[j] = LO0[j]; up[j] = UP0[j]; h.changeColBounds(j, lo[j], up[j]); }
     int asm_depth(int j) { for (int d = (int)path.size() - 1; d >= 0; d--) if (path[d].j == j) return d; return -1; }
     // returns: 0 closed (leaf written), 1 branch on *bj
     int node(int* bj) {
@@ -57,7 +59,7 @@ struct Worker {
             bool dead = true; for (int j : ZR[z]) if (up[j]) { dead = false; break; }
             if (!dead) continue;
             UNCOV++; LEAVES++;
-            if (cert) { fprintf(out, "L %d g%d:1", (int)ZR[z].size() + 1, 2 * N + z); for (int j : ZR[z]) fprintf(out, " a%d:-1", asm_depth(j)); fputc('\n', out); }
+            if (cert) { fprintf(out, "L %d g%d:1", (int)ZR[z].size() + 1, 2 * N + z); for (int j : ZR[z]) { int d = asm_depth(j); if (d >= 0) fprintf(out, " a%d:-1", d); else fprintf(out, " g%d:-1", N + j); } fputc('\n', out); }
             return 0;
         }
         h.run();
@@ -79,8 +81,8 @@ struct Worker {
                         ll d = dj[j]; if (!d) continue;
                         // d > 0: lambda = -d on an L line x_j <= u (global upper bound, or asm x_j <= 0);
                         // d < 0: lambda = -d on a G line x_j >= l (global lower bound, or asm x_j >= 1)
-                        if (d > 0) { if (up[j] == 0) fprintf(out, " a%d:%lld", asm_depth(j), -d); else fprintf(out, " g%d:%lld", N + j, -d); }
-                        else { if (lo[j] == 1) fprintf(out, " a%d:%lld", asm_depth(j), -d); else fprintf(out, " g%d:%lld", j, -d); }
+                        if (d > 0) { int ad = up[j] == 0 ? asm_depth(j) : -1; if (ad >= 0) fprintf(out, " a%d:%lld", ad, -d); else fprintf(out, " g%d:%lld", N + j, -d); }
+                        else { int ad = lo[j] == 1 ? asm_depth(j) : -1; if (ad >= 0) fprintf(out, " a%d:%lld", ad, -d); else fprintf(out, " g%d:%lld", j, -d); }
                     }
                     fputc('\n', out);
                 }
@@ -111,6 +113,10 @@ int main(int argc, char** argv) {
     for (int i = 6; i < argc; i++) { string a = argv[i]; if (a.rfind("frontier=", 0) == 0) FRONT = atoi(a.c_str() + 9); if (a.rfind("maxnodes=", 0) == 0) MAXN = atoll(a.c_str() + 9); }
     { ifstream f(argv[1]); f >> NZ >> N; RZ.assign(N, {}); ZR.assign(NZ, {}); string line; getline(f, line);
       for (int j = 0; j < N; j++) { getline(f, line); istringstream is(line); int z; while (is >> z) { RZ[j].push_back(z); ZR[z].push_back(j); } } }
+    LO0.assign(N, 0); UP0.assign(N, 1); string CASEF;
+    for (int i = 6; i < argc; i++) { string a = argv[i]; if (a.rfind("case=", 0) == 0) CASEF = a.substr(5); }
+    if (!CASEF.empty()) { ifstream f(CASEF); string w; int j, v, nf = 0; while (f >> w >> j >> v) { if (w != "fix" || j < 0 || j >= N || (v != 0 && v != 1)) { fprintf(stderr, "bad case line\n"); return 2; } if (v) LO0[j] = 1; else UP0[j] = 0; nf++; }
+      printf("case %s: %d fixings\n", CASEF.c_str(), nf); }
     vector<int> cov; { ifstream f(argv[2]); string w; while (f >> w) { bool num = !w.empty() && all_of(w.begin(), w.end(), ::isdigit); if (num && w.find('=') == string::npos) cov.push_back(stoi(w)); } }
     // the cover file is "RESULT K=11 FOUND cover: j1 ... j11": keep the numbers after "cover:"
     { ifstream f(argv[2]); string all((istreambuf_iterator<char>(f)), istreambuf_iterator<char>()); size_t p = all.find("cover:"); cov.clear(); if (p != string::npos) { istringstream is(all.substr(p + 6)); int j; while (is >> j) cov.push_back(j); } }

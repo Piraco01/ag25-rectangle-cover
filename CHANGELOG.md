@@ -6,6 +6,12 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **q4vipr v2** (case fixings, `case=FILE`; v1 in git history): the symmetry step done outside the log, one VIPR
+  instance per anchor case (tools/q4/cases: A = contains area-30 rectangle 0, the single area-30 orbit; B1-B3 = no
+  area-30, area-24 orbit k represented by rectangles 48, 49, 50, earlier orbits banned; C = no area 30 or 24).
+  Measured with 20,000-node caps on 10 threads: C closes at the root (1 node); A closes no leaf (102 s); B1 closes 8
+  (73 s). Route not viable with an LP tree: fixing the anchor does not lift the LP enough. Parked with v1.
+
 - **q4vipr v1** (`tools/q4/q4vipr.cpp`, new; coolman-377's proof-log idea): plain LP branch and bound on the order-4
   covering program that writes a VIPR 1.1 certificate (optimum exactly 11: the known 11-cover, cutoff "at most 10",
   leaves closed by exact integer multipliers, splits by `uns`) for the standard checker viprchk (Cheung, Gleixner,
