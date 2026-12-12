@@ -18,11 +18,18 @@ Machine: 12 logical cores, 32 GB RAM, CPU only (no GPU). Two kinds of load: **CP
 all 11 free cores, so run one at a time; a **Lean** check uses one core but up to 12 GB, so at most one at a time, and it
 can run beside a CPU job only with that job's cores lowered by one. "Desk" = writing and thinking, no heavy load.
 Run times are estimates from our own logs unless marked unknown.
-Done 2026-12-12: q = 4, k(4) = 11 (results/q4/; was rank 1).
+Done 2026-12-12: q = 4, k(4) = 11 (results/q4/; was rank 1); and later the same day **k(4) >= 11 with exact
+certificates** by the profile route ported to any q (certificates/q4_k10_profiles, anchor q4-k10-profiles).
+
+**Agreed queue (Piraco01, 2026-12-12):** item 5 (q = 4 proof log): DONE, except 7g below; then item 3 (stronger
+profile LP: coolman-377's degree >= 3 and saturated-pair cuts; first measure: their 15 open floor-679 profiles and our
+161 open floor-669 profiles, now with local count caps); then item 2 (area 50 / 54 profiles at floor 679); then item 4
+(Lean environment gate, LEAN-METHOD 7a+). Item 1 (our own area-49 count at floor 679) waits for coolman-377's list,
+which arrived 12-12 (discussioncomment-20342083), so it can start after item 3.
 
 | Rank | Item | Why now | Needs (hardware / software) | Est. run time |
 |---|---|---|---|---|
-| 1 | 7b close Probe C nodes in classes | the only listed route that can finish area 49, a = 2..9, and the kind of method that could scale to 15 | desk first; tests: CPU 10 cores, nodelp v7 + HiGHS, chk14node | design unknown (days); each test sample about 5 min |
+| 1 | 7b close area-49 profiles (item 3: stronger profile LP) | the only listed route that can finish area 49, a = 2..9, and the kind of method that could scale to 15; at q = 4 the same route closed everything | desk (cuts in nodelp v10 and chk14node v4), then CPU 10 cores | coding about a session; each measure seconds to minutes |
 | 2 | 1a Lean: area 49 with one 7 × 7 | certificate and pipeline both exist: a sure next piece | Lean 4.36 + Mathlib: 1 core, 8-10 GB (cap 12) | writing about 1 session; each full check 10-15 min (area 48: 825 s, 9.55 GB) |
 | 3 | 2 Lean: floor 663, then 669 | unlocks 1b and every piece above floor 662 | Lean: 1 core, unknown memory (the DP over excess allocations is the heavy part) | unknown until sized; likely several checks of 10-15 min |
 | 4 | 7a engine crash | the correctness of search logs made with the bounds file | CPU 10 cores, full_minbare + bounds file; no memory checker installed (would need its own yes) | hours: about 1 crash in 20 runs, so 20-40 runs to reproduce |
@@ -64,7 +71,11 @@ checks. Lower or raise a CPU job with its live cores file.
        shape profiles** (one pinned-count LP per profile): at our floor 669, 8,486 of 8,647 area-49 profiles closed,
        161 open (certificates/b49_profiles_669); splitting them by placements measured 12-12: depth 1
        closes 0 of 322, depth 2 would be about 1.3 million LPs with most staying open (results/b49_split669): needs a
-       class-wise argument or a stronger LP;
+       class-wise argument or a stronger LP; **12-12 later: local count caps (coolman-377's suggestion, nodelp v10 /
+       chk14node v4)**: on coolman-377's 26 floor-679 profiles 11 close (5 of their 20 open: ids 5, 7, 14, 16, 24), 15 open
+       (results/b49_coolman679). Next (item 3): rerun our 161 open floor-669 profiles with the caps (needs a yes; minutes);
+       add degree >= 3 on both shores and the saturated-pair cut T + (M-1)S <= MN (per shape pair and shore; coefficients
+       from the local shape counts) to nodelp, with the same rules in the exact checker; measure on the 15 and the 161;
    7c. **certificate transfer** (a certificate closed its parent node, 54.04 < 55): **WIP, coolman-377's pilot (12-12)**;
    7f. **q = 4 proof log** (coolman-377's suggestion, 12-12): run the plain covering model with "at most 10 rectangles"
        in a solver that writes a checkable infeasibility proof, so others can verify k(4) >= 11 without our search;
@@ -76,6 +87,10 @@ checks. Lower or raise a CPU job with its live cores file.
        chk14node v4, local count caps), closes all 15,203 profiles for 10 rectangles in 16 s; every certificate verified
        exactly, list complete (q4complete.py); anchor q4-k10-profiles. Open: the general-q frame derivation as a
        written proof (or in Lean), so the result rests only on checked steps;
+   7g. **general-q score step as a written proof** (from the frame inequality, proved for every finite field in Lean as
+       `affine_frame`, held privately, to the per-point / per-line scores, excess caps and class packing the LP uses at
+       general q): today derived in maths/frame14 "General q" and checked in exact rationals on q = 4 and 5; k(4) = 11
+       rests on it. Desk, then possibly Lean (1 core, memory unknown).
    7d. a cheaper LP solve (HiGHS is about 85% of node time after v7; warm starts from the parent's columns);
    7e. a bitwise pass on the search engine (bit-sliced counters in the lag bound).
 7a. **Engine crash** (nobody on it): with the bounds file and several threads, full_minbare crashes about 1 run in 20
