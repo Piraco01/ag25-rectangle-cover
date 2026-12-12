@@ -1,4 +1,4 @@
-# Open tasks NOT covered by the work split (updated 2026-12-11)
+# Open tasks NOT covered by the work split (updated 2026-12-12)
 
 The split (05-split-proposal.md) covers the search and LP pieces. Everything below is also needed and is free for
 anyone to take; please say in the megathread if you start one.
@@ -10,6 +10,7 @@ anyone to take; please say in the megathread if you start one.
     invited each open piece as its own closed statement: **sent 2026-12-11** as P4 largest 50 (bd1375ee0d4a), P5 largest
     54 (a44b2166fa98), P6 area 49 with 2-9 (1adc473538f0), not `--mine`. **Status 21:00 UTC: P2, P4, P5 and P6 have left the direction task's pending list (the task is now
     closed to takes, `open: false`) without being declined or adopted**; newer proposals by others are listed there.
+    2026-12-12: the hub gives the reason for all four: "expired, not adopted: its task was settled without it".
     So none of the four will get an owner's decision; re-sending needs a task that takes them and Piraco01's yes. The
     megathread is updated after the outcome (Piraco01).
     coolman-377's PR #3 (area floor 676): **merged 2026-12-11** (reviewed: checksums match, scripts read, not run).
@@ -61,7 +62,7 @@ anyone to take; please say in the megathread if you start one.
    7b. close nodes in **classes**: an argument or certificate that covers a whole subtree or a family of nodes at once
        (for example by the shapes the fixed rectangles leave, rather than the rectangles themselves);
    7c. **certificate transfer**: a certificate often still closes a related node (tested: one closed its parent node,
-       recomputed bound 54.04 < 55); try neighbours' certificates before solving;
+       recomputed bound 54.04 < 55); try neighbours' certificates before solving; **WIP (coolman-377, pilot on the benchmark; 2026-12-12)**;
    7d. a cheaper LP solve: after v7 the HiGHS solve is about 85% of node time (warm starts from the parent's columns);
    7e. a bitwise pass on the search engine itself (ideas in the work log: bit-sliced counters in the lag bound).
 7a. **Open (nobody on it now)** Engine crash: with the bounds file and several threads, full_minbare crashes about 1 run in 20 (heap corruption)
