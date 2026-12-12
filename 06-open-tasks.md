@@ -21,6 +21,8 @@ Run times are estimates from our own logs unless marked unknown.
 Done 2026-12-12: q = 4, k(4) = 11 (results/q4/; was rank 1); and later the same day **k(4) >= 11 with exact
 certificates** by the profile route ported to any q (certificates/q4_k10_profiles, anchor q4-k10-profiles).
 
+**Plan for 15 (2026-12-12): [10-plan-15.md](10-plan-15.md)** (desk plan; P0 = finishing 14 with the cuts below).
+
 **Agreed queue (Piraco01, 2026-12-12):** item 5 (q = 4 proof log): DONE, except 7g below; then item 3 (stronger
 profile LP: coolman-377's degree >= 3 and saturated-pair cuts; first measure: their 15 open floor-679 profiles and our
 161 open floor-669 profiles, now with local count caps); then item 2 (area 50 / 54 profiles at floor 679); then item 4

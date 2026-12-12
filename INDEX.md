@@ -8,6 +8,7 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 
 | File | What it is |
 |---|---|
+| [10-plan-15.md](10-plan-15.md) | plan for no 15-cover (refuting L-meta-10025): sizing (10^10.4 profiles at floor 657), phases P0-P6, risks, first steps |
 | [README.md](README.md) | front page: the problem, where things are, credit, licence |
 | INDEX.md | this file |
 | [02-status.md](02-status.md) | every case: closed or open, by what method, checked how, who established and who validated it; what is in Lean; the work in progress |

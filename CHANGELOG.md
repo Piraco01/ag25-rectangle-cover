@@ -16,6 +16,10 @@ our work log; their dates are the day the version was first used.
   output identical; v3 re-checked all 8,486 floor-669 certificates, 8,486 verified (a2..a9 as before); at start-up v3 checks that its
   general exact formulas equal the q = 5 ones as fractions on a test grid. Gain: the q = 4 profiles can be solved and
   checked by the same tools; loss: none measured (7.4 s against 7.7 s on the 323).
+- **count_profiles.py** (`tools/profiles/`, new): counts shape profiles of K maximal rectangles with total area >=
+  FLOOR, in all and by largest area, from the board itself (33 shapes, 360,905 rectangles asserted). Sizing for
+  10-plan-15.md. Check: K = 14, floor 669, largest area 49 gives 10,619 profiles (a = 1..14), consistent with the
+  8,647 for a = 2..9 in certificates/b49_profiles_669.
 - **Old versions and helpers now in the bundle** (no code change): `tools/search/frame14/old/` (30 earlier versions
   that were kept only locally: nodelp v1-v5, chk14 / chk14node v1, lp14 / lp14mt / verify14 / cert14 / count14 earlier
   versions, dirprof v0-v1, price14 s1), `tools/search/frame14/helpers/` (soundness and exploration scripts:
