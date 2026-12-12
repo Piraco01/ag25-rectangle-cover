@@ -60,7 +60,9 @@ checks. Lower or raise a CPU job with its live cores file.
 7. **Probe C** (area 49 by node LPs below the engine's nodes). Depth 3 closes every sampled node (768 of 768,
    certificates/probeC_d3). Blocker: about 10^8.3 nodes per branch at depth 2 and 10^12 at depth 3, about 5.5
    thread-seconds per node LP. Open:
-   7b. close nodes in **classes** (one certificate or argument for a whole family of nodes);
+   7b. close nodes in **classes** (one certificate or argument for a whole family of nodes); **12-12: by coolman-377's
+       shape profiles** (one pinned-count LP per profile): at our floor 669, 8,486 of 8,647 area-49 profiles closed,
+       161 open (certificates/b49_profiles_669); next: split the 161 open profiles;
    7c. **certificate transfer** (a certificate closed its parent node, 54.04 < 55): **WIP, coolman-377's pilot (12-12)**;
    7d. a cheaper LP solve (HiGHS is about 85% of node time after v7; warm starts from the parent's columns);
    7e. a bitwise pass on the search engine (bit-sliced counters in the lag bound).

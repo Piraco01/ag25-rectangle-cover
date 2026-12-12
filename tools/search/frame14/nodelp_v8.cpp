@@ -188,6 +188,7 @@ static double coverT(const vector<pair<unsigned, unsigned>>& cv) {
 }
 struct NodeRes { string status; double value = NAN, upper = NAN; int rounds = 0, classes = 0; size_t cols = 0, tags = 0; double secs = 0;
     double tAllow = 0, tInit = 0, tLP = 0, tPrice = 0, tAdd = 0; size_t nInit = 0; string cert; };   // v4: per-phase timers (seconds), initial column count
+static double CLOSEMARGIN = 1e-6;   // v8: env NODELP_MARGIN (default 1e-6, as v7): close only with this much room, so rounding to the certificate grid keeps the bound below the need
 static bool TRACE = false; static int SEEDK = 40, CAPC = 200; static const double PEN = 1e3;   // v5: env NODELP_SEED (0 = v4 full seeding), NODELP_CAPC (0 = no cap)
 static FILE* CERTF = nullptr; static mutex CERTMU;   // v5: certificates of closed nodes (OUT.certs)   // env NODELP_TRACE=1: one stderr line per round
 // the node rule for point/line v of side s (shared by solve and check)
@@ -338,7 +339,7 @@ static NodeRes solveNode(const Case& C, const vector<pair<unsigned, unsigned>>& 
                            sol.col_value[n], ncols, added, slotKey.size(), dLP, R.tPrice, R.tAdd, secs());
         double upper = -(obj + sumMin);   // t <= -(penalised LP optimum) <= -(master obj + sum of least reduced costs)
         best_upper = min(best_upper, upper); R.upper = best_upper; R.value = tval;
-        if (best_upper < C.NEED - 1e-6) { R.status = "closed";
+        if (best_upper < C.NEED - CLOSEMARGIN) { R.status = "closed";
             if (CERTF) {   // v5: certificate (checked by chk14node.exe, which recomputes everything else itself)
                 auto r6 = [](double v) { return (long long)llround(v * 1e6); }; string o;
                 char b[256]; snprintf(b, sizeof b, "NODECERT %s\nCASEC %d %d %d %d %d %d %d\nSHAPES %d", nid.c_str(), C.K, C.CAP, C.C2, C.ALO, C.AHI, C.XMIN, C.XMAX, n); o += b;
@@ -432,7 +433,7 @@ int main(int argc, char** argv) {
     SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS);
 #endif
     HW = max(2, (int)thread::hardware_concurrency());
-    FULLLP = getenv("NODELP_FULL") != nullptr; ONESROW = getenv("NODELP_NOONES") == nullptr; TRACE = getenv("NODELP_TRACE") != nullptr; if (getenv("NODELP_SEED")) SEEDK = atoi(getenv("NODELP_SEED")); if (getenv("NODELP_CAPC")) CAPC = atoi(getenv("NODELP_CAPC"));
+    FULLLP = getenv("NODELP_FULL") != nullptr; ONESROW = getenv("NODELP_NOONES") == nullptr; TRACE = getenv("NODELP_TRACE") != nullptr; if (getenv("NODELP_MARGIN")) CLOSEMARGIN = atof(getenv("NODELP_MARGIN")); if (getenv("NODELP_SEED")) SEEDK = atoi(getenv("NODELP_SEED")); if (getenv("NODELP_CAPC")) CAPC = atoi(getenv("NODELP_CAPC"));
     if (argc >= 2 && !strcmp(argv[1], "gen")) return genMode(argc, argv);
     if (argc >= 3 && !strcmp(argv[1], "check")) return checkMode(argv[2]);
     if (argc < 5 || strcmp(argv[1], "solve")) { fprintf(stderr, "usage: nodelp gen ... | nodelp solve NODEFILE CORESFILE OUT.jsonl [maxrounds]\n"); return 1; }

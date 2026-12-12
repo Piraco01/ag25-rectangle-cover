@@ -58,3 +58,5 @@ folder. `{PY}` and `{BIN}` in a check command stand for the Python interpreter a
 | probeC-depth1-2 | Probe C depths 1 and 2 (2026-12-10) | validate_probeC.py (chk14node + recount) |
 | probeC-depth3 (parent probeC-depth1-2) | Probe C depth 3: every sampled node closed | validate_probeC.py |
 | probeC-store | the shortcut store snapshot, every closure re-checked | check_store.py |
+| q4-k11 | k(4) = 11 on the order-4 board (two programs agree; no exact certificate for the lower bound) | q4anchor_check.py |
+| b49-profiles-669 (parent floor669-cap54) | largest area 49, a = 2..9, floor 669: 8,486 of 8,647 shape profiles closed (coolman-377's casework, michaelreaton's LP) | chk14node v2 on the gzipped certificates (chk_result_v2.py) |

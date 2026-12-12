@@ -27,7 +27,7 @@ Tamper tests (a count or an area changed in a statement) make the cut fail, as t
 | Shape | a maximal all-zero rectangle with area > 48 has area 49, 50 or 54 | true; **proved in Lean** 2026-12-12 (check_lean PASS, 754 s, 6.34 GB; held privately) |
 | Largest 48 | no 14-cover by maximal rectangles of area ≤ 48 | **proved in Lean on the floor piece** (held privately; 829 s, 9.70 GB); first closed by coolman-377 |
 | Largest 49, one 7 × 7 | as above, exactly one of area 49 | closed by computer (exact certificate at floor 662, 54.085 < 55); not yet in Lean |
-| Largest 49, two to nine | as above, 2 to 9 of area 49 | **open** |
+| Largest 49, two to nine | as above, 2 to 9 of area 49 | **open**; at our floor 669, 8,486 of 8,647 shape profiles closed with exact certificates, 161 open (coolman-377's profile casework, michaelreaton's LP; certificates/b49_profiles_669, 2026-12-12); at floor 677 (coolman-377's), 261 of 323 |
 | Largest 49, ten or more | as above, at least 10 of area 49 | closed by computer at floor 669 (needs floor 669 in Lean first) |
 | Largest 50 | maximal rectangles of area ≤ 50, at least one of 50 | **open** (a = 1 to 4 still open even at floor 676) |
 | Largest 54 | maximal rectangles, at least one of area 54 | **open**. Closed by computer at total area up to 669 (our LP: 663 to 668 on 12-10, exactly 669 today, 54.807547 < 55, verified, certificates/floor669_cap54/); coolman-377's floors exclude 670 to 675; 9, 10 or 11 rectangles of area 54 closed by coolman-377 (reported); open at 676 and above |

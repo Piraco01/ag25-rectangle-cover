@@ -1,0 +1,36 @@
+{
+ "name": "b49-profiles-669",
+ "made": "2026-12-12",
+ "claim": "Largest area 49, a = 2..9, total area >= 669 (our floor): 8,486 of 8,647 shape profiles (coolman-377's casework) closed by pinned-count LPs (michaelreaton's charge certificates), each certificate verified exactly by chk14node v2; 161 profiles open.",
+ "files": {
+  "certificates/b49_profiles_669/a2.certs.gz": "f1cbc400d42d1a6c2e2126b304bbb5893bab13386e70d36287a77d10277456c6",
+  "certificates/b49_profiles_669/profiles_a2.txt": "2ae865edcc3a4a0fcaecc8059a393e1e3f241a8f4ee5b318bef48e0186732e60",
+  "certificates/b49_profiles_669/a3.certs.gz": "b22de8d858d7369b3bed375c57a42b7aaf0a8fe486b58854ba0d5eb49a84e5cf",
+  "certificates/b49_profiles_669/profiles_a3.txt": "ea32b92355bda88729689c8a846ee2be375f07f125eb0ceee48ef178ddd51325",
+  "certificates/b49_profiles_669/a4.certs.gz": "699ad7f705fd8521f49bd2b90600e9a4cf84a181af8c4c1dd02981b02ae0658f",
+  "certificates/b49_profiles_669/profiles_a4.txt": "a24fa692cc940580a48af8354e55fb980f77e74ae427e8d8e6829b2365108d04",
+  "certificates/b49_profiles_669/a5.certs.gz": "9fa77188e4ecee156fce3ed489811e9303b14454b08b7e604e859cb95a6dc37b",
+  "certificates/b49_profiles_669/profiles_a5.txt": "de5ccbedf21e9141421002eea8b6e468dcfa0bb94c1184a523bd6c6b9e77a55e",
+  "certificates/b49_profiles_669/a6.certs.gz": "3c03f536a85613374130d63016be677799d6eb00e8a868c26c4185a730fc8723",
+  "certificates/b49_profiles_669/profiles_a6.txt": "014d85f9d76ec1f0b202e6437ea8f7be2c02402bd3c500c714197596b7ea62a5",
+  "certificates/b49_profiles_669/a7.certs.gz": "daacbba4bdd2b1d8ca5d4bec7d99f94868f4cb4c0b7c37c563b9f36e9b01d541",
+  "certificates/b49_profiles_669/profiles_a7.txt": "1e73bf9ea5960bfca4ead20011772099f70148759789df9e739352f082b95b1a",
+  "certificates/b49_profiles_669/a8.certs.gz": "55010e577800bc878dd4dee528e2c227e4a12f247bf72a4c4ad4d69750731ba7",
+  "certificates/b49_profiles_669/profiles_a8.txt": "88e57330a02cadd247884b800215228640e1afd2306f4fe34fd2031d91b04913",
+  "certificates/b49_profiles_669/a9.certs.gz": "b3c14c215372fb8d7a4945bdb35c2a59ab854615edd8a8628cc9ac0984b02382",
+  "certificates/b49_profiles_669/profiles_a9.txt": "b631f02b2deeff0283a245fca2d7ce40edfb2688790a2e16284654eb42dfe404",
+  "certificates/b49_profiles_669/results.jsonl.gz": "e382c833fbd16799f4c52ad19dd1ccc077b044f15a4bbc5b24a7ddfb41621baa",
+  "certificates/b49_profiles_669/open_profiles.txt": "6a224cdc9beb4ef329d49c77e6f9d6b2a7f07c13ebee35f37108c0b734b7395b"
+ },
+ "tools": {
+  "tools/search/frame14/chk14node_v2.cpp": "9fc15501e1a699f7890ddf0d334466651c04a42648ad4263cbce5dcbeec64155",
+  "tools/search/frame14/nodelp_v8.cpp": "54f37b98aab04b78a26c8895c83a30e6784fa3af40c54710aba7e440b17acccf",
+  "tools/profiles/mkcounts.py": "31a6ee835f5dc952518b86fb29b0440ca1d480e216e22e5ffea407861e6d07d5",
+  "tools/anchors/chk_result_v2.py": "c82acb09f65740eb193bb9aeb1859f5f808507ddf33800aa381347876fe7de5c"
+ },
+ "parents": [
+  "floor669-cap54"
+ ],
+ "check": "{PY} tools/anchors/chk_result_v2.py {BIN} exe=chk14node_v2.exe certificates/b49_profiles_669/a2.certs.gz certificates/b49_profiles_669/a3.certs.gz certificates/b49_profiles_669/a4.certs.gz certificates/b49_profiles_669/a5.certs.gz certificates/b49_profiles_669/a6.certs.gz certificates/b49_profiles_669/a7.certs.gz certificates/b49_profiles_669/a8.certs.gz certificates/b49_profiles_669/a9.certs.gz",
+ "result": "RESULT a2.certs.gz: closed 480, not verified 0 | RESULT a3.certs.gz: closed 931, not verified 0 | RESULT a4.certs.gz: closed 1037, not verified 0 | RESULT a5.certs.gz: closed 1071, not verified 0 | RESULT a6.certs.gz: closed 1319, not verified 0 | RESULT a7.certs.gz: closed 1318, not verified 0 | RESULT a8.certs.gz: closed 1160, not verified 0 | RESULT a9.certs.gz: closed 1170, not verified 0"
+}

@@ -6,6 +6,18 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **nodelp v8, closing margin** (`search/frame14/nodelp_v8.cpp`, same version, new option): env `NODELP_MARGIN`
+  (default 1e-6, unchanged behaviour) sets how far below the need the LP bound must be before a node is called closed.
+  Why: at floor 669, chk14node v2 rejected 2 of 8,486 profile certificates (LP 54.99994, exact 55.00004 after rounding
+  to the certificate grid). Checks: with 0.001 both close (54.22, 52.69) and verify; without the variable the source
+  path is the old one. Gain: no false "closed" near the boundary when used; loss: none measured (1.4 s for the two).
+- **chk14node v2 moved to its own file** `chk14node_v2.cpp`; `chk14node.cpp` is v1 again (the older anchors pin its
+  hash). **chk_result_v2.py** (`tools/anchors/`, v1 kept unchanged for the same reason): `exe=` picks the checker
+  binary, and `.gz` certificate files are decompressed first. Check: all old anchors pass again (floor669-cap54,
+  floor670, probeC-depth3, probeC-store, q4-k11).
+- **First full use of coolman-377's shape-profile casework at our own floor 669** (area 49, a = 2..9; LP is
+  michaelreaton's method): 8,486 of 8,647 profiles closed and verified; certificates/b49_profiles_669.
+
 - **nodelp v8** (`search/frame14/nodelp_v8.cpp`, v7 kept) and **chk14node v2** (`chk14node.cpp`; v1 kept as
   `chk14node_v1.cpp`): optional `COUNTS n c1..cn` after a NODE pins the shape counts, for **coolman-377's shape-profile
   casework** (one LP per profile; the LP is michaelreaton's charge-certificate method in our node version). nodelp:

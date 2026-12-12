@@ -13,9 +13,10 @@ Last checked: 2026-12-12.
 | search/cone_minbare2.cpp (cone search) | v10 "lagfast" | 9a6332bbdabfbf54 | cone_minbare.cpp (v1) | parked (cone 14 done) |
 | search/frame14/nodelp.cpp (node and whole-case LP) | v6 | 59a30ab17c43e401 | nodelp_v5.cpp (local) | in use |
 | search/frame14/nodelp_v7.cpp (node LP, bitwise pricing) | v7 | b83ff841f54cffb0 | nodelp.cpp = v6 | in use (Probe C depth 3) |
-| search/frame14/nodelp_v8.cpp (node LP + pinned shape counts, for coolman-377's profile casework) | v8 | 79e37e4412de0843 | nodelp_v7.cpp | in use (area 49 profiles) |
+| search/frame14/nodelp_v8.cpp (node LP + pinned shape counts, for coolman-377's profile casework) | v8 (+ margin option) | 54f37b98aab04b78 | nodelp_v7.cpp; v8 before the margin option 79e37e4412de0843 (git history) | in use (area 49 profiles) |
 | tools/profiles/mkcounts.py (profiles of a case) | v1 | 31a6ee835f5dc952 | - | in use |
-| search/frame14/chk14node.cpp (exact node checker) | v2 (pinned counts) | 9fc15501e1a699f7 | chk14node_v1.cpp (a8b0065d07d43463) | in use |
+| search/frame14/chk14node_v2.cpp (exact node checker, pinned counts) | v2 | 9fc15501e1a699f7 | chk14node.cpp = v1 (a8b0065d07d43463, pinned by older anchors) | in use |
+| tools/anchors/chk_result_v2.py (anchor helper: exe=, .gz) | v2 | see anchors/b49-profiles-669 | chk_result.py = v1 (pinned by older anchors) | in use |
 | search/frame14/chk14.cpp (exact whole-case checker) | v2 | 531d84b5937bd5c5 | git history (v1) | in use |
 | search/frame14/cert14.py (whole-case certificates) | v4 | 0abffff4b99e5c9e | git history | in use |
 | search/frame14/verify14.py | v3 | 98d85bce0a898421 | git history | in use |
