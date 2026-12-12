@@ -1,0 +1,86 @@
+CLOSED zeroed4 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -59500.000000) profiles 1/2 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED zeroed5 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -39500.000000) profiles 1/4 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED zeroed6 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -46000.000000) profiles 1/4 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED zeroed7 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -17750.000000) profiles 3/4 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED zeroed8 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -40000.000000) profiles 1/1 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED zeroed9 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -39333.333333) profiles 1/4 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED zeroed10 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -22428.571429) profiles 2/8 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED zeroed11 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -29750.000000) profiles 2/4 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED zeroed14 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -34000.000000) profiles 3/9 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED zeroed15 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -27666.666667) profiles 2/5 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED zeroed16 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -59500.000000) profiles 1/4 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED zeroed17 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -12000.000000) profiles 2/14 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED zeroed18 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -28000.000000) profiles 2/6 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED zeroed19 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -23666.666667) profiles 4/8 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED zeroed20 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -20000.000000) profiles 3/6 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED zeroed21 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -14000.000000) profiles 3/11 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED zeroed22 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -20500.000000) profiles 6/3 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED zeroed23 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -15333.333333) profiles 4/4 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED zeroed24 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -14000.000000) profiles 5/5 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED zeroed25 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -29000.000000) profiles 3/7 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED zeroed26 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -23333.333333) profiles 2/7 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED zeroed27 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -18666.666667) profiles 3/7 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED zeroed28 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -9642.857143) profiles 6/3 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED zeroed29 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -11250.000000) profiles 6/6 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED zeroed30 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -29000.000000) profiles 3/3 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED zeroed31 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -36500.000000) profiles 1/5 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED zeroed32 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -25333.333333) profiles 4/5 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED zeroed33 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -17000.000000) profiles 9/5 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED zeroed34 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -17000.000000) profiles 6/4 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED zeroed35 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -20500.000000) profiles 7/2 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED zeroed36 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -6500.000000) profiles 6/5 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED zeroed37 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -4400.000000) profiles 5/5 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED zeroed38 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -10666.666667) profiles 5/4 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED zeroed39 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -25666.666667) profiles 5/6 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED zeroed40 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -36833.333333) profiles 27/2 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED zeroed41 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -20500.000000) profiles 31/2 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED zeroed42 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -19000.000000) profiles 38/3 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED zeroed43 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -14666.666667) profiles 29/3 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED zeroed44 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -16000.000000) profiles 17/5 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED zeroed45 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -14500.000000) profiles 28/3 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED zeroed46 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -4500.000000) profiles 30/4 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED zeroed47 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -6416.666667) profiles 26/4 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED zeroed48 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -21500.000000) profiles 39/2 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED zeroed49 bound 0.000000 < need 24.000000 (lam sum 1.000000; per unit lam 0.000000 < 24; node LP said -15000.000000) profiles 25/5 classes 1/1 fixed 0 window X 0..30 threads 10
+NOT_VERIFIED zeroed50: bound 10020.425552 not below 24.000000
+NOT_VERIFIED zeroed51: bound 9995.742876 not below 24.000000
+NOT_VERIFIED zeroed52: bound 62.422808 not below 24.000000
+NOT_VERIFIED zeroed53: bound 10676.051411 not below 24.000000
+NOT_VERIFIED zeroed54: bound 18666.795261 not below 24.000000
+NOT_VERIFIED zeroed55: bound 20928.362308 not below 24.000000
+NOT_VERIFIED zeroed56: bound 20666.666711 not below 24.000000
+NOT_VERIFIED zeroed57: bound 87.389705 not below 24.000000
+NOT_VERIFIED zeroed58: bound 20666.666636 not below 24.000000
+NOT_VERIFIED zeroed59: bound 66.918210 not below 24.000000
+NOT_VERIFIED zeroed60: bound 106.199497 not below 24.000000
+NOT_VERIFIED zeroed61: bound 150.639162 not below 24.000000
+NOT_VERIFIED zeroed62: bound 85.144202 not below 24.000000
+NOT_VERIFIED zeroed63: bound 21676.468235 not below 24.000000
+NOT_VERIFIED zeroed64: bound 21674.675724 not below 24.000000
+NOT_VERIFIED zeroed65: bound 18126.524268 not below 24.000000
+NOT_VERIFIED zeroed66: bound 38151.377360 not below 24.000000
+NOT_VERIFIED zeroed67: bound 21655.156412 not below 24.000000
+NOT_VERIFIED zeroed68: bound 99.057223 not below 24.000000
+NOT_VERIFIED zeroed69: bound 104.612807 not below 24.000000
+NOT_VERIFIED zeroed70: bound 30005.034784 not below 24.000000
+NOT_VERIFIED zeroed71: bound 23487.092188 not below 24.000000
+NOT_VERIFIED zeroed72: bound 23397.860379 not below 24.000000
+NOT_VERIFIED zeroed73: bound 31664.708176 not below 24.000000
+NOT_VERIFIED zeroed74: bound 31651.590512 not below 24.000000
+NOT_VERIFIED zeroed75: bound 31679.875598 not below 24.000000
+NOT_VERIFIED zeroed76: bound 39244.107977 not below 24.000000
+NOT_VERIFIED zeroed77: bound 29973.764997 not below 24.000000
+NOT_VERIFIED zeroed78: bound 29980.382848 not below 24.000000
+NOT_VERIFIED zeroed79: bound 118.527790 not below 24.000000
+NOT_VERIFIED zeroed80: bound 93.412189 not below 24.000000
+NOT_VERIFIED zeroed81: bound 41677.403959 not below 24.000000
+NOT_VERIFIED zeroed92: bound 40010.293634 not below 24.000000
+NOT_VERIFIED zeroed93: bound 39956.795332 not below 24.000000
+NOT_VERIFIED zeroed94: bound 148.306961 not below 24.000000
+NOT_VERIFIED zeroed95: bound 32007.632249 not below 24.000000
+NOT_VERIFIED zeroed96: bound 39955.788288 not below 24.000000
+NOT_VERIFIED zeroed97: bound 40012.473795 not below 24.000000
+NOT_VERIFIED zeroed98: bound 40005.598696 not below 24.000000
+NOT_VERIFIED zeroed99: bound 39996.196776 not below 24.000000
+NOT_VERIFIED zeroed100: bound 91.141659 not below 24.000000
+RESULT closed 44, not verified 41

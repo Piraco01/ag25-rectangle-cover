@@ -16,6 +16,11 @@ Last checked: 2026-12-12.
 | search/frame14/nodelp_v8.cpp (node LP + pinned shape counts, for coolman-377's profile casework) | v8 (+ margin option) | 54f37b98aab04b78 | nodelp_v7.cpp; v8 before the margin option 79e37e4412de0843 (git history) | in use (area 49 profiles) |
 | tools/q4/q4vipr.cpp (VIPR proof log for q = 4) | v2 (case fixings) | 1f12a61a2fda3228 | v1 (git history) | parked (plain branch and bound does not close) |
 | tools/profiles/mkcounts.py (profiles of a case) | v1 | 31a6ee835f5dc952 | - | in use |
+| search/frame14/nodelp_v9.cpp (node LP, any order q via BOARD q) | v9 | a4d2634f1a928bd5 | nodelp_v8.cpp | replaced by v10 for pinned counts |
+| search/frame14/nodelp_v10.cpp (node LP, any q, local count caps under COUNTS) | v10 | 96c44515618650f5 | nodelp_v9.cpp | in use (q = 4 route) |
+| search/frame14/chk14node_v3.cpp (exact node checker, any q via board=q) | v3 | 6f16fd4d9950b375 | chk14node_v2.cpp | replaced by v4 for pinned counts |
+| search/frame14/chk14node_v4.cpp (exact node checker, any q, local count caps under COUNTS) | v4 | d58f9d4495a03092 | chk14node_v3.cpp | in use (q = 4 route) |
+| tools/q4/q4nodes.py (q = 4 node files: profiles and planted covers) | v1 | 92bf33c1246fb371 | - | in use |
 | search/frame14/chk14node_v2.cpp (exact node checker, pinned counts) | v2 | 9fc15501e1a699f7 | chk14node.cpp = v1 (a8b0065d07d43463, pinned by older anchors) | in use |
 | tools/anchors/chk_result_v2.py (anchor helper: exe=, .gz) | v2 | see anchors/b49-profiles-669 | chk_result.py = v1 (pinned by older anchors) | in use |
 | search/frame14/chk14.cpp (exact whole-case checker) | v2 | 531d84b5937bd5c5 | git history (v1) | in use |

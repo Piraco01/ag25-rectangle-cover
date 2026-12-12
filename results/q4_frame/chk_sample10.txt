@@ -1,0 +1,102 @@
+CLOSED c30_a1_126 structure: a class of points/lines has no allowed profile
+CLOSED c30_a1_34 structure: a class of points/lines has no allowed profile
+CLOSED c30_a1_16 structure: a class of points/lines has no allowed profile
+CLOSED c30_a1_97 structure: a class of points/lines has no allowed profile
+CLOSED c30_a1_115 bound -59500.000000 < need 24.000000 (lam sum 1.000000; per unit lam -59500.000000 < 24; node LP said -59500.000000) profiles 1/2 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED c30_a1_65 bound -39499.999990 < need 24.000000 (lam sum 1.000000; per unit lam -39499.999990 < 24; node LP said -39500.000000) profiles 1/4 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED c30_a1_24 bound -46000.000000 < need 24.000000 (lam sum 1.000000; per unit lam -46000.000000 < 24; node LP said -46000.000000) profiles 1/4 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED c30_a1_53 bound -17749.999988 < need 24.000000 (lam sum 1.000000; per unit lam -17749.999988 < 24; node LP said -17750.000000) profiles 3/4 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED c30_a1_30 bound -39999.999994 < need 24.000000 (lam sum 1.000000; per unit lam -39999.999994 < 24; node LP said -40000.000000) profiles 1/1 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED c30_a2_173 bound -39333.333314 < need 24.000000 (lam sum 1.000000; per unit lam -39333.333314 < 24; node LP said -39333.333333) profiles 1/4 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED c30_a2_643 bound -22428.571419 < need 24.000000 (lam sum 1.000000; per unit lam -22428.571419 < 24; node LP said -22428.571429) profiles 2/8 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED c30_a1_120 bound -29750.000000 < need 24.000000 (lam sum 1.000000; per unit lam -29750.000000 < 24; node LP said -29750.000000) profiles 2/4 classes 1/1 fixed 0 window X 0..6 threads 10
+CLOSED c30_a2_999 structure: a class of points/lines has no allowed profile
+CLOSED c30_a2_924 structure: a class of points/lines has no allowed profile
+CLOSED c30_a2_766 bound -34000.000000 < need 24.000000 (lam sum 1.000000; per unit lam -34000.000000 < 24; node LP said -34000.000000) profiles 3/9 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED c30_a2_543 bound -27666.666657 < need 24.000000 (lam sum 1.000000; per unit lam -27666.666657 < 24; node LP said -27666.666667) profiles 2/5 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED c30_a2_929 bound -59500.000000 < need 24.000000 (lam sum 1.000000; per unit lam -59500.000000 < 24; node LP said -59500.000000) profiles 1/4 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED c30_a2_587 bound -12000.000000 < need 24.000000 (lam sum 1.000000; per unit lam -12000.000000 < 24; node LP said -12000.000000) profiles 2/14 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED c30_a2_146 bound -28000.000000 < need 24.000000 (lam sum 1.000000; per unit lam -28000.000000 < 24; node LP said -28000.000000) profiles 2/6 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED c30_a3_2824 bound -23666.666655 < need 24.000000 (lam sum 1.000000; per unit lam -23666.666655 < 24; node LP said -23666.666667) profiles 4/8 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED c30_a2_856 bound -20000.000000 < need 24.000000 (lam sum 1.000000; per unit lam -20000.000000 < 24; node LP said -20000.000000) profiles 3/6 classes 1/1 fixed 0 window X 0..12 threads 10
+CLOSED c30_a3_1937 bound -13999.999988 < need 24.000000 (lam sum 1.000000; per unit lam -13999.999988 < 24; node LP said -14000.000000) profiles 3/11 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED c30_a3_2090 bound -20500.000000 < need 24.000000 (lam sum 1.000000; per unit lam -20500.000000 < 24; node LP said -20500.000000) profiles 6/3 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED c30_a3_3421 bound -15333.333332 < need 24.000000 (lam sum 1.000000; per unit lam -15333.333332 < 24; node LP said -15333.333333) profiles 4/4 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED c30_a3_1418 bound -13999.999982 < need 24.000000 (lam sum 1.000000; per unit lam -13999.999982 < 24; node LP said -14000.000000) profiles 5/5 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED c30_a3_1091 bound -28999.999967 < need 24.000000 (lam sum 1.000000; per unit lam -28999.999967 < 24; node LP said -29000.000000) profiles 3/7 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED c30_a3_1125 bound -23333.333310 < need 24.000000 (lam sum 1.000000; per unit lam -23333.333310 < 24; node LP said -23333.333333) profiles 2/7 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED c30_a3_1104 bound -18666.666654 < need 24.000000 (lam sum 1.000000; per unit lam -18666.666654 < 24; node LP said -18666.666667) profiles 3/7 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED c30_a4_3863 bound -9642.857138 < need 24.000000 (lam sum 1.000000; per unit lam -9642.857138 < 24; node LP said -9642.857143) profiles 6/3 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED c30_a3_2300 bound -11250.000000 < need 24.000000 (lam sum 1.000000; per unit lam -11250.000000 < 24; node LP said -11250.000000) profiles 6/6 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED c30_a4_5562 bound -28999.999992 < need 24.000000 (lam sum 1.000000; per unit lam -28999.999992 < 24; node LP said -29000.000000) profiles 3/3 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED c30_a4_8223 bound -36499.999992 < need 24.000000 (lam sum 1.000000; per unit lam -36499.999992 < 24; node LP said -36500.000000) profiles 1/5 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED c30_a3_3660 bound -25333.333323 < need 24.000000 (lam sum 1.000000; per unit lam -25333.333323 < 24; node LP said -25333.333333) profiles 4/5 classes 1/1 fixed 0 window X 0..18 threads 10
+CLOSED c30_a4_6910 bound -17000.000000 < need 24.000000 (lam sum 1.000000; per unit lam -17000.000000 < 24; node LP said -17000.000000) profiles 9/5 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED c30_a4_7245 bound -17000.000000 < need 24.000000 (lam sum 1.000000; per unit lam -17000.000000 < 24; node LP said -17000.000000) profiles 6/4 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED c30_a4_4025 bound -20500.000000 < need 24.000000 (lam sum 1.000000; per unit lam -20500.000000 < 24; node LP said -20500.000000) profiles 7/2 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED c30_a4_8110 bound -6500.000000 < need 24.000000 (lam sum 1.000000; per unit lam -6500.000000 < 24; node LP said -6500.000000) profiles 6/5 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED c30_a4_5604 bound -4400.000000 < need 24.000000 (lam sum 1.000000; per unit lam -4400.000000 < 24; node LP said -4400.000000) profiles 5/5 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED c30_a4_7375 bound -10666.666666 < need 24.000000 (lam sum 1.000000; per unit lam -10666.666666 < 24; node LP said -10666.666667) profiles 5/4 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED c30_a4_7849 bound -25666.666664 < need 24.000000 (lam sum 1.000000; per unit lam -25666.666664 < 24; node LP said -25666.666667) profiles 5/6 classes 1/1 fixed 0 window X 0..24 threads 10
+CLOSED c30_a5_10635 bound -36833.333328 < need 24.000000 (lam sum 1.000000; per unit lam -36833.333328 < 24; node LP said -36833.333333) profiles 27/2 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED c30_a5_11557 bound -20500.000000 < need 24.000000 (lam sum 1.000000; per unit lam -20500.000000 < 24; node LP said -20500.000000) profiles 31/2 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED c30_a5_10617 bound -19000.000000 < need 24.000000 (lam sum 1.000000; per unit lam -19000.000000 < 24; node LP said -19000.000000) profiles 38/3 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED c30_a5_10518 bound -14666.666656 < need 24.000000 (lam sum 1.000000; per unit lam -14666.666656 < 24; node LP said -14666.666667) profiles 29/3 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED c30_a5_12491 bound -15999.999990 < need 24.000000 (lam sum 1.000000; per unit lam -15999.999990 < 24; node LP said -16000.000000) profiles 17/5 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED c30_a5_11099 bound -14500.000000 < need 24.000000 (lam sum 1.000000; per unit lam -14500.000000 < 24; node LP said -14500.000000) profiles 28/3 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED c30_a5_8902 bound -4500.000000 < need 24.000000 (lam sum 1.000000; per unit lam -4500.000000 < 24; node LP said -4500.000000) profiles 30/4 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED c30_a5_12135 bound -6416.666661 < need 24.000000 (lam sum 1.000000; per unit lam -6416.666661 < 24; node LP said -6416.666667) profiles 26/4 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED c30_a5_10248 bound -21500.000000 < need 24.000000 (lam sum 1.000000; per unit lam -21500.000000 < 24; node LP said -21500.000000) profiles 39/2 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED c30_a5_9545 bound -15000.000000 < need 24.000000 (lam sum 1.000000; per unit lam -15000.000000 < 24; node LP said -15000.000000) profiles 25/5 classes 1/1 fixed 0 window X 0..30 threads 10
+CLOSED c30_a6_13493 bound 13.795083 < need 24.000000 (lam sum 1.000000; per unit lam 13.795083 < 24; node LP said 13.795058) profiles 21/16 classes 1/1 fixed 0 window X 0..36 threads 10
+CLOSED c30_a6_13133 bound -2985.795760 < need 24.000000 (lam sum 1.000000; per unit lam -2985.795760 < 24; node LP said -2985.795785) profiles 30/12 classes 1/1 fixed 0 window X 0..36 threads 10
+CLOSED c30_a6_14174 bound 18.146615 < need 24.000000 (lam sum 1.000000; per unit lam 18.146615 < 24; node LP said 18.146563) profiles 17/10 classes 1/1 fixed 0 window X 0..36 threads 10
+CLOSED c30_a6_13750 bound -7176.381035 < need 24.000000 (lam sum 1.000000; per unit lam -7176.381035 < 24; node LP said -7176.381028) profiles 20/14 classes 1/1 fixed 0 window X 0..36 threads 10
+CLOSED c30_a6_14407 bound -3185.664118 < need 24.000000 (lam sum 1.000000; per unit lam -3185.664118 < 24; node LP said -3185.664131) profiles 36/15 classes 1/1 fixed 0 window X 0..36 threads 10
+CLOSED c30_a6_14342 bound -631.300105 < need 24.000000 (lam sum 1.000000; per unit lam -631.300105 < 24; node LP said -631.300077) profiles 29/11 classes 1/1 fixed 0 window X 0..36 threads 10
+CLOSED c30_a6_13567 bound -6283.780235 < need 24.000000 (lam sum 1.000000; per unit lam -6283.780235 < 24; node LP said -6283.780289) profiles 16/14 classes 1/1 fixed 0 window X 0..36 threads 10
+CLOSED c30_a6_14363 bound 12.156213 < need 24.000000 (lam sum 1.000000; per unit lam 12.156213 < 24; node LP said 12.156181) profiles 38/16 classes 1/1 fixed 0 window X 0..36 threads 10
+CLOSED c30_a6_13911 bound 10.824624 < need 24.000000 (lam sum 1.000000; per unit lam 10.824624 < 24; node LP said 10.824619) profiles 30/10 classes 1/1 fixed 0 window X 0..36 threads 10
+CLOSED c30_a6_14368 bound 13.750803 < need 24.000000 (lam sum 1.000000; per unit lam 13.750803 < 24; node LP said 13.750794) profiles 37/20 classes 1/1 fixed 0 window X 0..36 threads 10
+CLOSED c30_a7_14887 bound 15.555060 < need 24.000000 (lam sum 1.000000; per unit lam 15.555060 < 24; node LP said 15.555027) profiles 23/14 classes 1/1 fixed 0 window X 0..42 threads 10
+CLOSED c30_a7_14975 bound 21.383706 < need 24.000000 (lam sum 1.000000; per unit lam 21.383706 < 24; node LP said 21.383668) profiles 26/20 classes 1/1 fixed 0 window X 0..42 threads 10
+CLOSED c30_a7_14777 bound 10.528937 < need 24.000000 (lam sum 1.000000; per unit lam 10.528937 < 24; node LP said 10.528863) profiles 29/18 classes 1/1 fixed 0 window X 0..42 threads 10
+CLOSED c30_a7_14729 bound -1486.738384 < need 24.000000 (lam sum 1.000000; per unit lam -1486.738384 < 24; node LP said -1486.738417) profiles 30/18 classes 1/1 fixed 0 window X 0..42 threads 10
+CLOSED c30_a7_14787 bound 16.290373 < need 24.000000 (lam sum 1.000000; per unit lam 16.290373 < 24; node LP said 16.290393) profiles 21/14 classes 1/1 fixed 0 window X 0..42 threads 10
+CLOSED c30_a7_14932 bound 11.454982 < need 24.000000 (lam sum 1.000000; per unit lam 11.454982 < 24; node LP said 11.454927) profiles 22/13 classes 1/1 fixed 0 window X 0..42 threads 10
+CLOSED c30_a7_15056 bound -1782.994610 < need 24.000000 (lam sum 1.000000; per unit lam -1782.994610 < 24; node LP said -1782.994692) profiles 27/18 classes 1/1 fixed 0 window X 0..42 threads 10
+CLOSED c30_a7_14891 bound 12.139520 < need 24.000000 (lam sum 1.000000; per unit lam 12.139520 < 24; node LP said 12.139488) profiles 29/18 classes 1/1 fixed 0 window X 0..42 threads 10
+CLOSED c30_a7_15083 bound 17.952262 < need 24.000000 (lam sum 1.000000; per unit lam 17.952262 < 24; node LP said 17.952196) profiles 21/15 classes 1/1 fixed 0 window X 0..42 threads 10
+CLOSED c30_a7_15065 bound 15.861871 < need 24.000000 (lam sum 1.000000; per unit lam 15.861871 < 24; node LP said 15.861831) profiles 29/19 classes 1/1 fixed 0 window X 0..42 threads 10
+CLOSED c30_a8_15138 bound 21.336876 < need 24.000000 (lam sum 1.000000; per unit lam 21.336876 < 24; node LP said 21.336828) profiles 20/13 classes 1/1 fixed 0 window X 0..48 threads 10
+CLOSED c30_a8_15118 bound 13.959994 < need 24.000000 (lam sum 1.000000; per unit lam 13.959994 < 24; node LP said 13.959867) profiles 20/14 classes 1/1 fixed 0 window X 0..48 threads 10
+CLOSED c30_a8_15091 bound 20.125635 < need 24.000000 (lam sum 1.000000; per unit lam 20.125635 < 24; node LP said 20.125645) profiles 20/14 classes 1/1 fixed 0 window X 0..48 threads 10
+CLOSED c30_a8_15148 bound 18.493073 < need 24.000000 (lam sum 1.000000; per unit lam 18.493073 < 24; node LP said 18.493078) profiles 20/14 classes 1/1 fixed 0 window X 0..48 threads 10
+CLOSED c30_a8_15140 bound 17.508713 < need 24.000000 (lam sum 1.000000; per unit lam 17.508713 < 24; node LP said 17.508697) profiles 20/14 classes 1/1 fixed 0 window X 0..48 threads 10
+CLOSED c30_a8_15172 bound 19.721356 < need 24.000000 (lam sum 1.000000; per unit lam 19.721356 < 24; node LP said 19.721338) profiles 20/14 classes 1/1 fixed 0 window X 0..48 threads 10
+CLOSED c30_a8_15151 bound 14.882225 < need 24.000000 (lam sum 1.000000; per unit lam 14.882225 < 24; node LP said 14.882143) profiles 20/13 classes 1/1 fixed 0 window X 0..48 threads 10
+CLOSED c30_a8_15137 bound 15.625262 < need 24.000000 (lam sum 1.000000; per unit lam 15.625262 < 24; node LP said 15.625225) profiles 20/14 classes 1/1 fixed 0 window X 0..48 threads 10
+CLOSED c30_a8_15109 bound 21.556640 < need 24.000000 (lam sum 1.000000; per unit lam 21.556640 < 24; node LP said 21.556685) profiles 20/13 classes 1/1 fixed 0 window X 0..48 threads 10
+CLOSED c30_a8_15162 bound 18.984031 < need 24.000000 (lam sum 1.000000; per unit lam 18.984031 < 24; node LP said 18.984004) profiles 20/14 classes 1/1 fixed 0 window X 0..48 threads 10
+CLOSED c30_a9_15183 bound 18.328314 < need 24.000000 (lam sum 1.000000; per unit lam 18.328314 < 24; node LP said 18.328274) profiles 13/10 classes 1/1 fixed 0 window X 0..54 threads 10
+CLOSED c30_a9_15186 bound 23.324873 < need 24.000000 (lam sum 1.000000; per unit lam 23.324873 < 24; node LP said 23.324834) profiles 13/10 classes 1/1 fixed 0 window X 0..54 threads 10
+CLOSED c24_a10_15197 structure: a class of points/lines has no allowed profile
+CLOSED c24_a10_15199 structure: a class of points/lines has no allowed profile
+CLOSED c24_a10_15192 structure: a class of points/lines has no allowed profile
+CLOSED c24_a10_15201 structure: a class of points/lines has no allowed profile
+CLOSED c24_a10_15200 structure: a class of points/lines has no allowed profile
+CLOSED c24_a10_15194 structure: a class of points/lines has no allowed profile
+CLOSED c24_a10_15196 structure: a class of points/lines has no allowed profile
+CLOSED c24_a10_15195 structure: a class of points/lines has no allowed profile
+CLOSED c24_a10_15202 structure: a class of points/lines has no allowed profile
+CLOSED c24_a10_15198 structure: a class of points/lines has no allowed profile
+CLOSED c30_a9_15188 bound 22.583501 < need 24.000000 (lam sum 1.000000; per unit lam 22.583501 < 24; node LP said 22.583456) profiles 13/9 classes 1/1 fixed 0 window X 0..54 threads 10
+CLOSED c30_a9_15185 bound 18.229930 < need 24.000000 (lam sum 1.000000; per unit lam 18.229930 < 24; node LP said 18.229909) profiles 14/9 classes 1/1 fixed 0 window X 0..54 threads 10
+CLOSED c30_a9_15182 bound 20.515373 < need 24.000000 (lam sum 1.000000; per unit lam 20.515373 < 24; node LP said 20.515409) profiles 13/9 classes 1/1 fixed 0 window X 0..54 threads 10
+CLOSED c30_a9_15178 bound 12.401763 < need 24.000000 (lam sum 1.000000; per unit lam 12.401763 < 24; node LP said 12.401755) profiles 13/10 classes 1/1 fixed 0 window X 0..54 threads 10
+CLOSED c30_a9_15179 bound 14.449581 < need 24.000000 (lam sum 1.000000; per unit lam 14.449581 < 24; node LP said 14.449562) profiles 13/9 classes 1/1 fixed 0 window X 0..54 threads 10
+CLOSED c30_a9_15190 bound 21.254066 < need 24.000000 (lam sum 1.000000; per unit lam 21.254066 < 24; node LP said 21.254036) profiles 13/9 classes 1/1 fixed 0 window X 0..54 threads 10
+CLOSED c30_a9_15187 bound 19.006014 < need 24.000000 (lam sum 1.000000; per unit lam 19.006014 < 24; node LP said 19.005974) profiles 13/9 classes 1/1 fixed 0 window X 0..54 threads 10
+CLOSED c30_a9_15189 bound 19.254064 < need 24.000000 (lam sum 1.000000; per unit lam 19.254064 < 24; node LP said 19.254047) profiles 13/9 classes 1/1 fixed 0 window X 0..54 threads 10
+CLOSED c30_a10_15191 bound 19.371990 < need 24.000000 (lam sum 1.000000; per unit lam 19.371990 < 24; node LP said 19.371972) profiles 8/6 classes 1/1 fixed 0 window X 0..60 threads 10
+RESULT closed 101, not verified 0

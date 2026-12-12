@@ -6,6 +6,30 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **nodelp v9 and chk14node v3** (`search/frame14/nodelp_v9.cpp`, `chk14node_v3.cpp`, new files; v8 and v2 unchanged;
+  item 5, the q = 4 route): any order q. A node file may start with `BOARD q`; the checker takes `board=q` and builds
+  AG(2,q) itself (q = 5: the fixed incidence rows; q = 4: GF(4); prime q: y = mx + b, x = c), and a certificate must
+  name the same board. Need q(q^2 - K), the general-q residual frame of michaelreaton (maths/frame14 "General q",
+  checked by maths/tools/frame_q.py), class packing q + 1 bins of q - 1. With no BOARD line, or q = 5, every formula
+  is the old one. Checks: v9 against v8 on the 323 floor-677 profiles and the 322 depth-1 split nodes, every status,
+  value, bound, round and column count equal, and the 261 certificates byte-identical; v3 against v2 on those 261,
+  output identical; v3 re-checked all 8,486 floor-669 certificates, 8,486 verified (a2..a9 as before); at start-up v3 checks that its
+  general exact formulas equal the q = 5 ones as fractions on a test grid. Gain: the q = 4 profiles can be solved and
+  checked by the same tools; loss: none measured (7.4 s against 7.7 s on the 323).
+- **nodelp v10 and chk14node v4** (`nodelp_v10.cpp`, `chk14node_v4.cpp`, new files; v9 and v3 kept): local count caps,
+  coolman-377's suggestion (discussioncomment-20341647). With pinned counts, a point or line may only take a profile
+  whose count of each shape is at most the pinned global count (a point lies on at most x_i rectangles of shape i).
+  The checker drops profiles over the cap itself. Without COUNTS: identical. Measured at q = 4: the planted node with
+  4 rectangles fixed went from 141 s (v9) to 1.2 s; all 12 planted nodes 13 s, all open, 0 real-cover violations.
+  Tamper tests at q = 4 (results/q4_frame/tamper): 79 K = 10 certificates forged onto the planted 11-cover's profile,
+  79 of 79 rejected; a non-maximal fixed rectangle, counts outside the case, a STRUCT claim without a contradiction, a
+  missing BOARD line and a q = 5 certificate at board 4 are rejected. Note: changing multipliers is accepted whenever
+  the changed ones still prove the bound (the checker recomputes it); 44 of 85 sample nodes close even with all pay
+  multipliers zero, because every allowed point profile has excess 0 there (frame score 0 < 24).
+- **q4nodes.py** (`tools/q4/`, new): writes the q = 4 node files: every shape-count profile of K rectangles with area
+  at least 240, grouped by largest area and its count a (coolman-377's casework), and a planted test node pinned to a
+  real cover with its COVER line. Check: 15,203 profiles for K = 10, per a the same counts as the earlier list.
+
 - **q4vipr v2** (case fixings, `case=FILE`; v1 in git history): the symmetry step done outside the log, one VIPR
   instance per anchor case (tools/q4/cases: A = contains area-30 rectangle 0, the single area-30 orbit; B1-B3 = no
   area-30, area-24 orbit k represented by rectangles 48, 49, 50, earlier orbits banned; C = no area 30 or 24).
