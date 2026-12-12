@@ -6,6 +6,10 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **nodelp v14 / chk14node v8** (tried, no gain; sources in `tools/search/frame14/old/`): cross-shore pair rows (two
+  distinct rectangles share p points and l lines; the board bounds a p + b l per shape pair, computed with the group;
+  certificate codes 2..4). True LP optimum (NODELP_FULL) on the 33 open floor-669 profiles identical to v12; coolman-377's
+  26 unchanged. For reference, coolman-377's degree rule and pair cut lower the optimum on the 33 by 0 to 1.02.
 - **nodelp v13 / chk14node v7** (tried, no gain; sources in `tools/search/frame14/old/`): coolman-377's saturated-pair
   argument extended to positions of degree 4 (the other two rectangles must jointly cover the pencil). Measured on the
   33 open floor-669 profiles and coolman-377's 26: LP values identical to v12, nothing new closed (no shape pair is
