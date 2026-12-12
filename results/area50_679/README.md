@@ -16,7 +16,7 @@ profiles are listed in each c50_aA.jsonl.gz (status "open"). Real-cover violatio
 | 11 | 8,652 | 8,613 | 8,613 | 39 | 2.8 min |
 | 10 | 15,532 | (not yet) | | | |
 | 1 | 656 | 592 | 592 | 64 | 0.1 min |
-| 2 | 1,563 | (not yet) | | | |
+| 2 | 1,563 | 1,351 | 1,351 | 212 | 0.2 min |
 | 3 | 3,240 | (not yet) | | | |
 | 4 | 5,775 | (not yet) | | | |
 | 9 | 20,030 | (not yet) | | | |
@@ -24,7 +24,7 @@ profiles are listed in each c50_aA.jsonl.gz (status "open"). Real-cover violatio
 | 7 | 18,064 | (not yet) | | | |
 | 6 | 13,559 | (not yet) | | | |
 | 5 | 9,654 | (not yet) | | | |
-| all so far | 12,444 | 12,341 | 12,341 | 103 | |
+| all so far | 14,007 | 13,692 | 13,692 | 315 | |
 
 Files per case: c50_aA.jsonl.gz (one line per profile), c50_aA.certs.partK.gz (certificates, 5,000 per part; check
 with `chk14node_v6.exe FILE CORESFILE` after gunzip), c50_aA.log. published.json holds the same numbers.

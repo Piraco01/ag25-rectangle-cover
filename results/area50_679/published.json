@@ -58,5 +58,17 @@
   "setup_s": 6.7,
   "lp_s": 64.1,
   "cert_parts": 1
+ },
+ "2": {
+  "profiles": 1563,
+  "of": 1563,
+  "closed": 1351,
+  "verified": 1351,
+  "not_verified": 0,
+  "open": 212,
+  "violations": 0,
+  "setup_s": 12.5,
+  "lp_s": 321.9,
+  "cert_parts": 1
  }
 }
