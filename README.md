@@ -19,6 +19,7 @@ are being worked on now and will change; the current list is at the top of [02-s
 | [06-open-tasks.md](06-open-tasks.md) | the work split (the remaining work as checkable pieces anyone can take; no case or area is claimed) and everything else that is needed (Lean, tool ports, reviews) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | how to contribute, and the instructions for teams and their agents (C++, threads, a live core switch) |
 | [VERSIONS.md](VERSIONS.md), [CHANGELOG.md](CHANGELOG.md), [tools/](tools/) | every tool: version in use, source hash, role, usage, sanity check, build lines; what changed in each version; the sources |
+| [CUTS.md](CUTS.md) | **every cut tried on the profile route**: what works, what does not, what is untried, with origin and evidence |
 | [SEARCH-METHOD.md](SEARCH-METHOD.md) | how we search: checklist before any run, pruning ladder, when not to search, mistakes and their rules, the pipeline (diagram), methods ranked by what they measurably remove |
 | [09-anchors.md](09-anchors.md) and [anchors/](anchors/) | anchors: saved results with hashes and a check command; re-check without re-running |
 | [certificates/](certificates/) | every certificate file, with its inputs and results; which checker for which, in [certificates/README.md](certificates/README.md) |

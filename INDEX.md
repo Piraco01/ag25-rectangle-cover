@@ -15,6 +15,7 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 | [02-status.md](02-status.md) | every case: closed or open, by what method, checked how, who established and who validated it; what is in Lean; the work in progress |
 | [06-open-tasks.md](06-open-tasks.md) | the work split (search and LP pieces anyone can take; nothing is claimed; was 05-split-proposal.md) and everything else that is still open: Lean, tool ports, reviews, write-up, repository |
 | [06-open-tasks-done.md](06-open-tasks-done.md) | finished open-task items, word for word with their history (moved 2026-12-12) |
+| [CUTS.md](CUTS.md) | **every cut tried on the profile route**: what works, what does not, what is untried, with origin and evidence |
 | [SEARCH-METHOD.md](SEARCH-METHOD.md) | **how we search**: the checklist before any run, the pruning ladder (what to apply first, measured), when not to search, every mistake with the rule it gave, the pipeline diagram (was 03-pipeline.md) and the measured effects of each method (was 04-priority-list.md) |
 | [09-anchors.md](09-anchors.md) | **anchors (save states)**: every finished result saved with hashes and a check command that re-verifies it from its certificates, so nothing is re-run to be checked |
 | [VERSIONS.md](VERSIONS.md) | every tool: version in use, source hash, where the older version is kept; role, usage, sanity check, known gaps, build lines (was 08-tools.md) |

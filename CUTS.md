@@ -1,0 +1,44 @@
+# Cuts: what works and what doesn't (ledger, as of 2026-12-12)
+
+This is the one list of every cut tried on the profile route (the node LP with its exact checker), with who it came from,
+what it did, and where the evidence is. Engine (tree-search) cuts are in SEARCH-METHOD §3 and §9. "Closed" always means
+an exact certificate that chk14node verified. "The 33" are the area-49 profiles still open at floor 669
+(results/b49_cuts669). "coolman-377's 26" are their floor-679 profiles (results/b49_coolman679).
+
+Origin: coolman-377 = their method or suggestion; michaelreaton = their method; ours = Piraco01 with Claude.
+
+## Works (in the current tools: nodelp v12, chk14node v6)
+
+| Cut | Origin | Measured effect | Evidence |
+|---|---|---|---|
+| Charge-certificate LP with the residual frame | michaelreaton | the closer behind every result below; closes all area-48 and area-49 a = 1 cases | certificates/ |
+| Area floor as premise (663, then 669/670, now 679) | 663 michaelreaton; 664-679 coolman-377 (669, 670 reproduced by us) | narrows every case; at 679 area 50 splits into 120,849 profiles, of which a sample of 210 closes 183 | 02-status "Floors at a glance"; results/item2_sample679 |
+| Shape-profile split (largest area, its count a, every shape-count profile) | coolman-377 | area 49 at floor 669: 8,647 profiles, 8,614 closed, 33 open | certificates/b49_profiles_669, results/b49_cuts669 |
+| Ones row (cells covered twice, matched between points and lines) | coolman-377 | part of the base model | SEARCH-METHOD §9 |
+| Local count caps (a point lies on at most x_i rectangles of shape i) | coolman-377 | coolman-377's 26: 11 closed (v10) | results/b49_coolman679 |
+| Saturated-pair rows | coolman-377 | lowers the true LP optimum by up to 1.02 on 20 of the 33; with the rows, 50 → 44 open (v11) | results/b49_cuts669 |
+| Saturation per third shape (sharper form of the pair rows) | ours | 44 → 33 open (11 more closed); coolman-377's 26: 12 closed | results/b49_cuts669 |
+| Local facts from the board's automorphism group (12,000 maps at q = 5) | ours | same answers, setup 382 s → 1.9 s | CHANGELOG (v12) |
+
+## Doesn't work (measured, no gain; don't retry without a new reason)
+
+| Cut | Origin | What happened | Evidence |
+|---|---|---|---|
+| Degree rule (profiles with at most 2 rectangles must be realizable) | coolman-377 | sound and kept, but alone it moves none of the 33 | results/b49_cuts669 |
+| Saturated pairs at degree-4 positions (v13) | ours | no shape pair qualifies (two large rectangles always cover the 5-line pencil); values identical | tools/search/frame14/old |
+| Cross-shore pair rows a·(points) + b·(lines) <= M·N (v14) | ours | true optimum on the 33 unchanged to 1e-4 | SEARCH-METHOD §3 |
+| Triple rows (v15) | ours | M3 equals the smallest pair maximum on all 1,672 triples, so they never bind | SEARCH-METHOD §3 |
+| Overlap-level rows S2 - S3 <= E <= S2 (from the 12d layer-stack measurement) | ours (Piraco01's layer-stack idea) | implied: the LP already matches the full cell-multiplicity histogram (charge tags + ones row), and E, S2, S3 are linear in it; not built | results/cuts_options_1212 |
+| Floor 680 with our LP (excluding total area exactly 679) | ours, on coolman-377's premise | out of reach: area 49 has 3 cases open (55.87-57.32), area 50 has 10 (55.83-57.55); needs < 55 | results/cuts_options_1212 |
+| Rounding (integrality) cuts | ours | test with nodelp v17: on 10 of the 33 the integer solution on the LP's own columns still scores >= 55, so no rounding cut can close those; 23 drop below 55 (inconclusive; closing them would need branch-and-price) | results/cuts_options_1212 |
+| Boxes of profiles (one LP for many count vectors; v16 / v9) | ours | sound (all tests pass) but slower than single profiles (median 41 s for about 10 profiles at q = 4), and no help for the area-54 setup | results/boxes_q4test |
+| Splitting LP-open area-49 profiles by fixed rectangles | ours | did not scale | SEARCH-METHOD §3 |
+
+## Not tried yet
+
+| Idea | Origin | Why it might help | Cost |
+|---|---|---|---|
+| Ones row per shape pair (cells covered exactly twice, matched by shape pair) | ours, extending coolman-377's ones row | the one histogram detail the LP doesn't match yet | larger change to the LP and pricing |
+| Narrower area-54 split (e.g. by number of small shapes used) | ours | each case then sets up quickly; needed before any area-54 run | a few hours |
+| Stronger profile LP (item 3) | coolman-377 / ours | paused, waiting for coolman-377's reply to post 19 | - |
+| Branch-and-price with checkable branch certificates | ours | the only way rounding could close the 23 above | large build |
