@@ -9,6 +9,12 @@ our work log; their dates are the day the version was first used.
 - **tools/profiles/mkcases.py v1** (new): writes the CASE lines of the profile route with exactly the shape list the
   checker derives (area = cap, or c2 - budget .. c2). Written after an inline generator listed every shape when a = K
   and the checker refused those 15 certificates (results/item2_sample679). Reproduces all 25 case files of the sample.
+- **nodelp v18** (from v17) and **chk14node v10** (from v9), ours, extending coolman-377's ones row: one ones row
+  per shape pair (cells covered exactly twice, by shapes i and j, counted at points and at lines must match). A
+  column says how its ones split into pairs; at a point the doubles of type ij are capped by pairs_ij(cfg) times the
+  largest line overlap of two distinct rectangles of those shapes (lines alike with points). Certificates get an
+  ONES2 block; the checker recomputes the best capped split exactly. Built, NOT tested yet; tests (real covers, old
+  certificates, tampers, the 33) after the area-50 run.
 - **nodelp v17** (from v16), diagnostic only: env `NODELP_MIP=SECS` re-solves an open node's final master as a MIP
   (integer column weights and counts, penalty slacks fixed to 0) and writes "mip" / "mipbound". Default run = v16.
   On the 33 open area-49 profiles: 10 keep a value >= 55, so no rounding cut closes them (results/cuts_options_1212).
