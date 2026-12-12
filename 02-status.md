@@ -137,7 +137,7 @@ result is the reporting team's own, checked by their own tools; "reproduced" mea
 
 **Area floor for a 14-cover (total area of the 14 rectangles, overlaps counted).**
 
-**Floors at a glance (updated 2026-12-12 10:40; this table is the one place floors are tracked; every new report is
+**Floors at a glance (updated 2026-12-12 evening; this table is the one place floors are tracked; every new report is
 added here the same day, with its link, and the other files point here instead of repeating the number):**
 
 | Level | Floor | Source |
@@ -145,8 +145,8 @@ added here the same day, with its link, and the other files point here instead o
 | Proved in Lean | 662 | our Lean frame, Stage 3 (private repo) |
 | Reproduced with our own tools | 670 (all four caps; area 54 at 669) | certificates/floor670/, certificates/floor669_cap54/ |
 | Premise our tools use | 669 | LP default XMIN 69 |
-| Best replayed by its authors | 677 | coolman-377, 12-12 |
-| Reported, replay pending | 678 | coolman-377 (with Astra), 12-12 |
+| Best replayed by its authors | 679 | coolman-377, 12-12 (floors 678 and 679 replayed; discussioncomment-20338084) |
+| Reported, replay pending | - | - |
 
 | Floor | Who | When | How | Our check |
 |---|---|---|---|---|
@@ -162,7 +162,8 @@ added here the same day, with its link, and the other files point here instead o
 | 675 | coolman-377 | PR #2 on this repository, merged 2026-12-11 | all 494 aggregate cases and 2,042,987 histograms at total area 674 excluded; two grouping implementations, 30 shared pairs of integer inequalities, a grouped subtree verifier (21,152 terminal checks); all three routes reconcile; independent replay | - (merged as PR #2: contrib/coolman-377/area-floor-675/; file checksums match; their replay not run by us) |
 | 676 | coolman-377 | 12-11 15:37 (#222671, discussioncomment-20321350) and PR #3 on this repository, merged 2026-12-11 | total area 675 excluded, independent replay; a rank-preserving rescaling of the constant component lets one pair of integer inequalities exclude all 748 histograms left | - (merged as PR #3, 2026-12-11: contrib/coolman-377/area-floor-676/; the three file checksums match; their replay scripts read, not run: no network, single-thread Python and C++) |
 | **677** | coolman-377 | 12-12 09:15 (#222671, discussioncomment-20336708) | total area 676 excluded; replayed independently by coolman-377 | - |
-| 678 (reported, not yet replayed) | coolman-377 (computed with their AI assistant Astra) | 12-12 09:15 (same comment) | total area 677 excluded; coolman-377 will replay it independently before reporting it as verified | - |
+| 678 | coolman-377 (first computed with their AI assistant Astra) | 12-12 09:15 (same comment); replayed 12-12 10:41 (discussioncomment-20338084) | total area 677 excluded; independently replayed by coolman-377 | - |
+| **679** | coolman-377 | 12-12 10:41 (#222671, discussioncomment-20338084) | total area 678 excluded: all six stages passed, 64 exact integer certificates, zero unresolved cases; replayed independently by coolman-377. Consequence (theirs): largest area 49 with at most six 7 × 7 is excluded by area alone; their area-49 ledger has 12 profiles at total area 679, 8 at 680, 6 at 681 | - |
 
 Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
 

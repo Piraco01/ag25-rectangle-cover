@@ -66,6 +66,8 @@ checks. Lower or raise a CPU job with its live cores file.
        closes 0 of 322, depth 2 would be about 1.3 million LPs with most staying open (results/b49_split669): needs a
        class-wise argument or a stronger LP;
    7c. **certificate transfer** (a certificate closed its parent node, 54.04 < 55): **WIP, coolman-377's pilot (12-12)**;
+   7f. **q = 4 proof log** (coolman-377's suggestion, 12-12): run the plain covering model with "at most 10 rectangles"
+       in a solver that writes a checkable infeasibility proof, so others can verify k(4) >= 11 without our search;
    7d. a cheaper LP solve (HiGHS is about 85% of node time after v7; warm starts from the parent's columns);
    7e. a bitwise pass on the search engine (bit-sliced counters in the lag bound).
 7a. **Engine crash** (nobody on it): with the bounds file and several threads, full_minbare crashes about 1 run in 20
