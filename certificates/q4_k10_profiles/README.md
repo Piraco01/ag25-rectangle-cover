@@ -18,6 +18,8 @@ Completeness (tools/q4/q4complete.py, independent code): rebuilds the board from
 rectangles and all 15,203 multisets of 10 shapes with area >= 240; each has a verified certificate with exactly its
 counts. Covers by fewer than 10 rectangles are included (add any rectangle).
 
-What this rests on: the frame inequality for general q (a derivation in maths/frame14 with an exact numerical check
-on both boards, not a formal proof yet); the exact checker; the completeness script. Run times: LP 16 s, checker 31 s
+What this rests on: the frame inequality for every finite field (proved in Lean as `affine_frame`, held privately,
+same constants c_row = q(q^2-1)^2, c_col = (q+1)q^2(q-1)^2); the step from it to the per-point and per-line scores
+the LP uses at general q (scalar fit, class packing; written out in maths/frame14 "General q" and checked in exact
+rationals on both boards, not formal yet); the exact checker; the completeness script. Run times: LP 16 s, checker 31 s
 (10 threads).

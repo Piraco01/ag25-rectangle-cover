@@ -1,4 +1,4 @@
-# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-11)
+# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-12)
 
 All results here are computer results. "Exact certificate" = a list of numbers that an independent exact checker
 (integer arithmetic, written separately from the solver) verifies; "search" = an exhaustive search whose log can be
@@ -27,7 +27,7 @@ Tamper tests (a count or an area changed in a statement) make the cut fail, as t
 | Shape | a maximal all-zero rectangle with area > 48 has area 49, 50 or 54 | true; **proved in Lean** 2026-12-12 (check_lean PASS, 754 s, 6.34 GB; held privately) |
 | Largest 48 | no 14-cover by maximal rectangles of area ≤ 48 | **proved in Lean on the floor piece** (held privately; 829 s, 9.70 GB); first closed by coolman-377 |
 | Largest 49, one 7 × 7 | as above, exactly one of area 49 | closed by computer (exact certificate at floor 662, 54.085 < 55); not yet in Lean |
-| Largest 49, two to nine | as above, 2 to 9 of area 49 | **open**; at our floor 669, 8,486 of 8,647 shape profiles closed with exact certificates, 161 open (coolman-377's profile casework, michaelreaton's LP; certificates/b49_profiles_669, 2026-12-12); at floor 677 (coolman-377's), 261 of 323 |
+| Largest 49, two to nine | as above, 2 to 9 of area 49 | **open**; at our floor 669, 8,486 of 8,647 shape profiles closed with exact certificates, 161 open (coolman-377's profile casework, michaelreaton's LP; certificates/b49_profiles_669, 2026-12-12); at floor 677 (coolman-377's), 261 of 323; at floor 679, coolman-377's 26 profiles (a = 7, 8, 9): 11 closed with their local count caps (nodelp v10, verified), 15 open (results/b49_coolman679) |
 | Largest 49, ten or more | as above, at least 10 of area 49 | closed by computer at floor 669 (needs floor 669 in Lean first) |
 | Largest 50 | maximal rectangles of area ≤ 50, at least one of 50 | **open** (a = 1 to 4 still open even at floor 676) |
 | Largest 54 | maximal rectangles, at least one of area 54 | **open**. Closed by computer at total area up to 669 (our LP: 663 to 668 on 12-10, exactly 669 today, 54.807547 < 55, verified, certificates/floor669_cap54/); coolman-377's floors exclude 670 to 675; 9, 10 or 11 rectangles of area 54 closed by coolman-377 (reported); open at 676 and above |
@@ -58,6 +58,15 @@ nodes. The exact certificates follow michaelreaton's integer certificates; our c
 
 "Credit" names who established each result and who validated it independently. "Piraco01 and Claude" is our side.
 If anything is credited wrongly, please say so in the megathread.
+
+## Order 4 (AG(2,4), the 16 x 20 board): k(4) = 11 with exact certificates (2026-12-12)
+
+No cover of the 240 zeros by 10 rectangles: all 15,203 shape profiles closed by the node LP ported to any q (nodelp
+v10) and verified exactly (chk14node v4 board=4); the profile list checked complete by independent code
+(tools/q4/q4complete.py); anchor q4-k10-profiles, certificates/q4_k10_profiles. With the known 11-cover: k(4) = 11.
+Credit: profile casework, local count caps and the q = 4 proof idea coolman-377; frame and certificate LP michaelreaton;
+general-q port Piraco01 and Claude. Rests on the frame for every q (in Lean, private) plus the general-q score step
+(derived, checked numerically, not formal yet).
 
 ## How the work is split
 

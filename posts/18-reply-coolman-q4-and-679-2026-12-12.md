@@ -25,8 +25,9 @@ board, with your local caps:
 - tests: a known 11-cover planted with 0 to 11 of its rectangles fixed stays open at every node, and 79 certificates
   forged onto its profile are all rejected. At q = 5 the ported tools reproduce all earlier results exactly.
 
-With the known 11-cover, this gives k(4) = 11. It still rests on the general-q frame derivation, which is written out
-in our maths note but is not yet a formal proof.
+With the known 11-cover, this gives k(4) = 11. The frame inequality itself holds for every q (we have it in Lean,
+held privately); the step from it to the per-point scores at general q is written out and checked numerically, but is
+not formal yet.
 Files: https://github.com/Piraco01/ag25-rectangle-cover/tree/3c37c95/certificates/q4_k10_profiles (anchor q4-k10-profiles)
 
 Credit: the profile casework, the local caps and the q = 4 proof idea are yours; the frame and the certificate LP are
