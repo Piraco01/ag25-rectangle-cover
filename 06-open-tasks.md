@@ -51,9 +51,19 @@ anyone to take; please say in the megathread if you start one.
 
 ## Tools
 
-7. Probe C: export the engine's own nodes at depth 2-3 with their Knuth weights, in the node LP's format (built:
-   engine mode `export`; done on both area-49 branches, results in 02-status: about 97% of the weight closes two levels down, at about
-   10^10.2 thread-seconds per branch node by node, so a cheaper node LP or class-wise closing is needed).
+7. Probe C (area 49 by node LPs below the engine's nodes). **Done so far:** depths 1 and 2 (2026-12-10: about 97% of
+   the weight closes two levels down) and **depth 3 (2026-12-12): every sampled node closes, 768 of 768 node LPs, all
+   certificates verified** (certificates/probeC_d3, anchor probeC-depth3). **Gains 2026-12-12:** node LP v7 (bitwise
+   pricing, 2.7× faster pricing, same answers); a shortcut store (node LP results by canonical key, reused certificates
+   re-checked exactly; a replay runs 19× faster); anchors (09-anchors.md: results re-checked from their certificates, never
+   re-run). **Still needed:** the node count, about 10^8.3 per branch at depth 2 and 10^12 at depth 3, is far out of reach
+   one node at a time (about 5.5 thread-seconds per node LP at depth 3). Open, anyone welcome:
+   7b. close nodes in **classes**: an argument or certificate that covers a whole subtree or a family of nodes at once
+       (for example by the shapes the fixed rectangles leave, rather than the rectangles themselves);
+   7c. **certificate transfer**: a certificate often still closes a related node (tested: one closed its parent node,
+       recomputed bound 54.04 < 55); try neighbours' certificates before solving;
+   7d. a cheaper LP solve: after v7 the HiGHS solve is about 85% of node time (warm starts from the parent's columns);
+   7e. a bitwise pass on the search engine itself (ideas in the work log: bit-sliced counters in the lag bound).
 7a. **Open (nobody on it now)** Engine crash: with the bounds file and several threads, full_minbare crashes about 1 run in 20 (heap corruption)
    before printing a result. Not seen without the bounds file or on one thread. Find the race; until then re-check
    search logs made with the bounds file by a second run.
