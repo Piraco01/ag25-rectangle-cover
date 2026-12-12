@@ -15,6 +15,11 @@
 // Sign conventions (frame14-maths "Node certificate"): points add -charge per tag and +mu per cell covered twice; lines
 // add +charge and -mu. A STRUCT certificate has no multipliers: it is accepted only if the checker itself finds a
 // fixed shape outside the case, too many fixed rectangles or area-cap pieces, or a class with no allowed profile.
+// v2 (2026-12-12, 7b classes; v1 kept as chk14node_v1.cpp): an optional "COUNTS n c1..cn" line pins the shape counts (the
+// certificate then covers only the covers of the case with exactly these counts). The checker accepts COUNTS only if
+// they fit the case: n = number of shapes, sum = K, total area in [600+xmin, 600+xmax], area-cap count in [alo, ahi];
+// a count below the node's fixed count closes it by structure; the shape-count part is then the exact value at c
+// instead of the small LP's maximum. Without COUNTS: identical to v1.
 // usage: chk14node CERTFILE CORESFILE      (cores file re-read for every certificate; below-normal priority)
 #include <bits/stdc++.h>
 #ifdef _WIN32
@@ -55,7 +60,7 @@ static long double gRowPlain(long double E, long double q) { return (2880 * q - 
 static long double gColPlain(long double F, long double q) { return (12000 * q - 600 * F * F) / (12000 + 1200 * F + 2880 * q - 114 * F * F); }
 static LL ceilDiv(LL a, LL b) { return a >= 0 ? (a + b - 1) / b : -((-a) / b); }   // b > 0
 
-struct Cert { string id; int K, cap, c2, alo, ahi, xmin, xmax, n; vector<int> H, W; vector<pair<unsigned, unsigned>> fx;
+struct Cert { string id; int K, cap, c2, alo, ahi, xmin, xmax, n; vector<int> H, W; vector<pair<unsigned, unsigned>> fx; vector<int> xc;
     bool strc = false; ll lam[2] = {0, 0}; vector<ll> pay[2]; ll mu = 0, A = 0, anc = 0; map<vector<int>, ll> ch; double upper = NAN; };
 static bool readCert(FILE* f, Cert& c) {
     char tok[64]; if (fscanf(f, "%63s", tok) != 1) return false; if (strcmp(tok, "NODECERT")) return false;
@@ -66,6 +71,7 @@ static bool readCert(FILE* f, Cert& c) {
         if (t == "CASEC") { if (fscanf(f, "%d %d %d %d %d %d %d", &c.K, &c.cap, &c.c2, &c.alo, &c.ahi, &c.xmin, &c.xmax) != 7) return false; }
         else if (t == "SHAPES") { if (fscanf(f, "%d", &c.n) != 1) return false; c.H.resize(c.n); c.W.resize(c.n); for (int i = 0; i < c.n; i++) if (fscanf(f, "%d %d", &c.H[i], &c.W[i]) != 2) return false; }
         else if (t == "FIXED") { int k; if (fscanf(f, "%d", &k) != 1) return false; c.fx.resize(k); for (auto& r : c.fx) if (fscanf(f, "%u %u", &r.first, &r.second) != 2) return false; }
+        else if (t == "COUNTS") { int k; if (fscanf(f, "%d", &k) != 1 || k < 0 || k > 64) return false; c.xc.resize(k); for (auto& v : c.xc) if (fscanf(f, "%d", &v) != 1) return false; }   // v2
         else if (t == "STRUCT") c.strc = true;
         else if (t == "LAM") { if (fscanf(f, "%lld %lld", &c.lam[0], &c.lam[1]) != 2) return false; }
         else if (t == "PAY0" || t == "PAY1") { int s = t[3] - '0'; c.pay[s].resize(c.n); for (int i = 0; i < c.n; i++) if (fscanf(f, "%lld", &c.pay[s][i]) != 1) return false; }
@@ -158,6 +164,12 @@ int main(int argc, char** argv) {
         if (outside) { printf("CLOSED %s structure: a fixed rectangle's shape is not a shape of the case\n", C.id.c_str()); nok++; fflush(stdout); continue; }
         if (L < 0) { printf("CLOSED %s structure: more than K fixed rectangles\n", C.id.c_str()); nok++; fflush(stdout); continue; }
         if (ntop > C.ahi) { printf("CLOSED %s structure: more than ahi fixed rectangles of area cap\n", C.id.c_str()); nok++; fflush(stdout); continue; }
+        if (!C.xc.empty()) {   // v2: pinned shape counts must describe a class of this case
+            if ((int)C.xc.size() != n) { fail("COUNTS: wrong number of shapes"); continue; }
+            ll sx = 0, ax = 0, tx = 0; bool neg = false; for (int i = 0; i < n; i++) { if (C.xc[i] < 0) neg = true; sx += C.xc[i]; ax += (ll)C.xc[i] * C.H[i] * C.W[i]; tx += C.H[i] * C.W[i] == C.cap ? C.xc[i] : 0; }
+            if (neg || sx != K || ax < 600 + C.xmin || ax > 600 + C.xmax || tx < C.alo || tx > C.ahi) { fail("COUNTS do not fit the case (sum, area or area-cap window)"); continue; }
+            bool below = false; for (int i = 0; i < n; i++) if (C.xc[i] < fix[i]) below = true;
+            if (below) { printf("CLOSED %s structure: a pinned count is below the node's fixed count\n", C.id.c_str()); nok++; fflush(stdout); continue; } }
         // profiles (as chk14), classes and allowed lists
         vector<pair<vector<int>, int>> PR[2];
         for (int s = 0; s < 2; s++) { vector<int> cfg(n, 0);
@@ -228,7 +240,8 @@ int main(int argc, char** argv) {
             for (int k = 0; k < m; k++) { area += zN[k] * C.H[S[k]] * C.W[S[k]]; top += zN[k] * (C.H[S[k]] * C.W[S[k]] == C.cap); obj += zN[k] * gi[S[k]]; }
             if (area < aLo * D || area > aHi * D || top < tLo * D || top > tHi * D) return;
             if (!xfeas || obj * bD > bN * D) { bN = obj; bD = D; xfeas = true; } };
-        if (L == 0) { if (0 >= aLo && 0 <= aHi && 0 >= tLo && 0 <= tHi) { xfeas = true; bN = 0; bD = 1; } }
+        if (!C.xc.empty()) { bN = 0; for (int i = 0; i < n; i++) bN += (LL)(C.xc[i] - fix[i]) * gi[i]; bD = 1; xfeas = true; }   // v2: exact value at the pinned counts (fit checked above)
+        else if (L == 0) { if (0 >= aLo && 0 <= aHi && 0 >= tLo && 0 <= tHi) { xfeas = true; bN = 0; bD = 1; } }
         else {
             for (int i = 0; i < n; i++) { consider({i}, 0, 0);
                 for (int j = i + 1; j < n; j++) { for (int a = 0; a <= 2; a++) for (int t = 0; t <= 2; t++) if ((a > 0) + (t > 0) == 1) consider({i, j}, a, t);

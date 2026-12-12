@@ -6,6 +6,16 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **nodelp v8** (`search/frame14/nodelp_v8.cpp`, v7 kept) and **chk14node v2** (`chk14node.cpp`; v1 kept as
+  `chk14node_v1.cpp`): optional `COUNTS n c1..cn` after a NODE pins the shape counts, for **coolman-377's shape-profile
+  casework** (one LP per profile; the LP is michaelreaton's charge-certificate method in our node version). nodelp:
+  bounds x_i = c_i; the certificate gets a COUNTS line. chk14node: accepts COUNTS only if they fit the case (sum K, area
+  window, area-cap window); a count below the fixed count closes by structure; the shape-count part is the exact value
+  at c. Checks: v8 without COUNTS gives v7's results (8 whole cases, same statuses, values, rounds, columns; same
+  certificates up to thread order); chk14node v2 reproduces v1 line for line on 384 certificates (probeC_d3/b49_1);
+  four tampers rejected (other profile's counts, counts removed, counts that do not fit, one multiplier). First use:
+  certificates/b49_profiles_677/. **mkcounts.py v1** (`tools/profiles/`): every profile of a case (pruned by the area
+  window). Gain: area 49 a = 2..9 at floor 677 in 8 s (261 of 323 profiles closed); loss: none measured.
 - **q4cover3 v3** (`tools/q4/q4cover3.cpp`, v2 q4cover.cpp kept; orbits from **q4anchor.py v1**): the cuts of
   SEARCH-METHOD.md for the order-4 board. Case split by a = number of area-30 rectangles (one orbit of 48; every other
   maximal rectangle has area at most 24, so the waste budget is 30a + 24(K - a) - 240); a typed gain bound (the top
