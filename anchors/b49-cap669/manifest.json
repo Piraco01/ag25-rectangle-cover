@@ -1,0 +1,20 @@
+{
+ "name": "b49-cap669",
+ "made": "2026-12-12",
+ "claim": "Largest area 49, a = 2..9, floor 669: of the 161 profiles left open by b49-profiles-669, 111 closed by pinned-count node LPs with coolman-377's local count caps (nodelp v10), each certificate verified exactly by chk14node v4; 50 open. With the parent: 8,597 of 8,647 profiles closed.",
+ "files": {
+  "results/b49_cap669/open161.nodes": "3fd675232d670dc6a48010cd6f5ab34f86e0198996d2ea87dfd04616e2c30bcf",
+  "results/b49_cap669/cap161.certs.gz": "ac87a9fb4400acc735f897106d26dc71e3ccd6fd16ff5e6ef017dbd52519bb41",
+  "results/b49_cap669/cap161_chk.txt": "a64c152cec2056e83614c3901b90790ff6ffc1052c873dbbcee764db1971a9ca",
+  "results/b49_cap669/open50.txt": "319a9ed5e94206d130933a7b817e2ae520b9641925103b1fcc79f53589207403"
+ },
+ "tools": {
+  "tools/search/frame14/chk14node_v4.cpp": "d58f9d4495a030928adb0bf884c972f4faa92ee7361ba55e4a33838c056c63a4",
+  "tools/search/frame14/nodelp_v10.cpp": "96c44515618650f55816df9e722c2bb5456d0219d0e54e1f611e478a99ff6579"
+ },
+ "parents": [
+  "b49-profiles-669"
+ ],
+ "check": "gzip -dc results/b49_cap669/cap161.certs.gz > cap161.certs; {BIN}/chk14node_v4.exe cap161.certs CORES",
+ "result": "RESULT closed 111, not verified 0"
+}
