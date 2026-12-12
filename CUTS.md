@@ -39,6 +39,7 @@ Origin: coolman-377 = their method or suggestion; michaelreaton = their method; 
 | Idea | Origin | Why it might help | Cost |
 |---|---|---|---|
 | Ones row per shape pair (cells covered exactly twice, matched by shape pair) | ours, extending coolman-377's ones row | the one histogram detail the LP doesn't match yet | built 12-12 (nodelp v18 / chk14node v10), tests wait for the area-50 run |
+| Fabnil's read-set facts as LP rows (antichain of read sets; three-point collinearity; >= 16 points with >= 3 rectangles at K = 15) | Fabnil (#37904) | point-level facts the profile LP does not state; part of the antichain fact is already in coolman-377's degree rule (1- and 2-rectangle points) | check overlap with the degree rule first |
 | Narrower area-54 split (e.g. by number of small shapes used) | ours | each case then sets up quickly; needed before any area-54 run | a few hours |
 | Stronger profile LP (item 3) | coolman-377 / ours | paused, waiting for coolman-377's reply to post 19 | - |
 | Branch-and-price with checkable branch certificates | ours | the only way rounding could close the 23 above | large build |

@@ -215,6 +215,26 @@ Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
   excludes 13 on our matrix (12-09 17:21).
 - Suggestion followed by coolman-377 and by us: certify near the floor, where the excess range is narrow.
 
+**Results on the 15-cover side (merged 2026-12-12; not reproduced by us).**
+- motoki317 (#37904, 2026-11-27; SAT answers by kissat 4.0.4 without checked certificates, DFS where stated):
+  - star covers (the q + 1 star rectangles through a point O plus anything): on the 16 × 20 board they reach the
+    optimum 11 (five stars + six hyperovals through O); on the 25 × 30 board **no star cover with 15 or 16**: the six
+    stars leave 360 zeros, one rectangle holds at most 37 of them, and an exhaustive DFS finds no ten that cover them;
+    on the 21 × 21 board (PG(2,4), L-meta-9348) no star cover with 14 (DFS, 300 million nodes);
+  - symmetric covers, K = 15 on 25 × 30: for one affine map of each prime-order cycle type (two of order 2, one of order
+    3, three of order 5) and every orbit split, all UNSAT except **nine undecided cases**: three orbits of 5 under the
+    order-5 map that fixes no point and no line, four or five orbits of 3, and five, six or seven orbits of 2 under each
+    order-2 map. So a 15-cover has no symmetry, or one of those nine forms. Control: at K = 18 the encoding finds a
+    cover with a symmetry of order 6. On 21 × 21, K = 14: no cover with a symmetry of order 5 or 7;
+  - plain SAT, annealing, local search over all 360,905 maximal rectangles and a descent from the 18-cover found
+    nothing at 15, and did not reach 16 either.
+- Fabnil (#37904, discussioncomment-19968110; argument and search in their fork, research/affine-plane-5):
+  - read sets S(p) = rectangles through point p form an **antichain** (p != q: S(p) not inside S(q)), and
+    S(p) inside S(q) ∪ S(r) forces p, q, r collinear;
+  - in any 15-cover **at least 16 of the 25 points lie in at least three rectangles**; the boundary case reduces to a
+    seven-rectangle cover of the points off two parallel lines, excluded by a search of 147 nodes;
+  - any 15-cover contains a rectangle of area >= 40; there are 53 affine classes of such maximal rectangles.
+
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
   path; two wrapper bugs: an unknown engine name skips (P) yet can print CERTIFICATE VALID, and a rejected certificate
