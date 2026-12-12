@@ -1,0 +1,44 @@
+# Changelog of the tools (newest first)
+
+Each entry: date, tool and version, what changed, and how it was checked (same answers, gain and loss). The version in
+use of each tool is in [VERSIONS.md](VERSIONS.md). Entries before 2026-12-12 were rebuilt from the source comments and
+our work log; their dates are the day the version was first used.
+
+## 2026-12-12
+
+- **nodelp v7** (`search/frame14/nodelp_v7.cpp`): bitwise pricing filter. Shape counts packed into 5-bit fields
+  (4 bits + guard bit, 12 per 64-bit word) with a support mask; the test "tag fits in profile" is one AND plus a
+  subtract-and-mask per word instead of up to 33 comparisons. Probe C benchmark (b49_1, 7 nodes, 4 threads): pricing
+  117.2 → 43.0 s (2.7×), total 401.9 → 307.7 s; same status, value, rounds, columns; certificates byte-identical;
+  chk14node 6/6. Loss: 32 bytes per profile. Details: bench/probeC-depth2/v7/.
+- **q4cover v2** (`tools/q4/q4cover.cpp`): root symmetry. The first branch is one rectangle per orbit of the 24
+  symmetries fixing zero 0 (41 instead of 543); branch k bans the orbits of branches 1..k−1. Fixed: the depth line
+  printed nothing (loop started at depth 0). 9 rectangles: no cover in 20 s (v1: 120 s), same answer.
+- **q4board.py, q4verify.py, q4sym.py v1** (`tools/q4/`): the order-4 board (240 zeros, 6,294 maximal rectangles), an
+  independent cover checker with its own GF(4), and the symmetry group (5,760) with the known 11-cover.
+
+## 2026-12-11
+
+- **q4cover v1**: exact cover search for the order-4 board (C++, threads, cores file). 9 rectangles: no cover, 120 s.
+- **nodelp v6**: a running node re-reads the cores file every pricing round (v5 fixed its threads at the start).
+- **chk14 v2**: the base is read as an exact fraction (v1 rounded it to 1e-9 and wrongly rejected tight certificates).
+- **verify14 v3** (after motoki317's review): the engine must be `cpp` or `py`; any rejection exits 1.
+- **cert14 v4**: `--c2` and `--a` for the split by the number of largest rectangles.
+- **full_minbare v11**: mode `export` (Probe C dive nodes with Knuth weights).
+- **probeC.py v1**: engine export → node LP → chk14node.
+- **check_lean.py v1**: judge-like Lean check with wall time and peak memory.
+
+## 2026-12-10
+
+- **nodelp v5**: small seeded master with penalised slacks, column cap per class, certificates (`OUT.certs`) for
+  chk14node; floor tests (`XMAX`). **chk14node v1**: exact checker of node certificates.
+- **nodelp v1–v4**: first node LP; v2 classes of interchangeable points and lines; v3 the "ones" row; v4 per-phase timers.
+- **full_minbare v10**: faster second pass of the lag bound (counting sort), on by default. **v9**: `nocrossb`.
+  **v8**: floor slack histograms. **v7**: symmetry maps checked as bijections; fix of the state restore after bans.
+- **emit_cert v2**: Lean checks split into chunks to bound memory.
+
+## 2026-12-07 to 2026-12-09
+
+- **full_minbare v2–v6**: 16-bit zero lists, area floor, warm-started lag bound (v3), one thread-local lookup (v4),
+  rectangle masks and weights by (point, line) (v5).
+- **cone_minbare2 v2–v10**: threads sharing heavy branches (v2) through the faster lag bound "lagfast" (v10).

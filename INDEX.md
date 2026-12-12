@@ -57,3 +57,5 @@ stands, including the work in progress now). Hashes of every tool: [08-tools.md]
 
 The 360,905 maximal rectangles and the 15 branch files (about 2 GB) are rebuilt by `tools/search/full_branch.py`.
 Search logs of the long engine runs and deliberately broken test copies are not stored.
+- [VERSIONS.md](VERSIONS.md): the version in use of every tool, with hashes. [CHANGELOG.md](CHANGELOG.md): what changed in each tool version and how it was checked.
+- tools/q4/: the order-4 board tools (board, exact cover search, independent checker, symmetry group).

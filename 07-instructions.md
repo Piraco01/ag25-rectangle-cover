@@ -43,3 +43,8 @@ we get back goes into the shared tools for all teams.
 
 See 05-split-proposal.md ("How to report a piece"). Say how each result is checked: Lean, exact certificate with a
 checker, or search only.
+
+## Tool versions
+
+Every change to a tool: keep the old source, add an entry to CHANGELOG.md (what changed, how it was checked, gain and
+loss) and update its row in VERSIONS.md, in the same commit.

@@ -1,0 +1,25 @@
+# Version tracker (current version of every tool)
+
+One row per tool: the version in use, the sha16 of its source (first 16 hex digits of SHA-256) and where the older
+version is kept. Every change to a tool adds a line to [CHANGELOG.md](CHANGELOG.md) and updates its row here, in the
+same commit. Older versions are never overwritten: the old source stays next to the new one, or in git history.
+Build lines and usage: [08-tools.md](08-tools.md).
+
+Last checked: 2026-12-12.
+
+| Tool | Version in use | Source sha16 | Older version kept as | Status |
+|---|---|---|---|---|
+| search/full_minbare.cpp (main search engine) | v11 | 8e0bfa1c1e4fdab7 | full_minbare_v9/v10 (local), git history | in use; open defect: rare crash with bounds= and threads |
+| search/cone_minbare2.cpp (cone search) | v10 "lagfast" | 9a6332bbdabfbf54 | cone_minbare.cpp (v1) | parked (cone 14 done) |
+| search/frame14/nodelp.cpp (node and whole-case LP) | v6 | 59a30ab17c43e401 | nodelp_v5.cpp (local) | in use |
+| search/frame14/nodelp_v7.cpp (node LP, bitwise pricing) | v7 | b83ff841f54cffb0 | nodelp.cpp = v6 | benchmarked, same answers; becomes the default at the next run that uses it |
+| search/frame14/chk14node.cpp (exact node checker) | v1 | a8b0065d07d43463 | - | in use |
+| search/frame14/chk14.cpp (exact whole-case checker) | v2 | 531d84b5937bd5c5 | git history (v1) | in use |
+| search/frame14/cert14.py (whole-case certificates) | v4 | 0abffff4b99e5c9e | git history | in use |
+| search/frame14/verify14.py | v3 | 98d85bce0a898421 | git history | in use |
+| tools/probeC/probeC.py (Probe C driver) | v1 | 7c7ab9711f2b0754 | - | in use |
+| lean/check_lean.py (judge-like Lean check) | v1 | 22c40fb1458870f2 | - | in use |
+| lean/emit_cert.py (certificate to Lean) | v2 | 17fbad5ee30b998b | git history | in use |
+| tools/q4/q4cover.cpp (exact cover search, order-4 board) | v2 (root symmetry) | 548e5a79f7262295 | v1 sha16 e9c9256f97667d40 (local q4cover_v1.cpp) | in use (10-cover search running) |
+| tools/q4/q4board.py, q4verify.py, q4sym.py | v1 | d96bff4a49263b51, 30cf8696e9a4bb1e, 96bc0818fe85ca78 | - | in use |
+| Lean proof files (Floor662, Cut14, Largest48, Shape, ...) | see lean/ours/PROOFS-HELD-PRIVATELY.md | - | private repository | held privately |
