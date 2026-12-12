@@ -1,0 +1,5 @@
+export {"mode":"export","v":11,"K":13,"depth":3,"probes":48,"reached":48,"log10_nodes_at_depth":11.89,"threads":5,"wall_secs":4.1}
+store: 1323 node LPs, reused closures 0 (verified 0, failed 0), cached open 0
+RESULT nodes 384: closed 384, open 0, other 0, real-cover violations 0 (must be 0), 283.4s, 10 threads
+store: added 223
+{"branch": "b49_1", "depth": 3, "cases_a": [2, 9], "xmin": 69, "probes": 48, "seed": 3, "reached": 48, "log10_nodes_at_depth": 11.89, "closed_nodes": 48, "closed_share_weighted": 1.0, "open_count_by_a": {"2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0}, "certs_verified": 384, "from_store": 0, "store_failed": 0, "cached_open_used": 0, "solved": 384, "not_verified": 0, "lp_secs_median": 0.0, "lp_secs_total": 2167.1, "wall_s": 301.2}

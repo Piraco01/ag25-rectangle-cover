@@ -1,0 +1,60 @@
+# Anchors: save states, so a result is never re-run to be checked
+
+(Piraco01 with Claude, 2026-12-12; the user asked for it: "I just don't want to re-run the whole tree if you need something
+validated at the end.")
+
+## The idea
+
+A search or LP run is expensive; checking its certificates is cheap. So every finished piece of work is saved as an
+**anchor**: the files it produced, the hashes of those files and of the tools, the claim it supports, and one **check
+command** that re-verifies the claim from the saved files alone (an exact checker over the saved certificates, then a
+recount). The check's result line is recorded when the anchor is made. Later, anyone can confirm the anchor by running
+its check: same hashes and the same result line means the result stands, without running the engine or an LP again.
+
+Anchors can rest on other anchors (**parents**). An end-to-end check walks the chain of anchors, never the tree.
+
+| Step | What is saved | What a later check does | Cost |
+|---|---|---|---|
+| engine sample (export) | the node list and its Knuth weights | hash only (the export is seed-deterministic) | none |
+| node LPs | the node file and one certificate per closed node | chk14node on every certificate, recount closed nodes | seconds |
+| shortcut store | every node LP result by canonical key, with its certificate | chk14node on every stored closure | seconds |
+| whole-case / floor results | case file and certificate | chk14node | seconds |
+
+## Rules
+
+1. A result counts only if its anchor checks: every hash matches and the check gives the recorded result line.
+2. The check never solves anything: it reads certificates and recomputes the bound exactly. Open results are recorded
+   but are never a claim.
+3. Anchors are never edited. A new run gives a new anchor (or a new snapshot of the store), with the old one as parent.
+4. Every tool change is listed in CHANGELOG.md / VERSIONS.md; an anchor records the tool hashes it was made with.
+5. A tampered file must make the check fail (tested: one edited multiplier in floor670 -> "HASH DIFFERS" and "closed 2,
+   not verified 1").
+
+## The shortcut store (save states inside a run)
+
+`tools/probeC/store/`: each node LP gets a canonical key (the case, the fixed shape counts, and the multiset of (shapes
+through v, bare count of v) over points and over lines; labels do not matter, so equal keys are the same LP). Before
+solving a node, the driver looks up its key: a stored closure is copied with the node's own id and fixed rectangles
+and re-checked exactly by chk14node; only nodes with no verified reuse are solved, and their results go back into the
+store. Snapshots of the store are anchors (`anchors/probeC-store/`).
+
+## Commands
+
+```
+python -I tools/anchors/anchor.py list                      # every anchor and its claim
+python -I tools/anchors/anchor.py check probeC-depth3       # re-verify one anchor and its parents
+python -I tools/anchors/anchor.py make NAME --claim TEXT --file F ... --tool T ... [--parent P ...] --check "CMD"
+```
+
+The check commands need the built checker (`chk14node.exe`; build line in 08-tools.md); set `ANCHOR_BIN` to its
+folder. `{PY}` and `{BIN}` in a check command stand for the Python interpreter and that folder.
+
+## Anchors so far
+
+| Anchor | Claim | Check |
+|---|---|---|
+| floor669-cap54 | largest area 54 closed at total area exactly 669 | chk14node on the certificate |
+| floor670 (parent floor669-cap54) | no 14-cover with total area exactly 669, so the floor is 670 | chk14node on the certificate |
+| probeC-depth1-2 | Probe C depths 1 and 2 (2026-12-10) | validate_probeC.py (chk14node + recount) |
+| probeC-depth3 (parent probeC-depth1-2) | Probe C depth 3: every sampled node closed | validate_probeC.py |
+| probeC-store | the shortcut store snapshot, every closure re-checked | check_store.py |

@@ -1,0 +1,18 @@
+{
+ "name": "floor670",
+ "made": "2026-12-12",
+ "claim": "Floor 670 reproduced: no 14-cover with total area exactly 669 (largest area 48, 49, 50 here; 54 in the parent anchor)",
+ "files": {
+  "certificates/floor670/cap48-49-50.nodes": "a293a2e5057733b3db1e468273c8f6fcfb013b66ab21e840b537b35ed43638c0",
+  "certificates/floor670/cap48-49-50.cert": "c2d81e0ea92570daeb929d7d133ad39ac7c13f56470b9d18b8e06e20dd864bd0"
+ },
+ "tools": {
+  "tools/anchors/chk_result.py": "b4aa6e8b58d972300ac74e642d8da3d3a1153a6550d7c84353505636011b727f",
+  "tools/search/frame14/chk14node.cpp": "a8b0065d07d4346388cb66dda69daec1eef9de5eda0ddad0f9ed4d1f1a843df2"
+ },
+ "parents": [
+  "floor669-cap54"
+ ],
+ "check": "{PY} tools/anchors/chk_result.py {BIN} certificates/floor670/cap48-49-50.cert",
+ "result": "RESULT cap48-49-50.cert: closed 3, not verified 0"
+}

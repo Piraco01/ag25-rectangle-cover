@@ -1,0 +1,16 @@
+{
+ "name": "floor669-cap54",
+ "made": "2026-12-12",
+ "claim": "Largest area 54 at total area exactly 669 closed (certified 54.807547 < 55)",
+ "files": {
+  "certificates/floor669_cap54/cap54.nodes": "6cc7f5cb79da7a289f5ba013586d27ff27f283bd949bc7fe06bba2024ab2f13a",
+  "certificates/floor669_cap54/cap54.cert": "0bb3b5e9a6c2adca6ab035227d7a7c109064ae52b4ff3a7d6d841f28c07ed0f6"
+ },
+ "tools": {
+  "tools/anchors/chk_result.py": "b4aa6e8b58d972300ac74e642d8da3d3a1153a6550d7c84353505636011b727f",
+  "tools/search/frame14/chk14node.cpp": "a8b0065d07d4346388cb66dda69daec1eef9de5eda0ddad0f9ed4d1f1a843df2"
+ },
+ "parents": [],
+ "check": "{PY} tools/anchors/chk_result.py {BIN} certificates/floor669_cap54/cap54.cert",
+ "result": "RESULT cap54.cert: closed 1, not verified 0"
+}

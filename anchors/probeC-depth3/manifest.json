@@ -1,0 +1,24 @@
+{
+ "name": "probeC-depth3",
+ "made": "2026-12-12",
+ "claim": "Probe C depth 3, 2026-12-12: area 49, b49_0 and b49_1, 48 probes each (seed 3), cases a = 2..9 at floor 669: every sampled node closed in every case (768/768 node LPs verified)",
+ "files": {
+  "certificates/probeC_d3/b49_0_d3.export": "282236100f2640e2441ff56d5f42506492f528a4b0245b78f117d7be4ad5fe8f",
+  "certificates/probeC_d3/b49_0_d3.nodes": "b0eaec150cc910e7a75528ad152b28304f543ccbcee06bb761b06fc3fc983895",
+  "certificates/probeC_d3/b49_0_d3.jsonl.certs": "48764b046b6a8ce11455745e71124864f70c441313bbd2fcb565b011b4d56720",
+  "certificates/probeC_d3/b49_1_d3.export": "38271a86ee30d0b173bf5aa809e395a257a44f9a3230d21f074373169834beba",
+  "certificates/probeC_d3/b49_1_d3.nodes": "e09d32bf8fbfb8ad20c53c605383ecf51528ee0b209abbca1f6841d95f6a8635",
+  "certificates/probeC_d3/b49_1_d3.jsonl.certs": "a50852670459bc33fc867931e32d9b83fc22a04ad84377c6c20c17c5a301309c"
+ },
+ "tools": {
+  "tools/probeC/probeC_v2.py": "b9f7f261301743125148c6e971015691d92278200d22e9c1868c646076fa509e",
+  "tools/probeC/validate_probeC.py": "d71bcca32713d18332fdf546cf3db65b502d65b90f86e2becf2df3c7fd7eb797",
+  "tools/search/frame14/nodelp_v7.cpp": "b83ff841f54cffb078c670e47e51f601e0a6e6378cbe6b07291b35987823b849",
+  "tools/search/frame14/chk14node.cpp": "a8b0065d07d4346388cb66dda69daec1eef9de5eda0ddad0f9ed4d1f1a843df2"
+ },
+ "parents": [
+  "probeC-depth1-2"
+ ],
+ "check": "{PY} tools/probeC/validate_probeC.py certificates/probeC_d3 b49_0_d3 2 9 {BIN} && {PY} tools/probeC/validate_probeC.py certificates/probeC_d3 b49_1_d3 2 9 {BIN}",
+ "result": "RESULT {\"certs_verified\": 384, \"closed_nodes\": 48, \"node_lps\": 384, \"nodes\": 48, \"not_verified\": 0, \"open_count_by_a\": {\"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 0, \"8\": 0, \"9\": 0}} | RESULT {\"certs_verified\": 384, \"closed_nodes\": 48, \"node_lps\": 384, \"nodes\": 48, \"not_verified\": 0, \"open_count_by_a\": {\"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 0, \"8\": 0, \"9\": 0}}"
+}

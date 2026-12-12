@@ -1,0 +1,17 @@
+{
+ "name": "probeC-store",
+ "made": "2026-12-12",
+ "claim": "Probe C shortcut store, 2026-12-12 (node LPs by canonical key from Probe C depths 1-3 and the v2 tests; every closure carries its certificate; open records are never a claim)",
+ "files": {
+  "anchors/probeC-store/lp_store.jsonl.gz": "3fa9b0b2657f604100e36334f3bf1eef351e36aa3432d7b2dad427aabe59919b"
+ },
+ "tools": {
+  "tools/probeC/store/store.py": "42e776a3ed79eaeaa20993d9bc773aa82dbfe5b953d298c4f0bcdfb1e015fa9c",
+  "tools/probeC/store/lpkey.py": "69d4a5560baaee5e7507356f272627e2135af3108ae5d0f39dc1586f2d16b9cc",
+  "tools/probeC/store/check_store.py": "23c228481271b1b27c1289c3059d6d42df193387d2d0dde0e5a6c56296286fda",
+  "tools/search/frame14/chk14node.cpp": "a8b0065d07d4346388cb66dda69daec1eef9de5eda0ddad0f9ed4d1f1a843df2"
+ },
+ "parents": [],
+ "check": "{PY} tools/probeC/store/check_store.py anchors/probeC-store/lp_store.jsonl.gz {BIN}",
+ "result": "RESULT {\"closed\": 1409, \"closed_verified\": 1409, \"distinct_keys\": 1546, \"not_verified\": 0, \"open_records\": 137, \"records\": 1546}"
+}

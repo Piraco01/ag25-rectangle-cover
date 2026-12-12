@@ -1,0 +1,385 @@
+CLOSED c2_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c4_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c0_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c3_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c1_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c12_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c7_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c8_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c6_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c5_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c10_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c9_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c11_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c13_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c14_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c16_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c15_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c19_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c18_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c17_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c20_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c23_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c21_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c24_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c22_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c25_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c26_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c27_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c29_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c28_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c30_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c31_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c33_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c32_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c34_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c35_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c36_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c37_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c38_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c39_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c40_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c41_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c42_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c44_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c43_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c45_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c47_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c46_a2 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c2_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c4_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c0_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c7_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c9_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c5_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c3_a3 structure: a class of points/lines has no allowed profile
+CLOSED c1_a3 structure: a class of points/lines has no allowed profile
+CLOSED c11_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c13_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c14_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c6_a3 structure: a class of points/lines has no allowed profile
+CLOSED c16_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c10_a3 structure: a class of points/lines has no allowed profile
+CLOSED c8_a3 structure: a class of points/lines has no allowed profile
+CLOSED c12_a3 structure: a class of points/lines has no allowed profile
+CLOSED c15_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c18_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c20_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c23_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c22_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c25_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c19_a3 structure: a class of points/lines has no allowed profile
+CLOSED c26_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c29_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c17_a3 structure: a class of points/lines has no allowed profile
+CLOSED c28_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c30_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c21_a3 structure: a class of points/lines has no allowed profile
+CLOSED c24_a3 structure: a class of points/lines has no allowed profile
+CLOSED c27_a3 structure: a class of points/lines has no allowed profile
+CLOSED c32_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c31_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c33_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c39_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c41_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c42_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c44_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c34_a3 structure: a class of points/lines has no allowed profile
+CLOSED c37_a3 structure: a class of points/lines has no allowed profile
+CLOSED c43_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c45_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c47_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c38_a3 structure: a class of points/lines has no allowed profile
+CLOSED c36_a3 structure: a class of points/lines has no allowed profile
+CLOSED c46_a3 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c35_a3 structure: a class of points/lines has no allowed profile
+CLOSED c40_a3 structure: a class of points/lines has no allowed profile
+CLOSED c4_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c2_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c0_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c7_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c9_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c5_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c11_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c13_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c14_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c3_a4 structure: a class of points/lines has no allowed profile
+CLOSED c16_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c1_a4 structure: a class of points/lines has no allowed profile
+CLOSED c6_a4 structure: a class of points/lines has no allowed profile
+CLOSED c15_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c12_a4 structure: a class of points/lines has no allowed profile
+CLOSED c10_a4 structure: a class of points/lines has no allowed profile
+CLOSED c8_a4 structure: a class of points/lines has no allowed profile
+CLOSED c18_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c20_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c23_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c22_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c26_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c25_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c29_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c28_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c30_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c19_a4 structure: a class of points/lines has no allowed profile
+CLOSED c17_a4 structure: a class of points/lines has no allowed profile
+CLOSED c31_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c21_a4 structure: a class of points/lines has no allowed profile
+CLOSED c33_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c24_a4 structure: a class of points/lines has no allowed profile
+CLOSED c27_a4 structure: a class of points/lines has no allowed profile
+CLOSED c32_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c39_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c41_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c42_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c44_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c43_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c37_a4 structure: a class of points/lines has no allowed profile
+CLOSED c47_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c45_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c34_a4 structure: a class of points/lines has no allowed profile
+CLOSED c38_a4 structure: a class of points/lines has no allowed profile
+CLOSED c35_a4 structure: a class of points/lines has no allowed profile
+CLOSED c36_a4 structure: a class of points/lines has no allowed profile
+CLOSED c46_a4 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c40_a4 structure: a class of points/lines has no allowed profile
+CLOSED c2_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c0_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c4_a5 structure: a class of points/lines has no allowed profile
+CLOSED c1_a5 structure: a class of points/lines has no allowed profile
+CLOSED c3_a5 structure: a class of points/lines has no allowed profile
+CLOSED c9_a5 structure: a class of points/lines has no allowed profile
+CLOSED c7_a5 structure: a class of points/lines has no allowed profile
+CLOSED c10_a5 structure: a class of points/lines has no allowed profile
+CLOSED c11_a5 structure: a class of points/lines has no allowed profile
+CLOSED c13_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c12_a5 structure: a class of points/lines has no allowed profile
+CLOSED c6_a5 structure: a class of points/lines has no allowed profile
+CLOSED c8_a5 structure: a class of points/lines has no allowed profile
+CLOSED c14_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c16_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c18_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c19_a5 structure: a class of points/lines has no allowed profile
+CLOSED c22_a5 structure: a class of points/lines has no allowed profile
+CLOSED c20_a5 structure: a class of points/lines has no allowed profile
+CLOSED c23_a5 structure: a class of points/lines has no allowed profile
+CLOSED c17_a5 structure: a class of points/lines has no allowed profile
+CLOSED c24_a5 structure: a class of points/lines has no allowed profile
+CLOSED c21_a5 structure: a class of points/lines has no allowed profile
+CLOSED c25_a5 structure: a class of points/lines has no allowed profile
+CLOSED c15_a5 structure: a class of points/lines has no allowed profile
+CLOSED c29_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c33_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c32_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c27_a5 structure: a class of points/lines has no allowed profile
+CLOSED c31_a5 structure: a class of points/lines has no allowed profile
+CLOSED c28_a5 structure: a class of points/lines has no allowed profile
+CLOSED c34_a5 structure: a class of points/lines has no allowed profile
+CLOSED c26_a5 structure: a class of points/lines has no allowed profile
+CLOSED c35_a5 structure: a class of points/lines has no allowed profile
+CLOSED c36_a5 structure: a class of points/lines has no allowed profile
+CLOSED c37_a5 structure: a class of points/lines has no allowed profile
+CLOSED c41_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c47_a5 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c38_a5 structure: a class of points/lines has no allowed profile
+CLOSED c2_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c45_a5 structure: a class of points/lines has no allowed profile
+CLOSED c42_a5 structure: a class of points/lines has no allowed profile
+CLOSED c43_a5 structure: a class of points/lines has no allowed profile
+CLOSED c0_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c44_a5 structure: a class of points/lines has no allowed profile
+CLOSED c39_a5 structure: a class of points/lines has no allowed profile
+CLOSED c46_a5 structure: a class of points/lines has no allowed profile
+CLOSED c3_a6 structure: a class of points/lines has no allowed profile
+CLOSED c9_a6 structure: a class of points/lines has no allowed profile
+CLOSED c7_a6 structure: a class of points/lines has no allowed profile
+CLOSED c6_a6 structure: a class of points/lines has no allowed profile
+CLOSED c4_a6 structure: a class of points/lines has no allowed profile
+CLOSED c40_a5 structure: a class of points/lines has no allowed profile
+CLOSED c1_a6 structure: a class of points/lines has no allowed profile
+CLOSED c13_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c14_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c16_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c18_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c11_a6 structure: a class of points/lines has no allowed profile
+CLOSED c10_a6 structure: a class of points/lines has no allowed profile
+CLOSED c8_a6 structure: a class of points/lines has no allowed profile
+CLOSED c21_a6 structure: a class of points/lines has no allowed profile
+CLOSED c20_a6 structure: a class of points/lines has no allowed profile
+CLOSED c23_a6 structure: a class of points/lines has no allowed profile
+CLOSED c15_a6 structure: a class of points/lines has no allowed profile
+CLOSED c24_a6 structure: a class of points/lines has no allowed profile
+CLOSED c22_a6 structure: a class of points/lines has no allowed profile
+CLOSED c25_a6 structure: a class of points/lines has no allowed profile
+CLOSED c29_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c27_a6 structure: a class of points/lines has no allowed profile
+CLOSED c28_a6 structure: a class of points/lines has no allowed profile
+CLOSED c26_a6 structure: a class of points/lines has no allowed profile
+CLOSED c31_a6 structure: a class of points/lines has no allowed profile
+CLOSED c33_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c32_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c35_a6 structure: a class of points/lines has no allowed profile
+CLOSED c36_a6 structure: a class of points/lines has no allowed profile
+CLOSED c34_a6 structure: a class of points/lines has no allowed profile
+CLOSED c37_a6 structure: a class of points/lines has no allowed profile
+CLOSED c39_a6 structure: a class of points/lines has no allowed profile
+CLOSED c38_a6 structure: a class of points/lines has no allowed profile
+CLOSED c41_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c40_a6 structure: a class of points/lines has no allowed profile
+CLOSED c42_a6 structure: a class of points/lines has no allowed profile
+CLOSED c44_a6 structure: a class of points/lines has no allowed profile
+CLOSED c47_a6 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c43_a6 structure: a class of points/lines has no allowed profile
+CLOSED c2_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c45_a6 structure: a class of points/lines has no allowed profile
+CLOSED c0_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c46_a6 structure: a class of points/lines has no allowed profile
+CLOSED c4_a7 structure: a class of points/lines has no allowed profile
+CLOSED c3_a7 structure: a class of points/lines has no allowed profile
+CLOSED c1_a7 structure: a class of points/lines has no allowed profile
+CLOSED c7_a7 structure: a class of points/lines has no allowed profile
+CLOSED c9_a7 structure: a class of points/lines has no allowed profile
+CLOSED c6_a7 structure: a class of points/lines has no allowed profile
+CLOSED c8_a7 structure: a class of points/lines has no allowed profile
+CLOSED c10_a7 structure: a class of points/lines has no allowed profile
+CLOSED c11_a7 structure: a class of points/lines has no allowed profile
+CLOSED c13_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c14_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c16_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c15_a7 structure: a class of points/lines has no allowed profile
+CLOSED c30_a5 bound 51.512563 < need 55.000000 (lam sum 1.000000; per unit lam 51.512563 < 55; node LP said 51.512440) profiles 2313/2825 classes 11/8 fixed 4 window X 69..77 threads 10
+CLOSED c18_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c5_a5 bound 54.279911 < need 55.000000 (lam sum 1.000000; per unit lam 54.279911 < 55; node LP said 54.279780) profiles 2313/2825 classes 7/9 fixed 4 window X 69..77 threads 10
+CLOSED c20_a7 structure: a class of points/lines has no allowed profile
+CLOSED c21_a7 structure: a class of points/lines has no allowed profile
+CLOSED c23_a7 structure: a class of points/lines has no allowed profile
+CLOSED c24_a7 structure: a class of points/lines has no allowed profile
+CLOSED c22_a7 structure: a class of points/lines has no allowed profile
+CLOSED c25_a7 structure: a class of points/lines has no allowed profile
+CLOSED c27_a7 structure: a class of points/lines has no allowed profile
+CLOSED c26_a7 structure: a class of points/lines has no allowed profile
+CLOSED c29_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c28_a7 structure: a class of points/lines has no allowed profile
+CLOSED c17_a6 bound 25.886359 < need 55.000000 (lam sum 1.000000; per unit lam 25.886359 < 55; node LP said 25.886211) profiles 3485/4670 classes 10/10 fixed 4 window X 69..78 threads 10
+CLOSED c31_a7 structure: a class of points/lines has no allowed profile
+CLOSED c33_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c32_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c34_a7 structure: a class of points/lines has no allowed profile
+CLOSED c35_a7 structure: a class of points/lines has no allowed profile
+CLOSED c36_a7 structure: a class of points/lines has no allowed profile
+CLOSED c37_a7 structure: a class of points/lines has no allowed profile
+CLOSED c38_a7 structure: a class of points/lines has no allowed profile
+CLOSED c39_a7 structure: a class of points/lines has no allowed profile
+CLOSED c40_a7 structure: a class of points/lines has no allowed profile
+CLOSED c41_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c42_a7 structure: a class of points/lines has no allowed profile
+CLOSED c44_a7 structure: a class of points/lines has no allowed profile
+CLOSED c43_a7 structure: a class of points/lines has no allowed profile
+CLOSED c45_a7 structure: a class of points/lines has no allowed profile
+CLOSED c47_a7 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c46_a7 structure: a class of points/lines has no allowed profile
+CLOSED c2_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c4_a8 structure: a class of points/lines has no allowed profile
+CLOSED c0_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c1_a8 structure: a class of points/lines has no allowed profile
+CLOSED c3_a8 structure: a class of points/lines has no allowed profile
+CLOSED c7_a8 structure: a class of points/lines has no allowed profile
+CLOSED c9_a8 structure: a class of points/lines has no allowed profile
+CLOSED c6_a8 structure: a class of points/lines has no allowed profile
+CLOSED c12_a7 bound 52.050181 < need 55.000000 (lam sum 1.000000; per unit lam 52.050181 < 55; node LP said 52.050158) profiles 4697/6586 classes 10/11 fixed 4 window X 69..79 threads 10
+CLOSED c8_a8 structure: a class of points/lines has no allowed profile
+CLOSED c10_a8 structure: a class of points/lines has no allowed profile
+CLOSED c19_a6 bound 50.863576 < need 55.000000 (lam sum 1.000000; per unit lam 50.863576 < 55; node LP said 50.863416) profiles 3485/4670 classes 10/10 fixed 4 window X 69..78 threads 10
+CLOSED c11_a8 structure: a class of points/lines has no allowed profile
+CLOSED c13_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c14_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c16_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c5_a6 bound 53.507809 < need 55.000000 (lam sum 1.000000; per unit lam 53.507809 < 55; node LP said 53.507723) profiles 3485/4670 classes 7/9 fixed 4 window X 69..78 threads 10
+CLOSED c17_a7 bound -110.986941 < need 55.000000 (lam sum 1.000000; per unit lam -110.986941 < 55; node LP said -110.987027) profiles 4697/6586 classes 10/10 fixed 4 window X 69..79 threads 10
+CLOSED c18_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c30_a6 bound 53.529631 < need 55.000000 (lam sum 1.000000; per unit lam 53.529631 < 55; node LP said 53.529490) profiles 3485/4670 classes 11/8 fixed 4 window X 69..78 threads 10
+CLOSED c20_a8 structure: a class of points/lines has no allowed profile
+CLOSED c21_a8 structure: a class of points/lines has no allowed profile
+CLOSED c23_a8 structure: a class of points/lines has no allowed profile
+CLOSED c24_a8 structure: a class of points/lines has no allowed profile
+CLOSED c22_a8 structure: a class of points/lines has no allowed profile
+CLOSED c25_a8 structure: a class of points/lines has no allowed profile
+CLOSED c27_a8 structure: a class of points/lines has no allowed profile
+CLOSED c26_a8 structure: a class of points/lines has no allowed profile
+CLOSED c29_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c28_a8 structure: a class of points/lines has no allowed profile
+CLOSED c5_a7 bound 54.948816 < need 55.000000 (lam sum 1.000000; per unit lam 54.948816 < 55; node LP said 54.948697) profiles 4697/6586 classes 7/9 fixed 4 window X 69..79 threads 10
+CLOSED c31_a8 structure: a class of points/lines has no allowed profile
+CLOSED c33_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c32_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c34_a8 structure: a class of points/lines has no allowed profile
+CLOSED c35_a8 structure: a class of points/lines has no allowed profile
+CLOSED c36_a8 structure: a class of points/lines has no allowed profile
+CLOSED c37_a8 structure: a class of points/lines has no allowed profile
+CLOSED c38_a8 structure: a class of points/lines has no allowed profile
+CLOSED c39_a8 structure: a class of points/lines has no allowed profile
+CLOSED c40_a8 structure: a class of points/lines has no allowed profile
+CLOSED c41_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c42_a8 structure: a class of points/lines has no allowed profile
+CLOSED c44_a8 structure: a class of points/lines has no allowed profile
+CLOSED c43_a8 structure: a class of points/lines has no allowed profile
+CLOSED c45_a8 structure: a class of points/lines has no allowed profile
+CLOSED c47_a8 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c46_a8 structure: a class of points/lines has no allowed profile
+CLOSED c2_a9 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c4_a9 structure: a class of points/lines has no allowed profile
+CLOSED c0_a9 structure: a class of points/lines has no allowed profile
+CLOSED c30_a7 bound 54.446835 < need 55.000000 (lam sum 1.000000; per unit lam 54.446835 < 55; node LP said 54.446750) profiles 4697/6586 classes 11/8 fixed 4 window X 69..79 threads 10
+CLOSED c19_a7 bound 52.964218 < need 55.000000 (lam sum 1.000000; per unit lam 52.964218 < 55; node LP said 52.964116) profiles 4697/6586 classes 10/10 fixed 4 window X 69..79 threads 10
+CLOSED c12_a6 bound 53.325069 < need 55.000000 (lam sum 1.000000; per unit lam 53.325069 < 55; node LP said 53.324877) profiles 3485/4670 classes 10/11 fixed 4 window X 69..78 threads 10
+CLOSED c9_a9 structure: a class of points/lines has no allowed profile
+CLOSED c17_a8 bound -41.220673 < need 55.000000 (lam sum 1.000000; per unit lam -41.220673 < 55; node LP said -41.220802) profiles 6291/8606 classes 10/10 fixed 4 window X 69..80 threads 10
+CLOSED c1_a9 bound 36.572705 < need 55.000000 (lam sum 1.000000; per unit lam 36.572705 < 55; node LP said 36.572567) profiles 10117/14108 classes 9/7 fixed 4 window X 69..81 threads 10
+CLOSED c15_a8 bound 54.833140 < need 55.000000 (lam sum 1.000000; per unit lam 54.833140 < 55; node LP said 54.833074) profiles 6291/8606 classes 9/9 fixed 4 window X 69..80 threads 10
+CLOSED c10_a9 bound -809.441727 < need 55.000000 (lam sum 1.000000; per unit lam -809.441727 < 55; node LP said -809.441728) profiles 10117/14108 classes 9/9 fixed 4 window X 69..81 threads 10
+CLOSED c7_a9 bound -790.723752 < need 55.000000 (lam sum 1.000000; per unit lam -790.723752 < 55; node LP said -790.723813) profiles 10117/14108 classes 9/10 fixed 4 window X 69..81 threads 10
+CLOSED c3_a9 bound 45.740464 < need 55.000000 (lam sum 1.000000; per unit lam 45.740464 < 55; node LP said 45.740314) profiles 10117/14108 classes 10/9 fixed 4 window X 69..81 threads 10
+CLOSED c13_a9 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c30_a8 bound 54.584702 < need 55.000000 (lam sum 1.000000; per unit lam 54.584702 < 55; node LP said 54.584603) profiles 6291/8606 classes 11/8 fixed 4 window X 69..80 threads 10
+CLOSED c16_a9 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c5_a8 bound 54.130488 < need 55.000000 (lam sum 1.000000; per unit lam 54.130488 < 55; node LP said 54.130427) profiles 6291/8606 classes 7/9 fixed 4 window X 69..80 threads 10
+CLOSED c12_a8 bound -18.717524 < need 55.000000 (lam sum 1.000000; per unit lam -18.717524 < 55; node LP said -18.717682) profiles 6291/8606 classes 10/11 fixed 4 window X 69..80 threads 10
+CLOSED c18_a9 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c6_a9 bound -57.362680 < need 55.000000 (lam sum 1.000000; per unit lam -57.362680 < 55; node LP said -57.362706) profiles 10117/14108 classes 11/10 fixed 4 window X 69..81 threads 10
+CLOSED c20_a9 structure: a class of points/lines has no allowed profile
+CLOSED c11_a9 bound 34.660477 < need 55.000000 (lam sum 1.000000; per unit lam 34.660477 < 55; node LP said 34.660359) profiles 10117/14108 classes 10/11 fixed 4 window X 69..81 threads 10
+CLOSED c23_a9 structure: a class of points/lines has no allowed profile
+CLOSED c14_a9 bound 0.429972 < need 55.000000 (lam sum 1.000000; per unit lam 0.429972 < 55; node LP said 0.429877) profiles 10117/14108 classes 12/11 fixed 4 window X 69..81 threads 10
+CLOSED c22_a9 structure: a class of points/lines has no allowed profile
+CLOSED c12_a9 bound 18.422384 < need 55.000000 (lam sum 1.000000; per unit lam 18.422384 < 55; node LP said 18.422223) profiles 10117/14108 classes 10/11 fixed 4 window X 69..81 threads 10
+CLOSED c27_a9 structure: a class of points/lines has no allowed profile
+CLOSED c26_a9 structure: a class of points/lines has no allowed profile
+CLOSED c29_a9 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c28_a9 structure: a class of points/lines has no allowed profile
+CLOSED c24_a9 bound -505.183456 < need 55.000000 (lam sum 1.000000; per unit lam -505.183456 < 55; node LP said -505.183528) profiles 10117/14108 classes 10/12 fixed 4 window X 69..81 threads 10
+CLOSED c31_a9 structure: a class of points/lines has no allowed profile
+CLOSED c33_a9 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c32_a9 structure: a class of points/lines has no allowed profile
+CLOSED c8_a9 bound -70.202237 < need 55.000000 (lam sum 1.000000; per unit lam -70.202237 < 55; node LP said -70.202361) profiles 10117/14108 classes 12/11 fixed 4 window X 69..81 threads 10
+CLOSED c19_a8 bound 54.910262 < need 55.000000 (lam sum 1.000000; per unit lam 54.910262 < 55; node LP said 54.910089) profiles 6291/8606 classes 10/10 fixed 4 window X 69..80 threads 10
+CLOSED c34_a9 bound -167.611646 < need 55.000000 (lam sum 1.000000; per unit lam -167.611646 < 55; node LP said -167.611799) profiles 10117/14108 classes 7/7 fixed 4 window X 69..81 threads 10
+CLOSED c21_a9 bound -304.658762 < need 55.000000 (lam sum 1.000000; per unit lam -304.658762 < 55; node LP said -304.658857) profiles 10117/14108 classes 10/10 fixed 4 window X 69..81 threads 10
+CLOSED c25_a9 bound 49.125393 < need 55.000000 (lam sum 1.000000; per unit lam 49.125393 < 55; node LP said 49.125357) profiles 10117/14108 classes 11/9 fixed 4 window X 69..81 threads 10
+CLOSED c39_a9 structure: a class of points/lines has no allowed profile
+CLOSED c37_a9 bound -149.772412 < need 55.000000 (lam sum 1.000000; per unit lam -149.772412 < 55; node LP said -149.772486) profiles 10117/14108 classes 8/11 fixed 4 window X 69..81 threads 10
+CLOSED c41_a9 structure: a class of points/lines has no allowed profile
+CLOSED c42_a9 structure: a class of points/lines has no allowed profile
+CLOSED c44_a9 structure: a class of points/lines has no allowed profile
+CLOSED c43_a9 structure: a class of points/lines has no allowed profile
+CLOSED c45_a9 structure: a class of points/lines has no allowed profile
+CLOSED c47_a9 structure: a fixed rectangle's shape is not a shape of the case
+CLOSED c46_a9 structure: a class of points/lines has no allowed profile
+CLOSED c17_a9 bound -59.287106 < need 55.000000 (lam sum 1.000000; per unit lam -59.287106 < 55; node LP said -59.287252) profiles 10117/14108 classes 10/10 fixed 4 window X 69..81 threads 10
+CLOSED c35_a9 bound -37.913614 < need 55.000000 (lam sum 1.000000; per unit lam -37.913614 < 55; node LP said -37.913719) profiles 10117/14108 classes 7/9 fixed 4 window X 69..81 threads 10
+CLOSED c38_a9 bound -173.615866 < need 55.000000 (lam sum 1.000000; per unit lam -173.615866 < 55; node LP said -173.615972) profiles 10117/14108 classes 11/10 fixed 4 window X 69..81 threads 10
+CLOSED c36_a9 bound -66.022418 < need 55.000000 (lam sum 1.000000; per unit lam -66.022418 < 55; node LP said -66.022426) profiles 10117/14108 classes 9/12 fixed 4 window X 69..81 threads 10
+CLOSED c5_a9 bound 53.129802 < need 55.000000 (lam sum 1.000000; per unit lam 53.129802 < 55; node LP said 53.129668) profiles 10117/14108 classes 7/9 fixed 4 window X 69..81 threads 10
+CLOSED c15_a9 bound 53.203789 < need 55.000000 (lam sum 1.000000; per unit lam 53.203789 < 55; node LP said 53.203691) profiles 10117/14108 classes 9/9 fixed 4 window X 69..81 threads 10
+CLOSED c40_a9 bound -1051.802422 < need 55.000000 (lam sum 1.000000; per unit lam -1051.802422 < 55; node LP said -1051.802652) profiles 10117/14108 classes 12/10 fixed 4 window X 69..81 threads 10
+CLOSED c19_a9 bound 53.309509 < need 55.000000 (lam sum 1.000000; per unit lam 53.309509 < 55; node LP said 53.309419) profiles 10117/14108 classes 10/10 fixed 4 window X 69..81 threads 10
+CLOSED c30_a9 bound 53.104778 < need 55.000000 (lam sum 1.000000; per unit lam 53.104778 < 55; node LP said 53.104610) profiles 10117/14108 classes 11/8 fixed 4 window X 69..81 threads 10
+RESULT closed 384, not verified 0
