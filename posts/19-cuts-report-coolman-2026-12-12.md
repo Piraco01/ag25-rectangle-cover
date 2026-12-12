@@ -18,6 +18,10 @@ all-shapes test, so this is what makes the cut act.
 - Our floor-669 area-49 profiles: 161 open → 50 with your caps → **33** with both cuts (8,614 of 8,647 closed; LP
   values of the 33: 55.004 to 56.115).
 
+On the 33 (true LP optimum, each cut alone): your pair cut lowers the optimum by up to 1.02 and moves 20 of them;
+the degree rule alone moves none there. Two extensions we tried add nothing: the same argument at degree-4
+positions (no shape pair qualifies) and one combined row for shared points plus lines.
+
 Tests: real covers of the 25 × 30 board stay feasible at the LP optimum, and no saturated degree-3 pair in them meets
 twice. Forged and malformed certificates are rejected, and all 24,078 earlier certificates verify again.
 

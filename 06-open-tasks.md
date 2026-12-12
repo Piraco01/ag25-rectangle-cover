@@ -77,7 +77,8 @@ checks. Lower or raise a CPU job with its live cores file.
        chk14node v4)**: on coolman-377's 26 floor-679 profiles 11 close (5 of their 20 open: ids 5, 7, 14, 16, 24), 15 open
        (results/b49_coolman679); our 161 open floor-669 profiles: 111 close, 50 open (results/b49_cap669). **12-12 later: coolman-377's degree
        rule and saturated-pair cut DONE (nodelp v12 / chk14node v6; premises computed from the board, saturation per third
-       shape)**: floor 669 open 50 -> **33** (results/b49_cuts669), coolman-377's 679 set 15 -> **14**. Tried 12-12, no gain: degree-4 saturated pairs (v13),
+       shape)**: floor 669 open 50 -> **33** (results/b49_cuts669), coolman-377's 679 set 15 -> **14**. On the 33, the pair rows alone lower the true LP optimum by
+       0 to 1.023 (20 of 33 move); the degree rule alone moves none. Tried 12-12, no gain: degree-4 saturated pairs (v13),
        cross-shore pair rows (v14). Left: (a) pair rows per shape triple at degree-3 positions; (c) ask coolman-377 which
        of their certificates close their 14 (post 19 draft). Earlier plan text (kept):
        add degree >= 3 on both shores and the saturated-pair cut T + (M-1)S <= MN (per shape pair and shore; coefficients
