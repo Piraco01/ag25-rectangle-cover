@@ -16,8 +16,15 @@ floor 669 cap 49 a = 10..14, cap 48 xmin 0 and 63).
 | floor669_cap50/ | area 50 at floor 669: results only (no case closed, so no certificates); README there | - | open / undecided |
 | probeB/ | Probe B (area 49, a = 2, floor 663): engine-like node samples, node certificates of the closed nodes | chk14node | closed nodes VALID (see 02-status) |
 | probeC/ | Probe C (area 49, a = 2 .. 9, floor 669): depth 1 and 2 nodes of b49_0 / b49_1, inputs (`.nodes`, `.export`), results (`.jsonl`), certificates (`.certs`), driver probeC.py | chk14node | closed nodes VALID; the branches are not closed (sample only) |
+| floor669_cap54/ | area 54 at total area exactly 669: closed, 54.807547 < 55 | chk14node | VALID (anchor floor669-cap54) |
+| floor670/ | floor 670: areas 48, 49, 50 at total area exactly 669 closed | chk14node | VALID (anchor floor670) |
+| floor676_cap50/ | area 50, a = 1-4, at total area ≥ 676: results only (all open) | - | open |
+| probeC_d3/ | Probe C depth 3 (2026-12-12): b49_0 / b49_1, 48 nodes each, cases a = 2 .. 9: exports, node files, results, certificates, summaries | chk14node | all 768 VALID (anchor probeC-depth3) |
 | xmin_tests/ | area 48 node LP at xmin 63 (`c63`): test run for the floor-free route (the final floor-free certificate is whole_case/cap48_xmin0.*) | chk14node | VALID |
 
 A node certificate closes only its node; a branch or case is closed only when every node in it is (see 02-status.md).
 Deliberately broken copies used to test the checkers are not stored, and neither is a first xmin-0 test that used the
 wrong shape list (the checker rejects it, as it should).
+
+Anchors ([../09-anchors.md](../09-anchors.md)): `python -I tools/anchors/anchor.py check NAME` re-verifies a folder from its
+saved files (hashes + exact checker + recount), without re-running anything.

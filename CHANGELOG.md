@@ -6,6 +6,12 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **Anchors v1** (`tools/anchors/anchor.py`, method in 09-anchors.md): a finished result is saved with the hashes of its
+  files and tools, its claim, its parents and a check command that re-verifies it from its certificates; `check` must
+  give the recorded result line. Five anchors made (floor669-cap54, floor670, probeC-depth1-2, probeC-depth3,
+  probeC-store). Checks: Probe C depths 1-2 re-validated from saved files reproduce the original table (29/47/36/47
+  nodes, 279/376/315/382 certificates); one edited multiplier in floor670 makes the check fail (hash differs; closed 2,
+  not verified 1). **validate_probeC.py v1** and **check_store.py v1** are the check commands.
 - **probeC_v2.py** (`tools/probeC/`, v1 kept) with a **shortcut store** (`tools/probeC/store/`: lpkey.py, store.py):
   node LP v7; engine exports kept and reused; node LP results kept by a canonical LP key (case, fixed shape counts, and
   the multiset of (shapes through v, bare count of v) over points and over lines: equal keys give the same LP). A stored

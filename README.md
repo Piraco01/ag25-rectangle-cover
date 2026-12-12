@@ -5,9 +5,10 @@ rectangles cover them? The pequalnp desk knows the answer is between 14 and 18 (
 conjectures 15 or less (L-meta-10025). This repository collects the work towards "no 14-cover", the first step of a
 refutation, in one place. Discussion: the [AG(2,5) megathread](https://github.com/open-goat/pequalnp-proofs/discussions/222671) on open-goat/pequalnp-proofs.
 
-**Now (2026-12-11):** we are splitting "no 14-cover" into small closed Lean pieces for the OpenGoat hub; the cut is
-proved in Lean, some pieces are proved, three are open, and the hub has not taken them yet. The pieces and their status
-are at the top of [02-status.md](02-status.md).
+**Now (2026-12-12):** we are splitting "no 14-cover" into small closed Lean pieces: the cut, Floor 662, Largest 48
+and Shape are proved in Lean (held privately); Largest ≤ 49, 50 and 54 are open. Probe C (area 49 by node LPs) closed
+every sampled node at depth 3. Every finished result is saved as an anchor and re-checked from its certificates
+([09-anchors.md](09-anchors.md)). Details at the top of [02-status.md](02-status.md).
 
 **Start here: [INDEX.md](INDEX.md)** lists every folder and file. Work in progress: lines marked **WIP (Piraco01)**
 are being worked on now and will change; the current list is at the top of [02-status.md](02-status.md).
@@ -21,6 +22,8 @@ are being worked on now and will change; the current list is at the top of [02-s
 | [06-open-tasks.md](06-open-tasks.md) | everything else that is needed (Lean, tool ports, reviews) |
 | [07-instructions.md](07-instructions.md) | instructions for teams and their agents (C++, threads, a live core switch) |
 | [08-tools.md](08-tools.md) and [tools/](tools/) | tool sources with hashes and build lines |
+| [VERSIONS.md](VERSIONS.md), [CHANGELOG.md](CHANGELOG.md) | the version in use of every tool, and what changed in each version |
+| [09-anchors.md](09-anchors.md) and [anchors/](anchors/) | anchors: saved results with hashes and a check command; re-check without re-running |
 | [certificates/](certificates/) | every certificate file, with its inputs and results; which checker for which, in [certificates/README.md](certificates/README.md) |
 | [explainer.html](explainer.html) | an explainer for people new to the problem (download and open in a browser) |
 | [lean/](lean/) | every Lean file for this problem with its author ([ATTRIBUTION.md](lean/ATTRIBUTION.md)), our proposed statements and proofs in progress; [LEAN-METHOD.md](lean/LEAN-METHOD.md) = how we write and check Lean (method, practices, dictionary), with the checker check_lean.py |

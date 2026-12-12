@@ -1,4 +1,4 @@
-# Tools in the bundle (hashes re-checked 2026-12-11 against the copies in tools/ and our working copies)
+# Tools in the bundle (hashes re-checked 2026-12-11; current versions and hashes in VERSIONS.md)
 
 sha16 = first 16 hex digits of the SHA-256 of the source file. All heavy tools: C++, threads, live cores file,
 below-normal priority (see 07-instructions.md).
@@ -9,6 +9,7 @@ below-normal priority (see 07-instructions.md).
 | search/cone_minbare2.cpp (lagfast v10) | 9a6332bbdabfbf54 | the symmetric (cone) search | run, est | - | same TLS pattern as old engine, only if reused |
 | search/full_branch.py | 28dfce9ad4131376 | builds the 15 branches (anchor, maps, files) | python orchestration only | - | timing to check |
 | search/frame14/nodelp.cpp (v6: a running node follows the cores file each pricing round) | 59a30ab17c43e401 | node LP and whole-case LP (C++ + HiGHS 1.11 static); the LP is michaelreaton's charge-certificate design; code adapted from michaelreaton's toolkit (rescert.py, certgen.py) | gen / solve NODEFILE CORESFILE OUT [rounds] / check; writes OUT.certs | 4 known cap-49 nodes: 3 closed, 1 open | inner threads only when nodes < cores |
+| search/frame14/nodelp_v7.cpp | b83ff841f54cffb0 | node LP v7: v6 with bitwise pricing (packed 5-bit counts, SWAR test) | as nodelp | bench/probeC-depth2/v7: same answers, byte-identical certificates | - |
 | search/frame14/chk14node.cpp | a8b0065d07d43463 | exact checker of node and whole-case certificates | chk14node CERTFILE CORESFILE | the 3 known closures verify; tampered copies rejected | - |
 | search/frame14/chk14.cpp | 531d84b5937bd5c5 | exact checker of whole-case certificates; v2 (2026-12-11): the base is read as an exact fraction (v1 rounded it down to 1e-9 and wrongly rejected certificates tight to the last digit, e.g. cap48_k14.json) | via verify14.py | v2: the 7 whole-case certificates VALID (cap 48 ×4, floor-668 caps 48/49/50, cap 49 a = 1); 2 tampered copies (base −1e-7, one charge +0.05) REJECTED | reads cores file once |
 | search/frame14/price14.cpp | f44a3c8c9ff335a5 | pricing helper for lp14mt | - | - | retire with lp14mt |
@@ -19,6 +20,11 @@ below-normal priority (see 07-instructions.md).
 | search/roomtab.cpp | def0d608575e6fad | room tables | - | - | - |
 | search/roombound.py | 6960d115f38c7789 | room bound | - | - | priority to check |
 | search/frame14/count14.py | d1c97f5477657ff9 | counts profiles per case | python orchestration only | - | - |
+| tools/probeC/probeC_v2.py | see VERSIONS.md | Probe C driver v2: node LP v7, shortcut store, below-normal priority | `probeC_v2.py BRANCH DEPTH PROBES SEED ALO AHI OUTDIR [nostore] [useopen]` | replay of a depth-2 sample: identical, 19× faster | stored open results are estimates only |
+| tools/probeC/store/ (lpkey.py, store.py, check_store.py) | see VERSIONS.md | shortcut store: node LP results by canonical key; reused certificates re-checked by chk14node | used by probeC_v2.py; `check_store.py STORE` | every stored closure verifies | - |
+| tools/probeC/validate_probeC.py | see VERSIONS.md | re-checks a Probe C result from its saved files (chk14node + recount) | `validate_probeC.py DIR TAG ALO AHI [BIN]` | reproduces the Probe C tables | - |
+| tools/anchors/anchor.py | see VERSIONS.md | anchors (09-anchors.md): make / check / list | `anchor.py check NAME` | a tampered certificate fails the check | - |
+| tools/q4/ (q4board.py, q4cover.cpp, q4verify.py, q4sym.py) | see VERSIONS.md | the order-4 board and its exact cover search | `q4cover RECTS K CORESFILE OUT [forbid=1] [order=0] [root=FILE]` | K=9: no cover; known 11-cover VALID; planted 11-cover found | 10-cover search slow |
 | tools/probeC/probeC.py | 7c7ab9711f2b0754 | Probe C orchestration: engine export -> node LP -> chk14node, Knuth-weighted share | python orchestration only | 8 depth-1 nodes of b49_0: 39 closures verified | - |
 | search/frame14/frame.py, g14.py, caps14.py | 56e9d857e5dd901a, 1f739742468a83c8, 9b45627b4c20d30f | the frame embedding and the numerical checks of the score bounds and excess caps (maths/frame14-maths-L-meta-10025.md) | python, small | - | numerical checks, not proofs |
 | search/frame14/dirtypes.cpp | 8f9ad628b69dee2e | direction splits of every rectangle shape (how many lines of each direction a maximal rectangle spans); checks 600 zeros, 360,905 rectangles; `--tamper` must fail | dirtypes CORESFILE | 360,905 rectangles | trial tool (Probe C idea 2) |
