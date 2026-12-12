@@ -1,0 +1,26 @@
+{
+ "14": {
+  "profiles": 15,
+  "of": 15,
+  "closed": 15,
+  "verified": 15,
+  "not_verified": 0,
+  "open": 0,
+  "violations": 0,
+  "setup_s": 374.1,
+  "lp_s": 8.7,
+  "cert_parts": 1
+ },
+ "13": {
+  "profiles": 378,
+  "of": 378,
+  "closed": 378,
+  "verified": 378,
+  "not_verified": 0,
+  "open": 0,
+  "violations": 0,
+  "setup_s": 261.5,
+  "lp_s": 341.7,
+  "cert_parts": 1
+ }
+}
