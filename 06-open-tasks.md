@@ -7,6 +7,10 @@ megathread if you start one. Floors: 02-status.md, "Floors at a glance".
 
 ## Priority order (Piraco01 with Claude, 2026-12-12)
 
+**Goal: no 15-cover** (that refutes L-meta-10025). No 14-cover is the first step and the proving ground: a method
+that closes 14 only by brute force will not survive at 15, where the floor drops (657 for K = 15) and the LP margins
+shrink. So rank 1 is chosen because it is the kind of method that can scale to 15.
+
 The cases themselves (area 49 a = 2..9, area 50, area 54) are in the split, 05-split-proposal.md. Constant-factor
 speed-ups come last: by SEARCH-METHOD.md they do not bring 10^12 nodes into reach.
 
@@ -18,7 +22,7 @@ Done 2026-12-12: q = 4, k(4) = 11 (results/q4/; was rank 1).
 
 | Rank | Item | Why now | Needs (hardware / software) | Est. run time |
 |---|---|---|---|---|
-| 1 | 7b close Probe C nodes in classes | the only listed route that can finish area 49, a = 2..9 | desk first; tests: CPU 10 cores, nodelp v7 + HiGHS, chk14node | design unknown (days); each test sample about 5 min |
+| 1 | 7b close Probe C nodes in classes | the only listed route that can finish area 49, a = 2..9, and the kind of method that could scale to 15 | desk first; tests: CPU 10 cores, nodelp v7 + HiGHS, chk14node | design unknown (days); each test sample about 5 min |
 | 2 | 1a Lean: area 49 with one 7 × 7 | certificate and pipeline both exist: a sure next piece | Lean 4.36 + Mathlib: 1 core, 8-10 GB (cap 12) | writing about 1 session; each full check 10-15 min (area 48: 825 s, 9.55 GB) |
 | 3 | 2 Lean: floor 663, then 669 | unlocks 1b and every piece above floor 662 | Lean: 1 core, unknown memory (the DP over excess allocations is the heavy part) | unknown until sized; likely several checks of 10-15 min |
 | 4 | 7a engine crash | the correctness of search logs made with the bounds file | CPU 10 cores, full_minbare + bounds file; no memory checker installed (would need its own yes) | hours: about 1 crash in 20 runs, so 20-40 runs to reproduce |
