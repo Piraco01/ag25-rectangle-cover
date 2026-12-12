@@ -11,6 +11,6 @@ nodelp v12 / chk14node v6), `split50_sha256.txt` their hashes. Regenerate with
 `python -I tools/profiles/mkcases.py 50 49 79 1-14 OUT`, then `python -I tools/profiles/mkcounts.py OUT/c50_aA.case FILE`.
 Sample run on 210 of them: results/item2_sample679 (183 closed and verified).
 
-**Area 54** (largest area 54, c2 = 50): 11 cases (a = 1..8, 12..14; a = 9..11 are empty), **8,625,783 profiles**.
+**Area 54** (largest area 54, c2 = 50): 11 cases (a = 1..8, 12..14; a = 9..11 left out, citing coolman-377's certificates; **correction 12-12**: those certificates cover only total areas ≤ 665, 670 and 678, so a = 9..11 above those totals are NOT covered and must be added to the area-54 open list (coolman-377, 12-12 20:39: 250,488 inventories at floor 680)), **8,625,783 profiles**.
 Only the case lines are kept here (`cases54/`): the node files are about 820 MB and come back with the same two
 commands. Not runnable yet: setting up a single case (a = 1) took more than 25 minutes.
