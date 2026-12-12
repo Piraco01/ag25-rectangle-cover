@@ -9,6 +9,9 @@ our work log; their dates are the day the version was first used.
 - **tools/profiles/mkcases.py v1** (new): writes the CASE lines of the profile route with exactly the shape list the
   checker derives (area = cap, or c2 - budget .. c2). Written after an inline generator listed every shape when a = K
   and the checker refused those 15 certificates (results/item2_sample679). Reproduces all 25 case files of the sample.
+- **nodelp v17** (from v16), diagnostic only: env `NODELP_MIP=SECS` re-solves an open node's final master as a MIP
+  (integer column weights and counts, penalty slacks fixed to 0) and writes "mip" / "mipbound". Default run = v16.
+  On the 33 open area-49 profiles: 10 keep a value >= 55, so no rounding cut closes them (results/cuts_options_1212).
 - **nodelp v16** (from v12) and **chk14node v9** (from v6), ours: boxes of profiles. `CRANGE n lo.. hi..` nodes, local
   caps from hi, McCormick pair rows (`PAIRSB`), x bounds [max(lo, fixed), hi]; the checker maximises the count part
   exactly over all integer vectors in the box (DP over shapes, count, area, area-cap count). On COUNTS nodes v16 = v12

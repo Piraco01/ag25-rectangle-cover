@@ -28,6 +28,7 @@ Last checked: 2026-12-12.
 | search/frame14/nodelp_v12.cpp (node LP + degree rule + pair rows, saturation per third shape, symmetry) | v12 | 5ccd8de9ac3b6694 | nodelp_v11.cpp | in use (area-49 profiles) |
 | search/frame14/chk14node_v5.cpp (exact checker + degree rule + PAIRS, all-shapes saturation) | v5 | 8e0417e6540c7130 | chk14node_v4.cpp | replaced by v6 |
 | search/frame14/nodelp_v16.cpp (v12 + boxes: CRANGE nodes, McCormick pair rows PAIRSB) | v16 | db6c60991c19a12b | nodelp_v12.cpp | tested, sound; slower than single profiles (results/boxes_q4test) |
+| search/frame14/nodelp_v17.cpp (v16 + env NODELP_MIP: integrality test on an open node's final columns) | v17 | d8b537cc028c4c8e | nodelp_v16.cpp | diagnostic; default = v16 |
 | search/frame14/chk14node_v6.cpp (exact checker + degree rule + PAIRS per third shape, own automorphism group) | v6 | f5a8d3b6fcb2893a | chk14node_v5.cpp | in use |
 | search/frame14/chk14node_v9.cpp (v6 + boxes: CRANGE / PAIRSB, exact DP over the box) | v9 | 5e2c6612210d2e67 | chk14node_v6.cpp | tested: same verdicts as v6 on all 32 bundle files; box tampers refused |
 | search/frame14/old/nodelp_v15.cpp (triple rows) | v15 | - | v12 | tried, no gain (12-12) |
