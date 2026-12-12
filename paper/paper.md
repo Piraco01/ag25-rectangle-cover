@@ -431,7 +431,9 @@ exact maximum there. For q = 4^m, maximal arcs of degree √q give area about q�
 order q. Orders 4 and 5 are not affected (odd orders have no maximal arcs).
 
 **Conjecture (a guess from three exact values, not a result; its value at q = 4 was a prediction, confirmed when k(4) = 11 was decided):** k(q) grows linearly in q, with 2q + 3 ≤ k(q) ≤ about 3q + 3
-for q ≥ 3. 2q + 3 fits q = 3 and 4 exactly; at q = 5 it gives 13, already impossible (L-meta-10024). The overlap
+for q ≥ 3. 2q + 3 fits q = 3 and 4 exactly, but the fit at q = 3 is forced by arithmetic: q² = 2q + 3 exactly when
+(q − 3)(q + 1) = 0, and at q = 3 the trivial cover by one rectangle per point is optimal. So only q = 4 is real
+evidence for the lower line. At q = 5 it gives 13, already impossible (L-meta-10024). The overlap
 waste at the best covers grows with q (0, 20%, 27%, at least 21%), so k(q)/2q probably creeps up slowly. Since
 y − x = q, the guess also reads k ≈ 2(y − x) + a small constant; after the maximal-arc correction, a lower bound near
 2q would need structure beyond area.
@@ -449,7 +451,17 @@ that are not conics. The data so far follow it.
   order only in nine undecided forms. All four known 18-covers are built from conics (16 ellipse caps and 2 patches
   around a centre), and 18 = 3q + 3. So on present evidence k(5) is 14 to 18 and more likely above 15 than at 14 or
   15; we earlier guessed 14 or 15, and this paper's aim is to refute 15.
-- q = 3 is too small to show the split: one rectangle per point (q² = 9) is already optimal.
+- Odd q = 3: the star recipe is not optimal there either. With the 4 star rectangles through a point forced into the
+  cover, an exhaustive search needs 4 + 7 = 11 rectangles, against the true minimum 9 (runs/touchpoints/stars.py,
+  2026-12-12). So stars win at the even order 4 and lose at both odd orders we can test.
+
+**A cleaner way to look for a constant.** The affine group acts transitively on the zeros (a point and a line
+missing it), so the fractional cover number is exact: τ*(q) = q²(q² − 1)/A_max(q), where A_max is the largest
+rectangle area. Machine-checked areas are 3, 10, 30 and 54 at q = 2, 3, 4, 5, so τ* = 4, 7.2, 8 and 11.1, and
+k/τ* = 1, 1.25, 1.375 and, at q = 5, between 1.26 and 1.62. General theory bounds the ratio by about 1 + ln A_max. If
+it tends to a limit, that limit is the constant of this family (it may well be irrational); if it keeps creeping up,
+k(q) grows faster than linearly in τ*. Three exact values cannot tell these apart; each new exact k(q), starting with
+q = 5, adds one point to this column.
 
 Predictions, by parity: 19 at q = 8 if the even recipe extends; for odd q = 7 and 9, a band from 2q + 3 up to about
 3q + 3 (17 to 24 and 21 to 30). Order 9 has more than one plane, so k(9) may depend on the plane; orders 2, 3, 4, 5,
