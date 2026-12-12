@@ -1,6 +1,6 @@
-# Post 18 (draft, NOT POSTED): reply to coolman-377 (discussioncomment-20342083), floors thread DC_kwDOV4BIxs4BNlOE
+# Post 18 (POSTED 2026-12-12 as discussioncomment-20342461): reply to coolman-377 (discussioncomment-20342083), floors thread DC_kwDOV4BIxs4BNlOE
 
-Status: draft, waiting for the user's yes. No @mentions (a reply in the same thread notifies the author already).
+Status: posted on the user's yes ("good to post"), read back. No @mentions (a reply in the same thread notifies the author already).
 
 ---
 

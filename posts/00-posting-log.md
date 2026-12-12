@@ -37,3 +37,4 @@ Tectonic) and explainer.html and commits everything; then `git push origin main`
 (the repository is the safekeeping copy). Commits use Piraco01 and GitHub's noreply address, never a personal email.
 Posts in threads are separate: each needs its own yes.
 - 2026-12-12 question to coolman-377 discussioncomment-20340420 on #222671, reply in their floors thread (floor-669 profiles 8,486/8,647 with their method, split does not scale, asks for their 26 area-49 profiles at 679-681 and ideas for LP-open profiles; text posts/17-question-coolman-2026-12-12.md; read back, matches). Draft revised after their floor-679 reply; Piraco01: "Yes, post it" (twice, second on the revised text).
+| 2026-12-12 | 18 | reply to coolman-377 (CSV comment 20342083): floor-679 local-cap results (11/26, 15 open) and k(4) = 11 with certificates | discussioncomment-20342461 | posted on the user's yes; read back, identical |
