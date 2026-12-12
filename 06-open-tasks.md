@@ -5,6 +5,28 @@ Only what is still open. Finished items, word for word with their history, are i
 (05-split-proposal.md) covers the search and LP pieces. Everything here is free for anyone to take; please say in the
 megathread if you start one. Floors: 02-status.md, "Floors at a glance".
 
+## Priority order (Piraco01 with Claude, 2026-12-12)
+
+The cases themselves (area 49 a = 2..9, area 50, area 54) are in the split, 05-split-proposal.md. Constant-factor
+speed-ups come last: by SEARCH-METHOD.md they do not bring 10^12 nodes into reach.
+
+| Rank | Item | Why now |
+|---|---|---|
+| 1 | q = 4: finish the 10-cover search and record it (running, not a numbered item) | decides k(4), a data point for the conjecture |
+| 2 | 7b close Probe C nodes in classes | the only listed route that can finish area 49, a = 2..9 |
+| 3 | 1a Lean: area 49 with one 7 × 7 | certificate and pipeline both exist: a sure next piece |
+| 4 | 2 Lean: floor 663, then 669 | unlocks 1b and every piece above floor 662 |
+| 5 | 7a engine crash | the correctness of search logs made with the bounds file |
+| 6 | 1b Lean: area 49 with 10 to 14 of area 49 | after 2 |
+| 7 | 12 independent review of the tools | before anything rests on them in a submission |
+| 8 | 12b our own floors 671+ | only if a case needs them as premises |
+| 9 | 7d, 7e cheaper LP, bitwise engine | constant factors |
+| 10 | 8 to 11 small ports and audits | housekeeping |
+| watch | 7c (coolman-377's pilot), 0 (waits for a hub task) | others first |
+| ongoing | 13 paper, 14 megathread table | with every result |
+| on Piraco01's word | 12d layer-stack shape, 15 repo management | need a yes |
+| parked | 4, 5, 6 | no route yet |
+
 ## Proofs and Lean
 
 0. **Lean as separate pieces** (one closed statement per file, linked only through statements; private repo
