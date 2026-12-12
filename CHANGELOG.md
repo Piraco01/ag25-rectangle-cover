@@ -16,6 +16,10 @@ our work log; their dates are the day the version was first used.
   output identical; v3 re-checked all 8,486 floor-669 certificates, 8,486 verified (a2..a9 as before); at start-up v3 checks that its
   general exact formulas equal the q = 5 ones as fractions on a test grid. Gain: the q = 4 profiles can be solved and
   checked by the same tools; loss: none measured (7.4 s against 7.7 s on the 323).
+- **q4complete.py** (`tools/q4/`, new): independent completeness check of the q = 4 profile route: rebuilds AG(2,4)
+  from GF(4) tables, the 6,294 maximal rectangles and every multiset of K shapes with area >= 240, and checks each has
+  a CLOSED certificate with those counts. Check: K = 10, 15,203 needed, 15,203 verified, 0 missing; an earlier inline
+  version gave the same.
 - **nodelp v10 and chk14node v4** (`nodelp_v10.cpp`, `chk14node_v4.cpp`, new files; v9 and v3 kept): local count caps,
   coolman-377's suggestion (discussioncomment-20341647). With pinned counts, a point or line may only take a profile
   whose count of each shape is at most the pinned global count (a point lies on at most x_i rectangles of shape i).

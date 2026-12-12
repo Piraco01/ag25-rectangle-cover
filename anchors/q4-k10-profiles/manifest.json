@@ -1,0 +1,23 @@
+{
+ "name": "q4-k10-profiles",
+ "made": "2026-12-12",
+ "claim": "Order-4 board AG(2,4): no cover of the 240 zeros by 10 rectangles. All 15,203 shape profiles (coolman-377's casework, with coolman-377's local count caps) closed by pinned-count node LPs (michaelreaton's frame, general-q constants) and verified exactly by chk14node v4 board=4; completeness of the profile list checked by independent code. With the known 11-cover: k(4) = 11. Rests on the general-q frame derivation (maths/frame14 'General q').",
+ "files": {
+  "certificates/q4_k10_profiles/profiles10.nodes": "96b9c129aa35e153d90f4f88c8bbcfe16d1cf4e813aab7265d2cd2087ed89833",
+  "certificates/q4_k10_profiles/k10.certs.gz": "61b100be51b065fa83ce6cb24362e83352927282366768cab583268a27160959",
+  "certificates/q4_k10_profiles/k10.results.jsonl.gz": "59085c821402d4f8c6cb4037f4fe3425342b9224332fd7deeeb82a89457f769b",
+  "certificates/q4_k10_profiles/k10_chk.txt": "b911d6362f07f402cf95fbc5842962374d9b090f8eace12ae80c88a7b1d23000"
+ },
+ "tools": {
+  "tools/search/frame14/chk14node_v4.cpp": "d58f9d4495a030928adb0bf884c972f4faa92ee7361ba55e4a33838c056c63a4",
+  "tools/search/frame14/nodelp_v10.cpp": "96c44515618650f55816df9e722c2bb5456d0219d0e54e1f611e478a99ff6579",
+  "tools/q4/q4nodes.py": "92bf33c1246fb37154de5ac3458703739a6b97d10affe133f44caa06fc892031",
+  "tools/q4/q4complete.py": "3c1ee0cd26b614d0f842de6eaa62bc87b1e9e2b900091ebf4a15677f6bc77245",
+  "maths/tools/frame_q.py": "879e95da7a16e63533a80c70936fb5b88993fa47f93bb85be26c9bb14c8e24cf"
+ },
+ "parents": [
+  "q4-k11"
+ ],
+ "check": "gzip -dc certificates/q4_k10_profiles/k10.certs.gz > k10.certs; {BIN}/chk14node_v4.exe k10.certs CORES board=4 > k10_chk.txt; {PY} tools/q4/q4complete.py certificates/q4_k10_profiles/k10.certs.gz k10_chk.txt 10",
+ "result": "RESULT closed 15203, not verified 0 | RESULT maximal rectangles 6294, shapes 14, profiles needed 15203, verified 15203, missing 0"
+}

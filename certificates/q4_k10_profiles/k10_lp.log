@@ -1,0 +1,13 @@
+case K 10 cap 30 c2 24 a 1..1 X 0..6 need 24 emax 0/0: profiles 7 / 21, partitions 1 / 1
+case K 10 cap 30 c2 24 a 2..2 X 0..12 need 24 emax 0/0: profiles 31 / 61, partitions 1 / 1
+case K 10 cap 30 c2 24 a 3..3 X 0..18 need 24 emax 0/0: profiles 81 / 88, partitions 1 / 1
+case K 10 cap 30 c2 24 a 4..4 X 0..24 need 24 emax 0/0: profiles 150 / 122, partitions 1 / 1
+case K 10 cap 30 c2 24 a 5..5 X 0..30 need 24 emax 5/0: profiles 2477 / 148, partitions 7 / 1
+case K 10 cap 30 c2 24 a 6..6 X 0..36 need 24 emax 11/6: profiles 14385 / 3180, partitions 54 / 11
+case K 10 cap 30 c2 24 a 7..7 X 0..42 need 24 emax 17/13: profiles 59143 / 23640, partitions 252 / 94
+case K 10 cap 30 c2 24 a 8..8 X 0..48 need 24 emax 24/19: profiles 224704 / 93043, partitions 1076 / 393
+case K 10 cap 30 c2 24 a 9..9 X 0..54 need 24 emax 30/25: profiles 526482 / 268366, partitions 3060 / 1291
+case K 10 cap 30 c2 24 a 10..10 X 0..60 need 24 emax 36/31: profiles 900318 / 577977, partitions 7640 / 3561
+case K 10 cap 24 c2 22 a 10..10 X 0..0 need 24 emax 0/0: profiles 0 / 7, partitions 1 / 1
+setup 6.4s, 15203 nodes
+RESULT nodes 15203: closed 15203, open 0, other 0, real-cover violations 0 (must be 0), 16.3s, 10 threads

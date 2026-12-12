@@ -1,0 +1,12 @@
+CLOSED p0_a7_done bound 54.374483 < need 55.000000 (lam sum 1.000000; per unit lam 54.374483 < 55; node LP said 54.374336) profiles 62/42 classes 1/1 fixed 0 window X 79..79 threads 10
+CLOSED p18_a7_done bound 54.374506 < need 55.000000 (lam sum 1.000000; per unit lam 54.374506 < 55; node LP said 54.374336) profiles 54/57 classes 1/1 fixed 0 window X 79..79 threads 10
+CLOSED p9_a7_done bound 54.374476 < need 55.000000 (lam sum 1.000000; per unit lam 54.374476 < 55; node LP said 54.374336) profiles 62/52 classes 1/1 fixed 0 window X 79..79 threads 10
+CLOSED p25_a7_done bound 54.374481 < need 55.000000 (lam sum 1.000000; per unit lam 54.374481 < 55; node LP said 54.374336) profiles 44/55 classes 1/1 fixed 0 window X 79..79 threads 10
+CLOSED p17_a7_done bound 54.143914 < need 55.000000 (lam sum 1.000000; per unit lam 54.143914 < 55; node LP said 54.143789) profiles 89/97 classes 1/1 fixed 0 window X 79..79 threads 10
+CLOSED p24_a7_open bound 54.981375 < need 55.000000 (lam sum 1.000000; per unit lam 54.981375 < 55; node LP said 54.981186) profiles 75/93 classes 1/1 fixed 0 window X 79..79 threads 10
+CLOSED p7_a8_open bound 54.991247 < need 55.000000 (lam sum 1.000000; per unit lam 54.991247 < 55; node LP said 54.991113) profiles 97/89 classes 1/1 fixed 0 window X 79..80 threads 10
+CLOSED p23_a9_done bound 54.106187 < need 55.000000 (lam sum 1.000000; per unit lam 54.106187 < 55; node LP said 54.106090) profiles 32/36 classes 1/1 fixed 0 window X 79..81 threads 10
+CLOSED p16_a8_open bound 54.798993 < need 55.000000 (lam sum 1.000000; per unit lam 54.798993 < 55; node LP said 54.798899) profiles 77/81 classes 1/1 fixed 0 window X 79..80 threads 10
+CLOSED p14_a9_open bound 54.746857 < need 55.000000 (lam sum 1.000000; per unit lam 54.746857 < 55; node LP said 54.746756) profiles 59/57 classes 1/1 fixed 0 window X 79..81 threads 10
+CLOSED p5_a9_open bound 54.927915 < need 55.000000 (lam sum 1.000000; per unit lam 54.927915 < 55; node LP said 54.927760) profiles 74/65 classes 1/1 fixed 0 window X 79..81 threads 10
+RESULT closed 11, not verified 0

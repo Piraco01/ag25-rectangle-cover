@@ -72,6 +72,10 @@ checks. Lower or raise a CPU job with its live cores file.
        closes no leaf in 20,000 nodes (root LP 8.36); with the orbit cases fixed outside the log (q4vipr v2) case A still
        closes none and B1 8 in 20,000. Parked: an LP tree is the wrong engine here; open routes: VeriPB with certified
        symmetry breaking, or a log of our own combinatorial search;**
+       **12-12 later: DONE by another route.** The profile casework with the node LP, ported to any q (nodelp v10,
+       chk14node v4, local count caps), closes all 15,203 profiles for 10 rectangles in 16 s; every certificate verified
+       exactly, list complete (q4complete.py); anchor q4-k10-profiles. Open: the general-q frame derivation as a
+       written proof (or in Lean), so the result rests only on checked steps;
    7d. a cheaper LP solve (HiGHS is about 85% of node time after v7; warm starts from the parent's columns);
    7e. a bitwise pass on the search engine (bit-sliced counters in the lag bound).
 7a. **Engine crash** (nobody on it): with the bounds file and several threads, full_minbare crashes about 1 run in 20
