@@ -12,6 +12,7 @@ author of the case for their submission.
 | `pieces/Floor662.lean` | `Floor662Stmt`: 14 rectangles covering the 600 zeros have total area ≥ 662 (closed, Mathlib-only hub statement) | PASS, 28 s, peak 3.93 GB; statement 663 fails | method michaelreaton (frame); Lean by Piraco01 with Claude |
 | `pieces/Cut14.lean` | the cut: no 14-cover from Shape, Largest ≤ 49, Largest 50 and Largest 54; Largest ≤ 49 from its four area-49 pieces | PASS, 25 s, peak 3.32 GB; changed counts or areas fail | case split coolman-377 and michaelreaton; Lean by Piraco01 with Claude |
 | `pieces/Largest48.lean`, `Largest48Full.lean` | `Floor662Stmt → Largest48Stmt`, and with Floor662 the area-48 piece itself (standard axioms only) | PASS, 829 s, peak 9.70 GB; against floor 661 it fails | first proof coolman-377; method michaelreaton; related lvndrpup; Lean by Piraco01 with Claude |
+| `pieces/Shape.lean` | `ShapeStmt`: every all-zero rectangle has area ≤ 50 or exactly 54 (eleven board facts by a bit-mask search with a proved threshold test, split into 2,215 small kernel checks) | PASS, 754 s, peak 6.34 GB, standard axioms only; a false slice and a false arithmetic claim fail | statement from the case split (coolman-377 and michaelreaton); proof and Lean by Piraco01 with Claude |
 
 The versions published here earlier remain in this repository's history (commits c889284 to bab8125). The
 certificates, tools, checker (`../check_lean.py`), method notes (`../LEAN-METHOD.md`) and the statement files in this
