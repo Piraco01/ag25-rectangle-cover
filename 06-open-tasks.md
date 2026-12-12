@@ -10,22 +10,30 @@ megathread if you start one. Floors: 02-status.md, "Floors at a glance".
 The cases themselves (area 49 a = 2..9, area 50, area 54) are in the split, 05-split-proposal.md. Constant-factor
 speed-ups come last: by SEARCH-METHOD.md they do not bring 10^12 nodes into reach.
 
-| Rank | Item | Why now |
-|---|---|---|
-| 1 | q = 4: finish the 10-cover search and record it (running, not a numbered item) | decides k(4), a data point for the conjecture |
-| 2 | 7b close Probe C nodes in classes | the only listed route that can finish area 49, a = 2..9 |
-| 3 | 1a Lean: area 49 with one 7 × 7 | certificate and pipeline both exist: a sure next piece |
-| 4 | 2 Lean: floor 663, then 669 | unlocks 1b and every piece above floor 662 |
-| 5 | 7a engine crash | the correctness of search logs made with the bounds file |
-| 6 | 1b Lean: area 49 with 10 to 14 of area 49 | after 2 |
-| 7 | 12 independent review of the tools | before anything rests on them in a submission |
-| 8 | 12b our own floors 671+ | only if a case needs them as premises |
-| 9 | 7d, 7e cheaper LP, bitwise engine | constant factors |
-| 10 | 8 to 11 small ports and audits | housekeeping |
-| watch | 7c (coolman-377's pilot), 0 (waits for a hub task) | others first |
-| ongoing | 13 paper, 14 megathread table | with every result |
-| on Piraco01's word | 12d layer-stack shape, 15 repo management | need a yes |
-| parked | 4, 5, 6 | no route yet |
+Machine: 12 logical cores, 32 GB RAM, CPU only (no GPU). Two kinds of load: **CPU** jobs (search, node LPs) want
+all 11 free cores, so run one at a time; a **Lean** check uses one core but up to 12 GB, so at most one at a time, and it
+can run beside a CPU job only with that job's cores lowered by one. "Desk" = writing and thinking, no heavy load.
+Run times are estimates from our own logs unless marked unknown.
+
+| Rank | Item | Why now | Needs (hardware / software) | Est. run time |
+|---|---|---|---|---|
+| 1 | q = 4: finish the 10-cover search and record it (running, not a numbered item) | decides k(4), a data point for the conjecture | CPU: 11 cores, < 0.1 GB; q4cover3 (g++) | cases 0-7 done in 32 min; 8-10 likely under 15 min |
+| 2 | 7b close Probe C nodes in classes | the only listed route that can finish area 49, a = 2..9 | desk first; tests: CPU 10 cores, nodelp v7 + HiGHS, chk14node | design unknown (days); each test sample about 5 min |
+| 3 | 1a Lean: area 49 with one 7 × 7 | certificate and pipeline both exist: a sure next piece | Lean 4.36 + Mathlib: 1 core, 8-10 GB (cap 12) | writing about 1 session; each full check 10-15 min (area 48: 825 s, 9.55 GB) |
+| 4 | 2 Lean: floor 663, then 669 | unlocks 1b and every piece above floor 662 | Lean: 1 core, unknown memory (the DP over excess allocations is the heavy part) | unknown until sized; likely several checks of 10-15 min |
+| 5 | 7a engine crash | the correctness of search logs made with the bounds file | CPU 10 cores, full_minbare + bounds file; no memory checker installed (would need its own yes) | hours: about 1 crash in 20 runs, so 20-40 runs to reproduce |
+| 6 | 1b Lean: area 49 with 10 to 14 of area 49 | after 2 | Lean: as 1a | as 1a, after 2 |
+| 7 | 12 independent review of the tools | before anything rests on them in a submission | someone else; nothing on this machine | theirs |
+| 8 | 12b our own floors 671+ | only if a case needs them as premises | desk (new constraint families), then CPU 10 cores, nodelp | days of coding; area 54 alone took 1,587 s on 10 threads at 669 |
+| 9 | 7d, 7e cheaper LP, bitwise engine | constant factors | desk, then CPU 4-10 cores for the benchmark | a day of coding each; benchmark about 5 min |
+| 10 | 8 to 11 small ports and audits | housekeeping | 1 core, minutes | an hour or two in all |
+| watch | 7c (coolman-377's pilot), 0 (waits for a hub task) | others first | nothing here | - |
+| ongoing | 13 paper, 14 megathread table | with every result | desk | minutes per result |
+| on Piraco01's word | 12d layer-stack shape, 15 repo management | need a yes | 12d: 1-2 cores, Python, minutes; 15: desk | 12d minutes; 15 about an hour |
+| parked | 4, 5, 6 | no route yet | - | - |
+
+**Safe in parallel:** one CPU job + desk work; one CPU job (cores 10) + one Lean check; never two CPU jobs or two Lean
+checks. Lower or raise a CPU job with its live cores file.
 
 ## Proofs and Lean
 
