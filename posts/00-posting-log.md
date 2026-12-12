@@ -36,3 +36,4 @@ After editing any file, run `sh update.sh "what changed"`: it rebuilds the paper
 Tectonic) and explainer.html and commits everything; then `git push origin main`. Every commit is pushed at once
 (the repository is the safekeeping copy). Commits use Piraco01 and GitHub's noreply address, never a personal email.
 Posts in threads are separate: each needs its own yes.
+- 2026-12-12 question to coolman-377 discussioncomment-20340420 on #222671, reply in their floors thread (floor-669 profiles 8,486/8,647 with their method, split does not scale, asks for their 26 area-49 profiles at 679-681 and ideas for LP-open profiles; text posts/17-question-coolman-2026-12-12.md; read back, matches). Draft revised after their floor-679 reply; Piraco01: "Yes, post it" (twice, second on the revised text).
