@@ -73,7 +73,7 @@ checks. Lower or raise a CPU job with its live cores file.
        closes 0 of 322, depth 2 would be about 1.3 million LPs with most staying open (results/b49_split669): needs a
        class-wise argument or a stronger LP; **12-12 later: local count caps (coolman-377's suggestion, nodelp v10 /
        chk14node v4)**: on coolman-377's 26 floor-679 profiles 11 close (5 of their 20 open: ids 5, 7, 14, 16, 24), 15 open
-       (results/b49_coolman679). Next (item 3): rerun our 161 open floor-669 profiles with the caps (needs a yes; minutes);
+       (results/b49_coolman679); our 161 open floor-669 profiles: 111 close, **50 open** (results/b49_cap669). Next (item 3):
        add degree >= 3 on both shores and the saturated-pair cut T + (M-1)S <= MN (per shape pair and shore; coefficients
        from the local shape counts) to nodelp, with the same rules in the exact checker; measure on the 15 and the 161;
    7c. **certificate transfer** (a certificate closed its parent node, 54.04 < 55): **WIP, coolman-377's pilot (12-12)**;
