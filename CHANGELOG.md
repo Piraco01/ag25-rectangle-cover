@@ -6,6 +6,7 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **area-50 driver run2.sh** (runs/area50_679, from run.sh = run_v1.sh), ours: same tools and per-case commands (nodelp v12, chk14node v6, unchanged), but each case's exact check runs in the background in 4 certificate parts (one checker process per part, 1 thread each) while the next case's LP starts; a balancer keeps LP threads + check processes within `cores_total`. Checked: a = 12 split into 4 parts gives every certificate byte-identical apart from line endings, and 686 + 686 + 686 + 685 = 2,743 closed, 0 not verified, as the single check did. Gain: v6 alone used ~1.6 cores per check and blocked the run (a = 10: 48 min).
 - **tools/profiles/mkcases.py v1** (new): writes the CASE lines of the profile route with exactly the shape list the
   checker derives (area = cap, or c2 - budget .. c2). Written after an inline generator listed every shape when a = K
   and the checker refused those 15 certificates (results/item2_sample679). Reproduces all 25 case files of the sample.
