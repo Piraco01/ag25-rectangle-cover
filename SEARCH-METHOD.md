@@ -53,7 +53,7 @@ after it is measured alone: orders of magnitude of nodes removed, time per node,
 
 **Measured and found no gain (do not retry without a new reason):** capped floor with incidence counts; per-class ≥ 5
 and area ≥ 48 (implied by the floor); spectral / quadratic bound (only excludes 12); brothers and swap cuts; cross bound;
-warm-start lag (2 rounds instead of 7, but 5× more pieces per round: slower); lag below 5 rectangles left.
+warm-start lag (2 rounds instead of 7, but 5× more pieces per round: slower); lag below 5 rectangles left; splitting LP-open area-49 profiles by fixed rectangles (anchor orbits, then fewest-candidate zero), 2026-12-12.
 
 ## 4. When not to search
 
@@ -97,6 +97,7 @@ warm-start lag (2 rounds instead of 7, but 5× more pieces per round: slower); l
 | Re-running to check | validation used to mean running again | anchors (§5) |
 | Ideas not measured | warm-start lag looked good on paper, was slower | measure every cut alone (§3) |
 | Custom search before a stock solver | q = 4: 33 min on 11 cores for what HiGHS did in 101 s on 1 | checklist item 12 |
+| Splitting LP-open profiles by placements | area 49, floor 669, 161 open profiles (coolman-377's casework, michaelreaton's LP): fixing the first 7 × 7 (both orbits) closed 0 of 322; depth 2 is about 1.3 million children, and a sample closed 44-59% below LP 55.01 but 1% above 56.9 (results/b49_split669) | an LP-open profile needs a stronger LP or a class-wise argument; before splitting, sample depth 2 and estimate depth 3 (checklist 5) |
 
 ## 7. Reporting a run
 

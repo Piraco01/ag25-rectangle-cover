@@ -205,6 +205,25 @@ newer scripts needs michaelreaton's OK (that question is held by Piraco01).
 - Provenance written down: which generator version made each certificate, and which LP row layout bug the old ones had.
 - A small, simple stage first (a = 0, 1 by area budget alone; a = 2 by an infeasible LP with an elastic certificate).
 
+### 7a+. Lessons from a large kernel-checked certificate proof (Google Research, read 2026-12-12)
+
+Source: A. Javanmard, V. Mirrokni, D. P. Woodruff, symmetric q-stability conjecture on [1/2, 9], arXiv 2612.11578, repo
+google-research/symmetric-q-stability-lean (Apache-2.0; README and REVIEW_GUIDE.md read, no file copied or run).
+No `sorry`, no `native_decide`, only propext / Classical.choice / Quot.sound. What we take from it:
+
+- **One pattern per certificate family:** a computable checker `def check … : Bool` written by hand, one soundness
+  theorem (check accepts ⇒ the statement), generated data modules whose acceptance is proved by `decide +kernel` or
+  `rfl`, and thin bridge modules that apply the soundness theorem. This is michaelreaton's tier style made uniform; for
+  4c/4d prefer one reflective checker + soundness over thousands of separate `by decide` facts (Largest48Full has 2,467).
+- **A gate on the elaborated environment**, not only a text scan: walk the dependency cone of the final theorem and
+  fail on sorryAx, Lean.ofReduceBool / ofReduceNat / trustCompiler, any axiom but the three, and project constants with
+  implemented_by, extern or unsafe. Our check_lean.py does the text scan and #print axioms; a gate command like theirs
+  would also catch an `implemented_by` slipped into a helper. Worth adding before 4c/4d.
+- **Specs apart:** only two spec files need human reading; everything else is checked. Our Statements.lean plays that role.
+- **The scale warning:** their certificate tree is 656,221 files (about 170 GiB), 20.6 h of rebuild runs, up to 103 GiB
+  per module, and the single final term needs over 220 GiB, so it was never elaborated in one process. Keep our
+  certificates compact (charge certificates, profile classes), never node-by-node trees in Lean.
+
 ### 7b. Lessons from their generators, emitters and dead ends (read in full 2026-12-11)
 
 Read: `toolkit/` (core, rescert, certgen, certfast, emit_capped, emit_tiered, build_lean, slowverify), `uncapped/`
