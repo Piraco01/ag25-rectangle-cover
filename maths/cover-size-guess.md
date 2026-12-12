@@ -1,6 +1,6 @@
 # An educated guess: how many rectangles does the AG(2, q) board need?
 
-Piraco01 and Claude, 2026-12-11. **A guess (conjecture), not a result.** Three proven data points, one open case.
+Piraco01 and Claude, 2026-12-11. **A guess (conjecture), not a result.** Three exact data points (q = 4 by computer), one open case.
 Corrected the same day after coolman-377's reply (megathread #222671, discussioncomment-20317550): the largest arc is
 *not* always the biggest rectangle (section "Correction: maximal arcs").
 
@@ -17,7 +17,7 @@ L-meta-10025 is the case q = 5 (25 × 30).
 |---|---|---|---|---|
 | 2 | 4 × 6 | 12 | 3 (1 point × 3 lines) | **4**, proven |
 | 3 | 9 × 12 | 72 | 10 (2 points × 5 lines) | **9**, proven |
-| 4 | 16 × 20 | 240 | 30 (hyperoval: 6 points × 5 lines) | 10 or 11 (11 found; no 9-cover; 10 open) |
+| 4 | 16 × 20 | 240 | 30 (hyperoval: 6 points × 5 lines) | **11**, by computer (no 10-cover: exact search and an integer program agree, 2026-12-12; results/q4/) |
 | 5 | 25 × 30 | 600 | 54 (oval: 6 points × 9 lines) | 14 to 18 (18 found; no 13-cover, michaelreaton; no 14-cover in progress) |
 
 ## Two bounds for every q
