@@ -6,6 +6,14 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-12
 
+- **q4vipr v1** (`tools/q4/q4vipr.cpp`, new; coolman-377's proof-log idea): plain LP branch and bound on the order-4
+  covering program that writes a VIPR 1.1 certificate (optimum exactly 11: the known 11-cover, cutoff "at most 10",
+  leaves closed by exact integer multipliers, splits by `uns`) for the standard checker viprchk (Cheung, Gleixner,
+  Steffy; built here with GMP, see tools/q4/EXTERNAL-TOOLS.md). Measured: 20,000 nodes in 100 s on 10 threads and
+  **no leaf closed**; the root LP is 8.36 against 11, and VIPR cannot use the board's symmetry (HiGHS found 5
+  generators and needed them, with conflicts and cuts, for its 552 nodes). Each leaf also needs about 6,000 terms.
+  Parked: a certificate needs certified symmetry breaking (e.g. VeriPB) or a case split proved outside the log.
+
 - **nodelp v8, closing margin** (`search/frame14/nodelp_v8.cpp`, same version, new option): env `NODELP_MARGIN`
   (default 1e-6, unchanged behaviour) sets how far below the need the LP bound must be before a node is called closed.
   Why: at floor 669, chk14node v2 rejected 2 of 8,486 profile certificates (LP 54.99994, exact 55.00004 after rounding

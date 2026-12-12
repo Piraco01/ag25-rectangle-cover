@@ -97,6 +97,7 @@ warm-start lag (2 rounds instead of 7, but 5× more pieces per round: slower); l
 | Re-running to check | validation used to mean running again | anchors (§5) |
 | Ideas not measured | warm-start lag looked good on paper, was slower | measure every cut alone (§3) |
 | Custom search before a stock solver | q = 4: 33 min on 11 cores for what HiGHS did in 101 s on 1 | checklist item 12 |
+| Proof log without symmetry | q = 4 VIPR log by plain LP branch and bound: root LP 8.36 against 11, 20,000 nodes and no leaf closed; HiGHS needed symmetry (5 generators), conflicts and cuts for its 552 nodes | a proof log for a symmetric problem at the boundary needs certified symmetry breaking or a case split proved outside the log; estimate the tree first (done here, 100 s) |
 | Splitting LP-open profiles by placements | area 49, floor 669, 161 open profiles (coolman-377's casework, michaelreaton's LP): fixing the first 7 × 7 (both orbits) closed 0 of 322; depth 2 is about 1.3 million children, and a sample closed 44-59% below LP 55.01 but 1% above 56.9 (results/b49_split669) | an LP-open profile needs a stronger LP or a class-wise argument; before splitting, sample depth 2 and estimate depth 3 (checklist 5) |
 
 ## 7. Reporting a run

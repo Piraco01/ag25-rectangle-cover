@@ -14,6 +14,7 @@ Last checked: 2026-12-12.
 | search/frame14/nodelp.cpp (node and whole-case LP) | v6 | 59a30ab17c43e401 | nodelp_v5.cpp (local) | in use |
 | search/frame14/nodelp_v7.cpp (node LP, bitwise pricing) | v7 | b83ff841f54cffb0 | nodelp.cpp = v6 | in use (Probe C depth 3) |
 | search/frame14/nodelp_v8.cpp (node LP + pinned shape counts, for coolman-377's profile casework) | v8 (+ margin option) | 54f37b98aab04b78 | nodelp_v7.cpp; v8 before the margin option 79e37e4412de0843 (git history) | in use (area 49 profiles) |
+| tools/q4/q4vipr.cpp (VIPR proof log for q = 4) | v1 | 510e8c55045902b0 | - | parked (plain branch and bound does not close) |
 | tools/profiles/mkcounts.py (profiles of a case) | v1 | 31a6ee835f5dc952 | - | in use |
 | search/frame14/chk14node_v2.cpp (exact node checker, pinned counts) | v2 | 9fc15501e1a699f7 | chk14node.cpp = v1 (a8b0065d07d43463, pinned by older anchors) | in use |
 | tools/anchors/chk_result_v2.py (anchor helper: exe=, .gz) | v2 | see anchors/b49-profiles-669 | chk_result.py = v1 (pinned by older anchors) | in use |
