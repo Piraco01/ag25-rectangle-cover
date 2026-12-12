@@ -385,7 +385,7 @@ hyperoval, and that w ≤ (q + 1)(q² − h)/(q + h), rounded down, for h points
 exact maximum there. For q = 4^m, maximal arcs of degree √q give area about q³, so area alone only gives k(q) of
 order q. Orders 4 and 5 are not affected (odd orders have no maximal arcs).
 
-**Conjecture (a guess from three exact values, not a result):** k(q) grows linearly in q, with 2q + 3 ≤ k(q) ≤ about 3q + 3
+**Conjecture (a guess from three exact values, not a result; its value at q = 4 was a prediction, confirmed when k(4) = 11 was decided):** k(q) grows linearly in q, with 2q + 3 ≤ k(q) ≤ about 3q + 3
 for q ≥ 3. 2q + 3 fits q = 3 and 4 exactly; at q = 5 it gives 13, already impossible, so order 5 breaks the small
 pattern (odd orders have no hyperovals), and the likely value there is 14 or 15. The overlap waste at the best covers
 grows with q (0, 20%, 27%, at least 21%), so k(q)/2q probably creeps up slowly. Since y − x = q, the guess also reads

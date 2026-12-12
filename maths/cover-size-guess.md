@@ -75,7 +75,9 @@ q(q − n + 1)/n − 1 affine lines that miss it. For n = 2 this is the hyperova
 
 **k(q) grows linearly in q, not like q²:  2q + 3 ≤ k(q) ≲ 3q + 3 for q ≥ 3.**
 
-- 2q + 3 fits q = 3 (9) and q = 4 (11) exactly; k(4) = 11 is now decided (no 10-cover: two independent programs, 2026-12-12).
+- 2q + 3 fits q = 3 (9) and q = 4 (11) exactly. At q = 3 it was fitted to a known value; at q = 4 it was a prediction:
+  the guess was written while k(4) was open (10 or 11), and k(4) = 10 would have refuted its lower side. k(4) = 11 was
+  decided on 2026-12-12 (no 10-cover, two independent programs; results/q4/), so the guess passed its first real test.
 - At q = 5, 2q + 3 = 13 is already impossible, so order 5 breaks the small pattern (the "transition at order 5" idea;
   odd q has no hyperovals). The likely value there is 2q + 4 or 2q + 5, i.e. **14 or 15**.
 - Cap-based constructions give about 3q + 3 (18 at q = 5): an upper trend, not a bound.
@@ -95,7 +97,8 @@ Testing q = 7 means building covers there (a search run) and pushing the frame a
 
 ## Caveats
 
-- Only three exact values (q = 2, 3, 4 counts 10-or-11), and q = 5 is open: a trend, not evidence.
+- Only three exact values (q = 2, 3, 4), one of them a confirmed prediction (q = 4), and q = 5 is open: a trend, not
+  evidence. The lower side 2q + 3 is a guess, not a bound, and is not tight at q = 5 (13 is ruled out there).
 - The area lower bound used an assumption (largest arc = biggest rectangle) that is false at q = 16 (see the
   correction); at q = 4 and 5 the area numbers above still hold.
 - For general x × y 0/1 matrices there is no formula: the minimum rectangle cover (Boolean rank / biclique cover)
