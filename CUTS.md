@@ -51,6 +51,9 @@ Origin: coolman-377 = their method or suggestion; michaelreaton = their method; 
   **Refinement (12-13):** a next-largest of area 45 or less cannot reach the floor 670 (54 + 13 × 45 = 639), so only
   54 / 50 / 49 / 48 matter: 65 + 640 + 1,040 + 3,088 = **4,833 classes** for the whole area-54 piece (1,745 at floor 680).
   The 65 are checked exhaustive and repeat-free (tools/pinpair/chkpairs.py). Pilot on the 65: the user's yes, after ctl18.
+  **Per level (12-13):** the same split for no-15/16/17 keeps every next-largest area s with 54 + (K − 1)s at or above
+  the floor: K = 15 at 657: s ≥ 44, 12 shapes, 9,401 classes; K = 16 at 600: s ≥ 38, 20 shapes, 25,855; K = 17 at 600:
+  s ≥ 35, 26 shapes, 30,965 (K = 14 at 670: s ≥ 48, 7 shapes, 4,833). Shown per shape on the dashboard.
 
 
 | Idea | Origin | Why it might help | Cost |
