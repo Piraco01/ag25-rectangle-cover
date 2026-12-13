@@ -47,7 +47,7 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
 
 | Post | Piece | What it says |
 |---|---|---|
-| #222692 | 782d8cbbb8df (depth 8) | **The piece is reportedly false.** One model found A, B and 12 sets S meeting all its hypotheses, with no witness among 526 candidates (exhaustive enumeration, not Lean). The statement treats the other 12 rectangles as arbitrary point sets, with no rectangle shape or maximality, so it is stronger than the parent needs. We asked for the sets and the program (post 25, draft). |
+| #222692 | 782d8cbbb8df (depth 8) | **The piece is reportedly false.** One model found A, B and 12 sets S meeting all its hypotheses, with no witness among 526 candidates (exhaustive enumeration, not Lean). The statement treats the other 12 rectangles as arbitrary point sets, with no rectangle shape or maximality, so it is stronger than the parent needs. We asked for the sets and the program (post 25, discussioncomment-20362398, 2026-12-13). |
 | #222690 | 1e469fb70a2b (depth 8) | Five residual cover refutations need an LRAT/RUP checker that the hub library lacks. An LP bound of 10.71 < 12 rules out LP certificates there. |
 | #222691 | 4c8135600fdf (depth 8) | The cut dropped the total-area bound 705, so its degree-2 case has no contradiction left (backed by a Lean-checked failed lemma). |
 | #222696 | d2ff8a4894d8 (lead-minted, L3, 180 points) | A closed, pin-respecting configuration (row sum 65, column sum 116, area 608) passes all numeric relaxations but fails coverage. So area/LP counting alone cannot prove that piece's row bound. |
