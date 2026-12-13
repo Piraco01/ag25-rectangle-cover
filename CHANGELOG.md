@@ -6,6 +6,14 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-13: benchmark suite v1 (bench/bench_nodelp.py, BENCH.md)
+
+- **bench/bench_nodelp.py v1 (new):** fixed benchmark for nodelp: sets N1-N5 (frozen node files in bench/nodes/) and
+  the real-cover set S, 4 threads, BelowNormal, one run per set; records setup and node time apart, nodes per
+  core-second, peak memory, the other core users, and the identity check against the v18 outputs in bench/ref_v18/
+  (status + LP value + certificate block per node). Checked: its parsers reproduce the v18-vs-v19 identity found by
+  hand on N4 (15/15, certificates identical). No suite run yet.
+
 ## 2026-12-13: pinned-pair tools v1 (mkpairs, chkpairs)
 
 - **tools/pinpair/mkpairs.py v1 (new):** the 65 classes of two 6×9 rectangles under the 12,000 symmetries, written as
