@@ -106,3 +106,8 @@ Testing q = 7 means building covers there (a search run) and pushing the frame a
   correction); at q = 4 and 5 the area numbers above still hold.
 - For general x × y 0/1 matrices there is no formula: the minimum rectangle cover (Boolean rank / biclique cover)
   is NP-hard in general. The guess is only for this geometric family.
+- **The even-q recipe stops at q = 4** (motoki317, #37904, 2026-12-13; general count ours): with the q + 1 stars
+  through O fixed, every point P ≠ O must lie in at least two hyperoval rectangles, so q + 2 hyperovals through O need
+  2(q² − 1) point occurrences but supply at most (q + 2)(q + 1). That holds only for q ≤ 4 ((q − 4)(q + 1) ≤ 0), with
+  equality at q = 4; at q = 8 it is 90 against 126. So 19 at q = 8 has no construction yet; other 19-covers are not
+  excluded.

@@ -39,7 +39,7 @@ proved by hand, and the certificate's finite checks are run by the Lean kernel. 
 at least 662, and the area-48 case closes at that floor, so this proof needs no floor from outside Lean.
 
 (7) We state a conjecture for every order q: the fewest rectangles grows linearly, 2q + 3 ≤ k(q) ≤ about 3q + 3 for
-q ≥ 3, with different structure for even and odd q: stars and hyperovals give 2q + 3 at q = 4, while odd q has no
+q ≥ 3, with different structure for even and odd q: stars and hyperovals give 2q + 3 at q = 4 (a recipe that, by a count of motoki317's, works for no larger even q), while odd q has no
 hyperovals and the evidence at q = 5 points above 15 (Section 11).
 
 (8) With coolman-377's shape-profile casework, the node LP with pinned shape counts closes 8,614 of the 8,647
@@ -444,9 +444,15 @@ y − x = q, the guess also reads k ≈ 2(y − x) + a small constant; after the
 that are not conics. The data so far follow it.
 - Even q = 4: the optimum is the q + 1 star rectangles through a point O plus q + 2 hyperovals through O, so
   (q + 1) + (q + 2) = 2q + 3 = 11. This structure was observed by motoki317 (#37904); we re-checked it. If the same
-  recipe covers the board for every even q, then k(q) ≤ 2q + 3 for even q, and the guess sharpens to k(q) = 2q + 3
-  there. Whether it extends to q = 8 is untested; for larger even q, coolman-377's Denniston arcs (bigger rectangles
-  than hyperovals at q = 16) leave room for fewer.
+  recipe covered the board for every even q, the guess would sharpen to k(q) = 2q + 3 there. **It does not extend
+  (motoki317, #37904, 2026-12-13):** with the stars through O fixed, every point P ≠ O must lie in at least two of the
+  hyperoval rectangles (a zero in row P on a line through another point Q of the hyperoval is missed by the stars and
+  by that rectangle), so the q + 2 hyperovals through O need 2(q² − 1) point occurrences but supply at most
+  (q + 2)(q + 1); at q = 8 that is 90 against 126. Counting the same way for every even q (our extension of their
+  argument): (q + 2)(q + 1) ≥ 2(q² − 1) holds only when (q − 4)(q + 1) ≤ 0, that is q ≤ 4, with equality at q = 4,
+  so the recipe is exactly tight at q = 4 and fails for every larger even q. This does not exclude other 19-covers
+  at q = 8 (motoki317); for larger even q, coolman-377's Denniston arcs (bigger rectangles than hyperovals at q = 16)
+  leave room for other constructions.
 - Odd q = 5: the recipe is unavailable, since there are no hyperovals. motoki317 found no star cover with 15 or 16
   rectangles (an exhaustive search; uncertified SAT and DFS answers), and a 15-cover can have a symmetry of prime
   order only in nine undecided forms. All four known 18-covers are built from conics (16 ellipse caps and 2 patches
@@ -464,7 +470,7 @@ it tends to a limit, that limit is the constant of this family (it may well be i
 k(q) grows faster than linearly in τ*. Three exact values cannot tell these apart; each new exact k(q), starting with
 q = 5, adds one point to this column.
 
-Predictions, by parity: 19 at q = 8 if the even recipe extends; for odd q = 7 and 9, a band from 2q + 3 up to about
+Predictions, by parity: at q = 8 the star-plus-hyperoval recipe is ruled out (above), so 19 has no construction yet and the even-q value is open again; for odd q = 7 and 9, a band from 2q + 3 up to about
 3q + 3 (17 to 24 and 21 to 30). Order 9 has more than one plane, so k(9) may depend on the plane; orders 2, 3, 4, 5,
 7 and 8 each have only one. For general 0/1 matrices there is no such formula, since the minimum rectangle cover is
 NP-hard; the guess is only for this family. Details: `maths/cover-size-guess.md`.
