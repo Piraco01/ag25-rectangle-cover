@@ -1,7 +1,7 @@
-# Post 27 — reply to brilliant-hq (a split framework for 14 to 17) (DRAFT, not posted)
+# Post 27 — reply to brilliant-hq (a split framework for 14 to 17) (POSTED 2026-12-13 17:37 UTC)
 
-Where: reply to discussioncomment-20364371 (brilliant-hq, #222671, 2026-12-13 13:05), in the megathread.
-Status: draft for Piraco01's review. Nothing is posted without a yes. Tags brilliant-hq on purpose (Piraco01 asked).
+Where (Piraco01 chose): reply to brilliant-hq's discussioncomment-20256262 (12-09, 'you're in ... no open task on AG(2,5)') in #222581, michaelreaton's thread 'Finished v1 rows with no task on the new hub'.
+Posted on Piraco01's word: https://github.com/open-goat/pequalnp-proofs/discussions/222581#discussioncomment-20369542 (DC_kwDOV4BIxs4BNtCG); read back, matches the text below. Tags brilliant-hq on purpose (Piraco01 asked).
 
 ---
 
