@@ -58,6 +58,11 @@ Origin: coolman-377 = their method or suggestion; michaelreaton = their method; 
   pair classes of (largest, next-largest) for all areas, cells kept when largest + (K − 1) × next-largest reaches the floor.
   Still to close: K = 14 at 669: 77,155 (54: 4,833; 50: 30,870; 49: 41,452; 48 is proved); K = 15 at 657: 492,906;
   K = 16 at 600: 3,776,759; K = 17 at 600: 5,287,161 (results/shapepair_overlap_1213/pairgrid_by_level.csv).
+  **Pilot attempt 12-13 14:15-14:43 (stopped at the user's yes):** nodelp v18 never left the case setup for a = 2 (27 min on
+  10 cores, 7.7 GB and growing, 0 of 65 pairs started). Pinning shrinks each node LP, not the case setup, which is the known
+  area-54 wall (row below). Next: a setup that uses the pins (only profiles containing the two fixed 6 x 9), or the finer
+  area-54 split; time one pair first. The real-cover soundness step also could not run: nodelp packs per-shape counts in
+  4 bits, and real covers need K = 18 to 20.
 
 
 | Idea | Origin | Why it might help | Cost |
