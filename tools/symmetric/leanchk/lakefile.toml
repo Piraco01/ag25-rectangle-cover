@@ -1,0 +1,6 @@
+name = "leanchk"
+defaultTargets = ["leanchk"]
+
+[[lean_exe]]
+name = "leanchk"
+root = "Main"

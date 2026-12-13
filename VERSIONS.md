@@ -5,10 +5,17 @@ version is kept. Every change to a tool adds a line to [CHANGELOG.md](CHANGELOG.
 same commit. Older versions are never overwritten: the old source stays next to the new one, or in git history.
 Roles, usage, sanity checks and build lines: the second section below.
 
-Last checked: 2026-12-12.
+Last checked: 2026-12-13.
 
 | Tool | Version in use | Source sha16 | Older version kept as | Status |
 |---|---|---|---|---|
+| tools/symmetric/symv2.cpp (symmetric-cover builder) | v1d | 9518b8508199bc3e | runs/symsearch/v2/symv2_v1a_splitonly.cpp, _v1b_budget, _v1c_boundfirst; symcnf_v1.cpp (old encoder) | in use |
+| tools/symmetric/symcheck.cpp (independent checker for symv2) | v1d | 7dd7bcb9df372ffe | runs/symsearch/v2/symcheck_v1a_splitonly.cpp, _v1b_budget | in use |
+| tools/symmetric/symrun.py (orchestrator) | v1 | 1acb369fc3922dc8 | runs/symsearch/v2/symrun_v1b.py | in use |
+| tools/symmetric/lratrenum.cpp | v1 | 42cf110a04ce6dd4 | - | in use |
+| tools/symmetric/leanchk/Main.lean (Lean LRAT check) | v1 | afd4fe0235481c3c | - | in use |
+| tools/symmetric/check_run.py (anchor re-check of a run) | v1 | 1fd46231117aab1a | - | in use |
+| tools/symmetric/pe_stack.py | v1 | 227a132615d5e20f | - | used once (cadical_stack1g.exe) |
 | search/full_minbare.cpp (main search engine) | v11 | 8e0bfa1c1e4fdab7 | full_minbare_v9/v10 (local), git history | in use; open defect: rare crash with bounds= and threads |
 | search/cone_minbare2.cpp (cone search) | v10 "lagfast" | 9a6332bbdabfbf54 | cone_minbare.cpp (v1) | parked (cone 14 done) |
 | search/frame14/nodelp.cpp (node and whole-case LP) | v6 | 59a30ab17c43e401 | nodelp_v5.cpp (local) | in use |

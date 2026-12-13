@@ -1,0 +1,16 @@
+{
+ "name": "sym_cone14",
+ "made": "2026-12-13",
+ "claim": "No cover of the 600 zeros of AG(2,5) by at most 14 all-zero rectangles is invariant under x -> 2x (scaling about a point, 'cone 14'); all 882 normalizer cases closed by checked integer bounds.",
+ "files": {
+  "results/symmetric_cone/cone14.tar.gz": "4df54f277508091b8bdea91a4aa8b4d2dc11f179c995c11f81a9ff7666d8488f"
+ },
+ "tools": {
+  "tools/symmetric/symv2.cpp": "9518b8508199bc3e4fb9e8fd9c26c2a20d47f3e77d69cb79a06525073d1c2518",
+  "tools/symmetric/symcheck.cpp": "7dd7bcb9df372ffef553a251b72ae98a129519e01db61ec8a08dc00ea3b773cd",
+  "tools/symmetric/check_run.py": "1fd46231117aab1ab712696a22bf34f1bbc63bdc4b1b2a2ea5655ddb34e65227"
+ },
+ "parents": [],
+ "check": "{PY} tools/symmetric/check_run.py results/symmetric_cone/cone14.tar.gz",
+ "result": "RESULT UNSAT (every case closed: bounds/CNFs by symcheck, 0 open nodes by verified LRAT); cases 882: nodes closed by bound 882 (checked), branched 0 (checked), open 0 (CNF checked; need LRAT), SAT claims 0 (need checksym)"
+}

@@ -1,0 +1,12 @@
+date,q,map,split,tool,cases,nodes,closed_bound,open,sat,build_s,check_s,solve_s,result,certified,notes
+2026-12-12,3,1 0 0 1 0 0,1:8,symv2 v1c,6,6,5,1,0,0.2,1,1,UNSAT,yes (symcheck + LRAT both checkers),control
+2026-12-12,3,1 0 0 1 0 0,1:9,symv2 v1c,6,,,,1,0.2,,0,SAT,checksym,control
+2026-12-12,4,0 1 1 2 0 0,5:2,symv2 v1c,99,99,99,0,0,0.5,1,0,UNSAT,yes (symcheck),control
+2026-12-12,4,0 1 1 2 0 0,K=10,symv2 v1c,101,101,101,0,0,0.6,1,0,UNSAT,yes (symcheck),budget control
+2026-12-12,4,0 1 1 2 0 0,K=11,symv2 v1c,,,,,1,0.5,,0,SAT,checksym,budget control
+2026-12-12,5,2 0 0 2 0 0,K=13,symv2 v1c,882,882,882,0,0,9.1,13,0,UNSAT,yes (symcheck),no cone 13; cone engine gave this uncertified
+2026-12-12,5,2 0 0 2 0 0,K=14,symv2 v1c,882,882,882,0,0,10.6,13,0,UNSAT,yes (symcheck),no cone 14; old cone engine 519 s on 9 threads uncertified
+2026-12-12,5,2 0 0 2 0 0,K=15,symv2 v1c,882,882,881,1,0,18.8,15,>1054,UNDECIDED,no,open case 0 (51329 kept; max clause 15517): CaDiCaL LRAT 13.6 GB after 17 min; stopped
+2026-12-12,5,2 0 0 2 0 0,4:4 1:2 (ctl18),symcnf v1 + cadical,1,,,,,,,7201,UNKNOWN,no,earlier v1 encoding (avg clause 21868); 2 h cap
+2026-12-12,5,1 1 0 1 0 1,5:3 (motoki case 1),symcnf v1 + cadical,1,,,,,,,7200,UNKNOWN,no,earlier v1 encoding; 2 h cap
+2026-12-12,5,2 0 0 2 0 0,4:4 (K=16 4x4),symcnf v1 + cadical,1,,,,,,,7201,UNKNOWN,no,earlier v1 encoding; 2 h cap

@@ -4,6 +4,24 @@ Each entry: date, tool and version, what changed, and how it was checked (same a
 use of each tool is in [VERSIONS.md](VERSIONS.md). Entries before 2026-12-12 were rebuilt from the source comments and
 our work log; their dates are the day the version was first used.
 
+## 2026-12-13
+
+- **tools/symmetric: symv2 v1d, symcheck v1d, symrun v1, lratrenum v1, leanchk v1, check_run v1, pe_stack v1** (new),
+  Piraco01 with Claude, on motoki317's symmetric-cover idea (#37904): a certified search for covers invariant under one
+  affine map. Replaces symcnf v1 + plain CaDiCaL for this question (symcnf_v1.cpp is kept): v1's zero-orbit clauses
+  averaged ~22,000 literals and ctl18 / motoki case 1 / K=16 4x4 ran 2 h each with no answer. New: strict dominance,
+  normalizer case split, per-node dominance, an exact weighted bound with integer weights (the certificate), a budget
+  mode (total rectangles <= K over all orbit sizes), a certified node tree for open cases, and LRAT proofs checked by
+  lrat-check and by Lean's proved-sound checker. Versions on the way, kept in runs/symsearch/v2: v1a split only, v1b
+  budget, v1c bound before dominance (cone 14: 519 s uncertified in the cone engine -> 26 s certified), v1d tree.
+  Checked: q = 3/4 controls in both modes, forced trees with 53 LRAT leaves, 20 tamper tests refused, planted q = 5
+  K = 18 test SAT (tools/symmetric/README.md). Fixes found on the way: text-mode CNF wrote CRLF (now "wb"); stale case
+  files (cases/ cleared at start); the checker accepted an edited rhs (now compares claimed lhs/rhs with its own);
+  parked threads ignored the stop file (fixed).
+- **cadical_stack1g.exe** (ext): Lean's bundled cadical.exe with a 1 GiB stack reserve (2 bytes differ); the 1 MiB
+  stack overflowed in the LRAT chain recursion (rc 127). Recorded in ext/README.md with lrat-check (drat-trim commit
+  2e3b2dc) and leanchk.
+
 ## 2026-12-12
 
 - **area-50 driver run2.sh** (runs/area50_679, from run.sh = run_v1.sh), ours: same tools and per-case commands (nodelp v12, chk14node v6, unchanged), but each case's exact check runs in the background in 4 certificate parts (one checker process per part, 1 thread each) while the next case's LP starts; a balancer keeps LP threads + check processes within `cores_total`. Checked: a = 12 split into 4 parts gives every certificate byte-identical apart from line endings, and 686 + 686 + 686 + 685 = 2,743 closed, 0 not verified, as the single check did. Gain: v6 alone used ~1.6 cores per check and blocked the run (a = 10: 48 min).
