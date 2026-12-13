@@ -33,8 +33,15 @@ Origin: coolman-377 = their method or suggestion; michaelreaton = their method; 
 | Rounding (integrality) cuts | ours | test with nodelp v17: on 10 of the 33 the integer solution on the LP's own columns still scores >= 55, so no rounding cut can close those; 23 drop below 55 (inconclusive; closing them would need branch-and-price) | results/cuts_options_1212 |
 | Boxes of profiles (one LP for many count vectors; v16 / v9) | ours | sound (all tests pass) but slower than single profiles (median 41 s for about 10 profiles at q = 4), and no help for the area-54 setup | results/boxes_q4test |
 | Splitting LP-open area-49 profiles by fixed rectangles | ours | did not scale | SEARCH-METHOD §3 |
+| Shape-pair forced overlap as a profile filter (fewer profiles before any LP) | ours (the user's question, 12-13) | none: every pair of the six largest shapes (6×9, 5×10, 10×5, 7×7, 4×12, 6×8) can be disjoint, so pairs force no lost area and no profile drops; pairs only act at cell level (the v18 row above) | results/shapepair_overlap_1213 (sample of 60 rectangles of the first shape against all of the second; min overlap 0 everywhere) |
 
 ## Not tried yet
+
+- **Pinned pair anchors** (from the same question, 12-13): fix the two largest rectangles by their position class under the 12,000
+  symmetries (exact overlap known, 0 to 24 cells for two 6×9), then run the node LP on the residual with 12 rectangles left.
+  More cases, each tighter; the natural next attack on area 54, where whole-case LPs fail (the hub's pieces pin a
+  second rectangle in the same spirit). Needs: pair-class enumeration (minutes) and nodelp with two pinned rectangles.
+
 
 | Idea | Origin | Why it might help | Cost |
 |---|---|---|---|

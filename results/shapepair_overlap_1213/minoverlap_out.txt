@@ -1,0 +1,22 @@
+shapes: [((6, 9), 54, 1000), ((5, 10), 50, 6600), ((10, 5), 50, 600), ((7, 7), 49, 12000), ((4, 12), 48, 6500), ((6, 8), 48, 18000)]
+(6, 9) x (6, 9): overlap min 0 max 24; disjoint pairs in sample 8460 of 60000
+(6, 9) x (5, 10): overlap min 0 max 45; disjoint pairs in sample 83880 of 396000
+(6, 9) x (10, 5): overlap min 0 max 30; disjoint pairs in sample 5760 of 36000
+(6, 9) x (7, 7): overlap min 0 max 42; disjoint pairs in sample 86400 of 720000
+(6, 9) x (4, 12): overlap min 0 max 36; disjoint pairs in sample 117900 of 390000
+(6, 9) x (6, 8): overlap min 0 max 35; disjoint pairs in sample 168120 of 1080000
+(5, 10) x (5, 10): overlap min 0 max 36; disjoint pairs in sample 113697 of 396000
+(5, 10) x (10, 5): overlap min 0 max 25; disjoint pairs in sample 4878 of 36000
+(5, 10) x (7, 7): overlap min 0 max 35; disjoint pairs in sample 118743 of 720000
+(5, 10) x (4, 12): overlap min 0 max 40; disjoint pairs in sample 148500 of 390000
+(5, 10) x (6, 8): overlap min 0 max 40; disjoint pairs in sample 233850 of 1080000
+(10, 5) x (10, 5): overlap min 0 max 21; disjoint pairs in sample 14040 of 36000
+(10, 5) x (7, 7): overlap min 0 max 35; disjoint pairs in sample 178800 of 720000
+(10, 5) x (4, 12): overlap min 0 max 20; disjoint pairs in sample 49800 of 390000
+(10, 5) x (6, 8): overlap min 0 max 30; disjoint pairs in sample 213600 of 1080000
+(7, 7) x (7, 7): overlap min 0 max 36; disjoint pairs in sample 105210 of 720000
+(7, 7) x (4, 12): overlap min 0 max 28; disjoint pairs in sample 93225 of 390000
+(7, 7) x (6, 8): overlap min 0 max 42; disjoint pairs in sample 156765 of 1080000
+(4, 12) x (4, 12): overlap min 0 max 30; disjoint pairs in sample 184140 of 390000
+(4, 12) x (6, 8): overlap min 0 max 32; disjoint pairs in sample 328134 of 1080000
+(6, 8) x (6, 8): overlap min 0 max 35; disjoint pairs in sample 182805 of 1080000
