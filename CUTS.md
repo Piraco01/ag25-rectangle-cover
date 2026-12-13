@@ -54,6 +54,10 @@ Origin: coolman-377 = their method or suggestion; michaelreaton = their method; 
   **Per level (12-13):** the same split for no-15/16/17 keeps every next-largest area s with 54 + (K − 1)s at or above
   the floor: K = 15 at 657: s ≥ 44, 12 shapes, 9,401 classes; K = 16 at 600: s ≥ 38, 20 shapes, 25,855; K = 17 at 600:
   s ≥ 35, 26 shapes, 30,965 (K = 14 at 670: s ≥ 48, 7 shapes, 4,833). Shown per shape on the dashboard.
+  **Every piece (12-13, pairgrid.py: Burnside over the 29 conjugacy classes, exact, 57 s; matches the direct 6×9 counts):**
+  pair classes of (largest, next-largest) for all areas, cells kept when largest + (K − 1) × next-largest reaches the floor.
+  Still to close: K = 14 at 669: 77,155 (54: 4,833; 50: 30,870; 49: 41,452; 48 is proved); K = 15 at 657: 492,906;
+  K = 16 at 600: 3,776,759; K = 17 at 600: 5,287,161 (results/shapepair_overlap_1213/pairgrid_by_level.csv).
 
 
 | Idea | Origin | Why it might help | Cost |
