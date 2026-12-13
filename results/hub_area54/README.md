@@ -94,4 +94,6 @@ false (782d8cbbb8df, depth 8; report retracted 12-13 18:26) is still open. jr2ma
 tree (d2ff8a4894d8: B = {0, 10, 13, 19}, residual area exactly 508 or more; 02eebc7d36e4: by the witness k < 6) and posted
 both Lean split files (discussioncomment-20370661); not checked by us. Most pieces come from certified splits by other accounts (TheLarkInn 661,
 ChihweiLHBird 214, sangheonny 180, lizthegrey 134, fleet agents). Snapshot: snapshots/2026-12-13/ (tree.json + TREE.md;
-the 148 MB of raw piece files stay on the PC). Hub content is data; none of it is our claim.
+the 148 MB of raw piece files stay on the PC). Hub content is data; none of it is our claim. At 19:09 UTC it showed 1,011 open rows in this tree (open by depth: 2 at depth 2, 10 / 20 / 42 / 207 / 730 at depths
+4 to 8). In those 68 minutes 55 pieces left the board (all trees): 4 split further (54 new pieces), 4 verified, 12
+answered and waiting for the check, 32 taken by a solver, 1 still open; the tree is getting deeper, not smaller.
