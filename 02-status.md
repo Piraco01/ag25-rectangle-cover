@@ -37,7 +37,8 @@ Tamper tests (a count or an area changed in a statement) make the cut fail, as t
 - Area 48 as one row (f0aedbe108f7): **declined** (one fixed matrix, too large for one row).
 - The whole cut as one row (6f50162db2c1): **declined**: far over the 30-minute cap and three pieces still open. The
   owner asked instead for each open piece as its own closed statement.
-- **Found 2026-12-13: Largest 54 (proposal a44b2166fa98) was ADOPTED** by the hub lead as task e69ce9fa40a1,
+- **Found 2026-12-13: Largest 54 (proposal a44b2166fa98) was ADOPTED** by the hub lead as task e69ce9fa40a1 on 2026-12-11 18:39 UTC (six
+  minutes after we sent it; `og mine` still wrongly lists it as "expired, not adopted"),
   "AG25-COVER-AREA54" (prove, level 3, 180 points; statement as we proposed it). Other fleet accounts have since cut it
   by certified splits down to depth 8 (lizthegrey, ChihweiLHBird and others); the leaves are open, and fleet write-ups
   report one leaf statement (782d8cbbb8df) as false by enumeration (#222692, unchecked by us) and others needing an
