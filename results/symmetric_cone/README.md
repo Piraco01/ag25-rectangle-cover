@@ -16,5 +16,9 @@ Re-check without solving: `python -I tools/symmetric/check_run.py results/symmet
 the zero orbits left uncovered, with sum y larger than the best weighted coverage any admissible completion can reach
 (exact knapsack over orbit sizes, recomputed by symcheck in 128-bit integers).
 
+Status: certificates checked by symcheck; **the full ctl18 control (K = 18, split 4:4,1:2, known SAT, whole board) has
+not passed yet**, so cone 15 / 16 stay marked "pending control" until it does (the v1 encoding did not find ctl18 in
+7,200 s either). Passed so far: the planted control below.
+
 Control: the same pipeline at K = 18 on a universe (closed under the normalizer) holding a known cone-18 cover answers
 SAT (cover found by CaDiCaL at an open node, checked by checksym); the 5 known cone 18s pass checksym in our labelling.
