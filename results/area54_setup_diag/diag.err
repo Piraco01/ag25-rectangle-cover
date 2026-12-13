@@ -1,0 +1,7 @@
+board q=5: 360905 maximal rectangles, group 12000
+[setup] emax       t=     0.0s  private 0.01 GB  peakWS 0.03 GB  NSH 33 EMAX 57/51 BUDGET 38 K 14
+[setup] genProf    t=     2.7s  private 2.87 GB  peakWS 2.77 GB  side 0 profiles 8873857 (sizeof Prof 104)
+[setup] genProf    t=     6.4s  private 6.09 GB  peakWS 4.82 GB  side 1 profiles 11458167 (sizeof Prof 104)
+[setup] localFacts t=     7.9s  private 6.09 GB  peakWS 4.82 GB  
+[setup] genParts   t=     7.9s  private 6.12 GB  peakWS 4.82 GB  parts 285300 / 129713
+[setup] feasCounts t=   155.2s  private 8.62 GB  peakWS 7.18 GB  
