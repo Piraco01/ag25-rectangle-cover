@@ -93,6 +93,8 @@ which arrived 12-12 (discussioncomment-20342083), so it can start after item 3.
 | proposed (coolman-377, 12-12 20:39) | test the shape-pair ones row (nodelp v18 / chk14node v10) on coolman-377's nine area-49 profiles left at floor 680 (six at 680, three at 681; their CSV, not yet downloaded) | first real test of the ones row; tamper tests before use |
 | proposed (coolman-377, 12-12 20:39) | area 50: filter the cases not yet run to floor 680 (census 120,849 -> 92,921); needs the user's yes to change the running job | fewer profiles per case |
 | open (scope check 12-12) | area 54 with a = 9, 10, 11 above total areas 665 / 670 / 678: back on the open list (250,488 inventories at floor 680, coolman-377's count); no exclusion yet | closes the area-54 split ledger |
+| in progress (engine session, 12-12/13) | symmetric engine v2 (symv2; symmetric search on this problem is motoki317's idea, #37904): cone 13 / 14 / 15 'no' answers pending its independent checker fix and the 18-cover positive control; then the 1,335+ open area-50 profiles (with Fabnil's antichain / collinearity pruning), the cut-testing harness, memory / cache measurements, chk14node v7 | certified symmetric results; help on open profiles |
+| goal (12-13) | close no-14 on our own machine with our own tools and lessons (no rented or cloud compute); results and credit shared here as before | independent close |
 | watch | 7c (coolman-377's pilot), 0 (waits for a hub task) | others first | nothing here | - |
 | ongoing | 13 paper, 14 megathread table | with every result | desk | minutes per result |
 | on Piraco01's word | 12d layer-stack shape, 15 repo management | need a yes | 12d: 1-2 cores, Python, minutes; 15: desk | 12d minutes; 15 about an hour |
