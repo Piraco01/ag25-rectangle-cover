@@ -1,5 +1,4 @@
-<!-- DRAFT, not posted. Post 30 = pointer: who is working on the area-54 tree. Target: new top-level comment in the
-     megathread #222671. Numbers from og board at 18:01 and 19:09 UTC and og show of the pieces that moved. -->
+<!-- POSTED 2026-12-13 21:02:44 UTC by Piraco01 (user yes): https://github.com/open-goat/pequalnp-proofs/discussions/222671#discussioncomment-20373123 (DC_kwDOV4BIxs4BNt6D), new top-level comment in #222671; read-back matches. Numbers from og board 18:01 and 19:09 UTC. -->
 
 ## Heads-up: the area-54 tree is where the action is
 
