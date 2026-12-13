@@ -38,9 +38,10 @@ statement we proposed. The residual frame, the score bounds, the excess caps, th
 proved by hand, and the certificate's finite checks are run by the Lean kernel. The frame alone gives total area
 at least 662, and the area-48 case closes at that floor, so this proof needs no floor from outside Lean.
 
-(7) We state a conjecture for every order q: the fewest rectangles grows linearly, 2q + 3 ≤ k(q) ≤ about 3q + 3 for
-q ≥ 3, with different structure for even and odd q: stars and hyperovals give 2q + 3 at q = 4 (a recipe that, by a count of motoki317's, works for no larger even q), while odd q has no
-hyperovals and the evidence at q = 5 points above 15 (Section 11).
+(7) We state a conjecture for every order q (revised 2026-12-13): the fewest rectangles grows linearly in q. For odd
+q we guess 2q + 3 ≤ k(q) ≤ about 3q + 3, with the evidence at q = 5 pointing above 15; for even q we keep linear
+growth but no longer guess a constant, since the only even construction (stars and hyperovals, 2q + 3 at q = 4) works
+for no larger even q, by a count of motoki317's (Section 11).
 
 (8) With coolman-377's shape-profile casework, the node LP with pinned shape counts closes 8,614 of the 8,647
 profiles of the open area-49 cases (2 to 9 rectangles of area 49) at the floor 669, every one with a verified
@@ -431,8 +432,18 @@ hyperoval, and that w ≤ (q + 1)(q² − h)/(q + h), rounded down, for h points
 exact maximum there. For q = 4^m, maximal arcs of degree √q give area about q³, so area alone only gives k(q) of
 order q. Orders 4 and 5 are not affected (odd orders have no maximal arcs).
 
-**Conjecture (a guess from three exact values, not a result; its value at q = 4 was a prediction, confirmed when k(4) = 11 was decided):** k(q) grows linearly in q, with 2q + 3 ≤ k(q) ≤ about 3q + 3
-for q ≥ 3. 2q + 3 fits q = 3 and 4 exactly, but the fit at q = 3 is forced by arithmetic: q² = 2q + 3 exactly when
+**Conjecture (revised 2026-12-13; a guess from three exact values, not a result):** k(q) grows linearly in q.
+- *Odd q:* 2q + 3 ≤ k(q) ≤ about 3q + 3. Lower side: area gives about 2q (ovals are the largest rectangles we know
+  at odd q), and k/τ* > 1 at every order we have. Upper side: the best covers known at q = 5 have 18 = 3q + 3
+  rectangles, all built from conics; no construction for general odd q is known yet.
+- *Even q:* linear, with no constant guessed. Area alone gives about 2q while hyperovals are the largest rectangles
+  and only of order q at q = 4^m (maximal arcs, below). The one even construction, q + 1 stars plus q + 2
+  hyperovals (2q + 3), is exactly tight at q = 4 and fails for every larger even q (below), so the earlier even-q
+  prediction k(q) = 2q + 3 is withdrawn. q = 4 now looks special rather than the first of a pattern.
+- *What changed:* the 2026-12-12 version guessed 2q + 3 ≤ k(q) ≤ about 3q + 3 for every q ≥ 3, sharpened to 2q + 3
+  for even q if the q = 4 recipe extended; motoki317's q = 8 count (2026-12-13) removed that.
+
+Its value at q = 4 was a prediction, confirmed when k(4) = 11 was decided. 2q + 3 fits q = 3 and 4 exactly, but the fit at q = 3 is forced by arithmetic: q² = 2q + 3 exactly when
 (q − 3)(q + 1) = 0, and at q = 3 the trivial cover by one rectangle per point is optimal. So only q = 4 is real
 evidence for the lower line. At q = 5 it gives 13, already impossible (L-meta-10024). The overlap
 waste at the best covers grows with q (0, 20%, 27%, at least 21%), so k(q)/2q probably creeps up slowly. Since
@@ -470,8 +481,9 @@ it tends to a limit, that limit is the constant of this family (it may well be i
 k(q) grows faster than linearly in τ*. Three exact values cannot tell these apart; each new exact k(q), starting with
 q = 5, adds one point to this column.
 
-Predictions, by parity: at q = 8 the star-plus-hyperoval recipe is ruled out (above), so 19 has no construction yet and the even-q value is open again; for odd q = 7 and 9, a band from 2q + 3 up to about
-3q + 3 (17 to 24 and 21 to 30). Order 9 has more than one plane, so k(9) may depend on the plane; orders 2, 3, 4, 5,
+Predictions, by parity: for odd q = 7 and 9, a band from 2q + 3 up to about 3q + 3 (17 to 24 and 21 to 30). For
+q = 8, area gives k(8) ≥ 14 (largest rectangle at most 288; at least 15 if 270, the hyperoval rectangle, is the
+largest); the star-plus-hyperoval recipe is ruled out, so no upper value is predicted until a construction is found. Order 9 has more than one plane, so k(9) may depend on the plane; orders 2, 3, 4, 5,
 7 and 8 each have only one. For general 0/1 matrices there is no such formula, since the minimum rectangle cover is
 NP-hard; the guess is only for this family. Details: `maths/cover-size-guess.md`.
 

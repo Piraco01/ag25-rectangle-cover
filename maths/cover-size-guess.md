@@ -73,7 +73,11 @@ q(q − n + 1)/n − 1 affine lines that miss it. For n = 2 this is the hyperova
 
 ## The guess
 
-**k(q) grows linearly in q, not like q²:  2q + 3 ≤ k(q) ≲ 3q + 3 for q ≥ 3.**
+**k(q) grows linearly in q, not like q² (revised 2026-12-13).** Odd q: 2q + 3 ≤ k(q) ≲ 3q + 3. Even q: linear, no
+constant guessed (the stars + hyperovals recipe, 2q + 3, works only for q ≤ 4; see the end of this note).
+
+*Earlier version (2026-12-12):* 2q + 3 ≤ k(q) ≲ 3q + 3 for every q ≥ 3, with k(q) = 2q + 3 for even q if the q = 4
+recipe extended. motoki317's q = 8 count withdrew the even part.
 
 - 2q + 3 fits q = 3 (9) and q = 4 (11) exactly. At q = 3 it was fitted to a known value; at q = 4 it was a prediction:
   the guess was written while k(4) was open (10 or 11), and k(4) = 10 would have refuted its lower side. k(4) = 11 was
