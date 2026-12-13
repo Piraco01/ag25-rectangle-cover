@@ -1,4 +1,4 @@
-# Open tasks and the work split (trimmed 2026-12-12; the split merged in the same day)
+# Open tasks and the work split (trimmed 2026-12-12; priorities rebuilt 2026-12-13)
 
 Only what is still open. Finished items, word for word with their history, are in
 [06-open-tasks-done.md](06-open-tasks-done.md); item numbers are kept, so older links still match. The split
@@ -33,8 +33,8 @@ piece with the same tools.
 
 **Where the pieces stand (2026-12-12; details in 02-status.md):** P1 and P2 moved to coolman-377's shape-profile route:
 area 49, a = 2..9, at floor 669: 8,614 of 8,647 profiles closed with exact certificates, 33 open (results/b49_cuts669).
-P3 (area 50) is item 2 of the agreed queue: 120,849 profiles at floor 679 (92,921 at floor 680), full run under way. P4 (area 54; a = 9..11 closed by coolman-377 only up to total areas 665 / 670 / 678,
-higher totals open, 250,488 inventories at floor 680): 8,625,783 profiles at floor 679 without them, needs a pre-filter first; coolman-377 runs SAT pilots there.
+P3 (area 50): 120,849 profiles at floor 679; the run was halted 12-13 00:47 (42,706 verified, 3,615 open, 74,528 not run); resuming it is rank 2 below. P4 (area 54; a = 9..11 closed by coolman-377 only up to total areas 665 / 670 / 678,
+higher totals open, 250,488 inventories at floor 680): 8,625,783 profiles at floor 679 without them, needs a pre-filter first; coolman-377 runs SAT pilots there. Our pinned-pair pilot (12-13) stopped in case setup; a setup that uses the pins is rank 5 below.
 P5 done. P6 open to anyone.
 
 **Coming: work packets** ([11-work-packets.md](11-work-packets.md), design 2026-12-12, not built yet): the pieces
@@ -52,59 +52,76 @@ certificate) are welcome too; just say so.
 Nothing above is specific to 14: K is a parameter of every tool. Once 14 is settled, the same split, with the
 floor and the case list for K = 15, is how a refutation of L-meta-10025 (no 15-cover) can be shared out.
 
-## Priority order (Piraco01 with Claude, 2026-12-12)
+## Priority order (rebuilt 2026-12-13 15:00, Piraco01 with Claude)
 
-**Goal: no 15-cover** (that refutes L-meta-10025). No 14-cover is the first step and the proving ground: a method
-that closes 14 only by brute force will not survive at 15, where the floor drops (657 for K = 15) and the LP margins
-shrink. So rank 1 is chosen because it is the kind of method that can scale to 15.
+**Goal: no 15-cover** (refutes L-meta-10025). **First step: no 14-cover, closed on this PC with our own tools**
+(goal set 12-13: no cloud, rented cores, CI or fleet). The rank is set by what moves no-14 most per hour of this
+machine, with correctness owed before speed. The 12-12 table is kept word for word in
+[06-open-tasks-done.md](06-open-tasks-done.md) ("Priority table of 12-12, superseded").
 
-The cases themselves (area 49 a = 2..9, area 50, area 54) are in the split ("Work split" below). Constant-factor
-speed-ups come last: by SEARCH-METHOD.md they do not bring 10^12 nodes into reach.
+Machine: i5-10600KF, 6 physical / 12 logical cores, 32 GB, CPU only (no GPU). One CPU job at a time on up to 10
+cores (one core always free); a Lean check (1 core, up to 12 GB) can run beside it with that job one core lower.
+Every run needs Piraco01's yes; engine runs go through engine-guard.
 
-Machine: 12 logical cores, 32 GB RAM, CPU only (no GPU). Two kinds of load: **CPU** jobs (search, node LPs) want
-all 11 free cores, so run one at a time; a **Lean** check uses one core but up to 12 GB, so at most one at a time, and it
-can run beside a CPU job only with that job's cores lowered by one. "Desk" = writing and thinking, no heavy load.
-Run times are estimates from our own logs unless marked unknown.
-Done 2026-12-12: q = 4, k(4) = 11 (results/q4/; was rank 1); and later the same day **k(4) >= 11 with exact
-certificates** by the profile route ported to any q (certificates/q4_k10_profiles, anchor q4-k10-profiles).
+**Where no-14 stands (pieces by largest area):** 48 and below closed (Lean, private); 49: 8,615 of 8,647 profiles
+closed at floor 669, 32 open; 50: run halted 12-13 00:47 (42,706 verified, 3,615 open, 74,528 not run, plus 2
+unexplained checker refusals at a = 10 and 2 odd cases at a = 9); 54: not started on our side (case setup too
+large; pinned-pair pilot stopped 12-13). The symmetric cone 13-15 answers are PENDING (control ctl18 did not finish).
 
-**Plan for 15 (2026-12-12): [10-plan-15.md](10-plan-15.md)** (desk plan; P0 = finishing 14 with the cuts below).
+### Now (in this order)
 
-**Agreed queue (Piraco01, 2026-12-12):** item 5 (q = 4 proof log): DONE, except 7g below; then item 3 (stronger
-profile LP: coolman-377's degree >= 3 and saturated-pair cuts; first measure: their 15 open floor-679 profiles and our
-161 open floor-669 profiles, now with local count caps); then item 2 (area 50 / 54 profiles at floor 679); then item 4
-(Lean environment gate, LEAN-METHOD 7a+). Item 1 (our own area-49 count at floor 679) waits for coolman-377's list,
-which arrived 12-12 (discussioncomment-20342083), so it can start after item 3.
-
-| Rank | Item | Why now | Needs (hardware / software) | Est. run time |
+| Rank | Item | Why | Needs | Est. time |
 |---|---|---|---|---|
-| 1 | item 2: area 50 / 54 profiles at floor 679 (coolman-377's profile casework; nodelp v12 / chk14node v6) | next in the agreed queue; item 3 is paused | CPU 10 cores; Python only lists profiles | sized 12-12: area 50 has 120,849 profiles (a = 1..14), about 9 h at the area-49 rate of 0.27 s each; area 54 (a = 1..8, 12..14) has 8,625,783, about 27 days at that rate, so it needs a cheaper pre-filter or another method first. **Split done 12-12** (results/item2_split679: area 50 in 120,849 profiles, files in the repo; area 54 in 8,625,783, case lines only). **Timing sample done 12-12** (results/item2_sample679): area 50: 183 of 210 closed and verified, about 6-7 h for all 120,849 (about 18,600 would stay open); area 54: one case did not finish setting up in 25 min. Boxes of profiles (nodelp v16 / chk14node v9) tested 12-12: sound, but slower than single profiles and no help for the area-54 setup (results/boxes_q4test). Next for area 54: a narrower case split (e.g. by how many small shapes are used) so each case sets up quickly. Layer-stack measurement 12d done (results/stack12d). Cut options 1, 2, 4 tried 12-12 (results/cuts_options_1212): overlap rows implied by the histogram matching; floor 680 out of reach for our LP (13 cases open at 679); rounding cuts cannot close 10 of the 33, inconclusive on 23 (would need branch-and-price). Left: ones row per shape pair (not built). Split posted (discussioncomment-20346920) |
-| 1b | 7b close area-49 profiles (item 3: stronger profile LP) | PAUSED 12-12: 33 open at floor 669, 14 of coolman-377's at 679; v13, v14, v15 cuts gave nothing; waits for coolman-377's answer to post 19 | desk, then CPU 10 cores | seconds per measure |
-| 2 | 1a Lean: area 49 with one 7 × 7 | certificate and pipeline both exist: a sure next piece | Lean 4.36 + Mathlib: 1 core, 8-10 GB (cap 12) | writing about 1 session; each full check 10-15 min (area 48: 825 s, 9.55 GB) |
-| 3 | 2 Lean: floor 663, then 669 | unlocks 1b and every piece above floor 662 | Lean: 1 core, unknown memory (the DP over excess allocations is the heavy part) | unknown until sized; likely several checks of 10-15 min |
-| 4 | 7a engine crash | the correctness of search logs made with the bounds file | CPU 10 cores, full_minbare + bounds file; no memory checker installed (would need its own yes) | hours: about 1 crash in 20 runs, so 20-40 runs to reproduce |
-| 5 | 1b Lean: area 49 with 10 to 14 of area 49 | after 2 | Lean: as 1a | as 1a, after 2 |
-| 6 | 12 independent review of the tools | before anything rests on them in a submission | someone else; nothing on this machine | theirs |
-| 7 | 12b our own floors 671+ | only if a case needs them as premises | desk (new constraint families), then CPU 10 cores, nodelp | days of coding; area 54 alone took 1,587 s on 10 threads at 669 |
-| 8 | 7d, 7e cheaper LP, bitwise engine | constant factors | desk, then CPU 4-10 cores for the benchmark | a day of coding each; benchmark about 5 min |
-| 9 | 8 to 11 small ports and audits | housekeeping | 1 core, minutes | an hour or two in all |
-| queued (yes 12-12) | symsearch at q = 7 and 8: GF(7/8/9) arithmetic, wider masks, large-rectangle pools; symmetric covers as upper bounds / data points for the conjecture (after the q = 5 K = 16 scaling run) | k(7), k(8) data; even recipe 2q + 3 at q = 8 | desk half a day, then CPU 1-3 cores | minutes per run once built |
-| agreed 12-12 (later, engine session) | chk14node v7: parallel across certificates (work queue), cached per-case facts; v6 runs at ~1.6 busy cores (a = 10 check 48 min). Needs identical verdicts on every published certificate, tamper tests, CHANGELOG/VERSIONS | faster exact checks |
-| **done 2026-12-13** (proposed by coolman-377, 12-12 20:39, and motoki317) | test the shape-pair ones row (nodelp v18 / chk14node v10) on coolman-377's nine area-49 profiles at floor 680 | none of the nine closes; on our 33 open at floor 669 it closes 1 (8,615 of 8,647); tests passed (real covers, old certificates, tampers); results/v18_shape_pair_1213 |
-| **next for area 50** (coolman-377, 12-12 20:39; on the list again 12-13) | area 50: filter the not-run and open profiles to floor 680 (census 120,849 -> 92,921, coolman-377's count and their verified floor 680) before resuming; the run is halted, so no running job changes. Then v18 on what is left | fewer profiles per case |
-| proposed (motoki317, #37904, 12-13 00:15) | the nine undecided symmetry cases (prime-order forms) of motoki317's symmetric search: decide each with the symmetric engine and a checked certificate. Keep these results apart from area 50 and the open area-54 ranges (motoki317's advice) | rules out more symmetric 15-covers; asymmetric ones stay open |
-| queued ideas (user, 12-13) | compression ideas that cut nodes (maths/compression-ideas.md): canonical forms at every level, transposition and subsumption tables, nogood learning, ZDDs, fail-first branching, fold types (prime-order quotients), resume checkpoints, smaller certificates and proofs. First to test: tables + resume + fail-first, then nogoods; estimates first, each run needs a yes | fewer nodes; no lost work on a halt |
-| agreed 12-13 (user) | engine session: planted 4:4,1:2 control rerun, then the full ctl18 control; any engine post or result claim is validated by the main session first | turns cone 13-15 from PENDING into a claim |
-| open (scope check 12-12) | area 54 with a = 9, 10, 11 above total areas 665 / 670 / 678: back on the open list (250,488 inventories at floor 680, coolman-377's count); no exclusion yet | closes the area-54 split ledger |
-| in progress (engine session, 12-12/13) | symmetric engine v2 (symv2; symmetric search on this problem is motoki317's idea, #37904): cone 13 / 14 / 15 'no' answers pending its independent checker fix and the 18-cover positive control; then the 1,335+ open area-50 profiles (with Fabnil's antichain / collinearity pruning), the cut-testing harness, memory / cache measurements, chk14node v7 | certified symmetric results; help on open profiles |
-| goal (12-13) | close no-14 on our own machine with our own tools and lessons (no rented or cloud compute); results and credit shared here as before | independent close |
-| watch | 7c (coolman-377's pilot), 0 (waits for a hub task) | others first | nothing here | - |
-| ongoing | 13 paper, 14 megathread table | with every result | desk | minutes per result |
-| on Piraco01's word | 12d layer-stack shape, 15 repo management | need a yes | 12d: 1-2 cores, Python, minutes; 15: desk | 12d minutes; 15 about an hour |
-| parked | 4, 5, 6 | no route yet | - | - |
+| 1 | **Explain the area-50 checker refusals**: the 2 NOT VERIFIED at a = 10 (of 15,258), v1803_a9 (55.000046, rounding) and v3866_a9 (LP Unknown) | checker vigilance: nothing more is published from area 50 until every refusal is explained | 1 core, chk14node v6 with a listing of the failures; no new code expected | about 1 h |
+| 2 | **Resume area 50 at floor 679** (a = 9 rest, then a = 8..1), v18 on the 3,615 open first | largest piece with a known rate; nothing new to build | CPU 10 cores, nodelp v18 / chk14node v10 | about 9-10 h LP + checks (0.27 s per profile, measured) |
+| 3 | **Engine anchor test** (v1e-anchor, STEERED, case 0 child r.8184 where the known covers lie) | cheapest check that the engine finds a cover once it gets there; diagnostic only, never a claim | about 15 lines on v1e, registered test-only; 2-10 cores | under 1 h with cores; 1.5-3 h on 1 |
+| 4 | **ctl18 rerun with case-ordered search** (v1e-s: one stack per case, lowest case first; race hand-off) | the only way cone 13-15 becomes a claim; treecheck in the end report | build + guard; CPU 10 cores | about 1-3 h (estimate, not measured) |
+| 5 | **Area 54: setup that uses the pins** (list only profiles holding the two fixed 6 x 9), or the finer area-54 split by number of small shapes | area 54 is the last piece of no-14 with no route on our side | desk + C++ change to nodelp, then time ONE pair with NODELP_TRACE before any batch | a day of coding; run time unknown until one pair is timed |
+| 6 | **Area 49: the 32 open profiles** | small, but the last ones need a stronger cut or coolman-377's certificates | waits for coolman-377 (post 19) or a new constraint family | seconds per measure |
 
-**Safe in parallel:** one CPU job + desk work; one CPU job (cores 10) + one Lean check; never two CPU jobs or two Lean
-checks. Lower or raise a CPU job with its live cores file.
+Ranks 1 and 2 can run while 3 and 4 are built (desk); 3 and 4 need the cores, so they run after 2 or with 2 lowered.
+
+### Owed checks (before anything rests on these tools)
+
+| Item | Why | Needs |
+|---|---|---|
+| symv2 v1f: crash repro (approval CR-1213-v1f-heap), planted + whole-board controls, tamper tests | v1f (2.15x faster) stays out of every counted run until these pass | 1-2 cores, guard |
+| nodelp packs per-shape counts in 4 bits (at most 15): widen it | the real-cover soundness test (covers with K = 18-20) cannot run today, and K = 16, 17 cases may need counts above 15 | C++ change, CHANGELOG + VERSIONS, re-check all certificates |
+| treecheck in every engine end report; scheduling claims only from a tree check | twice on 12-13 a counter stood in for evidence | done as a rule; check each report |
+| 7a full_minbare crash (1 run in 20 with the bounds file) | older search logs made with the bounds file | only if those logs are needed again |
+| 12 independent review of the tools | before a submission rests on them | someone else |
+
+### Next for no-15 (after no-14 pieces move)
+
+| Item | Why | Needs |
+|---|---|---|
+| motoki317's nine undecided symmetric cases (#37904) | rules out more symmetric 15-covers; after the engine control passes | engine, guard, cores |
+| Pair split for K = 15 (492,906 open pinned pair classes at floor 657) and a hub proposal for it | only after the pinned-pair method closes area 54 at K = 14 | waits for rank 5; any hub post needs Piraco01's yes |
+| symsearch at q = 7 and 8 (queued yes 12-12) | k(7), k(8) data points | after the engine control passes |
+| chk14node v7 (parallel checks) | faster exact checks | engine session, identical verdicts on every certificate |
+| compression ideas (maths/compression-ideas.md): tables, resume, nogood learning, ZDDs, fold types | cut nodes at K = 15 | desk first |
+
+### Lean (private repo, beside a CPU job)
+
+| Item | Needs |
+|---|---|
+| 1a area 49 with one 7 x 7 (certificate exists) | read LEAN-METHOD §7a and §7a+ first; 1 core, 8-10 GB |
+| 2 floor 663, then 669 | 1 core, memory unknown |
+| 1b area 49 with 10-14 of area 49, after 2 | as 1a |
+| 7g general-q score step as a written proof | desk |
+
+### Ongoing and on Piraco01's word
+
+| Item | Note |
+|---|---|
+| paper, megathread table, dashboard | with every result; the dashboard benchmark card waits for Piraco01's word |
+| hub area-54 patrol (every 3 h) | report only; never post, take or submit without a yes |
+| 12d layer-stack shape, 15 repo management, old logs (about 7 GB), CaDiCaL upstream report | each needs a yes |
+| desk split + Lean + paper bundle | only when Piraco01 says |
+| parked: 4, 5, 6 (Lean cone, no-14 statement, SAT with LRAT as a Lean route) | no route yet |
+
+**Safe in parallel:** one CPU job + desk work; one CPU job (cores 9) + one Lean check; never two CPU jobs or two Lean
+checks. Lower or raise a CPU job with its live cores file (D:/pnp/runs/CORES.md).
 
 ## Proofs and Lean
 
