@@ -28,3 +28,9 @@ profiles are listed in each c50_aA.jsonl.gz (status "open"). Real-cover violatio
 
 Files per case: c50_aA.jsonl.gz (one line per profile), c50_aA.certs.partK.gz (certificates, 5,000 per part; check
 with `chk14node_v6.exe FILE CORESFILE` after gunzip), c50_aA.log. published.json holds the same numbers.
+
+"Open" counts every profile without an exactly verified certificate. Notes: a = 10: two profiles the float LP closed
+are open because their exact bounds are 55.000033 (v7696_a10) and 55.000057 (v10674_a10), not below 55; its nodelp
+process hung on exit after writing every result and was stopped, and its result lines were entered by hand from
+c50_a10.jsonl. From a = 1 on, the driver (run2.sh) runs each case's exact check in 4 certificate parts in the
+background while the next case runs (same checker; part results summed).
