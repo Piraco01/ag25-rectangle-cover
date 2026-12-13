@@ -9,6 +9,8 @@ Last checked: 2026-12-13.
 
 | Tool | Version in use | Source sha16 | Older version kept as | Status |
 |---|---|---|---|---|
+| runs/area50_679/publish.py (area-50 publisher) | v4 | 3b0eaae66f289a88 | runs/area50_679/publish_v1.py, _v2, _v3 | in use (run halted 12-13 00:47) |
+| runs/area50_679/update_open.py (open-profile folder for the engine) | v2 | b6bb1a250f74dd7e | runs/area50_679/update_open_v1.py | in use |
 | tools/symmetric/symv2.cpp (symmetric-cover builder) | v1d | 9518b8508199bc3e | runs/symsearch/v2/symv2_v1a_splitonly.cpp, _v1b_budget, _v1c_boundfirst; symcnf_v1.cpp (old encoder) | in use |
 | tools/symmetric/symcheck.cpp (independent checker for symv2) | v1d | 7dd7bcb9df372ffe | runs/symsearch/v2/symcheck_v1a_splitonly.cpp, _v1b_budget | in use |
 | tools/symmetric/symrun.py (orchestrator) | v1 | 1acb369fc3922dc8 | runs/symsearch/v2/symrun_v1b.py | in use |

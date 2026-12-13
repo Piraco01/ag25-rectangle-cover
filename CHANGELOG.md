@@ -4,6 +4,15 @@ Each entry: date, tool and version, what changed, and how it was checked (same a
 use of each tool is in [VERSIONS.md](VERSIONS.md). Entries before 2026-12-12 were rebuilt from the source comments and
 our work log; their dates are the day the version was first used.
 
+
+## 2026-12-13: area-50 publisher v4 (runs/area50_679/publish.py), open-folder script v2 (update_open.py)
+
+- publish.py v4 marks a halted, partial case as HALTED with its not-run count, and lists the remaining cases as
+  "not run" once the run is halted (run2.stop present). Backup publish_v3.py. Used for a = 9 after the halt.
+- update_open.py v2 counts LP errors (status other than closed) as open, as the publisher already did. Backup
+  update_open_v1.py.
+- The area-50 run was halted at the user's request (2026-12-13 00:47); the partial a = 9 certificates were
+  checked in 8 parts instead of 4 (same checker, chk14node v6).
 ## 2026-12-13
 
 - **tools/symmetric: symv2 v1d, symcheck v1d, symrun v1, lratrenum v1, leanchk v1, check_run v1, pe_stack v1** (new),

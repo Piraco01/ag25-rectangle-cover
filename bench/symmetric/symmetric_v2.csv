@@ -10,3 +10,7 @@ date,q,map,split,tool,cases,nodes,closed_bound,open,sat,build_s,check_s,solve_s,
 2026-12-12,5,2 0 0 2 0 0,4:4 1:2 (ctl18),symcnf v1 + cadical,1,,,,,,,7201,UNKNOWN,no,earlier v1 encoding (avg clause 21868); 2 h cap
 2026-12-12,5,1 1 0 1 0 1,5:3 (motoki case 1),symcnf v1 + cadical,1,,,,,,,7200,UNKNOWN,no,earlier v1 encoding; 2 h cap
 2026-12-12,5,2 0 0 2 0 0,4:4 (K=16 4x4),symcnf v1 + cadical,1,,,,,,,7201,UNKNOWN,no,earlier v1 encoding; 2 h cap
+2026-12-13,5,2 0 0 2 0 0,K=15,symv2 v1d (tree),882,10277,10276,0,0,82,57,0,UNSAT,yes (symcheck; anchor sym_cone15),case 0 branched once into 9396 children; all closed by bound
+2026-12-13,5,2 0 0 2 0 0,K=18 planted universe (13496 rects),symv2 v1d,36,12740,12625,67,1,,,~600,SAT,checksym,soundness control: cover found by CaDiCaL at node r.519; greedy found none
+2026-12-13,5,2 0 0 2 0 0,K=16,symv2 v1d (tree),882,140917+,140884,0,0,1704 (stopped),,,UNFINISHED,no,stopped for go-ahead: 14 of 882 cases started; stack 62387; cases 0/1 had 52799/30840 nodes
+2026-12-13,5,2 0 0 2 0 0,K=18,symv2 v1d (tree),882,87431+,87399,0,0,580 (stopped),,,UNFINISHED,no,tree too wide for a quick control
