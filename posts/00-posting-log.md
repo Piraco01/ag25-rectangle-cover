@@ -48,3 +48,5 @@ Posts in threads are separate: each needs its own yes.
 - 2026-12-13 17:37 UTC: post 27 (to brilliant-hq: profile-split task for no 14-cover and 15-17, declined proposals, single-threaded solvers, proof format, repos tagged into big tasks) on #222581 under discussioncomment-20256262: discussioncomment-20369542 (Piraco01's word). Read back matches.
 - 2026-12-13 17:52 UTC: post 27 EDITED (Piraco01's yes): added the board-size paragraph (L-meta-171528 is 25 x 25, five of six directions; the 25 x 30 question stays open) and an edit note. Read back matches.
 - 2026-12-13 18:12 UTC: post 27 EDITED again (Piraco01's yes): open-piece count corrected (1,886 from our crawl counted superseded splits; now the hub board's 1,012 open rows at 18:01 UTC); edit note updated. Read back matches.
+
+- 2026-12-13 19:05 UTC: post 28 (reply to jr2macdo: their two split files pulled byte-exact with credit, compiled by us, 0 errors) POSTED in #222692 as discussioncomment-20371017, in the thread of 20362398; read-back matches.

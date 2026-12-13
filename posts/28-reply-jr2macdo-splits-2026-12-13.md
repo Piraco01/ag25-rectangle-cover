@@ -1,5 +1,4 @@
-<!-- DRAFT, not posted. Target: reply under jr2macdo's comment in #222692
-     https://github.com/open-goat/pequalnp-proofs/discussions/222692#discussioncomment-20370661 -->
+<!-- POSTED 2026-12-13 19:05:35 UTC by Piraco01 (user yes): https://github.com/open-goat/pequalnp-proofs/discussions/222692#discussioncomment-20371017 (DC_kwDOV4BIxs4BNtZJ), reply in the thread of discussioncomment-20362398; read-back matches. -->
 
 Thank you for the correction, and for posting the files in full. A clear retraction is worth as much as a result.
 
