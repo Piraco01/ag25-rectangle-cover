@@ -41,6 +41,13 @@ Origin: coolman-377 = their method or suggestion; michaelreaton = their method; 
   symmetries (exact overlap known, 0 to 24 cells for two 6×9), then run the node LP on the residual with 12 rectangles left.
   More cases, each tighter; the natural next attack on area 54, where whole-case LPs fail (the hub's pieces pin a
   second rectangle in the same spirit). Needs: pair-class enumeration (minutes) and nodelp with two pinned rectangles.
+  **Size estimate (12-13, results/shapepair_overlap_1213/pairclasses_out.txt, 15 s on 1 core, exact):** the 1,000 6×9
+  rectangles form one orbit (stabilizer 12), so the first rectangle needs no case split. Second rectangle up to symmetry:
+  65 classes if it is also 6×9 (107 ordered), 640 if area 50, 1,040 if 49, 3,088 if 48, and 31,268 for any second
+  maximal rectangle (against 360,904 raw). Each class fixes the exact overlap (0 to 24 cells for two 6×9). With the
+  second rectangle taken as the largest of the other 13, a class leaves 12 rectangles of area at most its area: one
+  whole-case LP per class, so the hard part (second area 54 or 50) is 705 LPs. At the area-49 rate at 14 (about 3
+  core-seconds an LP) that is minutes; all 31,268 classes about a day of core time. Not run.
 
 
 | Idea | Origin | Why it might help | Cost |
