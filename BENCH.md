@@ -38,13 +38,16 @@ Measured before the suite existed, under its conditions (4 threads, BelowNormal;
 | v18 | N4 | 627.8 s | 625.2 s | 3 s | 0.006 | reference |
 | v19 | N4 | 106.8 s | 6.6 s | 100 s | 0.035 | PASS (15/15, certificates identical) |
 | v18t (v18 + timers) | N5 | stopped at 900 s, 2 threads | not finished | none | 0 | none |
+| v19 | N5 | stopped at 900 s, 2 threads | 170.6 s (8.0 GB peak) | 730 s, 0 nodes done | 0 | none |
 | v19 | S | | | | | PASS (76 open, 0 violations; 4 threads, normal priority) |
 
 **What these say.** v19 made setup almost free (523 s to 4.5 s, 625 s to 6.6 s), but on N3 most of that work moved
 into the node phase (60 s to 486 s): v19 computes each score entry when a node first needs it, and the 378 nodes of
 N3 need most of them. So the real cost is the score function itself (an exact min-sum-of-squares search, with one
 shared memo behind a lock), not when it runs. The next speed target is that function, and the lock around its memo.
-N4 needs only a few entries, so it gains 5.9x.
+N4 needs only a few entries, so it gains 5.9x. On N5, v19 finishes the setup that v18 could not (170.6 s), but no node finished in the
+remaining 730 s: the same score function, now paid inside the nodes. Peak memory fell only from 8.67 to 8.0 GB (the
+compact profiles saved less than the 2-3 GB estimated: the profile lists are not the only large part).
 
 N1, N2 and S still need a run under the suite's conditions; the first full suite row is for v19.
 
