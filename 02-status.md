@@ -42,8 +42,10 @@ Tamper tests (a count or an area changed in a statement) make the cut fail, as t
   minutes after we sent it; `og mine` still wrongly lists it as "expired, not adopted"),
   "AG25-COVER-AREA54" (prove, level 3, 180 points; statement as we proposed it). Other fleet accounts have since cut it
   by certified splits down to depth 8 (lizthegrey, ChihweiLHBird and others); the leaves are open, and fleet write-ups
-  report one leaf statement (782d8cbbb8df) as false by enumeration (#222692, unchecked by us) and others needing an
-  LRAT checker (#222690) or a dropped area bound (#222691). Pieces and threads: `og show e69ce9fa40a1`; collected in results/hub_area54. We claim no
+  reported one leaf statement (782d8cbbb8df) as false by enumeration (#222692), but jr2macdo RETRACTED that on 12-13 18:26
+  (the 526 witnesses were read the wrong way round; the piece stays open), and the five residual refutations of #222690
+  were never run (a description of what a proof would need, no CNF or LRAT files); one write-up reports a dropped area
+  bound (#222691). Pieces and threads: `og show e69ce9fa40a1`; collected in results/hub_area54. We claim no
   piece. Status of the other three proposals below: still not found on the hub.
 - Sent as asked: the frame for every q (550a775de651), Largest 50 (bd1375ee0d4a), Largest 54 (a44b2166fa98) and
   Largest 49 with two to nine (1adc473538f0). **They have left the direction's pending list without a decline or an

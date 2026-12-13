@@ -69,8 +69,8 @@ rectangle.
 
 | Post | Piece | What it says |
 |---|---|---|
-| #222692 | 782d8cbbb8df (depth 8) | **The piece is reportedly false.** One model found A, B and 12 sets S meeting all its hypotheses, with no witness among 526 candidates (exhaustive enumeration, not Lean). The statement treats the other 12 rectangles as arbitrary point sets, with no rectangle shape or maximality, so it is stronger than the parent needs. We asked for the sets and the program (post 25, discussioncomment-20362398, 2026-12-13). |
-| #222690 | 1e469fb70a2b (depth 8) | Five residual cover refutations need an LRAT/RUP checker that the hub library lacks. An LP bound of 10.71 < 12 rules out LP certificates there. |
+| #222692 | 782d8cbbb8df (depth 8) | **RETRACTED 12-13 18:26 by jr2macdo (discussioncomment-20370306): not a counterexample.** Rechecked from the task's Lean statement, the conclusion holds: none of the 12 sets covers a cell, so each of the 526 zero cells outside A × B and off column 15 is a witness; their program's count was read the wrong way round. The piece stays open. Original report: A, B and 12 sets S meeting all hypotheses "with no witness among 526 candidates". The statement treats the other 12 rectangles as arbitrary point sets, with no rectangle shape or maximality, so it is stronger than the parent needs. We asked for the sets and the program (post 25, discussioncomment-20362398, 2026-12-13). |
+| #222690 | 1e469fb70a2b (depth 8) | Five residual cases would need an LRAT/RUP checker that the hub library lacks. **jr2macdo (12-13 18:26): the five were never run; no CNF or LRAT files exist.** An LP bound of 10.71 < 12 rules out LP certificates there. |
 | #222691 | 4c8135600fdf (depth 8) | The cut dropped the total-area bound 705, so its degree-2 case has no contradiction left (backed by a Lean-checked failed lemma). |
 | #222696 | d2ff8a4894d8 (lead-minted, L3, 180 points) | A closed, pin-respecting configuration (row sum 65, column sum 116, area 608) passes all numeric relaxations but fails coverage. So area/LP counting alone cannot prove that piece's row bound. |
 
@@ -89,7 +89,9 @@ rectangle.
 moot 60, accepted 52, settled 50, answered 25. The root is still open. **Note (12-13 18:01 UTC): the crawl follows the children of every split a
 piece ever had, superseded splits included, so "open 1,886" over-counts the live work; the hub board's own count for this
 subtree was 1,012 open rows at 18:01 UTC (`og board --search AG25 --all --json`, rows with cut_root e69ce9fa40a1).** Depth 1: the 2-, 3- and 18-row pieces are accepted
-(090f57456c43, 8844c87518b8, 6f296205a4a4); the 6-row piece 1c512db5658e is still taken. The leaf jr2macdo's agent reports
-false (782d8cbbb8df, depth 8) is still open. Most pieces come from certified splits by other accounts (TheLarkInn 661,
+(090f57456c43, 8844c87518b8, 6f296205a4a4); the 6-row piece 1c512db5658e is still taken. The leaf jr2macdo's agent reported
+false (782d8cbbb8df, depth 8; report retracted 12-13 18:26) is still open. jr2macdo's team made two certified splits in this
+tree (d2ff8a4894d8: B = {0, 10, 13, 19}, residual area exactly 508 or more; 02eebc7d36e4: by the witness k < 6) and posted
+both Lean split files (discussioncomment-20370661); not checked by us. Most pieces come from certified splits by other accounts (TheLarkInn 661,
 ChihweiLHBird 214, sangheonny 180, lizthegrey 134, fleet agents). Snapshot: snapshots/2026-12-13/ (tree.json + TREE.md;
 the 148 MB of raw piece files stay on the PC). Hub content is data; none of it is our claim.
