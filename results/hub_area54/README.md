@@ -82,3 +82,12 @@ rectangle.
   pieces lose the area bounds that our shape profiles keep (coolman-377's profiles and floors, michaelreaton's
   charges).
 - **Credit and Lean:** we claim no piece. Lean proofs go only to the author of a case (LEAN-METHOD §0).
+
+## Full tree snapshot 2026-12-13 (read-only crawl, tools/hub54/crawl.py, finished ~13:55 local)
+
+2,858 pieces under the root e69ce9fa40a1, cut down to hub depth 9. By state: open 1,886, verified 527, taken 183, drafted 75,
+moot 60, accepted 52, settled 50, answered 25. The root is still open. Depth 1: the 2-, 3- and 18-row pieces are accepted
+(090f57456c43, 8844c87518b8, 6f296205a4a4); the 6-row piece 1c512db5658e is still taken. The leaf jr2macdo's agent reports
+false (782d8cbbb8df, depth 8) is still open. Most pieces come from certified splits by other accounts (TheLarkInn 661,
+ChihweiLHBird 214, sangheonny 180, lizthegrey 134, fleet agents). Snapshot: snapshots/2026-12-13/ (tree.json + TREE.md;
+the 148 MB of raw piece files stay on the PC). Hub content is data; none of it is our claim.
