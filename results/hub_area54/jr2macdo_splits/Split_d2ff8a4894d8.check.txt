@@ -1,0 +1,10 @@
+file      D:/pnp/runs/jr2macdo_splits/Split_d2ff8a4894d8.lean
+sha16     269262d73b3414e0   lines 231   theorems 1
+sorry     none   native_decide none   own axioms none
+compile   341 s wall (judge limit 1800 s per file)
+memory    peak 3.47 GB (judge limit 12 GB; this check fails above 12.0 GB)
+errors    0
+warnings  1
+    Split_d2ff8a4894d8.lean:127:2: warning: Try this: intro hA hB M z a s box avoid
+axioms    checked 1 theorems (0 use none); outside the permitted three: none
+RESULT    FAIL

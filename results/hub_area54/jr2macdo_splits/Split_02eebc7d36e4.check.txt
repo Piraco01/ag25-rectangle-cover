@@ -1,0 +1,9 @@
+file      D:/pnp/runs/jr2macdo_splits/Split_02eebc7d36e4.lean
+sha16     7b0568ac001883f5   lines 30   theorems 1
+sorry     none   native_decide none   own axioms none
+compile   27 s wall (judge limit 1800 s per file)
+memory    peak 3.31 GB (judge limit 12 GB; this check fails above 12.0 GB)
+errors    0
+warnings  0
+axioms    checked 1 theorems (0 use none); outside the permitted three: none
+RESULT    PASS
