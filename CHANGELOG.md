@@ -18,7 +18,7 @@ our work log; their dates are the day the version was first used.
   ANCHOR_SHELL overrides), never cmd.exe, and a missing bash is an error, not a fallback. Found while making
   b49-shapepair669: under cmd.exe the ';' in the check commands of b49-cap669, b49-cuts669 and q4-k10-profiles is not
   a separator, so their checks broke. With v2 all three pass again with the recorded results; the q4-k10-profiles
-  check gets a `grep '^RESULT' k10_chk.txt` so the checker line reaches stdout (recorded result unchanged).
+  check gets a `grep '^RESULT' k10_chk.txt` so the checker line reaches stdout (recorded result unchanged). Re-check of all 14 anchors with v2 (2026-12-13 02:30): all OK, files and results the same.
 ## 2026-12-13: area-50 publisher v4 (runs/area50_679/publish.py), open-folder script v2 (update_open.py)
 
 - publish.py v4 marks a halted, partial case as HALTED with its not-run count, and lists the remaining cases as
