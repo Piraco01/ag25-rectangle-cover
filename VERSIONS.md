@@ -37,10 +37,10 @@ Last checked: 2026-12-13.
 | search/frame14/nodelp_v12.cpp (node LP + degree rule + pair rows, saturation per third shape, symmetry) | v12 | 5ccd8de9ac3b6694 | nodelp_v11.cpp | in use (area-49 profiles) |
 | search/frame14/chk14node_v5.cpp (exact checker + degree rule + PAIRS, all-shapes saturation) | v5 | 8e0417e6540c7130 | chk14node_v4.cpp | replaced by v6 |
 | search/frame14/nodelp_v16.cpp (v12 + boxes: CRANGE nodes, McCormick pair rows PAIRSB) | v16 | db6c60991c19a12b | nodelp_v12.cpp | tested, sound; slower than single profiles (results/boxes_q4test) |
-| search/frame14/nodelp_v18.cpp (v17 + ones row per shape pair, ONES2) | v18 | ce2c551502cd0f05 | nodelp_v17.cpp | built, NOT tested yet (tests after the area-50 run) |
+| search/frame14/nodelp_v18.cpp (v17 + ones row per shape pair, ONES2) | v18 | ce2c551502cd0f05 | nodelp_v17.cpp | tested 2026-12-13 (real covers, coolman-377's 26, the 33; results/v18_shape_pair_1213): sound, closes 1 of the 33 |
 | search/frame14/nodelp_v17.cpp (v16 + env NODELP_MIP: integrality test on an open node's final columns) | v17 | d8b537cc028c4c8e | nodelp_v16.cpp | diagnostic; default = v16 |
 | search/frame14/chk14node_v6.cpp (exact checker + degree rule + PAIRS per third shape, own automorphism group) | v6 | f5a8d3b6fcb2893a | chk14node_v5.cpp | in use |
-| search/frame14/chk14node_v10.cpp (v9 + ONES2: exact best split of the ones into capped pairs) | v10 | 726822dd4eaaa8e4 | chk14node_v9.cpp | built, NOT tested yet |
+| search/frame14/chk14node_v10.cpp (v9 + ONES2: exact best split of the ones into capped pairs) | v10 | 726822dd4eaaa8e4 | chk14node_v9.cpp | tested 2026-12-13: v6 verdicts on old certificates, tampers refused (results/v18_shape_pair_1213) |
 | search/frame14/chk14node_v9.cpp (v6 + boxes: CRANGE / PAIRSB, exact DP over the box) | v9 | 5e2c6612210d2e67 | chk14node_v6.cpp | tested: same verdicts as v6 on all 32 bundle files; box tampers refused |
 | search/frame14/old/nodelp_v15.cpp (triple rows) | v15 | - | v12 | tried, no gain (12-12) |
 | search/frame14/old/nodelp_v14.cpp, old/chk14node_v8.cpp (cross-shore pair rows) | v14 / v8 | - | v12 / v6 | tried, no gain (12-12) |
@@ -60,7 +60,7 @@ Last checked: 2026-12-13.
 | tools/q4/q4anchor.py (orbits by area under the full group), q4ilp.py (integer-program cross-check), q4anchor_check.py (anchor check) | v1 | ae7536d982e0f22a, 86e0a1575189e3bb, 705e65d799388f73 | - | in use |
 | tools/q4/q4cover.cpp (exact cover search, order-4 board) | v2 (root symmetry) | 548e5a79f7262295 | v1 sha16 e9c9256f97667d40 (local q4cover_v1.cpp) | replaced by q4cover3 (v3) |
 | tools/q4/q4board.py, q4verify.py, q4sym.py | v1 | d96bff4a49263b51, 30cf8696e9a4bb1e, 96bc0818fe85ca78 | - | in use |
-| tools/anchors/anchor.py (anchors: make, check, list) | v1 | b79c7a70e189ff6c | - | in use |
+| tools/anchors/anchor.py (anchors: make, check, list) | v2 | c96d0b2520d1a6ae | tools/anchors/anchor_v1.py | in use; v2 runs check commands in bash (Git Bash on Windows), never cmd.exe |
 | tools/probeC/validate_probeC.py, store/check_store.py (re-check from saved files) | v1 | d71bcca32713d183, 23c228481271b1b2 | - | in use |
 | Lean proof files (Floor662, Cut14, Largest48, Shape, ...) | see lean/ours/PROOFS-HELD-PRIVATELY.md | - | private repository | held privately |
 

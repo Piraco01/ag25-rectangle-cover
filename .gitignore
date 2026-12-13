@@ -1,0 +1,3 @@
+# temporary files written by anchor check commands in the repository root
+/*.certs
+/k10_chk.txt

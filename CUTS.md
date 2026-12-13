@@ -38,7 +38,7 @@ Origin: coolman-377 = their method or suggestion; michaelreaton = their method; 
 
 | Idea | Origin | Why it might help | Cost |
 |---|---|---|---|
-| Ones row per shape pair (cells covered exactly twice, matched by shape pair) | ours, extending coolman-377's ones row | the one histogram detail the LP doesn't match yet | built 12-12 (nodelp v18 / chk14node v10), tests wait for the area-50 run |
+| Ones row per shape pair (cells covered exactly twice, matched by shape pair) | ours, extending coolman-377's ones row | the one histogram detail the LP did not match | **works, small**: tested 12-13 (nodelp v18 / chk14node v10): closes 1 of the 33 open area-49 profiles at floor 669 (v223_a4, 54.992, verified); coolman-377's 26 at 679 unchanged (12 closed, the nine at 680 still open); results/v18_shape_pair_1213, anchor b49-shapepair669 |
 | Fabnil's read-set facts as LP rows (antichain of read sets; three-point collinearity; >= 16 points with >= 3 rectangles at K = 15) | Fabnil (#37904) | point-level facts the profile LP does not state; part of the antichain fact is already in coolman-377's degree rule (1- and 2-rectangle points) | 12-12: sent to the engine session as PRUNING rules for its open-profile tests (antichain holds for any cover; collinearity to be re-derived for any cover; the 16-point fact only after a 14 derivation); as an LP row: low expected gain (open profiles sit at total area >= 682, so degrees are already high), one cheap test planned |
 | Narrower area-54 split (e.g. by number of small shapes used) | ours | each case then sets up quickly; needed before any area-54 run | a few hours |
 | Stronger profile LP (item 3) | coolman-377 / ours | paused, waiting for coolman-377's reply to post 19 | - |

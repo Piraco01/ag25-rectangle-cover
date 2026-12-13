@@ -14,9 +14,14 @@ def sha(p):
     with open(os.path.join(ROOT, p), 'rb') as f:
         for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
     return h.hexdigest()
+# v2 (2026-12-13): check commands are POSIX shell (they use ';' and '>'), so they run in bash, never in cmd.exe, where
+# ';' is not a separator and the old anchors b49-cap669, b49-cuts669 and q4-k10-profiles silently broke. Windows:
+# Git Bash (ANCHOR_SHELL overrides); no fallback to cmd.exe: a missing bash is an error. v1 = anchor_v1.py.
+SHELL = os.environ.get('ANCHOR_SHELL') or ('C:/Program Files/Git/bin/bash.exe' if os.name == 'nt' else '/bin/sh')
 def run_check(cmd):
-    c = cmd.replace('{BIN}', BIN).replace('{PY}', sys.executable + ' -I')
-    r = subprocess.run(c, shell=True, capture_output=True, text=True, cwd=ROOT)
+    if not os.path.exists(SHELL): sys.exit('anchor: shell %s not found (set ANCHOR_SHELL); refusing to run checks in another shell' % SHELL)
+    c = cmd.replace('{BIN}', BIN).replace('{PY}', '"' + sys.executable.replace('\\', '/') + '" -I')
+    r = subprocess.run([SHELL, '-c', c], capture_output=True, text=True, cwd=ROOT)
     lines = [l for l in r.stdout.splitlines() if l.startswith('RESULT')]
     return r.returncode, (' | '.join(lines) if lines else 'NO RESULT LINE (exit %d) %s' % (r.returncode, r.stderr[-300:]))
 def mpath(name): return os.path.join(ROOT, 'anchors', name, 'manifest.json')

@@ -5,6 +5,20 @@ use of each tool is in [VERSIONS.md](VERSIONS.md). Entries before 2026-12-12 wer
 our work log; their dates are the day the version was first used.
 
 
+
+## 2026-12-13: nodelp v18 / chk14node v10 tested; anchor tool v2
+
+- **nodelp v18 / chk14node v10 (ones row per shape pair) tested** (results/v18_shape_pair_1213, anchor
+  b49-shapepair669): real covers 76 nodes, 0 violations; chk14node v10 gives the v6 verdicts on old certificates
+  (coolman-377's 26: 12/12; area 50 a = 12: 2,743/2,743); tampers on the new ONES2 block refused (block removed,
+  zeroed, duplicated or swapped pair, wrong count, malformed number). Result: coolman-377's 26 at floor 679 unchanged
+  (12 closed, 14 open; the nine at 680 stay open); our 33 open at floor 669: 1 closed (v223_a4, 54.992062), so area 49
+  a = 2..9 at 669 is 8,615 of 8,647, 32 open. No source change.
+- **tools/anchors/anchor.py v2** (v1 kept as anchor_v1.py): check commands run in bash (Git Bash on Windows,
+  ANCHOR_SHELL overrides), never cmd.exe, and a missing bash is an error, not a fallback. Found while making
+  b49-shapepair669: under cmd.exe the ';' in the check commands of b49-cap669, b49-cuts669 and q4-k10-profiles is not
+  a separator, so their checks broke. With v2 all three pass again with the recorded results; the q4-k10-profiles
+  check gets a `grep '^RESULT' k10_chk.txt` so the checker line reaches stdout (recorded result unchanged).
 ## 2026-12-13: area-50 publisher v4 (runs/area50_679/publish.py), open-folder script v2 (update_open.py)
 
 - publish.py v4 marks a halted, partial case as HALTED with its not-run count, and lists the remaining cases as

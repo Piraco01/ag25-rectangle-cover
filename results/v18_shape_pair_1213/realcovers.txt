@@ -1,0 +1,20 @@
+r00 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.5s, 6 threads
+r01 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.4s, 6 threads
+r02 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.5s, 6 threads
+r03 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.4s, 6 threads
+r04 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.5s, 6 threads
+r05 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.3s, 6 threads
+r06 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.6s, 6 threads
+r07 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.7s, 6 threads
+r08 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.3s, 6 threads
+r09 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.4s, 6 threads
+r10 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.7s, 6 threads
+r11 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.4s, 6 threads
+r12 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.4s, 6 threads
+r13 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.4s, 6 threads
+r14 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.4s, 6 threads
+r15 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.4s, 6 threads
+r16 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.5s, 6 threads
+r17 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.4s, 6 threads
+r18 packCfg: out of range
+r19 RESULT nodes 4: closed 0, open 4, other 0, real-cover violations 0 (must be 0), 0.4s, 6 threads

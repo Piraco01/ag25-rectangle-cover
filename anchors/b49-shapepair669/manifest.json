@@ -1,0 +1,22 @@
+{
+ "name": "b49-shapepair669",
+ "made": "2026-12-13",
+ "claim": "Largest area 49, a = 2..9, floor 669: of the 33 profiles left open by b49-cuts669, 1 (v223_a4) closed with the ones row per shape pair (nodelp v18), its certificate verified exactly by chk14node v10; 32 open. With the parents: 8,615 of 8,647 profiles closed. Also: coolman-377's 26 floor-679 profiles give 12 closed and verified, 14 open, as with v12 (the nine at 680 stay open).",
+ "files": {
+  "results/v18_shape_pair_1213/open33.nodes": "4dd682a2f4d39d797fc742234cad4c3902a1c51f457ecc8047eabf14b3276812",
+  "results/v18_shape_pair_1213/open33.v18.certs.gz": "f0deb2e846e40728598ff944822a5a61dcdcf53dd651fca25df09bf8388a57b6",
+  "results/v18_shape_pair_1213/open33.v18_chk.txt": "dd05cae6a22b02864cca1be760927d34981ae45e8c4c3b31507841ccc8e3019a",
+  "results/v18_shape_pair_1213/coolman26.nodes": "74356595351268b5f46351ed300cc5f05859e66ba1aa4a6ebae57fe63e918697",
+  "results/v18_shape_pair_1213/coolman26.v18.certs.gz": "7d2398a7cffe555c554a9c975bedba67bfa8b6a40f93a1867196261f7bf4c50d",
+  "results/v18_shape_pair_1213/coolman26.v18_chk.txt": "90c233059cda29275ac3746553c5e699c61db4e4ef69e61f814cec38a7743acd"
+ },
+ "tools": {
+  "tools/search/frame14/nodelp_v18.cpp": "ce2c551502cd0f05059d0d5e240fcaa4245dd541a85b00d30ac1209bc3ed994d",
+  "tools/search/frame14/chk14node_v10.cpp": "726822dd4eaaa8e48b181b8ba46c0be3bb565049b2f711dd388a9483c01fd613"
+ },
+ "parents": [
+  "b49-cuts669"
+ ],
+ "check": "gzip -dc results/v18_shape_pair_1213/open33.v18.certs.gz > o33v18.certs; gzip -dc results/v18_shape_pair_1213/coolman26.v18.certs.gz > c26v18.certs; {BIN}/chk14node_v10.exe o33v18.certs CORES; {BIN}/chk14node_v10.exe c26v18.certs CORES",
+ "result": "RESULT closed 1, not verified 0 | RESULT closed 12, not verified 0"
+}

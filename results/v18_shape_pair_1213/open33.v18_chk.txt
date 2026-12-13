@@ -1,0 +1,1 @@
+RESULT closed 1, not verified 0

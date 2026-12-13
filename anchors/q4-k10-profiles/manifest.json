@@ -18,6 +18,7 @@
  "parents": [
   "q4-k11"
  ],
- "check": "gzip -dc certificates/q4_k10_profiles/k10.certs.gz > k10.certs; {BIN}/chk14node_v4.exe k10.certs CORES board=4 > k10_chk.txt; {PY} tools/q4/q4complete.py certificates/q4_k10_profiles/k10.certs.gz k10_chk.txt 10",
- "result": "RESULT closed 15203, not verified 0 | RESULT maximal rectangles 6294, shapes 14, profiles needed 15203, verified 15203, missing 0"
+ "check": "gzip -dc certificates/q4_k10_profiles/k10.certs.gz > k10.certs; {BIN}/chk14node_v4.exe k10.certs CORES board=4 > k10_chk.txt; grep '^RESULT' k10_chk.txt; {PY} tools/q4/q4complete.py certificates/q4_k10_profiles/k10.certs.gz k10_chk.txt 10",
+ "result": "RESULT closed 15203, not verified 0 | RESULT maximal rectangles 6294, shapes 14, profiles needed 15203, verified 15203, missing 0",
+ "check_note": "2026-12-13: grep added so the checker RESULT line reaches stdout when the check runs in bash (anchor.py v2); the recorded result is unchanged."
 }
