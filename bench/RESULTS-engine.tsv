@@ -1,0 +1,13 @@
+set	build	sha16	guard_run	result	nodes	core_s	nodes_per_core_s	faults_per_node	peak_ws_mb	peak_private_mb	wall_s	verdicts_vs_v1f
+E1 q3K8	v1f	2c9325cae1867794	1213-195217-15000	UNSAT (correct)								
+E1 q3K9	v1f	2c9325cae1867794	1213-195220-7232	SAT checksym VALID (correct)								
+E1 q3B8	v1f	2c9325cae1867794	1213-195221-18372	UNSAT (correct)								
+E1 q4B10	v1f	2c9325cae1867794	1213-195224-9932	UNSAT (correct)								
+E1 q4K11	v1f	2c9325cae1867794	1213-195227-7152	SAT checksym VALID (correct)								
+E1 q3K8	v1f-m	e6d9b9d57c042387	1213-195228-20088	UNSAT (correct)								
+E1 q3K9	v1f-m	e6d9b9d57c042387	1213-195231-14136	SAT checksym VALID (correct)								
+E1 q3B8	v1f-m	e6d9b9d57c042387	1213-195232-18372	UNSAT (correct)								
+E1 q4B10	v1f-m	e6d9b9d57c042387	1213-195234-20072	UNSAT (correct)								
+E1 q4K11	v1f-m	e6d9b9d57c042387	1213-195238-10116	SAT checksym VALID (correct)								
+E2	v1f	2c9325cae1867794	1213-195238-19188	STOPPED at cap	6000	176.0	34.1	1836	178	216	46.5	reference
+E2	v1f-m	e6d9b9d57c042387	1213-195325-4272	STOPPED at cap	6000	103.9	57.7	10.5	139	161	34.3	86 common nodes, 0 differences (node sets differ by per-case order; 1-thread runs 6000/6000 equal)

@@ -58,6 +58,17 @@ N1, N2 and S still need a run under the suite's conditions; the first full suite
 | E1 | controls q3K8, q3K9, q3B8, q4B10, q4K11 (SYMLEAF = 20) | verdicts equal to the known answers (must) |
 | E2 | ctl18, first 6,000 nodes, 4 threads, capped with the stop options | nodes per core-second, page faults per node, peak memory; verdicts equal to v1f, keyed by case + path |
 
+### Results (rows in bench/RESULTS-engine.tsv, guard run ids there)
+
+| Build | E1 controls | E2 nodes per core-second | Faults per node | Peak memory (WS / private) | Wall | Verdicts vs v1f |
+|---|---|---|---|---|---|---|
+| v1f | 5/5 correct | 34.1 | 1,836 | 178 / 216 MB | 46.5 s | reference |
+| v1f-m | 5/5 correct | 57.7 | 10.5 | 139 / 161 MB | 34.3 s | 86 common nodes, 0 differences |
+
+Caveat: at 4 threads v1f spreads over cases 0-3 (its scheduling fault) while v1f-m finishes case 0 first, so the two
+E2 runs process mostly different nodes; nodes per core-second compares different work. The same-node check is the
+1-thread comparison: 3,000 / 6,000 / 60,000 nodes, all verdicts identical (engine report, 2026-12-13).
+
 Earlier numbers (not under E2's conditions): ctl18 first 3,000 nodes, 1 thread: v1e 17 nodes per core-second, v1f
 46; 6,000 nodes, 2 threads: v1f2 48 (engine memory audit, 2026-12-13). The engine's rows go into
 `bench/RESULTS-engine.tsv`, sent to the main session with the guard run ids.
