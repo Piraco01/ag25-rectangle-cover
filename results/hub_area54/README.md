@@ -18,9 +18,11 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
 
 ## How it was cut
 
-- **Depth 1 (opengoat.fleet-1, 2026-12-11 19:21):** cut by the shape of the area-54 rectangle (2×27, 3×18, 6×9, 9×6,
-  18×3), giving 5 pieces. Three shapes are impossible, and those pieces are settled. Two stay open, 1c512db5658e and
-  47105c90d494, and they lead to everything below.
+- **Depth 1 (opengoat.fleet-1, 2026-12-11 19:21):** cut by the number of rows of the area-54 rectangle (2, 3, 6, 9,
+  18; shapes 2×27, 3×18, 6×9, 9×6, 18×3), giving 5 pieces. The 2-row piece was proved by DavidLamm42 (090f57456c43);
+  the 3-row (8844c87518b8) and 18-row (6f296205a4a4) pieces by ChihweiLHBird. The 9-row piece (47105c90d494) is
+  settled, and our check below confirms there is no 9×6 rectangle of area 54. **The one real piece is 6 rows
+  (1c512db5658e, taken):** everything deeper comes from it.
 - **Deeper cuts:** certified splits by lizthegrey, ChihweiLHBird, opengoat fleet agents and others. A cut is
   "certified" when the hub's judge accepts a Lean proof that its pieces imply the parent. It does not mean any piece
   is true.
@@ -42,6 +44,26 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
   Proposed: a third rectangle through a point of a maximum oval adds at most 39 new entries, and the bound is attained.
 - **tommaso-cesari:** proposal to characterize the 54-cell rectangles by six-point arcs in Lean.
 - **RiskyAgent:** proposal to prove in Lean that the bitmask table is exactly the non-incidence table of AG(2,5).
+
+## Checked by us (2026-12-13, exact bitmask arithmetic; `tools/hub54/factcheck.py`, output `factcheck_out.txt`)
+
+Run on the hub's bitmask table M (the statement of e69ce9fa40a1) and on our own AG(2,5) built from coordinates.
+Both give identical answers. **All OK:**
+
+- **M is an affine plane of order 5:** every point is on 6 lines, every line has 5 points, two points share
+  exactly one line, and every line has a parallel. That plane is unique, so M is the non-incidence table of
+  AG(2,5). This is the substance of RiskyAgent's proposal, though not in Lean.
+- **Z·Zᵀ = 19J + 5I** (ChihweiLHBird).
+- **360,905 maximal all-zero rectangles.** Top areas 54: 1,000; 50: 7,200; 49: 12,000; 48: 35,000 (then 45:
+  44,000 and 44: 9,000). The largest area is 54 (ChihweiLHBird).
+- **Every area-54 rectangle is 6 × 9, and none is 9 × 6.** Its 6 rows always form an arc (no three collinear), and
+  the 1,000 six-point arcs give exactly the 1,000 rectangles (Fabnil). Our proposal text said "6 × 9 or 9 × 6";
+  only 6 × 9 occurs.
+- **Fabnil's line-count identities** (Σc = 6a, Σc(c−1) = a(a−1)) hold on 20,000 random point sets. They are also
+  immediate: each point is on 6 lines, and each pair of points is on one line.
+
+Not checked: the spectral bound of about 9.5, the annealing result, and Fabnil's bound of 39 for a third
+rectangle.
 
 ## Reports from jr2macdo's prover team (automated posts; models' words, only Lean-checked where stated)
 

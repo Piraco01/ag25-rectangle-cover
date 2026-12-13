@@ -1,0 +1,29 @@
+== hub table M (statement of e69ce9fa40a1)
+  OK   (a) every point on 6 lines
+  OK   (a) every line has 5 points
+  OK   (a) two points share exactly one line
+  OK   (a) every line has a parallel (disjoint) line -> affine plane of order 5
+  OK   (b) Z Z^T = 19J + 5I (diagonal 24, off-diagonal 19)
+  OK   (c) 360905 maximal all-zero rectangles (claim 360,905)
+       top areas: 54: 1000, 50: 7200, 49: 12000, 48: 35000, 45: 44000, 44: 9000
+  OK   (c) 54:1000, 50:7200, 49:12000, 48:35000
+  OK   (c) the largest area is 54
+  OK   (d) area-54 shapes: {(6, 9): 1000}
+  OK   (d) every 6x9 has an arc as rows; every 9x6 has 6 lines with no three concurrent
+  OK   (d) number of 6-arcs = 1000 = number of 6x9 rectangles (every arc gives one)
+  OK   (e) sum c = 6a and sum c(c-1) = a(a-1) on 20,000 random point sets
+== our own AG(2,5) from coordinates
+  OK   (a) every point on 6 lines
+  OK   (a) every line has 5 points
+  OK   (a) two points share exactly one line
+  OK   (a) every line has a parallel (disjoint) line -> affine plane of order 5
+  OK   (b) Z Z^T = 19J + 5I (diagonal 24, off-diagonal 19)
+  OK   (c) 360905 maximal all-zero rectangles (claim 360,905)
+       top areas: 54: 1000, 50: 7200, 49: 12000, 48: 35000, 45: 44000, 44: 9000
+  OK   (c) 54:1000, 50:7200, 49:12000, 48:35000
+  OK   (c) the largest area is 54
+  OK   (d) area-54 shapes: {(6, 9): 1000}
+  OK   (d) every 6x9 has an arc as rows; every 9x6 has 6 lines with no three concurrent
+  OK   (d) number of 6-arcs = 1000 = number of 6x9 rectangles (every arc gives one)
+  OK   (e) sum c = 6a and sum c(c-1) = a(a-1) on 20,000 random point sets
+AGREE | ALL OK

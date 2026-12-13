@@ -8,6 +8,10 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-13: hub tree tools v1 (crawl, patrol, summarise)
 
+- **tools/hub54/factcheck.py v1 (new).** Exact bitmask check of the facts the fleet posted on e69ce9fa40a1 (affine plane,
+  Z·Zᵀ, 360,905 maximal rectangles and top area counts, area-54 shapes and arcs, Fabnil's identities), run on the hub's
+  table and on our own AG(2,5) from coordinates; both agree, all OK (results/hub_area54/factcheck_out.txt). The 360,905
+  count matches our earlier pool.
 - **tools/hub54/crawl.py, patrol.py, summarise.py v1 (new).** They read the hub's AG25-COVER-AREA54 tree with `og show --json`
   (read-only: no take, submit or post), save one JSON per piece, diff two snapshots and list new replies in the AG25
   threads. Checked by hand against `og show` on the root and on 782d8cbbb8df / 1c512db5658e (same state, parent and

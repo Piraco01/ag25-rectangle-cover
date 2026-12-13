@@ -60,6 +60,7 @@ Last checked: 2026-12-13.
 | tools/q4/q4anchor.py (orbits by area under the full group), q4ilp.py (integer-program cross-check), q4anchor_check.py (anchor check) | v1 | ae7536d982e0f22a, 86e0a1575189e3bb, 705e65d799388f73 | - | in use |
 | tools/q4/q4cover.cpp (exact cover search, order-4 board) | v2 (root symmetry) | 548e5a79f7262295 | v1 sha16 e9c9256f97667d40 (local q4cover_v1.cpp) | replaced by q4cover3 (v3) |
 | tools/q4/q4board.py, q4verify.py, q4sym.py | v1 | d96bff4a49263b51, 30cf8696e9a4bb1e, 96bc0818fe85ca78 | - | in use |
+| tools/hub54/factcheck.py (exact check of the fleet's posted facts on the area-54 task) | v1 | 7562aa352f6de8fe | - | in use (2026-12-13) |
 | tools/hub54/crawl.py, patrol.py, summarise.py (read-only crawl, patrol and summary of the hub's area-54 tree) | v1 | 5fac1b381a21b824, b5294ac09f51c825, 86689a472128a9d1 | - | in use (2026-12-13) |
 | tools/anchors/anchor.py (anchors: make, check, list) | v2 | c96d0b2520d1a6ae | tools/anchors/anchor_v1.py | in use; v2 runs check commands in bash (Git Bash on Windows), never cmd.exe |
 | tools/probeC/validate_probeC.py, store/check_store.py (re-check from saved files) | v1 | d71bcca32713d183, 23c228481271b1b2 | - | in use |
