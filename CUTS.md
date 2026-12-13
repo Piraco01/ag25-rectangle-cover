@@ -48,6 +48,9 @@ Origin: coolman-377 = their method or suggestion; michaelreaton = their method; 
   second rectangle taken as the largest of the other 13, a class leaves 12 rectangles of area at most its area: one
   whole-case LP per class, so the hard part (second area 54 or 50) is 705 LPs. At the area-49 rate at 14 (about 3
   core-seconds an LP) that is minutes; all 31,268 classes about a day of core time. Not run.
+  **Refinement (12-13):** a next-largest of area 45 or less cannot reach the floor 670 (54 + 13 × 45 = 639), so only
+  54 / 50 / 49 / 48 matter: 65 + 640 + 1,040 + 3,088 = **4,833 classes** for the whole area-54 piece (1,745 at floor 680).
+  The 65 are checked exhaustive and repeat-free (tools/pinpair/chkpairs.py). Pilot on the 65: the user's yes, after ctl18.
 
 
 | Idea | Origin | Why it might help | Cost |

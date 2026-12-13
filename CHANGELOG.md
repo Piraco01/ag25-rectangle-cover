@@ -6,6 +6,14 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-13: pinned-pair tools v1 (mkpairs, chkpairs)
+
+- **tools/pinpair/mkpairs.py v1 (new):** the 65 classes of two 6×9 rectangles under the 12,000 symmetries, written as
+  nodelp NODE lines with 2 fixed rectangles in the checker's labelling (an isomorphism from coordinates to the table is
+  found and verified on every line). **tools/pinpair/chkpairs.py v1 (new), the independent check:** reads the node file
+  only, rebuilds the 12,000 automorphisms from the table's own affine frames (each verified on all 30 lines), and
+  checks by union-find over all 499,500 pairs that the nodes hit every orbit exactly once: EXHAUSTIVE, NO REPEATS.
+
 ## 2026-12-13: hub tree tools v1 (crawl, patrol, summarise)
 
 - **tools/hub54/factcheck.py v1 (new).** Exact bitmask check of the facts the fleet posted on e69ce9fa40a1 (affine plane,
