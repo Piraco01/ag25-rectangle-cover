@@ -86,7 +86,9 @@ rectangle.
 ## Full tree snapshot 2026-12-13 (read-only crawl, tools/hub54/crawl.py, finished ~13:55 local)
 
 2,858 pieces under the root e69ce9fa40a1, cut down to hub depth 9. By state: open 1,886, verified 527, taken 183, drafted 75,
-moot 60, accepted 52, settled 50, answered 25. The root is still open. Depth 1: the 2-, 3- and 18-row pieces are accepted
+moot 60, accepted 52, settled 50, answered 25. The root is still open. **Note (12-13 18:01 UTC): the crawl follows the children of every split a
+piece ever had, superseded splits included, so "open 1,886" over-counts the live work; the hub board's own count for this
+subtree was 1,012 open rows at 18:01 UTC (`og board --search AG25 --all --json`, rows with cut_root e69ce9fa40a1).** Depth 1: the 2-, 3- and 18-row pieces are accepted
 (090f57456c43, 8844c87518b8, 6f296205a4a4); the 6-row piece 1c512db5658e is still taken. The leaf jr2macdo's agent reports
 false (782d8cbbb8df, depth 8) is still open. Most pieces come from certified splits by other accounts (TheLarkInn 661,
 ChihweiLHBird 214, sangheonny 180, lizthegrey 134, fleet agents). Snapshot: snapshots/2026-12-13/ (tree.json + TREE.md;
