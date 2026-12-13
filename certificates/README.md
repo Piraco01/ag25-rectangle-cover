@@ -29,7 +29,7 @@ floor 669 cap 49 a = 10..14, cap 48 xmin 0 and 63).
 
 | Folder | What | Checker | Status |
 |---|---|---|---|
-| [../results/area50_679/](../results/area50_679/README.md) | area 50 at floor 679, the full profile run, one file set per case a (certificates in parts of 5,000) | chk14node v6 | <!--a50c-->a = 14, 13, 12, 11, 10, 1, 2, 3 published and VALID (every closed profile verified); open profiles so far: 1335; still to run: a = 4, 9, 8, 7, 6, 5<!--/a50c--> |
+| [../results/area50_679/](../results/area50_679/README.md) | area 50 at floor 679, the full profile run, one file set per case a (certificates in parts of 5,000) | chk14node v6 | <!--a50c-->a = 14, 13, 12, 11, 10, 1, 2, 3, 4 published and VALID (every closed profile verified); open profiles so far: 3096; still to run: a = 9, 8, 7, 6, 5<!--/a50c--> |
 | [../results/item2_sample679/](../results/item2_sample679/) | timing sample: area 50 and 54 profiles at floor 679 | chk14node | closed ones VALID |
 | [../results/b49_cap669/](../results/b49_cap669/) | 161 open area-49 profiles at floor 669 rerun with local count caps | chk14node | closed ones VALID |
 | [../results/b49_cuts669/](../results/b49_cuts669/) | area-49 profiles with the degree rule and saturated-pair cut (v11, v12) | chk14node | closed ones VALID |
