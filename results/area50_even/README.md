@@ -4,9 +4,10 @@
 v18 run ([../area50_v18](../area50_v18)), **518 are now closed, each verified exactly by chk14node v12**. 4,607 stay
 open, and 1 was closed by the LP but refused by the checker (rounding margin), so it counts as open: **4,608 open**.
 
-- **Premise:** TheLarkInn's affine-parity result (hub task 8585aff928e8, Lean, **hub verdict pending**). Any 14-cover
-  has at least 20 cells of positive even multiplicity. If that result is rejected, these 518 closures fall away; the
-  v18 results do not depend on it.
+- **Premise:** TheLarkInn's affine-parity result (hub task 8585aff928e8, Lean, **proved on the hub**: task
+  state verified, judge verdict "proved" on TheLarkInn's hand-in of 17:47 UTC; read-only `og show 8585aff928e8`,
+  2026-12-14 22:55; earlier text said "verdict pending"). Any 14-cover has at least 20 cells of positive even
+  multiplicity. The 518 closures rest on that hub result; the v18 results do not depend on it.
 - **Floor:** 685 (coolman-377's replay; XMIN 85 in the node files), as in the v18 run.
 - **At coolman-377's floor 686** (their replay of the exact-area-685 exclusion, discussioncomment-20402167): 3,865
   were open before, 329 of them are closed here, and **3,536 stay open**.
