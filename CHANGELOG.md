@@ -6,6 +6,35 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-14: cell rule and even-cell row (nodelp v20, v21; chk14node v11, v12), test only
+
+All four rest on a premise from outside, TheLarkInn's affine-parity result (hub task 8585aff928e8, verdict pending):
+any 14-cover has at least 20 cells of positive even multiplicity, and total area >= 700 if no cell is covered 4 or more
+times. Not used for any published result yet.
+
+- **search/frame14/nodelp_v20.cpp v20 (new, from v19):** node token "MCELL p l" (no fixed rectangles, (p, l) a zero cell):
+  the marked point and the marked line become their own classes, and allow only profiles with e >= 3 and patterns with a
+  heavy part of weight >= 3 (multiplicity >= 4). This is a relaxation: nothing ties the two ends. Certificate line MCELL.
+- **search/frame14/chk14node_v11.cpp v11 (new, from v10):** checks MCELL: no fixed rectangles, (p, l) a zero cell, and
+  the affine group maps (p, l) onto all 600 zero cells; the marked classes use the restricted profiles and patterns.
+- **search/frame14/nodelp_v21.cpp v21 (new, from v20):** (1) node token "EVENMIN k": one row per side, the sum over
+  points (and over lines) of each pattern's even cells (cells covered twice plus heavy parts of odd weight) >= k;
+  certificate line "EVENMIN k y0 y1". (2) With MCELL, a link: the point and the line each designate one heavy part of
+  weight >= 3, with one equality row per shape-count vector, so both ends carry the same shape multiset (still weaker
+  than the same rectangle labels); certificate block LINK.
+- **search/frame14/chk14node_v12.cpp v12 (new, from v11):** checks EVENMIN (y >= 0; k <= 20 and K = 14 only, so k comes
+  from the premise and is never trusted from the certificate) and LINK (best designation and tag re-taken by the checker).
+- **Checks:**
+  - Without the new tokens, v20 and v21 match v18 exactly on open33 and coolman26 (59 nodes; status and values
+    identical; certificates identical block for block). v11 and v12 give v10's verdicts on the v18 references (13 of 13).
+  - Soundness: real covers with a multiplicity >= 4 cell moved to (0, 1) stay open (5 of 5, v20 and v21, the latter
+    with EVENMIN set to the cover's own even-cell count, 224 to 288); 0 real-cover violations.
+  - On 50 open area-50 profiles at floor 685 (25 nearest, 25 random), closed and verified: MCELL 1; MCELL + LINK 1;
+    EVENMIN 20 alone 15; MCELL + LINK + EVENMIN 20 15.
+  - Tampers refused: MCELL removed, an incident cell, a fixed rectangle, a changed multiplier, EVENMIN removed,
+    EVENMIN k = 21 or 30, a negative multiplier, a multiplier tripled, a duplicated EVENMIN line.
+  - Found and fixed in v12 during the tampers: the first build accepted k from the certificate (k = 30 closed).
+
 ## 2026-12-14: nodelp v19 put in use (pinned-pair pilot)
 
 - **search/frame14/nodelp_v19.cpp v19 (built 2026-12-13, now in use):** setup only, no change to any LP, bound or

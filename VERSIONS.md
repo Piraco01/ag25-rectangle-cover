@@ -41,6 +41,10 @@ Last checked: 2026-12-14.
 | search/frame14/nodelp_v16.cpp (v12 + boxes: CRANGE nodes, McCormick pair rows PAIRSB) | v16 | db6c60991c19a12b | nodelp_v12.cpp | tested, sound; slower than single profiles (results/boxes_q4test) |
 | search/frame14/nodelp_v18.cpp (v17 + ones row per shape pair, ONES2) | v18 | ce2c551502cd0f05 | nodelp_v17.cpp | tested 2026-12-13 (real covers, coolman-377's 26, the 33; results/v18_shape_pair_1213): sound, closes 1 of the 33 |
 | search/frame14/nodelp_v19.cpp (v18 with on-demand score table and compact profiles; setup only) | v19 | 9f77c187c3573ab5 (exe a669db6b545c4bf1) | nodelp_v18.cpp | in use (pinned-pair pilot, 2026-12-14); same results and certificates as v18 (BENCH.md N3, N4) |
+| search/frame14/nodelp_v20.cpp (MCELL: marked cell of multiplicity >= 4, relaxation) | v20 | 98e967a1c869e059 (exe d601bfa52e97dd44) | nodelp_v19.cpp | test only (2026-12-14); premise 8585aff928e8 |
+| search/frame14/nodelp_v21.cpp (EVENMIN row; MCELL link) | v21 | e11bbbd503622c7b (exe 689d9e5bbce8a833) | nodelp_v20.cpp | test only (2026-12-14); premise 8585aff928e8 |
+| search/frame14/chk14node_v11.cpp (checks MCELL) | v11 | 43645c0cb204c337 (exe 6376d4b1d7f3aa56) | chk14node_v10.cpp | test only (2026-12-14) |
+| search/frame14/chk14node_v12.cpp (checks EVENMIN, k <= 20 for K = 14; LINK) | v12 | 6e7e1b77b2bce349 (exe 59511d05fbbddf46) | chk14node_v11.cpp | test only (2026-12-14) |
 | search/frame14/nodelp_v17.cpp (v16 + env NODELP_MIP: integrality test on an open node's final columns) | v17 | d8b537cc028c4c8e | nodelp_v16.cpp | diagnostic; default = v16 |
 | search/frame14/chk14node_v6.cpp (exact checker + degree rule + PAIRS per third shape, own automorphism group) | v6 | f5a8d3b6fcb2893a | chk14node_v5.cpp | in use |
 | search/frame14/chk14node_v10.cpp (v9 + ONES2: exact best split of the ones into capped pairs) | v10 | 726822dd4eaaa8e4 | chk14node_v9.cpp | tested 2026-12-13: v6 verdicts on old certificates, tampers refused (results/v18_shape_pair_1213) |
