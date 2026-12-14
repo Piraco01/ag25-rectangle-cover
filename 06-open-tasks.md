@@ -33,7 +33,7 @@ piece with the same tools.
 
 **Where the pieces stand (2026-12-12; details in 02-status.md):** P1 and P2 moved to coolman-377's shape-profile route:
 area 49, a = 2..9, at floor 669: 8,614 of 8,647 profiles closed with exact certificates, 33 open (results/b49_cuts669).
-P3 (area 50): 120,849 profiles at floor 679; the run was halted 12-13 00:47 (42,711 verified, 3,610 open, 74,528 not run; the 5 checker refusals settled 2026-12-14); resuming it is rank 2 below. P4 (area 54; a = 9..11 closed by coolman-377 only up to total areas 665 / 670 / 678,
+P3 (area 50): 120,849 profiles at floor 679, 29,282 at coolman-377's floor 684; rank 2 (resumed 2026-12-14 12:06, nodelp v18) is running, live tally in results/area50_v18. P4 (area 54; a = 9..11 closed by coolman-377 only up to total areas 665 / 670 / 678,
 higher totals open, 250,488 inventories at floor 680): 8,625,783 profiles at floor 679 without them, needs a pre-filter first; coolman-377 runs SAT pilots there. Our pinned-pair pilot (12-13) stopped in case setup; a setup that uses the pins is rank 5 below.
 P5 done. P6 open to anyone.
 
@@ -73,7 +73,7 @@ large; pinned-pair pilot stopped 12-13). The symmetric cone 13-15 answers are PE
 | Rank | Item | Why | Needs | Est. time |
 |---|---|---|---|---|
 | 1 | ~~Explain the area-50 checker refusals~~ **DONE 2026-12-14**: 4 were certificate rounding (nodelp v12 stopped with margins below 2e-4 and writes 1e-6 multipliers), v3866_a9 a solver "Unknown"; all 5 closed by nodelp v18 and verified by chk14node v10 (results/area50_679/refusals_v18) | later tool fix: stop only at margin >= 1e-3, or write 1e-9 multipliers | done | 17 min on 1 core |
-| 2 | **Resume area 50 at floor 679** (a = 9 rest, then a = 8..1), v18 on the 3,610 open first | largest piece with a known rate; nothing new to build | CPU 10 cores, nodelp v18 / chk14node v10 | about 9-10 h LP + checks (0.27 s per profile, measured) |
+| 2 | **Resume area 50 at floor 679** (a = 9 rest, then a = 8..1), v18 on the 3,610 open first. **RUNNING since 2026-12-14 12:06** (results/area50_v18); a = 7, 6, 5 cut to floor 684 (coolman-377) at 15:2x | largest piece with a known rate; nothing new to build | CPU 10 cores, nodelp v18 / chk14node v10 | about 9-10 h LP + checks (0.27 s per profile, measured) |
 | 3 | **Engine anchor test** (v1e-anchor, STEERED, case 0 child r.8184 where the known covers lie) | cheapest check that the engine finds a cover once it gets there; diagnostic only, never a claim | about 15 lines on v1e, registered test-only; 2-10 cores | under 1 h with cores; 1.5-3 h on 1 |
 | 4 | **ctl18 rerun with case-ordered search** (v1e-s: one stack per case, lowest case first; race hand-off) | the only way cone 13-15 becomes a claim; treecheck in the end report | build + guard; CPU 10 cores | about 1-3 h (estimate, not measured) |
 | 5 | **Area 54: setup that uses the pins** (list only profiles holding the two fixed 6 x 9), or the finer area-54 split by number of small shapes | area 54 is the last piece of no-14 with no route on our side | desk + C++ change to nodelp, then time ONE pair with NODELP_TRACE before any batch | a day of coding; run time unknown until one pair is timed |

@@ -6,6 +6,10 @@ certificates: michaelreaton's method. Shape-pair row (v18), the any-q tools and 
 Tools: nodelp v18, chk14node v10 (exact). Earlier part of the run (nodelp v12): results/area50_679.
 
 Jobs: the profiles still open after the v12 run (open_aA), then the rest of a = 9 (rest_a9), then a = 8, 7, 6, 5.
+**Floor 684 (2026-12-14 15:2x, Piraco01's yes):** after coolman-377 reported floor 684 (their replay, discussioncomment-20392235),
+full_a7, full_a6 and full_a5 were cut to the profiles with total area >= 684 (3,368 of 18,064; 2,296 of 13,559;
+1,218 of 9,654; filter runs/area50_v18/floorfilter.py, total area = sum of count x h x w). a = 8 had started at 679
+and runs in full. Our own tools reproduce floor 670 only; 684 is coolman-377's.
 "Closed" = the LP closed it; "verified" = chk14node v10 re-derived the bound exactly from the certificate. A profile
 the checker refuses stays open. Real-cover violations must be 0.
 
@@ -20,11 +24,13 @@ the checker refuses stays open. Real-cover violations must be 0.
 | open_a4 | 1,760 | 62 | 62 | 1,698 | 0 | 0.2 min |
 | rest_a9 | 12,263 | 11,860 | 11,860 | 403 | 0 | 1.3 min |
 | full_a8 | 20,988 | (not yet) | | | | |
-| full_a7 | 18,064 | (not yet) | | | | |
-| full_a6 | 13,559 | (not yet) | | | | |
-| full_a5 | 9,654 | (not yet) | | | | |
+| full_a7 | 3,368 | (not yet) | | | | |
+| full_a6 | 2,296 | (not yet) | | | | |
+| full_a5 | 1,218 | (not yet) | | | | |
 
-**Area 50 overall** (120,849 profiles; v12 part plus this run): verified 54,685, open 3,899, not run 62,265.
+**Area 50 at floor 684** (coolman-377's floor; 29,282 of the 120,849 profiles): eligible 29,282: verified 16,154, open 1,530, not run 11,598.
+
+**Area 50 at floor 679** (all 120,849; v12 part plus this run): verified 54,685, open 3,899, not run 62,265.
 
 Files per job: JOB.jsonl.gz (one line per profile), JOB.certs.partK.gz (5,000 certificates per part; check with
 `chk14node_v10.exe FILE CORESFILE` after gunzip), JOB.log, JOB.chk_fail.txt (checker refusals). published.json holds
