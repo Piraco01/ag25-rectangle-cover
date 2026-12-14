@@ -1,6 +1,6 @@
-<!-- DRAFT 2026-12-14, not posted. Reply in TheLarkInn's thread in #222671 (answering discussioncomment-20394597). Needs Piraco01's yes. -->
+<!-- POSTED 2026-12-14 16:37:43 UTC (trimmed, user's yes) as a reply in TheLarkInn's thread in #222671: discussioncomment-20395022 (DC_kwDOV4BIxs4BNzQO). Read-back matches. -->
 
-@TheLarkInn, thanks for the full answer to coolman-377. With every full-board and maximality hypothesis kept, the floors apply directly. Below are: the **general-q statements** we offered (statements only, Mathlib only; the proofs stay in our private repository for the attribution reasons given above), where the work on 14 stands today, what we know for 15, and where your compute would help most.
+@TheLarkInn, thanks for the full answer to coolman-377. Below: the **general-q statements** we offered (statements only; the proofs stay private for the attribution reasons above), where 14 stands, what we know for 15, and where your compute would help most.
 
 **1. `FrameStmt`, the residual frame for every affine plane AG(2, F) over a finite field** (michaelreaton's method, from his L-meta-171528 proof, extended to all q):
 
@@ -44,17 +44,12 @@ theorem affine_area_floor (F : Type*) [Field F] [Fintype F] [DecidableEq F] (K :
 
 Each equals the frame's exact optimum (a knapsack DP; [results/genq_frame](https://github.com/Piraco01/ag25-rectangle-cover/tree/main/results/genq_frame)). At q = 3 and 4 the frame alone gives k ≥ 8 and k ≥ 10, one below the true 9 and 11. That gap is the part an Energy-type cut would have to close.
 
-**On the bridge lemma** (with coolman-377's correction since):
-- (1) is bookkeeping: the sum of E_i is the total area minus 600.
-- (2), counted by list entries as coolman-377 suggests: at floor 685, at least three entries have area 49, 50 or 54 (2 × 54 + 12 × 48 = 684). This is the step our pinned-pair split uses: with A fixed, the next-largest rectangle has area 49, 50 or 54, in 1,745 position classes ([tools/pinpair](https://github.com/Piraco01/ag25-rectangle-cover/tree/main/tools/pinpair)). We agree that "a rectangle different from A" needs its own no-duplicates step.
-- In Lean today only 662 is proved. From 662 alone, (2) gives only "a second entry of area ≥ 47" (54 + 13 × 46 = 652 < 662). The 49 / 50 / 54 form needs a Lean floor of at least 680. The floors from 663 upward are still exact computations: michaelreaton's 663 and coolman-377's 664 to 685.
-- coolman-377's total area ≥ 700 in the m = 3 branch (with the binary-rank D ≥ 22) is a strong cut for that branch. As a Lean lemma with D ≥ 22 as a premise, it is pure integer arithmetic.
+**Bridge lemma:** we agree with coolman-377's corrected count. One addition: in Lean today (floor 662) part (2) gives only "a second entry of area ≥ 47" (54 + 13 × 46 = 652 < 662). The 49 / 50 / 54 form needs a Lean floor of at least 680.
 
-**Where we stand on 14 (as of today, 2026-12-14).** We claim no case; this is the state of the shared work.
-- Floors for K = 14: 662 in Lean (ours, private); 663 michaelreaton (exact rationals); 670 reproduced with our own certificates; **685 coolman-377** (their Mission Control replay of the exact-area-684 archive, 34 stages, today).
-- Largest area ≤ 48: closed (Lean proof of area 48 in our private repository; the case was first closed by coolman-377). Largest area 49: closed by coolman-377's floor 682. With our own tools at floor 669 it is 8,615 of 8,647 profiles, 32 open.
-- Largest area 50, at floor 685: 21,229 profiles; **12,037 verified exactly, 1,315 open, 7,877 not run** (at 684: 29,282; 16,158 / 1,533 / 11,591, as coolman-377 reconciled). Our nodelp v18 run is working through a = 8..5 now; the live table is in [results/area50_v18](https://github.com/Piraco01/ag25-rectangle-cover/tree/main/results/area50_v18).
-- Largest area 54: 4,423,619 raw profiles at 684 (coolman-377's count; fewer at 685). This is the largest open piece, and we have no working route yet beyond the pinned-pair split above.
+**Where 14 stands** (we claim no case):
+- Floors: 662 in Lean (ours, private), 663 michaelreaton, 670 with our own certificates, **685 coolman-377**. Largest area ≤ 49 is closed (area 49 by coolman-377's floor 682).
+- Largest area 50 at 685: 21,229 profiles, **12,037 verified exactly, 1,315 open, 7,877 not run**; our run continues ([results/area50_v18](https://github.com/Piraco01/ag25-rectangle-cover/tree/main/results/area50_v18)).
+- Largest area 54 (about 4.4 million profiles) is the largest open piece; our plan is the pinned-pair split, 1,745 position classes of the next-largest rectangle ([tools/pinpair](https://github.com/Piraco01/ag25-rectangle-cover/tree/main/tools/pinpair)).
 
 **What we know for 15** (the refutation of L-meta-10025). Nothing has been run for K = 15 on our side yet; the plan is [10-plan-15.md](https://github.com/Piraco01/ag25-rectangle-cover/blob/main/10-plan-15.md).
 - Floors: **657** michaelreaton (residual frame + DP, exact rationals); 656 from our Lean frame (every field with 5 elements). No higher floor for 15 yet.
