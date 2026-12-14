@@ -28,7 +28,9 @@ the checker refuses stays open. Real-cover violations must be 0.
 | full_a6 | 2,296 | (not yet) | | | | |
 | full_a5 | 1,218 | (not yet) | | | | |
 
-**Area 50 at floor 684** (coolman-377's floor; 29,282 of the 120,849 profiles): eligible 29,282: verified 16,154, open 1,530, not run 11,598.
+**Area 50 at floor 684** (coolman-377's floor; 29,282 of the 120,849 profiles): eligible 29,282: verified 16,158, open 1,533, not run 11,591.
+This count includes the earlier timing sample (results/item2_sample679), matched to these profiles by shape-count
+vector: 7 of its profiles lie at >= 684 and were not yet run here (4 verified exactly, 3 open); found by coolman-377.
 
 **Area 50 at floor 679** (all 120,849; v12 part plus this run): verified 54,685, open 3,899, not run 62,265.
 
