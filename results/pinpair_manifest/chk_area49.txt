@@ -1,0 +1,6 @@
+(1) 1040 nodes; A is a maximal all-zero 6x9 shared by all; every B is maximal all-zero of area 49
+(2a) automorphisms of M found from affine frames and verified on every line: 12000 distinct
+(2) the 1,000 6x9 rectangles are one orbit; |Stab(A)| = 12
+    maximal rectangles of M: 360905; of area 49: 12000
+(3) Stab(A)-orbits on area-49 rectangles: 1040; nodes hit 1040 distinct orbits, 1040 nodes
+RESULT EXHAUSTIVE, NO REPEATS

@@ -1,0 +1,6 @@
+(1) 640 nodes; A is a maximal all-zero 6x9 shared by all; every B is maximal all-zero of area 50
+(2a) automorphisms of M found from affine frames and verified on every line: 12000 distinct
+(2) the 1,000 6x9 rectangles are one orbit; |Stab(A)| = 12
+    maximal rectangles of M: 360905; of area 50: 7200
+(3) Stab(A)-orbits on area-50 rectangles: 640; nodes hit 640 distinct orbits, 640 nodes
+RESULT EXHAUSTIVE, NO REPEATS

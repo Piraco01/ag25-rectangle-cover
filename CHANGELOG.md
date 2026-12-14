@@ -6,6 +6,15 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-14: pinned-pair manifest tools v1 (results/pinpair_manifest)
+
+- **tools/pinpair/mkmanifest.py v1 (new):** extends mkpairs.py to the second rectangle of area 50 and 49: 65 + 640 +
+  1,040 = 1,745 classes, manifest.csv and node files at floor 685 (XMIN 85). Checked: the 65 type-54 node lines equal
+  the pilot's; 640 and 1,040 equal the Burnside counts; about 5 s on 1 core.
+- **tools/pinpair/chkpairs2.py v1 (new):** independent exhaustiveness check for the area-50 / 49 classes (own group,
+  own enumeration of the 360,905 maximal rectangles, Stab(A)-orbits). Both files pass; dropping or duplicating one
+  class fails.
+
 ## 2026-12-14: general-q frame floor tools v1 (results/genq_frame)
 
 - **results/genq_frame/floor_q.py v1 (new):** michaelreaton's residual-frame total-area floor for K rectangles on

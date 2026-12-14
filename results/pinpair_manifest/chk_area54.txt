@@ -1,0 +1,5 @@
+(1) 65 nodes; every fixed rectangle is a maximal all-zero 6x9 of M; first rectangle shared
+(2) automorphisms of M found from affine frames and verified on every line: 12000 distinct
+    4 random elements generate all 12,000
+(3) orbits on unordered pairs: 65; node pairs hit 65 distinct orbits, 65 nodes
+RESULT EXHAUSTIVE, NO REPEATS
