@@ -1,6 +1,6 @@
 # Area 50: even-cell rerun of the 5,126 open profiles (2026-12-14)
 
-**Result, conditional on one premise from outside:** of the 5,126 area-50 shape profiles left open at floor 685 by the
+**Result, resting on one hub-proved premise from outside (8585aff928e8, below):** of the 5,126 area-50 shape profiles left open at floor 685 by the
 v18 run ([../area50_v18](../area50_v18)), **518 are now closed, each verified exactly by chk14node v12**. 4,607 stay
 open, and 1 was closed by the LP but refused by the checker (rounding margin), so it counts as open: **4,608 open**.
 
