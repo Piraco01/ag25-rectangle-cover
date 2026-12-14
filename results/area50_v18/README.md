@@ -32,6 +32,13 @@ the checker refuses stays open. Real-cover violations must be 0.
 This count includes the earlier timing sample (results/item2_sample679), matched to these profiles by shape-count
 vector: 7 of its profiles lie at >= 684 and were not yet run here (4 verified exactly, 3 open); found by coolman-377.
 
+**Run finished 2026-12-14 17:02:31**: every job complete (one result per profile, ids match the node files), every LP
+closure verified exactly by chk14node v10, no checker refusals, no real-cover violations.
+
+**Area 50 at floor 685** (coolman-377's floor of 12-14 16:31): eligible 21,229: verified 16,103, open 5,126, not run 0.
+Open profiles by LP value (a profile closes when its LP value is below 55): 693 within 0.1 of 55, 1,772 at 55.1-55.5,
+1,291 at 55.5-56, 1,081 at 56-57, 289 above 57; closest v11671_a9 at 55.000018. All in open_685_by_margin.csv.
+
 **Area 50 at floor 679** (all 120,849; v12 part plus this run): verified 76,846, open 9,608, not run 34,395.
 
 Files per job: JOB.jsonl.gz (one line per profile), JOB.certs.partK.gz (5,000 certificates per part; check with
