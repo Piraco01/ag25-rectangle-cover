@@ -48,3 +48,6 @@ stopping when its float bound was below 55 by only 6e-6 to 1.8e-4 and writing mu
 2e-4 lost); v3866_a9 was a solver "Unknown". All 5 re-solved with nodelp v18 (shape-pair row) and verified exactly
 by chk14node v10: bounds 54.3154 (v1128_a4), 54.9931 (v1803_a9), 53.7474 (v3866_a9), 51.3752 (v7696_a10), 54.4588
 (v10674_a10). The table above counts them as verified; totals 42,711 verified, 3,610 open.
+
+**Resumed 2026-12-14 12:06 with nodelp v18 (rank 2):** the open profiles first, then the rest of a = 9 and a = 8..5.
+Live table and overall area-50 tally: [results/area50_v18](../area50_v18/README.md).
