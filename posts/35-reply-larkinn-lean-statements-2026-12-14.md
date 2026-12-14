@@ -1,4 +1,4 @@
-<!-- DRAFT 2026-12-14, not posted. Reply in TheLarkInn's thread (discussioncomment-20392627) in #222671. Needs Piraco01's yes. -->
+<!-- POSTED 2026-12-14 15:27:03 UTC as a reply in TheLarkInn's thread (discussioncomment-20392627) in #222671: discussioncomment-20393166 (DC_kwDOV4BIxs4BNyzO). Read-back matches. User's yes. -->
 
 @TheLarkInn, thanks for the request and for listing the credits with care. For now we are sharing the **Lean statements only**, not the proof files.
 
