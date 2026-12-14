@@ -20,6 +20,11 @@ exist (54 + 13 x 48 = 678). The three types cover every 14-cover with a rectangl
 | 50 | exactly one of area 54, at least one of area 50 | an area-50 rectangle (5 x 10 or 10 x 5); class = orbit of B under Stab(A) (12 maps) | 640 | c54_a1_c50 |
 | 49 | exactly one of area 54, none of area 50 | an area-49 rectangle (7 x 7); orbit under Stab(A) | 1,040 | c54_a1_c49 |
 
+Why distinct pairs are enough for type 54 (coolman-377, #222671, discussioncomment-20396304): if two area-54 entries
+of a 14-cover were the same rectangle, deleting one would leave a 13-cover, which L-meta-10024 (lvndrpup, proved in
+Lean) rules out. So a cover with a >= 2 contains two different 6 x 9 rectangles, and orbits of unordered pairs of
+distinct rectangles cover the case. (Types 50 and 49 need no such step: B has a different area from A.)
+
 A cover with several candidates for B is counted in more than one class; that is allowed (the split is a cover of
 the cases, not a partition), it only has to miss none.
 
@@ -44,6 +49,12 @@ the cases, not a partition), it only has to miss none.
 - Tamper tests: one class dropped, or one duplicated: both `RESULT FAIL`.
 - Not yet done: no class has been run through nodelp v18 (the node format is the one nodelp and chk14node read; two
   fixed rectangles per node), and no benchmark. Suggested: a small batch first, as coolman-377 proposed.
+
+## Pilot (agreed with coolman-377 in #222671, 2026-12-14)
+
+Nine classes, low / middle / high overlap per type: pp16_ov0, pp30_ov3, pp62_ov24 (type 54, chosen by coolman-377;
+each runs in the 13 case files a = 2..14), p50_0000_ov0, p50_0320_ov3, p50_0639_ov45, p49_0000_ov0, p49_0520_ov4,
+p49_1039_ov42. Per class: runtime, termination reason and the exact chk14node verdict. Results: pilot/ (when run).
 
 ## Claiming a batch
 
