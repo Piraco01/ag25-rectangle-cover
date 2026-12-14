@@ -1,0 +1,23 @@
+board q=5: 360905 maximal rectangles, group 12000
+  local facts: 359700 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 4 / 13
+case K 14 cap 50 c2 49 a 10..10 X 79..96 need 55 emax 45/39: profiles 156953 / 172812, partitions 55610 / 22142
+  local facts: 359700 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 4 / 13
+case K 14 cap 50 c2 49 a 11..11 X 79..97 need 55 emax 46/40: profiles 209956 / 234568, partitions 64370 / 25971
+  local facts: 297000 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 1 / 0
+case K 14 cap 50 c2 49 a 2..2 X 79..88 need 55 emax 37/31: profiles 6229 / 6607, partitions 15988 / 5635
+  local facts: 299000 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 1 / 1
+case K 14 cap 50 c2 49 a 3..3 X 79..89 need 55 emax 38/32: profiles 12015 / 12717, partitions 18847 / 6761
+  local facts: 299300 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 3 / 1
+case K 14 cap 50 c2 49 a 4..4 X 79..90 need 55 emax 39/33: profiles 20089 / 21060, partitions 22142 / 8073
+  local facts: 299300 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 3 / 1
+case K 14 cap 50 c2 49 a 5..5 X 79..91 need 55 emax 40/34: profiles 30532 / 31938, partitions 25971 / 9624
+  local facts: 333450 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 4 / 2
+case K 14 cap 50 c2 49 a 6..6 X 79..92 need 55 emax 41/35: profiles 44196 / 46521, partitions 30366 / 11424
+  local facts: 357450 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 4 / 2
+case K 14 cap 50 c2 49 a 7..7 X 79..93 need 55 emax 42/36: profiles 62784 / 66273, partitions 35452 / 13542
+  local facts: 357450 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 4 / 2
+case K 14 cap 50 c2 49 a 8..8 X 79..94 need 55 emax 43/37: profiles 87072 / 92454, partitions 41269 / 15988
+  local facts: 357450 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 4 / 2
+case K 14 cap 50 c2 49 a 9..9 X 79..95 need 55 emax 44/38: profiles 117598 / 126971, partitions 47968 / 18847
+setup 6.3s, 5126 nodes
+RESULT nodes 5126: closed 519, open 4607, other 0, real-cover violations 0 (must be 0), 1981.0s, 10 threads
