@@ -118,5 +118,17 @@
   "setup_s": 56.8,
   "lp_s": 62799.8,
   "cert_parts": 4
+ },
+ "full_a6": {
+  "profiles": 2296,
+  "of": 2296,
+  "closed": 1034,
+  "verified": 1034,
+  "not_verified": 0,
+  "open": 1262,
+  "violations": 0,
+  "setup_s": 49.9,
+  "lp_s": 2246.0,
+  "cert_parts": 1
  }
 }
