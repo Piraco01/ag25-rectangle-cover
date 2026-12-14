@@ -56,6 +56,10 @@ Nine classes, low / middle / high overlap per type: pp16_ov0, pp30_ov3, pp62_ov2
 each runs in the 13 case files a = 2..14), p50_0000_ov0, p50_0320_ov3, p50_0639_ov45, p49_0000_ov0, p49_0520_ov4,
 p49_1039_ov42. Per class: runtime, termination reason and the exact chk14node verdict. Results: pilot/ (when run).
 
+TheLarkInn's first replay batch (#222671, discussioncomment-20396461), claimed closed by exact projected residual bounds
+with no area floor (not replayed by us): p49_1034_ov30 .. p49_1037_ov30 (87789/1640), p49_1038_ov42 and p49_1039_ov42
+(691553/15615), p50_0639_ov45 (113137/2196). The five not in the pilot were added to our run (LP with floor 685).
+
 ## Claiming a batch
 
 Say in #222671 which class IDs you take (for example `p50_0000` to `p50_0099`), and publish per class: the bound,
