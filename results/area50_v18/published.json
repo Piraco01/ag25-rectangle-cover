@@ -82,5 +82,17 @@
   "setup_s": 14.6,
   "lp_s": 4259.4,
   "cert_parts": 1
+ },
+ "rest_a9": {
+  "profiles": 12263,
+  "of": 12263,
+  "closed": 11860,
+  "verified": 11860,
+  "not_verified": 0,
+  "open": 403,
+  "violations": 0,
+  "setup_s": 76.1,
+  "lp_s": 28513.3,
+  "cert_parts": 3
  }
 }
