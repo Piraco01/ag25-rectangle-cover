@@ -18,7 +18,34 @@ L-meta-10025 is the case q = 5 (25 × 30).
 | 2 | 4 × 6 | 12 | 3 (1 point × 3 lines) | **4**, proven |
 | 3 | 9 × 12 | 72 | 10 (2 points × 5 lines) | **9**, proven |
 | 4 | 16 × 20 | 240 | 30 (hyperoval: 6 points × 5 lines) | **11**, by computer (no 10-cover: exact search and an integer program agree, 2026-12-12; results/q4/) |
-| 5 | 25 × 30 | 600 | 54 (oval: 6 points × 9 lines) | 14 to 18 (18 found; no 13-cover, michaelreaton; no 14-cover in progress) |
+| 5 | 25 × 30 | 600 | 54 (oval: 6 points × 9 lines) | 14 to 18 (18 found; no 13-cover, michaelreaton; no 14-cover in progress; see "What a 14-cover would need") |
+
+## What a 14-cover would need at q = 5 (added 2026-12-14)
+
+Two results from others say a 14-cover would have to overlap heavily. Neither decides 14.
+
+- **Total area at least 681** (coolman-377: the exact-area-680 exclusion on top of the floor 680; megathread #222671,
+  discussioncomment-20385216). Replayed by coolman-377's own tools (Astra, Mission Control); not in Lean and not yet on
+  the hub. So at least 81 excess coverings.
+- **Triple overlap** (TheLarkInn, the Energy split fd6599a723e8 of hub task 1c512db5658e, adopted by the hub): a
+  14-cover containing a 6 × 9 rectangle has at least 28 units of triple overlap (cells covered three or more times,
+  counted per point row). With the total area fixed, the same inequality asks more: at least 43 at total area 681
+  (our arithmetic; results/hub_area54/lark_energy_lean_read.md). Only the area-54 case is proved.
+
+This supports the 2026-12-12 revision below (k(5) more likely above 14), and is still not evidence that decides it.
+
+## The projective sibling (added 2026-12-14)
+
+The board of L-meta-10008 (MoistGavin, discussion #222660: cyclic shifts of the 31-bit mask 1141899472) is the
+non-incidence matrix of the projective plane PG(2, 5): its six 1-bits {4, 6, 7, 20, 26, 30} form a perfect difference
+set mod 31 (checked by us). Deleting one line (the line at infinity) and its q + 1 points leaves exactly the AG(2, q)
+board, so **our board is a submatrix of the projective one**, for every q. Hence
+
+  k_AG(q) ≤ k_PG(q) for every q,
+
+since a cover of the projective board restricts to a cover of ours. Lower bounds on the projective board do not
+transfer to ours; covers do (a projective 17-cover would give an affine one). The guess suggests a companion:
+**k_PG(q) is linear in q too**. Not tested; q = 2, 3 and 4 could be computed with tools/q4 (a search run, not done).
 
 ## Two bounds for every q
 
@@ -33,6 +60,14 @@ L-meta-10025 is the case q = 5 (25 × 30).
 
   (Assumption: the area bound for larger non-arc sets is not tight; we have not proved the oval is the maximum.)
   **This assumption is false in general; see the next section.**
+
+## When a rectangle can take one more row: nuclei (added 2026-12-14)
+
+A rectangle with point set S and the lines missing S can take one more point x exactly when every line missing S also
+misses x, i.e. every line through x meets S. For |S| = q + 1 the q + 1 lines through x then meet S once each: x is a
+**nucleus** of S (finite-geometry name, Mazzocca). Blokhuis and Wilbrink proved a (q + 1)-set that is not a line has
+at most q − 1 nuclei, which explains the "at most 4 extra rows" limit in the hub's note 11 at q = 5. Pointer from
+kupitzc (discussion #222705); the hub's note now cites it. We have not read the paper; the equivalence above is ours.
 
 ## Correction: maximal arcs (coolman-377, checked by us)
 
