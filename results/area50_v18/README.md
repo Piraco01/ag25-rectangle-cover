@@ -11,7 +11,7 @@ the checker refuses stays open. Real-cover violations must be 0.
 
 | job | profiles | LP closed | verified exactly | open | violations | setup |
 |---|---|---|---|---|---|---|
-| open_a11 | 39 | (not yet) | | | | |
+| open_a11 | 39 | 0 | 0 | 39 | 0 | 2.3 min |
 | open_a1 | 64 | 2 | 2 | 62 | 0 | 0.1 min |
 | open_a2 | 212 | 10 | 10 | 202 | 0 | 0.1 min |
 | open_a10 | 274 | 7 | 7 | 267 | 0 | 1.6 min |
