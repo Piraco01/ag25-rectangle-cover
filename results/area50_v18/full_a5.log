@@ -1,0 +1,5 @@
+board q=5: 360905 maximal rectangles, group 12000
+  local facts: 299300 case rectangles; all shapes saturated points 0 lines 0; profiles with <= 2 rectangles realizable 3 / 1
+case K 14 cap 50 c2 49 a 5..5 X 79..91 need 55 emax 40/34: profiles 30532 / 31938, partitions 25971 / 9624
+setup 26.7s, 1218 nodes
+RESULT nodes 1218: closed 542, open 676, other 0, real-cover violations 0 (must be 0), 273.4s, 6 threads
