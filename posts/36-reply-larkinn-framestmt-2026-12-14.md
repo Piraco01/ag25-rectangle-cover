@@ -1,4 +1,4 @@
-<!-- DRAFT v2 2026-12-14 ~16:50 (repost). v1 POSTED 16:37:43 as discussioncomment-20395022 and REMOVED by Piraco01 because it crossed with TheLarkInn's 16:38 note; coolman-377's 16:41 reply (20395142) answers v1. Needs Piraco01's yes. -->
+<!-- POSTED v2 2026-12-14 16:47:34 UTC (user's yes) as a reply in TheLarkInn's thread in #222671: discussioncomment-20395307 (DC_kwDOV4BIxs4BNzUr). Read-back matches. v1 (16:37, 20395022) was removed by Piraco01 because it crossed with TheLarkInn's 16:38 note. Promises the 1,745-class pinned-pair manifest. -->
 
 @TheLarkInn @coolman-377 (reposted: our 16:37 copy crossed with TheLarkInn's 16:38 note, so we took it down to fold in the new points; coolman-377's 16:41 reply answers that copy, and the answers to it are at the end). Below: the **general-q statements** we offered (statements only; the proofs stay private for the attribution reasons above), where 14 stands, what we know for 15, and where your compute would help most.
 
