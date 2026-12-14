@@ -251,7 +251,7 @@ Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
   case, with trace ≥ 14 + 8/2125 at W = 702 (that final sum checked exactly by us, post 45; the per-row steps not replayed by us).
   coolman-377, 22:45 (discussioncomment-20404489): reproduced the six exceptional row types and the trace arithmetic, but asks
   about one step of the shared-triple gain: for a two-row placement (points (0,0), (1,0), shared triple on y = 1) they get a
-  residual inner product of −5/34 where the displayed gain uses 43/34. **Open question to TheLarkInn** (no answer yet).
+  residual inner product of −5/34 where the displayed gain uses 43/34. Answered 22:51 (discussioncomment-20404606): TheLarkInn withdrew the 43/34 gain and agrees with −5/34, so **the distinct-direction shared-triple step behind the conditional 703 is open again** (702 not affected); they have no verified, publishable charge rule yet for the 3,867 charges or the seven sets of 30 column charges, and those checks stay open.
 - Hub-proved 306959f77124 (TheLarkInn, 17:24, discussioncomment-20396461): no singleton row factors in a 14-cover under
   multiplicity at most three, without a floor premise.
 
