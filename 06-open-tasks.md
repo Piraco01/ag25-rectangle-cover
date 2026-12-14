@@ -110,6 +110,12 @@ Ranks 1 and 2 can run while 3 and 4 are built (desk); 3 and 4 need the cores, so
 | 1b area 49 with 10-14 of area 49, after 2 | as 1a |
 | 7g general-q score step as a written proof | desk |
 
+### General q (the cover-size guess; added 2026-12-14 on Piraco01's word)
+
+| Item | Why | Needs |
+|---|---|---|
+| **Frame-LP certificates for q = 3, 4, 5, 7: look for a pattern in q** (michaelreaton's frame LP, the one behind floor 663 at q = 5). If the exact charges follow a formula in q (likely one formula for odd q), prove that one certificate in Lean with q as a variable: a total-area floor, and so a lower bound on k(q), for every q at once | the guess's lower side rests on 3 exact values; a certificate pattern extended by proof is the sound way to "infer the pattern and extend it" | build the q-general board (points, lines, maximal rectangles for q = 3, 4, 5, 7), run the frame LP per q (small, not a search), compare charges; each run needs Piraco01's yes; Lean only if a pattern shows |
+
 ### Ongoing and on Piraco01's word
 
 | Item | Note |
