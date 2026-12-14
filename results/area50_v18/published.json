@@ -1,0 +1,62 @@
+{
+ "open_a1": {
+  "profiles": 64,
+  "of": 64,
+  "closed": 2,
+  "verified": 2,
+  "not_verified": 0,
+  "open": 62,
+  "violations": 0,
+  "setup_s": 4.5,
+  "lp_s": 15.0,
+  "cert_parts": 1
+ },
+ "open_a2": {
+  "profiles": 212,
+  "of": 212,
+  "closed": 10,
+  "verified": 10,
+  "not_verified": 0,
+  "open": 202,
+  "violations": 0,
+  "setup_s": 6.9,
+  "lp_s": 188.7,
+  "cert_parts": 1
+ },
+ "open_a10": {
+  "profiles": 274,
+  "of": 274,
+  "closed": 7,
+  "verified": 7,
+  "not_verified": 0,
+  "open": 267,
+  "violations": 0,
+  "setup_s": 93.7,
+  "lp_s": 282.6,
+  "cert_parts": 1
+ },
+ "open_a9": {
+  "profiles": 517,
+  "of": 517,
+  "closed": 10,
+  "verified": 10,
+  "not_verified": 0,
+  "open": 507,
+  "violations": 0,
+  "setup_s": 75.8,
+  "lp_s": 756.6,
+  "cert_parts": 1
+ },
+ "open_a3": {
+  "profiles": 744,
+  "of": 744,
+  "closed": 23,
+  "verified": 23,
+  "not_verified": 0,
+  "open": 721,
+  "violations": 0,
+  "setup_s": 10.4,
+  "lp_s": 1170.0,
+  "cert_parts": 1
+ }
+}
