@@ -34,7 +34,7 @@ piece with the same tools.
 **Where the pieces stand (2026-12-12; details in 02-status.md):** P1 and P2 moved to coolman-377's shape-profile route:
 area 49, a = 2..9, at floor 669: 8,614 of 8,647 profiles closed with exact certificates, 33 open (results/b49_cuts669).
 P3 (area 50): 120,849 profiles at floor 679, 29,282 at coolman-377's floor 684; rank 2 (nodelp v18) ran 2026-12-14 12:06 to 17:02 and finished, tally in results/area50_v18. P4 (area 54; a = 9..11 closed by coolman-377 only up to total areas 665 / 670 / 678,
-higher totals open, 250,488 inventories at floor 680): 8,625,783 profiles at floor 679 without them, needs a pre-filter first; coolman-377 runs SAT pilots there. Our pinned-pair pilot (12-13) stopped in case setup; a setup that uses the pins is rank 5 below.
+higher totals open, 250,488 inventories at floor 680): 8,625,783 profiles at floor 679 without them, needs a pre-filter first; coolman-377 runs SAT pilots there. Our pinned-pair pilot (12-13) stopped in case setup, and the 12-14 pilot is parked (area-54 cases exceed RAM); a setup that uses the pins is rank 5 below.
 P5 done. P6 open to anyone.
 
 **Coming: work packets** ([11-work-packets.md](11-work-packets.md), design 2026-12-12, not built yet): the pieces

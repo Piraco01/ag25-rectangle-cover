@@ -56,9 +56,20 @@ Nine classes, low / middle / high overlap per type: pp16_ov0, pp30_ov3, pp62_ov2
 each runs in the 13 case files a = 2..14), p50_0000_ov0, p50_0320_ov3, p50_0639_ov45, p49_0000_ov0, p49_0520_ov4,
 p49_1039_ov42. Per class: runtime, termination reason and the exact chk14node verdict. Results: pilot/ (when run).
 
+**Status 2026-12-14 22:12: parked.** Only the area-49 case finished (nodelp v19, floor 685, multiplicity unrestricted,
+certificates checked by chk14node v10): all 8 area-49 classes stay open, LP values 55.007 to 58.0 against the threshold 55
+(#222671, discussioncomment-20400166). The area-50 case was lost when a second solver process of ours tripped our own
+memory guard; the area-54 cases need more RAM than this PC has with nodelp v19 and wait for a setup that uses the pins
+(discussioncomment-20404586). No per-class pilot files are published yet.
+
 TheLarkInn's first replay batch (#222671, discussioncomment-20396461), claimed closed by exact projected residual bounds
 with no area floor (not replayed by us): p49_1034_ov30 .. p49_1037_ov30 (87789/1640), p49_1038_ov42 and p49_1039_ov42
 (691553/15615), p50_0639_ov45 (113137/2196). The five not in the pilot were added to our run (LP with floor 685).
+Our LP values for the six area-49 ones (floor 685): p49_1034 to p49_1039 = 55.851, 55.851, 55.864, 56.318, 55.026, 55.007,
+all open; so our LP does not reproduce the sub-55 values (a different method; not a contradiction). p50_0639_ov45 was in
+the lost area-50 case. TheLarkInn reports (22:20, discussioncomment-20403983) that all seven public mask pairs match their
+replay (210 column charges), with the reversed block choice (the 5 × 10 block first) for p50_0639_ov45. Still their
+computation, not replayed by us; coolman-377 has asked for the column-charge rule (discussioncomment-20404489).
 
 ## Claiming a batch
 

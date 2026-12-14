@@ -246,6 +246,12 @@ Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
 - TheLarkInn, 18:29 (discussioncomment-20398321): `rowPressure` (Lean, checked locally, not a hub verdict) gives W ≥ 702 for a
   14-cover containing a fixed 6 × 9 under cap three; so all 1,040 area-49 pinned-pair classes need a cell of multiplicity ≥ 4,
   and in the 640 area-50 classes at least 10 of the 12 unpinned rectangles have area 50 (arithmetic checked by us, post 42).
+- TheLarkInn, 22:00 (discussioncomment-20403530): the shared-triple replay (3,867 exact pair charges) gives 24 ≤ 185367/7808 < 24,
+  so 703 stays conditional on cap three and D ≥ 22; plus an alternative rational Gram check that covers coolman-377's (22, 40)
+  case, with trace ≥ 14 + 8/2125 at W = 702 (that final sum checked exactly by us, post 45; the per-row steps not replayed by us).
+  coolman-377, 22:45 (discussioncomment-20404489): reproduced the six exceptional row types and the trace arithmetic, but asks
+  about one step of the shared-triple gain: for a two-row placement (points (0,0), (1,0), shared triple on y = 1) they get a
+  residual inner product of −5/34 where the displayed gain uses 43/34. **Open question to TheLarkInn** (no answer yet).
 - Hub-proved 306959f77124 (TheLarkInn, 17:24, discussioncomment-20396461): no singleton row factors in a 14-cover under
   multiplicity at most three, without a floor premise.
 
