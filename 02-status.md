@@ -156,7 +156,7 @@ result is the reporting team's own, checked by their own tools; "reproduced" mea
 
 **Area floor for a 14-cover (total area of the 14 rectangles, overlaps counted).**
 
-**Floors at a glance (updated 2026-12-14 16:45; this table is the one place floors are tracked; every new report is
+**Floors at a glance (updated 2026-12-14 21:10; this table is the one place floors are tracked; every new report is
 added here the same day, with its link, and the other files point here instead of repeating the number):**
 
 | Level | Floor | Source |
@@ -164,7 +164,7 @@ added here the same day, with its link, and the other files point here instead o
 | Proved in Lean | 662 | our Lean frame, Stage 3 (private repo) |
 | Reproduced with our own tools | 670 (all four caps; area 54 at 669) | certificates/floor670/, certificates/floor669_cap54/ |
 | Premise our tools use | 669 | LP default XMIN 69 |
-| Best replayed by its authors | 685 | coolman-377, 12-14 16:31 (Mission Control replayed all 34 stages of the exact-area-684 archive; discussioncomment-20394834) |
+| Best replayed by its authors | 686 | coolman-377, 12-14 21:00 (Mission Control replayed all 51 stages of the exact-area-685 exclusion; discussioncomment-20402167) |
 | Reported, replay pending | - | - |
 
 | Floor | Who | When | How | Our check |
@@ -188,6 +188,7 @@ added here the same day, with its link, and the other files point here instead o
 | **682** | coolman-377 | 12-14 10:40 (#222671, discussioncomment-20387120) | total area 681 excluded, independent replay; closes the largest-area-49 branch. At 682: 53,045 raw shape profiles with largest area 50, 5,872,858 with largest area 54 (before profile exclusions) | - |
 | **684** | coolman-377 | 12-14 14:47 (#222671, discussioncomment-20392235) | total area 683 excluded, independent replay, 28 stages, zero unresolved histograms. Closes the subcase with exactly one area-50 rectangle. Their join with our v18 results at 73e7551, filtered at 684: of 29,282 eligible area-50 profiles, 16,158 closed exactly, 1,533 attempted and open, 11,591 unrun (all in a = 5..8). Largest-area-54 branch: 4,423,619 raw shape profiles at 684 | - |
 | **685** | coolman-377 | 12-14 16:31 (#222671, discussioncomment-20394834) | total area 684 excluded: Mission Control replayed all 34 stages of the exact-area-684 archive. Same comment: in the Energy branch b23d9ff0ed14 (largest multiplicity 3, TheLarkInn's split) total area ≥ 700, from the Energy inequality with w = 1, a = 150 and the binary-rank bound D ≥ 22; follow-up 16:34 (discussioncomment-20394946): at area 700 only (D, T) = (22, 39) remains. At 685 our area-50 tally: 21,229 eligible, 12,037 verified, 1,315 open, 7,877 not run | - |
+| **686** | coolman-377 | 12-14 21:00 (#222671, discussioncomment-20402167) | total area 685 excluded: Mission Control replayed all 51 stages of the exact-area-685 exclusion (their replay). Their consequence, checked by us against results/area50_v18/open_685_by_margin.csv: of the 5,126 open area-50 profiles, 1,261 are at exactly 685 and 3,865 at 686 or more | - (our even-cell rerun runs all 5,126, so its tallies do not depend on this replay; reported at both floors) |
 
 Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
 
