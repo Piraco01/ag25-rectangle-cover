@@ -87,39 +87,42 @@
   "profiles": 15532,
   "of": 15532,
   "closed": 15258,
-  "verified": 15256,
-  "not_verified": 2,
-  "open": 276,
-  "lp_closed_not_verified": 2,
+  "verified": 15258,
+  "not_verified": 0,
+  "open": 274,
+  "lp_closed_not_verified": 0,
   "violations": 0,
   "setup_s": 105.9,
   "lp_s": 19196.2,
-  "cert_parts": 4
+  "cert_parts": 4,
+  "settled_v18": 2
  },
  "4": {
   "profiles": 5775,
   "of": 5775,
   "closed": 4015,
-  "verified": 4014,
-  "not_verified": 1,
-  "open": 1761,
-  "lp_closed_not_verified": 1,
+  "verified": 4015,
+  "not_verified": 0,
+  "open": 1760,
+  "lp_closed_not_verified": 0,
   "violations": 0,
   "setup_s": 21.7,
   "lp_s": 3681.3,
-  "cert_parts": 1
+  "cert_parts": 1,
+  "settled_v18": 1
  },
  "9": {
   "profiles": 7767,
   "of": 20030,
-  "closed": 7249,
-  "verified": 7248,
-  "not_verified": 1,
-  "open": 519,
-  "lp_closed_not_verified": 1,
+  "closed": 7250,
+  "verified": 7250,
+  "not_verified": 0,
+  "open": 517,
+  "lp_closed_not_verified": 0,
   "violations": 0,
   "setup_s": 109.3,
   "lp_s": 7993.4,
-  "cert_parts": 2
+  "cert_parts": 2,
+  "settled_v18": 2
  }
 }

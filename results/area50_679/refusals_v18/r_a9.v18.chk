@@ -1,0 +1,6 @@
+chk14node v3: board q=5, 360905 maximal all-zero rectangles (expect 360905), 33 shapes
+chk14node v3: general-q exact frame equals the q = 5 formulas on the test grid
+chk14node v6: 12000 automorphisms checked
+CLOSED v1803_a9 bound 54.993062 < need 55.000000 (lam sum 1.000000; per unit lam 54.993062 < 55; node LP said 54.992867) profiles 367/332 classes 1/1 fixed 0 window X 79..95 threads 1
+CLOSED v3866_a9 bound 53.747431 < need 55.000000 (lam sum 1.000000; per unit lam 53.747431 < 55; node LP said 53.747317) profiles 485/453 classes 1/1 fixed 0 window X 79..95 threads 1
+RESULT closed 2, not verified 0

@@ -33,7 +33,7 @@ piece with the same tools.
 
 **Where the pieces stand (2026-12-12; details in 02-status.md):** P1 and P2 moved to coolman-377's shape-profile route:
 area 49, a = 2..9, at floor 669: 8,614 of 8,647 profiles closed with exact certificates, 33 open (results/b49_cuts669).
-P3 (area 50): 120,849 profiles at floor 679; the run was halted 12-13 00:47 (42,706 verified, 3,615 open, 74,528 not run); resuming it is rank 2 below. P4 (area 54; a = 9..11 closed by coolman-377 only up to total areas 665 / 670 / 678,
+P3 (area 50): 120,849 profiles at floor 679; the run was halted 12-13 00:47 (42,711 verified, 3,610 open, 74,528 not run; the 5 checker refusals settled 2026-12-14); resuming it is rank 2 below. P4 (area 54; a = 9..11 closed by coolman-377 only up to total areas 665 / 670 / 678,
 higher totals open, 250,488 inventories at floor 680): 8,625,783 profiles at floor 679 without them, needs a pre-filter first; coolman-377 runs SAT pilots there. Our pinned-pair pilot (12-13) stopped in case setup; a setup that uses the pins is rank 5 below.
 P5 done. P6 open to anyone.
 
@@ -64,16 +64,16 @@ cores (one core always free); a Lean check (1 core, up to 12 GB) can run beside 
 Every run needs Piraco01's yes; engine runs go through engine-guard.
 
 **Where no-14 stands (pieces by largest area):** 48 and below closed (Lean, private); 49: 8,615 of 8,647 profiles
-closed at floor 669, 32 open; 50: run halted 12-13 00:47 (42,706 verified, 3,615 open, 74,528 not run, plus 2
-unexplained checker refusals at a = 10 and 2 odd cases at a = 9); 54: not started on our side (case setup too
+closed at floor 669, 32 open; 50: run halted 12-13 00:47 (42,711 verified, 3,610 open, 74,528 not run; all 5 checker
+refusals explained and settled 2026-12-14); 54: not started on our side (case setup too
 large; pinned-pair pilot stopped 12-13). The symmetric cone 13-15 answers are PENDING (control ctl18 did not finish).
 
 ### Now (in this order)
 
 | Rank | Item | Why | Needs | Est. time |
 |---|---|---|---|---|
-| 1 | **Explain the area-50 checker refusals**: the 2 NOT VERIFIED at a = 10 (of 15,258), v1803_a9 (55.000046, rounding) and v3866_a9 (LP Unknown) | checker vigilance: nothing more is published from area 50 until every refusal is explained | 1 core, chk14node v6 with a listing of the failures; no new code expected | about 1 h |
-| 2 | **Resume area 50 at floor 679** (a = 9 rest, then a = 8..1), v18 on the 3,615 open first | largest piece with a known rate; nothing new to build | CPU 10 cores, nodelp v18 / chk14node v10 | about 9-10 h LP + checks (0.27 s per profile, measured) |
+| 1 | ~~Explain the area-50 checker refusals~~ **DONE 2026-12-14**: 4 were certificate rounding (nodelp v12 stopped with margins below 2e-4 and writes 1e-6 multipliers), v3866_a9 a solver "Unknown"; all 5 closed by nodelp v18 and verified by chk14node v10 (results/area50_679/refusals_v18) | later tool fix: stop only at margin >= 1e-3, or write 1e-9 multipliers | done | 17 min on 1 core |
+| 2 | **Resume area 50 at floor 679** (a = 9 rest, then a = 8..1), v18 on the 3,610 open first | largest piece with a known rate; nothing new to build | CPU 10 cores, nodelp v18 / chk14node v10 | about 9-10 h LP + checks (0.27 s per profile, measured) |
 | 3 | **Engine anchor test** (v1e-anchor, STEERED, case 0 child r.8184 where the known covers lie) | cheapest check that the engine finds a cover once it gets there; diagnostic only, never a claim | about 15 lines on v1e, registered test-only; 2-10 cores | under 1 h with cores; 1.5-3 h on 1 |
 | 4 | **ctl18 rerun with case-ordered search** (v1e-s: one stack per case, lowest case first; race hand-off) | the only way cone 13-15 becomes a claim; treecheck in the end report | build + guard; CPU 10 cores | about 1-3 h (estimate, not measured) |
 | 5 | **Area 54: setup that uses the pins** (list only profiles holding the two fixed 6 x 9), or the finer area-54 split by number of small shapes | area 54 is the last piece of no-14 with no route on our side | desk + C++ change to nodelp, then time ONE pair with NODELP_TRACE before any batch | a day of coding; run time unknown until one pair is timed |
