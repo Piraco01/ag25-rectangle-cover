@@ -1,0 +1,7 @@
+q=3: g_col concave from e=2; best ratio g_col(e)/e at e=2 (45/88 = 0.5114)
+q=4: g_col concave from e=2; best ratio g_col(e)/e at e=2 (264/361 = 0.7313)
+q=5: g_col concave from e=2; best ratio g_col(e)/e at e=2 (950/1061 = 0.8954)
+q=7: g_col concave from e=2; best ratio g_col(e)/e at e=3 (4018/3543 = 1.1341)
+even spread equals the DP everywhere: False
+mismatches: [((3, 7), (12, 13, 'col')), ((3, 8), (6, 7, 'col')), ((4, 10), (33, 34, 'col')), ((4, 11), (28, 29, 'col')), ((4, 12), (22, 25, 'col')), ((4, 13), (17, 20, 'col')), ((4, 14), (12, 13, 'col')), ((4, 15), (6, 7, 'col')), ((5, 15), (56, 57, 'col')), ((5, 16), (51, 52, 'col')), ((5, 17), (45, 48, 'col')), ((5, 18), (40, 43, 'col')), ((5, 19), (34, 38, 'col')), ((5, 20), (28, 34, 'col')), ((5, 21), (23, 29, 'col')), ((5, 22), (17, 22, 'col')), ((5, 23), (12, 15, 'col')), ((5, 24), (6, 8, 'col')), ((7, 26), (142, 143, 'col')), ((7, 27), (136, 137, 'col'))]
+binding side: {3: ['col'], 4: ['col'], 5: ['col'], 7: ['col']}

@@ -114,7 +114,7 @@ Ranks 1 and 2 can run while 3 and 4 are built (desk); 3 and 4 need the cores, so
 
 | Item | Why | Needs |
 |---|---|---|
-| **Frame-LP certificates for q = 3, 4, 5, 7: look for a pattern in q** (michaelreaton's frame LP, the one behind floor 663 at q = 5). If the exact charges follow a formula in q (likely one formula for odd q), prove that one certificate in Lean with q as a variable: a total-area floor, and so a lower bound on k(q), for every q at once | the guess's lower side rests on 3 exact values; a certificate pattern extended by proof is the sound way to "infer the pattern and extend it" | build the q-general board (points, lines, maximal rectangles for q = 3, 4, 5, 7), run the frame LP per q (small, not a search), compare charges; each run needs Piraco01's yes; Lean only if a pattern shows |
+| **Frame-LP certificates for q = 3, 4, 5, 7: look for a pattern in q** (michaelreaton's frame LP, the one behind floor 663 at q = 5). If the exact charges follow a formula in q (likely one formula for odd q), prove that one certificate in Lean with q as a variable: a total-area floor, and so a lower bound on k(q), for every q at once | the guess's lower side rests on 3 exact values; a certificate pattern extended by proof is the sound way to "infer the pattern and extend it" | **Run 2026-12-14 (results/genq_frame):** a pattern shows. The floor is one rule for every q (the concave envelope of g_col; exact at q = 3, 5, 7, within 1 at q = 4). It gives k(q) >= 8, 10, 13, 17 for q = 3, 4, 5, 7 (q = 7 assumes the oval is the biggest rectangle), 1 below the truth at q = 3, 4. Next, on Piraco01's word: Lean with q as a variable; its weak step is a biggest-rectangle bound for every q |
 
 ### Ongoing and on Piraco01's word
 

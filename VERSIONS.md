@@ -5,10 +5,12 @@ version is kept. Every change to a tool adds a line to [CHANGELOG.md](CHANGELOG.
 same commit. Older versions are never overwritten: the old source stays next to the new one, or in git history.
 Roles, usage, sanity checks and build lines: the second section below.
 
-Last checked: 2026-12-13.
+Last checked: 2026-12-14.
 
 | Tool | Version in use | Source sha16 | Older version kept as | Status |
 |---|---|---|---|---|
+| results/genq_frame/floor_q.py (frame floor, any q) | v1 | 582418126d3f2872 | (new) | in use 2026-12-14 |
+| results/genq_frame/pattern.py, hull.py (floor pattern tests) | v1 | 3464f7c1e3a5b969, f62de39d30c17bab | (new) | in use 2026-12-14 |
 | runs/area50_679/publish.py (area-50 publisher) | v4 | 3b0eaae66f289a88 | runs/area50_679/publish_v1.py, _v2, _v3 | in use (run halted 12-13 00:47) |
 | runs/area50_679/update_open.py (open-profile folder for the engine) | v2 | b6bb1a250f74dd7e | runs/area50_679/update_open_v1.py | in use |
 | tools/symmetric/symv2.cpp (symmetric-cover builder) | v1d | 9518b8508199bc3e | runs/symsearch/v2/symv2_v1a_splitonly.cpp, _v1b_budget, _v1c_boundfirst; symcnf_v1.cpp (old encoder) | in use |

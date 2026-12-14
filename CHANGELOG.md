@@ -6,6 +6,15 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-14: general-q frame floor tools v1 (results/genq_frame)
+
+- **results/genq_frame/floor_q.py v1 (new):** michaelreaton's residual-frame total-area floor for K rectangles on
+  AG(2, q), any q, exact rationals (Fraction), knapsack DP over the lines with Q <= e^2. Checked: q = 5 gives 669 and
+  651 for K = 13 and 16 (as floors_exact.json) and 662 for K = 14 (the Lean floor); 1 below michaelreaton's 663 / 657
+  / 646 at K = 14, 15, 17 (his certificate uses more). Runs q = 3, 4, 5, 7 in under a minute on 1 core.
+- **pattern.py v1, hull.py v1 (new):** tests of the even-spread and concave-envelope rules against floor_q.py; the
+  envelope rule matches it for every K at q = 3, 5, 7 and is at most 1 below at q = 4.
+
 ## 2026-12-13: benchmark suite v1 (bench/bench_nodelp.py, BENCH.md)
 
 - **bench/bench_nodelp.py v1 (new):** fixed benchmark for nodelp: sets N1-N5 (frozen node files in bench/nodes/) and

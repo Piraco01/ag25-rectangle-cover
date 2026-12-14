@@ -1,0 +1,4 @@
+q=3: hull vertices from e=2 on: [0, 2, 3, 4, 5]...; DP minus hull rule over all K: min 0 max 0; k(q) >= 8 by area alone, >= 8 with the frame
+q=4: hull vertices from e=2 on: [0, 2, 3, 4, 5]...; DP minus hull rule over all K: min 0 max 1; k(q) >= 8 by area alone, >= 10 with the frame
+q=5: hull vertices from e=2 on: [0, 2, 3, 4, 5]...; DP minus hull rule over all K: min 0 max 0; k(q) >= 12 by area alone, >= 13 with the frame
+q=7: hull vertices from e=3 on: [0, 3, 4, 5, 6]...; DP minus hull rule over all K: min 0 max 0; k(q) >= 15 by area alone, >= 17 with the frame
