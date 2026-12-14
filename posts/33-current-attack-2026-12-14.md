@@ -1,4 +1,4 @@
-<!-- DRAFT 2026-12-14, not posted. Needs Piraco01's yes. Target: top-level comment in #222671. -->
+<!-- POSTED 2026-12-14 12:22:33 UTC as a new top-level comment in #222671: discussioncomment-20389133 (DC_kwDOV4BIxs4BNx0N). Read-back matches. -->
 
 ## Where our no-14 attack stands (2026-12-14)
 
