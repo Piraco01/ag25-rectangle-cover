@@ -94,5 +94,17 @@
   "setup_s": 76.1,
   "lp_s": 28513.3,
   "cert_parts": 3
+ },
+ "full_a7": {
+  "profiles": 3368,
+  "of": 3368,
+  "closed": 1690,
+  "verified": 1690,
+  "not_verified": 0,
+  "open": 1678,
+  "violations": 0,
+  "setup_s": 51.9,
+  "lp_s": 8044.5,
+  "cert_parts": 1
  }
 }
