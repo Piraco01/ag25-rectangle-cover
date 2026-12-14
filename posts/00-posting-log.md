@@ -52,3 +52,4 @@ Posts in threads are separate: each needs its own yes.
 - 2026-12-13 19:05 UTC: post 28 (reply to jr2macdo: their two split files pulled byte-exact with credit, compiled by us, 0 errors) POSTED in #222692 as discussioncomment-20371017, in the thread of 20362398; read-back matches.
 
 - 2026-12-13 21:02 UTC: post 30 (heads-up: who is working on the area-54 tree; TheLarkInn's two open pieces and jr2macdo's five masks need takers) POSTED on #222671 as discussioncomment-20373123 (new top-level comment); read-back matches. Post 29 (Discord note for TheLarkInn) is for Piraco01 to send, not posted by us.
+- 2026-12-14 10:33:48 UTC: post 32 (Energy cut read, floor 681 sizing, cover-size guess additions) as a top-level comment in #222671, discussioncomment-20386978. Read-back matches. User yes: "Yes, post it".

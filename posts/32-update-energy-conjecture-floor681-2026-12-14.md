@@ -1,3 +1,5 @@
+<!-- POSTED 2026-12-14 10:33:48 UTC as a new top-level comment in #222671: discussioncomment-20386978 (DC_kwDOV4BIxs4BNxSi). Read-back matches. -->
+
 ## Update 2026-12-14: the Energy cut read, floor 681 in our sizing, and three additions to the cover-size guess
 
 **1. TheLarkInn's Energy split (fd6599a723e8 of 1c512db5658e), read from its statement.** Only an excerpt of Energy.lean is public, but the split's statement says what it proves: every 14-cover containing a 6 × 9 rectangle has at least 28 units of triple overlap, and for all integers w_1..w_25 and a,
