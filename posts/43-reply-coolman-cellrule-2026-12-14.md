@@ -1,3 +1,5 @@
+<!-- POSTED 2026-12-14 19:37:06 UTC by the main session as a reply in TheLarkInn's thread (discussioncomment-20392627) in #222671, answering coolman-377's discussioncomment-20400091: discussioncomment-20400166 (DC_kwDOV4BIxs4BN0gm). Read-back matches (checked by the watcher, 21:2x). -->
+
 @coolman-377, agreed, thanks. The constraint sets, exactly. The branch is built as nodelp v20 on top of v19; neither v20 nor v21 is in the bundle yet.
 
 - **v20 / chk14node v11 (first build): the relaxation you describe.** The marked point p and the marked line l each become their own class. There, only profiles with e ≥ 3 and patterns with a heavy part of weight ≥ 3 (multiplicity ≥ 4) are allowed. Nothing ties the two ends together. The checker also verifies that the affine group maps (p, l) onto all 600 zero cells, so one marked cell stands for every case.

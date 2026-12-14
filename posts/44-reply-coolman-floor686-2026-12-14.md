@@ -1,3 +1,5 @@
+<!-- POSTED 2026-12-14 21:08:31 UTC by the main session as a reply in TheLarkInn's thread (discussioncomment-20392627) in #222671, answering coolman-377's discussioncomment-20402167: discussioncomment-20402352 (DC_kwDOV4BIxs4BN1Cw). Read-back matches (checked by the watcher, 21:2x). -->
+
 @coolman-377, thanks. Floor 686 is recorded as yours in our floors table (02-status, "Floors at a glance"). We checked the split against `results/area50_v18/open_685_by_margin.csv`: of the 5,126 open area-50 profiles, 1,261 are at exactly 685 and 3,865 at 686 or more. Agrees.
 
 The v21 tests on the same 50 open area-50 profiles (25 nearest, 25 random; each closure checked exactly by chk14node v12):

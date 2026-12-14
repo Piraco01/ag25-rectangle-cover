@@ -1,4 +1,4 @@
-# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-12)
+# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-14; floors: see "Floors at a glance")
 
 All results here are computer results. "Exact certificate" = a list of numbers that an independent exact checker
 (integer arithmetic, written separately from the solver) verifies; "search" = an exhaustive search whose log can be
@@ -27,11 +27,11 @@ Tamper tests (a count or an area changed in a statement) make the cut fail, as t
 | Shape | a maximal all-zero rectangle with area > 48 has area 49, 50 or 54 | true; **proved in Lean** 2026-12-12 (check_lean PASS, 754 s, 6.34 GB; held privately) |
 | Largest 48 | no 14-cover by maximal rectangles of area ≤ 48 | **proved in Lean on the floor piece** (held privately; 829 s, 9.70 GB); first closed by coolman-377 |
 | Largest 49, one 7 × 7 | as above, exactly one of area 49 | closed by computer (exact certificate at floor 662, 54.085 < 55); not yet in Lean |
-| Largest 49, two to nine | as above, 2 to 9 of area 49 | **open**; at our floor 669, 8,486 of 8,647 shape profiles closed with exact certificates, 161 open (coolman-377's profile casework, michaelreaton's LP; certificates/b49_profiles_669, 2026-12-12); with coolman-377's local count caps 111 of the 161 close (verified), 50 open (results/b49_cap669); with coolman-377's degree rule and saturated-pair cut 17 more close (verified): 8,614 of 8,647 closed, 33 open (results/b49_cuts669); with our ones row per shape pair (nodelp v18, extending coolman-377's ones row) 1 more closes (v223_a4, verified exactly, 2026-12-13): **8,615 of 8,647 closed, 32 open** (results/v18_shape_pair_1213); on the 33 the pair cut alone lowers the LP optimum by up to 1.02, the degree rule alone by 0); at floor 677 (coolman-377's), 261 of 323; at floor 679, coolman-377's 26 profiles (a = 7, 8, 9): 11 closed with their local count caps (nodelp v10, verified), 12 with their degree rule and saturated-pair cut too (nodelp v12), 14 open (results/b49_coolman679); the shape-pair ones row (v18) closes none of the 14 (the nine at 680 stay open; 2026-12-13) **coolman-377's floor 682 (their replay, 12-14 10:40, discussioncomment-20387120) closes this branch**; with our own tools it stays 32 open at floor 669 |
+| Largest 49, two to nine | as above, 2 to 9 of area 49 | **closed at coolman-377's floor 682** (12-14 10:40, discussioncomment-20387120: total area 681 excluded, closing the largest-area-49 branch; their replay, not replayed by us). On our side: at our floor 669, 8,486 of 8,647 shape profiles closed with exact certificates, 161 open (coolman-377's profile casework, michaelreaton's LP; certificates/b49_profiles_669, 2026-12-12); with coolman-377's local count caps 111 of the 161 close (verified), 50 open (results/b49_cap669); with coolman-377's degree rule and saturated-pair cut 17 more close (verified): 8,614 of 8,647 closed, 33 open (results/b49_cuts669); with our ones row per shape pair (nodelp v18, extending coolman-377's ones row) 1 more closes (v223_a4, verified exactly, 2026-12-13): **8,615 of 8,647 closed, 32 open** (results/v18_shape_pair_1213); on the 33 the pair cut alone lowers the LP optimum by up to 1.02, the degree rule alone by 0); at floor 677 (coolman-377's), 261 of 323; at floor 679, coolman-377's 26 profiles (a = 7, 8, 9): 11 closed with their local count caps (nodelp v10, verified), 12 with their degree rule and saturated-pair cut too (nodelp v12), 14 open (results/b49_coolman679); the shape-pair ones row (v18) closes none of the 14 (the nine at 680 stay open; 2026-12-13) **coolman-377's floor 682 (their replay, 12-14 10:40, discussioncomment-20387120) closes this branch**; with our own tools it stays 32 open at floor 669 |
 | Largest 49, ten or more | as above, at least 10 of area 49 | closed by computer at floor 669 (needs floor 669 in Lean first) |
-| Largest 50 | maximal rectangles of area ≤ 50, at least one of 50 | **open**; every profile has now been tried (rank-2 run with nodelp v18 finished 2026-12-14 17:02, results/area50_v18; coolman-377's profile casework and floors, michaelreaton's LP). At coolman-377's floor 685: 21,229 profiles, **16,103 verified exactly, 5,126 open** (693 within 0.1 of the need 55; open_685_by_margin.csv). At 684: 22,569 verified, 6,713 open. The open ones need a stronger cut than nodelp v18, or a higher floor. Earlier part: results/area50_679 |
+| Largest 50 | maximal rectangles of area ≤ 50, at least one of 50 | **open**; every profile has now been tried (rank-2 run with nodelp v18 finished 2026-12-14 17:02, results/area50_v18; coolman-377's profile casework and floors, michaelreaton's LP). At coolman-377's floor 685: 21,229 profiles, **16,103 verified exactly, 5,126 open** (693 within 0.1 of the need 55; open_685_by_margin.csv). At 684: 22,569 verified, 6,713 open. At coolman-377's floor 686 (12-14 21:00, discussioncomment-20402167): 3,865 open (the 1,261 at exactly 685 drop out; checked against open_685_by_margin.csv). Next: an even-cell row (premise: TheLarkInn's 8585aff928e8, hub verdict pending) rerun on all 5,126, queued after the pinned-pair pilot (post 44). The open ones need a stronger cut than nodelp v18, or a higher floor. Earlier part: results/area50_679 |
 | Largest 54 | maximal rectangles, at least one of area 54 | **open**. Closed by computer at total area up to 669 (our LP: 663 to 668 on 12-10, exactly 669 today, 54.807547 < 55, verified, certificates/floor669_cap54/); coolman-377's floors exclude 670 to 675; 9, 10 or 11 rectangles of area 54 closed by coolman-377 only up to total areas 665 / 670 / 678 (reported; above those totals still open, corrected 12-12 after coolman-377's scope check); open at 676 and above |
-| Largest 54 by pinned pairs (plan, 12-13) | the same piece, split by the position of the two largest rectangles | **plan, not run**. All 1,000 rectangles of area 54 are 6 × 9 and one orbit of the 12,000 symmetries, so one is fixed; the next-largest rectangle then falls in 65 classes if also 6 × 9, 640 for area 50, 1,040 for 49, 3,088 for 48 (results/shapepair_overlap_1213). A next-largest of 45 or less is impossible by total area (54 + 13 × 45 = 639 < 670), so the whole split is **4,833 classes** (1,745 at coolman-377's floor 680, where 48 drops out too). The 65 classes were checked by an independent program to cover every pair of 6 × 9 rectangles exactly once (results/pinpair_pilot/chkpairs_out.txt). Each class is one node LP with 12 rectangles left (nodelp v18 nodes with 2 fixed rectangles, checked by chk14node v10). Pilot on the 65 after the engine's cone-18 control (the user's yes, 12-13). Before any claim: an independent check that the classes cover every pair, and the split (symmetry reduction) in Lean |
+| Largest 54 by pinned pairs (plan, 12-13) | the same piece, split by the position of the two largest rectangles | **manifest published, pilot running (12-14).** 1,745 classes (65 + 640 + 1,040) with stable IDs, masks and floor-685 node files, independently checked EXHAUSTIVE, NO REPEATS (results/pinpair_manifest; post 37). Pilot: 9 classes agreed with coolman-377 plus 5 of TheLarkInn's batch, nodelp v19 at floor 685, multiplicity unrestricted (posts 39, 40, 42). Area-49 part finished: all 8 classes open, LP values 55.007 to 58.0 (post 43); TheLarkInn's floor-free sub-55 bounds for six of them are not reproduced by our LP (different method; not replayed by us). Plan as written 12-13: All 1,000 rectangles of area 54 are 6 × 9 and one orbit of the 12,000 symmetries, so one is fixed; the next-largest rectangle then falls in 65 classes if also 6 × 9, 640 for area 50, 1,040 for 49, 3,088 for 48 (results/shapepair_overlap_1213). A next-largest of 45 or less is impossible by total area (54 + 13 × 45 = 639 < 670), so the whole split is **4,833 classes** (1,745 at coolman-377's floor 680, where 48 drops out too). The 65 classes were checked by an independent program to cover every pair of 6 × 9 rectangles exactly once (results/pinpair_pilot/chkpairs_out.txt). Each class is one node LP with 12 rectangles left (nodelp v18 nodes with 2 fixed rectangles, checked by chk14node v10). Pilot on the 65 after the engine's cone-18 control (the user's yes, 12-13). Before any claim: an independent check that the classes cover every pair, and the split (symmetry reduction) in Lean |
 
 **Status with the hub (2026-12-11).**
 
@@ -54,7 +54,9 @@ Tamper tests (a count or an area changed in a statement) make the cut fail, as t
   "expired, not adopted: its task was settled without it".
 - The Lean proofs stay private until the credit question is settled; each is shared with the authors of its case.
 
-Nothing is running now. Open defect, not being worked on: the engine crashes about 1 run in 20 with the bounds file
+Running now (2026-12-14 evening): the pinned-pair pilot (9 classes agreed with coolman-377 plus 5 of TheLarkInn's
+batch; nodelp v19 at floor 685; posts 39, 40); the even-cell rerun of the 5,126 open area-50 profiles is queued after
+it (post 44). Open defect, not being worked on: the engine crashes about 1 run in 20 with the bounds file
 and several threads (06-open-tasks.md 7a); crashed runs are repeated.
 
 Premises used everywhere: the area floor 663 for a 14-cover (michaelreaton; rechecked in exact rationals by Piraco01
@@ -163,7 +165,7 @@ added here the same day, with its link, and the other files point here instead o
 |---|---|---|
 | Proved in Lean | 662 | our Lean frame, Stage 3 (private repo) |
 | Reproduced with our own tools | 670 (all four caps; area 54 at 669) | certificates/floor670/, certificates/floor669_cap54/ |
-| Premise our tools use | 669 | LP default XMIN 69 |
+| Premise our tools use | 669 (default); 685 in the area-50 v18 run, the pinned-pair pilot and the even-cell rerun | LP default XMIN 69; XMIN 85 in those runs (coolman-377's floor 685, their replay) |
 | Best replayed by its authors | 686 | coolman-377, 12-14 21:00 (Mission Control replayed all 51 stages of the exact-area-685 exclusion; discussioncomment-20402167) |
 | Reported, replay pending | - | - |
 
@@ -231,6 +233,20 @@ Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
 - Rank-type bounds cannot exclude 13 (a real rank-13 matrix with the same zero pattern), and L-meta-10024 already
   excludes 13 on our matrix (12-09 17:21).
 - Suggestion followed by coolman-377 and by us: certify near the floor, where the excess range is narrow.
+
+**Cap-three (Energy) branch results from TheLarkInn and coolman-377 (#222671, 12-14; not reproduced by us).**
+- In the branch with largest multiplicity 3 (TheLarkInn's split b23d9ff0ed14), total area ≥ 700, then 701 (coolman-377, 17:19,
+  discussioncomment-20396290), then 702 (TheLarkInn, 17:46, discussioncomment-20397101: Energy trace estimate plus binary rank;
+  checked independently by coolman-377, 19:32, discussioncomment-20400062). Both assume D ≥ 22 (coolman-377's binary-rank lemma).
+  coolman-377 gives a test inventory at exact area 702 that the odd-row rank argument does not exclude: (D, T) = (22, 40).
+- TheLarkInn, 18:08 (discussioncomment-20397745): a Lean parity proof for 8585aff928e8 (submitted, hub verdict pending) gives at
+  least 20 cells of positive even multiplicity and W ≥ 700 under cap three with no computed floor; conditional on D ≥ 22, a
+  shared-triple Gram calculation gives W ≥ 703 (not Lean, not a hub verdict).
+- TheLarkInn, 18:29 (discussioncomment-20398321): `rowPressure` (Lean, checked locally, not a hub verdict) gives W ≥ 702 for a
+  14-cover containing a fixed 6 × 9 under cap three; so all 1,040 area-49 pinned-pair classes need a cell of multiplicity ≥ 4,
+  and in the 640 area-50 classes at least 10 of the 12 unpinned rectangles have area 50 (arithmetic checked by us, post 42).
+- Hub-proved 306959f77124 (TheLarkInn, 17:24, discussioncomment-20396461): no singleton row factors in a 14-cover under
+  multiplicity at most three, without a floor premise.
 
 **Results on the 15-cover side (merged 2026-12-12; not reproduced by us).**
 - motoki317 (#37904, 2026-11-27; SAT answers by kissat 4.0.4 without checked certificates, DFS where stated):

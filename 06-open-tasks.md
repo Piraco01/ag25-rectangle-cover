@@ -33,7 +33,7 @@ piece with the same tools.
 
 **Where the pieces stand (2026-12-12; details in 02-status.md):** P1 and P2 moved to coolman-377's shape-profile route:
 area 49, a = 2..9, at floor 669: 8,614 of 8,647 profiles closed with exact certificates, 33 open (results/b49_cuts669).
-P3 (area 50): 120,849 profiles at floor 679, 29,282 at coolman-377's floor 684; rank 2 (resumed 2026-12-14 12:06, nodelp v18) is running, live tally in results/area50_v18. P4 (area 54; a = 9..11 closed by coolman-377 only up to total areas 665 / 670 / 678,
+P3 (area 50): 120,849 profiles at floor 679, 29,282 at coolman-377's floor 684; rank 2 (nodelp v18) ran 2026-12-14 12:06 to 17:02 and finished, tally in results/area50_v18. P4 (area 54; a = 9..11 closed by coolman-377 only up to total areas 665 / 670 / 678,
 higher totals open, 250,488 inventories at floor 680): 8,625,783 profiles at floor 679 without them, needs a pre-filter first; coolman-377 runs SAT pilots there. Our pinned-pair pilot (12-13) stopped in case setup; a setup that uses the pins is rank 5 below.
 P5 done. P6 open to anyone.
 
@@ -64,20 +64,22 @@ cores (one core always free); a Lean check (1 core, up to 12 GB) can run beside 
 Every run needs Piraco01's yes; engine runs go through engine-guard.
 
 **Where no-14 stands (pieces by largest area):** 48 and below closed (Lean, private); 49: 8,615 of 8,647 profiles
-closed at floor 669, 32 open; 50: run halted 12-13 00:47 (42,711 verified, 3,610 open, 74,528 not run; all 5 checker
-refusals explained and settled 2026-12-14); 54: not started on our side (case setup too
-large; pinned-pair pilot stopped 12-13). The symmetric cone 13-15 answers are PENDING (control ctl18 did not finish).
+closed at floor 669, 32 open (the branch is closed by coolman-377's floor 682, 12-14; their replay, not replayed by us);
+50: every profile tried (v18 run finished 2026-12-14 17:02): at floor 685 16,103 verified exactly, 5,126 open; 3,865
+open at coolman-377's floor 686; 54: pinned-pair manifest published (1,745 classes, results/pinpair_manifest), pilot
+running (posts 39, 40). The symmetric cone 13-15 answers are PENDING (control ctl18 did not finish).
 
 ### Now (in this order)
 
 | Rank | Item | Why | Needs | Est. time |
 |---|---|---|---|---|
 | 1 | ~~Explain the area-50 checker refusals~~ **DONE 2026-12-14**: 4 were certificate rounding (nodelp v12 stopped with margins below 2e-4 and writes 1e-6 multipliers), v3866_a9 a solver "Unknown"; all 5 closed by nodelp v18 and verified by chk14node v10 (results/area50_679/refusals_v18) | later tool fix: stop only at margin >= 1e-3, or write 1e-9 multipliers | done | 17 min on 1 core |
-| 2 | **Resume area 50 at floor 679** (a = 9 rest, then a = 8..1), v18 on the 3,610 open first. **RUNNING since 2026-12-14 12:06** (results/area50_v18); a = 7, 6, 5 cut to floor 684 (coolman-377) at 15:2x | largest piece with a known rate; nothing new to build | CPU 10 cores, nodelp v18 / chk14node v10 | about 9-10 h LP + checks (0.27 s per profile, measured) |
+| 2 | **Resume area 50 at floor 679** (a = 9 rest, then a = 8..1), v18 on the 3,610 open first. **DONE 2026-12-14 17:02** (ran from 12:06; results/area50_v18); a = 7, 6, 5 cut to floor 684 (coolman-377) at 15:2x | largest piece with a known rate; nothing new to build | CPU 10 cores, nodelp v18 / chk14node v10 | about 9-10 h LP + checks (0.27 s per profile, measured) |
 | 3 | **Engine anchor test** (v1e-anchor, STEERED, case 0 child r.8184 where the known covers lie) | cheapest check that the engine finds a cover once it gets there; diagnostic only, never a claim | about 15 lines on v1e, registered test-only; 2-10 cores | under 1 h with cores; 1.5-3 h on 1 |
 | 4 | **ctl18 rerun with case-ordered search** (v1e-s: one stack per case, lowest case first; race hand-off) | the only way cone 13-15 becomes a claim; treecheck in the end report | build + guard; CPU 10 cores | about 1-3 h (estimate, not measured) |
-| 5 | **Area 54: setup that uses the pins** (list only profiles holding the two fixed 6 x 9), or the finer area-54 split by number of small shapes | area 54 is the last piece of no-14 with no route on our side | desk + C++ change to nodelp, then time ONE pair with NODELP_TRACE before any batch | a day of coding; run time unknown until one pair is timed |
-| 6 | **Area 49: the 32 open profiles** | small, but the last ones need a stronger cut or coolman-377's certificates | waits for coolman-377 (post 19) or a new constraint family | seconds per measure |
+| 5 | **STARTED 2026-12-14**: manifest of 1,745 classes (results/pinpair_manifest), pilot of 14 classes running (posts 39, 40). **Area 54: setup that uses the pins** (list only profiles holding the two fixed 6 x 9), or the finer area-54 split by number of small shapes | area 54 is the last piece of no-14 with no route on our side | desk + C++ change to nodelp, then time ONE pair with NODELP_TRACE before any batch | a day of coding; run time unknown until one pair is timed |
+| 6 | **Area 49: the 32 open profiles** (the branch is closed by coolman-377's floor 682, 12-14; their replay, not replayed by us) | small, but the last ones need a stronger cut or coolman-377's certificates | waits for coolman-377 (post 19) or a new constraint family | seconds per measure |
+| 7 | **Area 50: even-cell rerun of the 5,126 open profiles** (EVENMIN 20; premise TheLarkInn's 8585aff928e8, hub verdict pending). **QUEUED 2026-12-14** after the pinned-pair pilot (runs/even5126; post 44); tallies reported at floors 685 and 686 | in tests the even-cell row closed 15 of 50 open area-50 profiles (the marked cell and its link 1 of 50); the largest piece with a working new cut | CPU 10 cores, nodelp v21 / chk14node v12 (CHANGELOG 2026-12-14) | about 1.75 h LP + checks (12 s per profile, measured on 50) |
 
 Ranks 1 and 2 can run while 3 and 4 are built (desk); 3 and 4 need the cores, so they run after 2 or with 2 lowered.
 
