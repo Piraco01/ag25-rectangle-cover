@@ -70,5 +70,17 @@
   "setup_s": 136.1,
   "lp_s": 26.3,
   "cert_parts": 1
+ },
+ "open_a4": {
+  "profiles": 1760,
+  "of": 1760,
+  "closed": 62,
+  "verified": 62,
+  "not_verified": 0,
+  "open": 1698,
+  "violations": 0,
+  "setup_s": 14.6,
+  "lp_s": 4259.4,
+  "cert_parts": 1
  }
 }

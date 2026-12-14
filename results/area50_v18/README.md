@@ -17,14 +17,14 @@ the checker refuses stays open. Real-cover violations must be 0.
 | open_a10 | 274 | 7 | 7 | 267 | 0 | 1.6 min |
 | open_a9 | 517 | 10 | 10 | 507 | 0 | 1.3 min |
 | open_a3 | 744 | 23 | 23 | 721 | 0 | 0.2 min |
-| open_a4 | 1,760 | (not yet) | | | | |
+| open_a4 | 1,760 | 62 | 62 | 1,698 | 0 | 0.2 min |
 | rest_a9 | 12,263 | (not yet) | | | | |
 | full_a8 | 20,988 | (not yet) | | | | |
 | full_a7 | 18,064 | (not yet) | | | | |
 | full_a6 | 13,559 | (not yet) | | | | |
 | full_a5 | 9,654 | (not yet) | | | | |
 
-**Area 50 overall** (120,849 profiles; v12 part plus this run): verified 42,763, open 3,558, not run 74,528.
+**Area 50 overall** (120,849 profiles; v12 part plus this run): verified 42,825, open 3,496, not run 74,528.
 
 Files per job: JOB.jsonl.gz (one line per profile), JOB.certs.partK.gz (5,000 certificates per part; check with
 `chk14node_v10.exe FILE CORESFILE` after gunzip), JOB.log, JOB.chk_fail.txt (checker refusals). published.json holds
