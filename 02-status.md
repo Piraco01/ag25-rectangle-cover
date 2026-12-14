@@ -156,7 +156,7 @@ result is the reporting team's own, checked by their own tools; "reproduced" mea
 
 **Area floor for a 14-cover (total area of the 14 rectangles, overlaps counted).**
 
-**Floors at a glance (updated 2026-12-13 17:30; this table is the one place floors are tracked; every new report is
+**Floors at a glance (updated 2026-12-14 15:05; this table is the one place floors are tracked; every new report is
 added here the same day, with its link, and the other files point here instead of repeating the number):**
 
 | Level | Floor | Source |
@@ -164,7 +164,7 @@ added here the same day, with its link, and the other files point here instead o
 | Proved in Lean | 662 | our Lean frame, Stage 3 (private repo) |
 | Reproduced with our own tools | 670 (all four caps; area 54 at 669) | certificates/floor670/, certificates/floor669_cap54/ |
 | Premise our tools use | 669 | LP default XMIN 69 |
-| Best replayed by its authors | 681 | coolman-377, 12-13 16:43 (Mission Control replayed the exclusion of total area 680: 13 stages, 3,798,063 histograms in 574 aggregates, zero unresolved; discussioncomment-20368276) |
+| Best replayed by its authors | 684 | coolman-377, 12-14 14:47 (independent replay of the exclusion of total area 683: 28 stages, zero unresolved histograms; discussioncomment-20392235) |
 | Reported, replay pending | - | - |
 
 | Floor | Who | When | How | Our check |
@@ -185,6 +185,8 @@ added here the same day, with its link, and the other files point here instead o
 | **679** | coolman-377 | 12-12 10:41 (#222671, discussioncomment-20338084) | total area 678 excluded: all six stages passed, 64 exact integer certificates, zero unresolved cases; replayed independently by coolman-377. Consequence (theirs): largest area 49 with at most six 7 × 7 is excluded by area alone; their area-49 ledger has 12 profiles at total area 679, 8 at 680, 6 at 681 | - |
 | **680** | coolman-377 | 12-12 20:39 (#222671, discussioncomment-20349333) | total area 679 excluded, after replaying the 12 cap-49 certificates of our cut ledger (including ID 8); independently verified by coolman-377. Consequences (theirs): five area-49 profiles open at 679 are excluded, nine remain (six at 680, three at 681; their CSV); the area-50 census drops from 120,849 to 92,921 profiles | - (our area-50 run uses 679) |
 | **681** | coolman-377 | 12-13 16:43 (#222671, discussioncomment-20368276) | total area 680 excluded; replayed by their Mission Control from a fresh extraction (13 stages, 3,798,063 histograms, 574 aggregates, zero unresolved); archive M-015F-affine14-exact680 with replay.py. Leaves 3 area-49 profiles open (nine 7 x 7, no 6 x 8; 4 x 12 / 8 x 6 = 2/3, 3/2, 4/1) | - (not replayed by us) |
+| **682** | coolman-377 | 12-14 10:40 (#222671, discussioncomment-20387120) | total area 681 excluded, independent replay; closes the largest-area-49 branch. At 682: 53,045 raw shape profiles with largest area 50, 5,872,858 with largest area 54 (before profile exclusions) | - |
+| **684** | coolman-377 | 12-14 14:47 (#222671, discussioncomment-20392235) | total area 683 excluded, independent replay, 28 stages, zero unresolved histograms. Closes the subcase with exactly one area-50 rectangle. Their join with our v18 results at 73e7551, filtered at 684: of 29,282 eligible area-50 profiles, 16,158 closed exactly, 1,533 attempted and open, 11,591 unrun (all in a = 5..8). Largest-area-54 branch: 4,423,619 raw shape profiles at 684 | - |
 
 Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
 
