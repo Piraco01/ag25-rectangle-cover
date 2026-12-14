@@ -23,16 +23,16 @@ the checker refuses stays open. Real-cover violations must be 0.
 | open_a3 | 744 | 23 | 23 | 721 | 0 | 0.2 min |
 | open_a4 | 1,760 | 62 | 62 | 1,698 | 0 | 0.2 min |
 | rest_a9 | 12,263 | 11,860 | 11,860 | 403 | 0 | 1.3 min |
-| full_a8 | 20,988 | (not yet) | | | | |
+| full_a8 | 20,988 | 18,895 | 18,895 | 2,093 | 0 | 0.9 min |
 | full_a7 | 3,368 | 1,690 | 1,690 | 1,678 | 0 | 0.9 min |
 | full_a6 | 2,296 | (not yet) | | | | |
 | full_a5 | 1,218 | (not yet) | | | | |
 
-**Area 50 at floor 684** (coolman-377's floor; 29,282 of the 120,849 profiles): eligible 29,282: verified 17,848, open 3,211, not run 8,223.
+**Area 50 at floor 684** (coolman-377's floor; 29,282 of the 120,849 profiles): eligible 29,282: verified 20,995, open 4,777, not run 3,510.
 This count includes the earlier timing sample (results/item2_sample679), matched to these profiles by shape-count
 vector: 7 of its profiles lie at >= 684 and were not yet run here (4 verified exactly, 3 open); found by coolman-377.
 
-**Area 50 at floor 679** (all 120,849; v12 part plus this run): verified 56,375, open 5,577, not run 58,897.
+**Area 50 at floor 679** (all 120,849; v12 part plus this run): verified 75,270, open 7,670, not run 37,909.
 
 Files per job: JOB.jsonl.gz (one line per profile), JOB.certs.partK.gz (5,000 certificates per part; check with
 `chk14node_v10.exe FILE CORESFILE` after gunzip), JOB.log, JOB.chk_fail.txt (checker refusals). published.json holds
