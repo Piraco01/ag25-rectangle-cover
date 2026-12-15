@@ -294,7 +294,8 @@ Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
   - Our use: the area-50 rerun at 21/22 (results/area50_even2122, post 52).
 - **4f9860a4224a** (child of b23d9ff0ed14; TheLarkInn): under cap three W ≥ 701, and W ≥ 705 with the oval A in L; also
   21 ≤ D and q / D / u bounds. TheLarkInn handed in proofs at 11:35:50 and 11:40:31 UTC, and the quorum gave "proved"
-  at 11:48:48. **Not recorded yet**: at 13:2x UTC its state is "answered", result empty. Not a hub-proved result until recorded.
+  at 11:48:48. **Verified, proved** (recorded event 11:35:50, quorum 11:48:48; seen by the watcher at 17:28 UTC,
+  og show). Hub-proved from 12-15 17:2x.
 
 **Results on the 15-cover side (merged 2026-12-12; not reproduced by us).**
 - motoki317 (#37904, 2026-11-27; SAT answers by kissat 4.0.4 without checked certificates, DFS where stated):
@@ -400,20 +401,30 @@ have no row in U.
     - 02e709aedff7 (from 5e2686243224; recorded 14:00:46 UTC; quorum davidmacro, yasuyuky). Three covered parallel lines
       touched by at most 11 labels have, after relabelling, a 7-count profile on the listed sets for 10 / 11 (necessity
       only). This is a filter for the three-line case lists; our K = 11 sweep does not use it.
-  - "Answered" (hand-in waiting for the check), no verdict:
-    - 12:42-12:44 UTC: f5952d753fc5 (per-line touch and private counts, two-line union ≥ 8), 40b19760e627 (cover off a
-      fixed line), 73f5b7c618ce (two parallel lines, exact-9 / exact-8 unions), 9ccec06e1002 (the exact-8 refinement);
-    - 13:12 UTC: 8c8f83848000 (any three parallel lines map to columns 25-27; was 5f5c4fff91be) and 45085d26c40c (from
-      ef95f41d42cc);
-    - 13:20 UTC: f1ada33caeb7 (from 3d153cfb2d3c, transfer of the three-line profile list to any three parallel lines);
+  - Verified, proved (TheLarkInn; recorded events stamped at hand-in, seen by the watcher 17:58-18:43 UTC, og show):
+    f5952d753fc5 (per-line touch and private counts, two-line union ≥ 8; 13:14:56), 40b19760e627 (cover off a fixed
+    line; 13:16:45), 73f5b7c618ce (two parallel lines, exact-9 / exact-8 unions; 13:11:26), 8c8f83848000 (any three
+    parallel lines map to columns 25-27; was 5f5c4fff91be; 13:33:55), f1ada33caeb7 (from 3d153cfb2d3c, transfer of the
+    three-line profile list to any three parallel lines; 13:57:56).
+  - "Answered" (hand-in waiting for the check), no verdict at 19:22 UTC:
+    - 12:42-12:44 UTC: 9ccec06e1002 (the exact-8 refinement);
+    - 13:12 UTC: 45085d26c40c (from ef95f41d42cc);
     - 15:20 UTC: 9c9055bd428c (from dd3eabe7d275: the two-line rule x > 0; x = 1 -> s ≥ 7; x = y = 1 -> s ≥ 9;
       x = 2 -> s ≥ 4; x = 3 -> s ≥ 2; x = y = 3 -> s ≥ 3; rule found by lizthegrey by computation, hand reductions by
       coolman-377; our checked (1,1,8) proof is results/two_lines_118);
     - 15:4x UTC: 73fc2ebbc334 (from a0a0c2d20b61: the symmetries of the four-line sub-table are exactly the 8 permutations
       with s(0) + s(3) = 3) and d3f637711255 (from c6e0b2e3a1bd: 8 of lizthegrey's 16 undecided three-line 12-profiles
       meet every four-line trace pattern, so refuting those 8 settles the four-line cases at 12).
-  - 38 children under 1c512db5658e. No pending proposals at 16:21; at 16:23:02 UTC TheLarkInn filed proposal 75419349bb2a
-    (a Lean statement on the 25 x 30 rows; not adopted when last read).
+  - Symmetry tasks (TheLarkInn; Lean statements, not UNSAT verdicts):
+    - 53e951540056 (child of our root e69ce9fa40a1): verified, proved. The full plane mask as one coordinate identity
+      (row 5x+y, column 5m+b), stated for the symmetry reduction.
+    - Proposal 75419349bb2a (filed 16:23:02 UTC; first block of a three-line cover, 29 representatives) was adopted at
+      17:32 UTC as 74c8e1efb59c; TheLarkInn handed it in at 18:20, state "answered" at 19:22.
+    - Proposals 84746ab34032 (lex-least normal form for covers of the rows on a set of lines) and ff4d2945982d were
+      adopted at 18:01-18:02 UTC; 5f680f1ff100 (filed 18:07) at 18:48.
+  - 36 children under 1c512db5658e at 19:22 UTC. Pending proposals: e22777b30d07 (TheLarkInn, 18:50) and 546fdf2ebeec
+    (lizthegrey, 19:11: covering all blank cells in the 20 rows off any line takes at least 13 all-blank rectangles;
+    their solver answers, no formal proof).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++

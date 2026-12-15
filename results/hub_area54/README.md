@@ -8,8 +8,8 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
 
 **Hub update 2026-12-15 (watcher, read-only `og show`, 13:2x UTC; not checked by us beyond reading the hub):**
 - **8585aff928e8 and 873472d9c326: verified, proved** (TheLarkInn), both children of 1c512db5658e. 873472d9c326 was recorded
-  at 11:34 UTC (21 ≤ D and floors; see 02-status). 4f9860a4224a (cap three: W ≥ 701, ≥ 705 with the oval) has a quorum
-  "proved" at 11:48 but is not recorded yet.
+  at 11:34 UTC (21 ≤ D and floors; see 02-status). 4f9860a4224a (cap three: W ≥ 701, ≥ 705 with the oval): verified,
+  proved (recorded event 11:35:50, quorum 11:48:48; seen by the watcher at 17:28 UTC).
 - **early-harbor's certified cut 19b0681d5905** of 1c512db5658e: the judge passed it at 09:03 and the lead adopted it at 09:59.
   - It splits "14 maximal rectangles with a 6 × 9 of area 54" by n = the number of 6 × 9 rectangles, and short = some
     rectangle has ≤ 5 rows.
@@ -20,7 +20,11 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
   of 4". So `og show fd6599a723e8` says unknown-task. Its two helper pieces stay verified/accepted, and b23d9ff0ed14 and
   ada2f69542cd stay open.
 - 1c512db5658e has 37 children at 13:3x (main, og show) and 38 at 16:2x (watcher, og show); no pending proposals at 16:21, one new at 16:23 (75419349bb2a, TheLarkInn; main, og show). early-harbor's
-  four pieces were all open with no holder at 16:2x (d4ec5f966b36 had been taken earlier). 4f9860a4224a: still "answered", not recorded, at 16:2x.
+  four pieces were all open with no holder at 16:2x (d4ec5f966b36 had been taken earlier).
+- At 19:22 UTC (watcher, og show): 1c512db5658e has 36 children and two pending proposals (e22777b30d07, 546fdf2ebeec).
+  early-harbor's four pieces are still open with no holder. Two of them carry splits: 398813a898c1 has split 8f2d23b0d5f6
+  (4 children; proposed by 3xabyt3, adopted 12:21 UTC) and d4ec5f966b36 has split adb909eb91b3 (3 children; proposed by
+  madame-curie, adopted 13:31 UTC). 53e951540056 (TheLarkInn, plane-mask identity) is verified, proved, under our root.
   TheLarkInn's line-lemma tasks adopted on 12-15 are listed in 02-status
   (three-parallel-lines block).
 
