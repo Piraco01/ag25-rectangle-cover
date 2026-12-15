@@ -1,0 +1,7 @@
+tamper,result,expected
+drop an unused middle lemma (line 42655),VERIFIED,yes: unused lemma
+drop the last line (the empty clause),NOT VERIFIED,yes
+drop a used lemma (line 25119; id 25915; cited once later),NOT VERIFIED,yes
+flip one literal in that lemma,FAILED,yes
+proof against the (2,1,7) CNF,FAILED,yes
+regenerated CNF sha16,dbe3a5fb2500288c = table,yes

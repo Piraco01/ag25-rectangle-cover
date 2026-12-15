@@ -1,0 +1,4 @@
+id,t,K,profile,answer,solve_s,check,check_s,cnf_sha16,proof_sha16,proof_bytes,cover_uncovered
+p440,2,8,4:4:0,SAT,0.09,COVER_OK,0.00,22167a3808943af1,-,-1,0
+p442,2,10,4:4:2,SAT,0.20,COVER_OK,0.00,9b3f5a1495849945,-,-1,0
+p118,2,10,1:1:8,UNSAT,5.75,LRAT_VERIFIED,2.56,dbe3a5fb2500288c,ffabdbaa36a1b92f,20278172,-1

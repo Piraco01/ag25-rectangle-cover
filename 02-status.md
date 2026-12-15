@@ -336,6 +336,18 @@ have no row in U.
     regenerated all 2,290 CNFs from b21d5fc with a Linux build and matched every SHA-256**, and checked the 12-cover
     against all 360 non-incidences (their check). The three LRATs they asked for (k11_0042, k11_0355, k11_2199) are in
     results/three_lines_k11/proofs (bundle 05782cf, post 53);
+  - Two-line rule (lizthegrey 13:29, found by computation over all 302 two-line runs; hand reductions coolman-377; hub
+    proposal dd3eabe7d275 by TheLarkInn): the case coolman-377 left open, (1,1,8) at 10 rectangles (types 1, 2, 12), was
+    refuted by lizthegrey's 1.8 s CaDiCaL run (solver answer, 20426123). **Checked (ours, 2026-12-15,
+    results/two_lines_118): UNSAT with one LRAT proof accepted by lrat-check** (tl3sat v2; CNF dbe3a5fb2500288c, LRAT
+    ffabdbaa36a1b92f). Per lizthegrey, 456 four-line 12-cases fail only through (1,1,8), and 77 rest on it alone.
+  - Four lines at 12 (lizthegrey 15:40, 20426123; solver answers): 28 of the 44 cases are refuted (5 by single runs, 23 by a
+    961-piece split on the first rectangle's row sets with lex-leader over line-permuting Moebius maps); 16 are left; none
+    has survived. So that question no longer waits on the 16 undecided three-line 12-profiles. Those keep value at 13:
+    after the two-line table and the refuted three-line profiles, 17,341 four-line 13-cases remain (of 427,466); the four
+    traces seen most often among them are (0,1,1,2,3,2,3), (0,0,1,3,2,3,3), (0,0,1,4,2,3,2) and (0,1,1,3,3,2,2).
+    **Our K = 12 run (since 13:48, LRAT):** at 15:48 it was refocused on those four first (k12u_13, 06, 09, 14), with 01, 02, 05
+    and 08 still running; 00, 03, 04, 07, 12 and 15 were stopped (undecided) to save disk; 10 and 11 have not started.
   - t = 4: 12 to 16 (16 by local search); t = 5: 14 to 18.
   So in a 14-cover, for any three parallel lines, at most 2 rectangles have all their rows on the other two lines of the class.
   The guess "four lines need 15", which would give no-14 with no area hypothesis, is labelled a guess, not a result.

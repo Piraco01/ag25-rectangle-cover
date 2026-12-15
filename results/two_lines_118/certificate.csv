@@ -1,0 +1,2 @@
+profile,K,type_order,cnf_sha256,lrat_sha256,lrat_gz_sha256,verdict,solve_s,check_s,lrat_bytes,tool
+1:1:8,10,"1,2,12",dbe3a5fb2500288cb92742f08ed16fe47ba12cf6090b8349802c77206ca6bb75,ffabdbaa36a1b92f5c7de4d97a393ea3ea3d58dcbef6f148128f2545517263cc,a58b748996f43ed62497dbaa60e1aedc7044f8f52e02eed7fbc6cd77a170395b,UNSAT_LRAT_VERIFIED,5.75,2.56,20278172,tl3sat v2 (src a38b1d175ac50ace)

@@ -21,6 +21,17 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-15: two-line type profiles (tl3sat v2)
+
+- **three_lines/tl3sat.cpp v2 (from v1), ours:** with t = 2, a type profile has the types 1, 2, 12 (`cnf 2 K a,b,c`,
+  and batch jobs `id 2 K a,b,c`), with each rectangle's lines forced by its type and lex order inside a type, as for
+  t = 3. Nothing else changed: for three-line profiles v2 writes byte-identical CNFs to v1 (3 profiles compared), and
+  the self-test passes. Checked: planted (4,4,0) at 8 and (4,4,2) at 10 SAT and cover-checked; (1,1,8) at 10 UNSAT
+  with an LRAT proof accepted by lrat-check; tampers fail as expected (results/two_lines_118). Gain: two-line facts get
+  checked proofs (the (1,1,8) case of lizthegrey's two-line rule). Loss: none known.
+
+
+
 ## 2026-12-15: three parallel lines (tl3sat v1, new)
 
 - **three_lines/tl3sat.cpp v1 (new), ours:** for the rows of t lines of one parallel class (lizthegrey's c(U)), a CNF

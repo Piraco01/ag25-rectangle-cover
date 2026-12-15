@@ -1,4 +1,4 @@
-// tl3sat.cpp v1 (2026-12-15; memory gate and disk gate added before the first real run): rows of t parallel lines of the 25 x 30 AG(2,5) non-incidence matrix.
+// tl3sat.cpp v2 (2026-12-15: type profiles for t = 2 too, types 1, 2, 12; v1: memory gate and disk gate added before the first real run): rows of t parallel lines of the 25 x 30 AG(2,5) non-incidence matrix.
 // Encoder, symmetry checks, type profiles, and a threaded batch runner: CaDiCaL with LRAT proofs, each proof checked
 // by drat-trim's lrat-check, every SAT answer checked as a cover by our own bit-mask checker.
 //
@@ -8,6 +8,8 @@
 //   - Open obligation this tool serves ("checked refutations"): lizthegrey, coolman-377, TheLarkInn (#222671).
 //   - This encoder, checks and runner: Claude (AI), working with Piraco01 (lead). Written from the definition, not from
 //     anyone's files. We run every profile (no filters), so the result does not use the two-line bound or any census.
+//   - v2, two-line profiles (1,1,8) etc.: the two-line rule is lizthegrey's (found by computation over all 302 two-line runs, 13:29 UTC post in
+//     their thread), hand reductions coolman-377, (1,1,8) flagged by coolman-377 and refuted by lizthegrey's solver run (20426123).
 //   - Tools used: CaDiCaL 2.1.2 (Biere et al.), lrat-check from drat-trim (Heule, Wetzler, Hunt; Kiesl-Reiter et al.).
 //
 // Board: ROWS5[p] = mask of the lines through point p (bit set = incidence = a one entry). A zero entry (p, l): p not on l.
@@ -42,6 +44,7 @@ static string CHECKER = "D:\\pnp\\ext\\drat-trim-build\\lrat-check.exe";
 static string SHA = "\"C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe\"";
 static string GZIP = "\"C:\\Program Files\\Git\\usr\\bin\\gzip.exe\"";
 static const unsigned TYPEMASK[7] = {1, 2, 4, 3, 5, 6, 7};   // types 1, 2, 3, 12, 13, 23, 123 as masks over the 3 lines
+static const unsigned TYPEMASK2[3] = {1, 2, 3};               // t = 2 (v2): types 1, 2, 12 as masks over the 2 lines
 
 static void initBoard() {
     for (int l = 0; l < NL; l++) { LINEPTS[l] = 0; for (int p = 0; p < NP; p++) if (ROWS5[p] >> l & 1) LINEPTS[l] |= 1u << p; }
@@ -80,12 +83,13 @@ static Enc encode(int t, int K, const vector<int>* prof) {
         f.add(ys); }
     if (nz != 24 * (int)E.U.size()) { puts("zero count error"); exit(2); }
     if (prof) {
-        if (t != 3 || prof->size() != 7 || accumulate(prof->begin(), prof->end(), 0) != K) { puts("profile error"); exit(2); }
+        int nty = t == 3 ? 7 : t == 2 ? 3 : 0; const unsigned* TM = t == 3 ? TYPEMASK : TYPEMASK2;
+        if (!nty || (int)prof->size() != nty || accumulate(prof->begin(), prof->end(), 0) != K) { puts("profile error"); exit(2); }
         int k = 0;
-        for (int ti = 0; ti < 7; ti++) { vector<int> g;
+        for (int ti = 0; ti < nty; ti++) { vector<int> g;
             for (int c = 0; c < (*prof)[ti]; c++, k++) {
-                for (int i = 0; i < 3; i++) { vector<int> rows; for (int p : E.U) if (LINEPTS[lines[i]] >> p & 1) rows.push_back(E.x[{p, k}]);
-                    if (TYPEMASK[ti] >> i & 1) f.add(rows); else for (int r : rows) f.add({-r}); }
+                for (int i = 0; i < t; i++) { vector<int> rows; for (int p : E.U) if (LINEPTS[lines[i]] >> p & 1) rows.push_back(E.x[{p, k}]);
+                    if (TM[ti] >> i & 1) f.add(rows); else for (int r : rows) f.add({-r}); }
                 g.push_back(k); }
             for (size_t j = 0; j + 1 < g.size(); j++) { int a = g[j], b = g[j + 1]; int e = f.var(); f.add({e});
                 for (int p : E.U) { int xa = E.x[{p, a}], xb = E.x[{p, b}];

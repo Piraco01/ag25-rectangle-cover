@@ -1,0 +1,4 @@
+# two lines (t = 2), types 1, 2, 12; planted SAT first, then (1,1,8)
+p440 2 8 4,4,0
+p442 2 10 4,4,2
+p118 2 10 1,1,8
