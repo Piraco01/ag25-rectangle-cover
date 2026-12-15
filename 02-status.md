@@ -1,4 +1,4 @@
-# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-14; floors: see "Floors at a glance")
+# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-15; floors: see "Floors at a glance")
 
 All results here are computer results. "Exact certificate" = a list of numbers that an independent exact checker
 (integer arithmetic, written separately from the solver) verifies; "search" = an exhaustive search whose log can be
@@ -295,6 +295,48 @@ Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
   - in any 15-cover **at least 16 of the 25 points lie in at least three rectangles**; the boundary case reduces to a
     seven-rectangle cover of the points off two parallel lines, excluded by a search of 147 nodes;
   - any 15-cover contains a rectangle of area >= 40; there are 53 affine classes of such maximal rectangles.
+
+**Rows of parallel lines: sub-table lower bounds (lizthegrey, TheLarkInn, coolman-377; #222671, 2026-12-15; not reproduced by us).**
+Thread top: lizthegrey 06:25 (discussioncomment-20413236), on Fabnil's read sets S(p) above. c(U) = least number of all-zero
+rectangles covering every zero in the rows of the point set U (all 30 columns); in a K-cover at most K - c(U) rectangles
+have no row in U.
+- c(U) for U = t parallel lines (lizthegrey 06:25; solver answers, no proof logs unless said):
+  - t = 1: 4, by hand (Sperner);
+  - t = 2: 8, with 7 infeasible by kissat 4.0.3 and CaDiCaL 2.1.3 (also for two lines that meet);
+  - t = 3: exactly 12. 9 and 10 are infeasible by two solvers or encodings. 11 is infeasible by a split into 701
+    rectangle-type profiles, each refuted by CaDiCaL (8,704 solver-seconds; longest 3,576 s); a single plain run at 11 is
+    the pending second check;
+  - t = 4: 12 to 16 (16 by local search); t = 5: 14 to 18.
+  So in a 14-cover, for any three parallel lines, at most 2 rectangles have all their rows on the other two lines of the class.
+  The guess "four lines need 15", which would give no-14 with no area hypothesis, is labelled a guess, not a result.
+- The 701-case split for t = 3 at K = 11 (lizthegrey 07:02, 20414093): the case list and the exhaustiveness argument are posted
+  (normal form, 7 types, S3 symmetry, three counting filters). The pair filter rests on the t = 2 result.
+- Negative result (lizthegrey 06:25): cuts from the exact integer hull of one line's rows do not move the plain covering LP
+  (optimum 100/9). The search on two lines' rows, one pencil's columns and a 5 x 5 block found no cut and did not finish.
+- Four lines at 12 (lizthegrey 07:31, 20414705):
+  - three-line 12-covers with only 2 private rectangles exist (two witnesses posted, checked by coolman-377 08:39 against all
+    360 non-incidences), so the averaging shortcut fails;
+  - TheLarkInn's five balanced profiles (07:04, 20414130) are infeasible on three lines at 12 (CaDiCaL, under 4 s each);
+  - a direct four-line run at 12 (32,162 cases under a dihedral symmetry of order 8) was started; a sample of 24 was refuted;
+    the full result is not reported yet.
+  If it closes: four lines need 13, so in a 14-cover at most one rectangle has its rows on any one line
+  (TheLarkInn 07:34, 20414788). If four lines need 14: no rectangle of a 14-cover has collinear rows. If they need 15: no 14-cover.
+- Four-touch lemma (coolman-377 08:39, 20416495): a line touched by exactly four rectangles has all four private to it. With
+  this filter the three-line profile counts become 303 -> 217 (K = 10), 701 -> 526 (11) and 1,343 -> 1,061 (12). At 12-15
+  rectangles every one of four lines must be touched at least five times; at 12 this leaves 32,886 -> 28,279 orbits.
+- Census (coolman-377 08:54, 20416874; Kilo's rebuild, `rebuild.py --check` reproduces both CSVs): 701 -> 526 -> 310 -> 150 at K = 11.
+- Two lines need 8, by hand (TheLarkInn 09:06, 20417189): the hand proof covers parallel and meeting lines.
+  - coolman-377 (09:11, 20417337) checked its three cases. DeepSeek's DRAT and LRAT certificates for the parallel case passed
+    their replay.
+  - TheLarkInn (09:26, 20417719) reports a local Lean check (`parallelPressure`, proposal 4635914584b5). Not a hub verdict;
+    `og show 4635914584b5` returned unknown-task at 2026-12-15 ~09:58 UTC.
+- Equality filter (coolman-377 09:11, 20417337): a parallel pair touching exactly 8 labels shares 0 or 4 of them, so
+  150 -> 133.
+  - Multiplicities (3,3;2,2,2,2) when 4 are shared (TheLarkInn 09:26, a hand deduction).
+  - coolman-377 09:38 (20417958, bundle M-015F) excluded the 3 profiles with an exact-8 pair (replay over 10,368 layouts):
+    **130 three-line profiles at K = 11 remain**, awaiting checked refutations (`remaining_130.csv`).
+- Open obligations, as stated in the thread: checked refutations for the 130 cases, and a checked reduction from 701.
+  Everything here is solver-reported or by hand unless marked; none of it is on the hub.
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
