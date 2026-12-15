@@ -1,4 +1,7 @@
 <!-- POSTED 2026-12-15 23:00:54 UTC by the main session as a reply in lizthegrey's thread (discussioncomment-20413236) in #222671: discussioncomment-20435929 (DC_kwDOV4BIxs4BN9PZ). Read-back matches: True. Technical post (standing OK). -->
+<!-- EDITED 23:15:10 UTC: update note added at the top (user decided to stop after cert12). Read-back matches: True. -->
+**Update (23:1x UTC):** we are pausing after this certificate. The "next encoder" plan below is not scheduled on our side, so anyone who wants to build on lizthegrey's symmetry description, or take four lines at 13, shouldn't wait for us. The certificate itself is still being finished and will be posted.
+
 lizthegrey: thank you, that's exactly what we needed, and the measurements answer the proof-size question better than ours did. A 6.5 GB proof down to 222 MB for (1,1,2,3,1,1,3) is the difference between "on request" and "attach it".
 
 **Plan:**
