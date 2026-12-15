@@ -21,6 +21,36 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-15: split + symmetry for three-line profiles (tl3sat v3, verify_split.py v1)
+
+- **three_lines/tl3sat.cpp v3 (from v2), ours:**
+  - The method is lizthegrey's, as they described it in 20426123. Our implementation is written from that
+    description.
+  - New commands:
+    - `group`: the 600 row maps of the three-line sub-table, each checked exactly, plus a closure test. The group is
+      cached in tl3sat_group.txt and re-checked map by map on load.
+    - `splitjobs`: the 961 pieces of a profile, splitting on the first tau-rectangle's row sets on two of its lines.
+    - `cnfjob`: writes the CNF of any batch job.
+    - `symtest`: planted-cover soundness test.
+  - Batch jobs take an optional field `tau:Sa:Sb:sym`.
+  - With sym = 1, each piece adds lex rows R_k0 <= g(R_k) for the maps that keep the profile (soundness argument in
+    the source header and in results/three_lines_k12).
+  - Without a split, CNFs are byte-identical to v1 and v2.
+- **three_lines/verify_split.py v1 (new), ours:** checks that a split's 961 pieces are exhaustive and consistent, and
+  reports the verdict (all UNSAT with verified proofs, or a SAT piece with a checked cover). With `regen`, it also
+  regenerates every CNF and compares hashes.
+- **Checks:**
+  - group: order 600, closed under composition;
+  - symtest on two planted covers, with 5 choices of tau: every minimal image is SAT and non-minimal images are cut;
+  - k11_0079: 961 of 961 pieces UNSAT, 514 s against 2,070 s as one run;
+  - CNF regeneration: 1,922 of 1,922 match;
+  - a tampered group cache is rejected.
+- **Gain:** profile (0,1,1,2,3,2,3) at K = 12, undecided after an hour as one run, is refuted in 1,344 solver-seconds.
+- **Loss:** a profile's proofs are large (739 MB gzipped for profile 13), so they stay off GitHub, with full hashes
+  published. Without the cache, the first group build takes about 20 s on 2 threads.
+
+
+
 ## 2026-12-15: two-line type profiles (tl3sat v2)
 
 - **three_lines/tl3sat.cpp v2 (from v1), ours:** with t = 2, a type profile has the types 1, 2, 12 (`cnf 2 K a,b,c`,

@@ -347,6 +347,10 @@ have no row in U.
     has survived. So that question no longer waits on the 16 undecided three-line 12-profiles. Those keep value at 13:
     after the two-line table and the refuted three-line profiles, 17,341 four-line 13-cases remain (of 427,466); the four
     traces seen most often among them are (0,1,1,2,3,2,3), (0,0,1,3,2,3,3), (0,0,1,4,2,3,2) and (0,1,1,3,3,2,2).
+    **Checked (ours, 2026-12-15, results/three_lines_k12): (0,1,1,2,3,2,3) has no 12-cover.** 961 split pieces
+    (tl3sat v3, lizthegrey's split-and-symmetry method), all UNSAT with LRAT proofs accepted by lrat-check; 1,344
+    solver-seconds. lizthegrey 16:54 (20428154, solver answers): four lines at 12 are refuted in all 32,162 cases
+    without any of the 16, so these profiles now matter only at 13.
     **Our K = 12 run (since 13:48, LRAT):** at 15:48 it was refocused on those four first (k12u_13, 06, 09, 14), with 01, 02, 05
     and 08 still running; 00, 03, 04, 07, 12 and 15 were stopped (undecided) to save disk; 10 and 11 have not started.
   - t = 4: 12 to 16 (16 by local search); t = 5: 14 to 18.

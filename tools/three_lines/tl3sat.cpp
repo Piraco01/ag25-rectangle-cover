@@ -1,4 +1,4 @@
-// tl3sat.cpp v2 (2026-12-15: type profiles for t = 2 too, types 1, 2, 12; v1: memory gate and disk gate added before the first real run): rows of t parallel lines of the 25 x 30 AG(2,5) non-incidence matrix.
+// tl3sat.cpp v3 (2026-12-15: split + symmetry for t = 3 profiles, see "v3" below; v2: type profiles for t = 2 too, types 1, 2, 12; v1: memory gate and disk gate added before the first real run): rows of t parallel lines of the 25 x 30 AG(2,5) non-incidence matrix.
 // Encoder, symmetry checks, type profiles, and a threaded batch runner: CaDiCaL with LRAT proofs, each proof checked
 // by drat-trim's lrat-check, every SAT answer checked as a cover by our own bit-mask checker.
 //
@@ -10,6 +10,9 @@
 //     anyone's files. We run every profile (no filters), so the result does not use the two-line bound or any census.
 //   - v2, two-line profiles (1,1,8) etc.: the two-line rule is lizthegrey's (found by computation over all 302 two-line runs, 13:29 UTC post in
 //     their thread), hand reductions coolman-377, (1,1,8) flagged by coolman-377 and refuted by lizthegrey's solver run (20426123).
+//   - v3, the split on the first rectangle's row sets on two of its lines and lex-leader symmetry breaking with maps
+//     that also permute the lines: method described by lizthegrey (#222671, discussioncomment-20426123, 15:40 UTC).
+//     Our implementation and soundness argument are written from that description, not from their files.
 //   - Tools used: CaDiCaL 2.1.2 (Biere et al.), lrat-check from drat-trim (Heule, Wetzler, Hunt; Kiesl-Reiter et al.).
 //
 // Board: ROWS5[p] = mask of the lines through point p (bit set = incidence = a one entry). A zero entry (p, l): p not on l.
@@ -62,14 +65,43 @@ static void initBoard() {
 }
 static vector<int> chosenLines(int t) { return vector<int>(CLASSES[0].begin(), CLASSES[0].begin() + t); }
 
+// ---------- v3: split + symmetry ----------
+// Split(tau, Sa, Sb): tau = a type with >= 2 lines (index into TYPEMASK); a < b its two lowest lines, c the third.
+// ORD = the 15 points of U: line a's points, then b's, then c's (each ascending). In split mode every lex comparison
+// (inside a type, and the symmetry rows) uses ORD. k0 = the first rectangle of type tau (rectangles are laid out in
+// type order), so k0 is the ORD-lex smallest tau-rectangle. The piece fixes k0's rows on line a to Sa and on line b to
+// Sb (bit j <-> ORD[j], resp. ORD[5 + j]); Sa, Sb in 1..31, so the 961 pieces are exhaustive (a tau-rectangle has a
+// non-empty row set on each line of tau).
+// Symmetry (sym = 1): G = all row bijections of U that map the three lines onto themselves and keep the sub-table
+// (some column bijection maps it onto itself; checked exactly). G_pi = the maps whose line permutation keeps the profile.
+// Rows added: for every g in G_pi (g != id) and every rectangle k with g(type k) = tau: R_k0 <=_lex g(R_k) (in ORD).
+// Soundness: take any cover C; over its orbit {g(C)} pick C* whose smallest tau-rectangle (ORD-lex) is least, and
+// sort C* inside each type. Then R_k0(C*) = key(C*) <= key(g(C*)) <= g(R_k) for every tau-image g(R_k). So C* meets
+// every row, and one piece contains it. Checked by the "symtest" command on planted covers (an orbit representative
+// must be SAT with all its rows fixed).
+struct Split { int tau; unsigned Sa, Sb; bool sym; const vector<unsigned>* fix; };
+struct Aut { array<int,25> rm, inv; int pi[3]; };
+static vector<Aut> GROUP;
+static void buildGroup();
+static unsigned typeImage(unsigned m, const int* pi) { unsigned r = 0; for (int i = 0; i < 3; i++) if (m >> i & 1) r |= 1u << pi[i]; return r; }
+static int typeIndex(unsigned m) { for (int u = 0; u < 7; u++) if (TYPEMASK[u] == m) return u; return -1; }
+static void splitLines(int tau, int& a, int& b, int& c) { unsigned m = TYPEMASK[tau]; a = b = c = -1;
+    for (int i = 0; i < 3; i++) { if (m >> i & 1) { if (a < 0) a = i; else if (b < 0) b = i; } }
+    for (int i = 0; i < 3; i++) if (i != a && i != b) c = i; }
+static vector<int> splitOrder(int tau) { int a, b, c; splitLines(tau, a, b, c); vector<int> L = chosenLines(3), ord;
+    for (int i : {a, b, c}) for (int p = 0; p < NP; p++) if (LINEPTS[L[i]] >> p & 1) ord.push_back(p); return ord; }
+
 // ---------- CNF ----------
 struct Cnf { int n = 0; vector<vector<int>> cl; int var() { return ++n; } void add(vector<int> c) { cl.push_back(move(c)); } };
-struct Enc { Cnf f; vector<int> U; map<pair<int,int>, int> x; int K; };
+struct Enc { Cnf f; vector<int> U; map<pair<int,int>, int> x; int K; int symRows = 0; };
 
-static Enc encode(int t, int K, const vector<int>* prof) {
+static Enc encode(int t, int K, const vector<int>* prof, const Split* sp = nullptr) {
     Enc E; E.K = K; vector<int> lines = chosenLines(t); unsigned Um = 0;
     for (int l : lines) Um |= LINEPTS[l];
-    for (int p = 0; p < NP; p++) if (Um >> p & 1) E.U.push_back(p);
+    if (sp) { if (t != 3 || !prof || sp->tau < 0 || sp->tau > 6 || __builtin_popcount(TYPEMASK[sp->tau]) < 2 || (*prof)[sp->tau] < 1
+                  || sp->Sa < 1 || sp->Sa > 31 || sp->Sb < 1 || sp->Sb > 31) { puts("split error"); exit(2); }
+              E.U = splitOrder(sp->tau); }
+    else for (int p = 0; p < NP; p++) if (Um >> p & 1) E.U.push_back(p);
     Cnf& f = E.f;
     for (int p : E.U) for (int k = 0; k < K; k++) E.x[{p, k}] = f.var();
     vector<vector<int>> m(NL, vector<int>(K));
@@ -94,6 +126,24 @@ static Enc encode(int t, int K, const vector<int>* prof) {
             for (size_t j = 0; j + 1 < g.size(); j++) { int a = g[j], b = g[j + 1]; int e = f.var(); f.add({e});
                 for (int p : E.U) { int xa = E.x[{p, a}], xb = E.x[{p, b}];
                     f.add({-e, -xa, xb}); int e2 = f.var(); f.add({-e, xa, xb, e2}); f.add({-e, -xa, -xb, e2}); e = e2; } } }
+    }
+    if (sp) {
+        vector<int> start(8, 0); for (int u = 0; u < 7; u++) start[u + 1] = start[u] + (*prof)[u];
+        int k0 = start[sp->tau];
+        for (int j = 0; j < 5; j++) { f.add({(sp->Sa >> j & 1) ? E.x[{E.U[j], k0}] : -E.x[{E.U[j], k0}]});
+                                      f.add({(sp->Sb >> j & 1) ? E.x[{E.U[5 + j], k0}] : -E.x[{E.U[5 + j], k0}]}); }
+        if (sp->fix) for (int k = 0; k < K; k++) for (int p : E.U) f.add({((*sp->fix)[k] >> p & 1) ? E.x[{p, k}] : -E.x[{p, k}]});
+        if (sp->sym) { buildGroup(); int nrow = 0;
+            for (auto& g : GROUP) { bool id = true; for (int p : E.U) if (g.rm[p] != p) id = false; if (id) continue;
+                bool keeps = true; for (int u = 0; u < 7; u++) if ((*prof)[typeIndex(typeImage(TYPEMASK[u], g.pi))] != (*prof)[u]) keeps = false;
+                if (!keeps) continue;
+                for (int k = 0; k < K; k++) { int tk = 0; while (k >= start[tk + 1]) tk++;
+                    if (typeIndex(typeImage(TYPEMASK[tk], g.pi)) != sp->tau) continue;
+                    // R_k0 <=_lex g(R_k) over ORD: position q of g(R_k) is x[g^-1(q), k]
+                    int e = f.var(); f.add({e}); nrow++;
+                    for (int q : E.U) { int xa = E.x[{q, k0}], xb = E.x[{g.inv[q], k}];
+                        f.add({-e, -xa, xb}); int e2 = f.var(); f.add({-e, xa, xb, e2}); f.add({-e, -xa, -xb, e2}); e = e2; } } }
+            E.symRows = nrow; }
     }
     return E;
 }
@@ -158,6 +208,54 @@ static bool findIso(const vector<int>& A, const vector<int>& B, array<int,25>* r
     return true;
 }
 
+// v3: the full group (all row maps of U onto itself keeping the sub-table and mapping lines to lines), each checked exactly.
+static void buildGroupOnce();
+static void buildGroup() { static once_flag fl; call_once(fl, buildGroupOnce); }   // thread-safe: workers wait until it is complete
+static string GROUPFILE = "D:\\pnp\\runs\\three_lines\\tl3sat_group.txt";   // cache; every loaded map is re-checked exactly
+static bool checkMap(const array<int,25>& rm, unsigned UA, const unsigned* col) {
+    vector<int> cm; if (!tryMap(rm, UA, col, col, &cm)) return false;
+    for (int p = 0; p < NP; p++) if (UA >> p & 1) for (int l = 0; l < NL; l++) if ((ROWS5[p] >> l & 1) != (ROWS5[rm[p]] >> cm[l] & 1)) return false;
+    vector<int> s = cm; sort(s.begin(), s.end()); for (int l = 0; l < NL; l++) if (s[l] != l) return false;
+    return true;
+}
+static void buildGroupOnce() {
+    vector<int> A = chosenLines(3); unsigned UA = 0; for (int l : A) UA |= LINEPTS[l];
+    unsigned col[NL]; for (int l = 0; l < NL; l++) col[l] = LINEPTS[l] & UA;
+    { ifstream in(GROUPFILE); int n = 0;   // load: soundness needs only that each map is a symmetry (checked here); a subset is still sound
+      if (in && (in >> n) && n == 600) { vector<Aut> G; bool ok = true;
+          for (int i = 0; i < n && ok; i++) { Aut g; g.inv.fill(-1); for (int j = 0; j < 3; j++) in >> g.pi[j]; for (int p = 0; p < 25; p++) in >> g.rm[p];
+              if (!in) { ok = false; break; }
+              for (int p = 0; p < NP; p++) { if ((UA >> p & 1) != (g.rm[p] >= 0)) ok = false; else if (g.rm[p] >= 0) { if (g.rm[p] >= NP || !(UA >> g.rm[p] & 1)) ok = false; } }
+              if (!ok) break;
+              for (int i2 = 0; i2 < 3; i2++) for (int p = 0; p < NP; p++) if (LINEPTS[A[i2]] >> p & 1) if (!(LINEPTS[A[g.pi[i2]]] >> g.rm[p] & 1)) ok = false;
+              if (ok && !checkMap(g.rm, UA, col)) ok = false;
+              for (int p = 0; p < NP && ok; p++) if (g.rm[p] >= 0) { if (g.inv[g.rm[p]] >= 0) ok = false; g.inv[g.rm[p]] = p; }
+              G.push_back(g); }
+          if (ok && (int)G.size() == n) { sort(G.begin(), G.end(), [](const Aut& x, const Aut& y) { return x.rm < y.rm; }); GROUP = G; return; } } }
+    vector<array<int,5>> perms; array<int,5> q = {0,1,2,3,4}; do perms.push_back(q); while (next_permutation(q.begin(), q.end()));
+    int pi[3] = {0, 1, 2}; mutex mu;
+    do { vector<vector<int>> PA(3), PB(3);
+        for (int i = 0; i < 3; i++) for (int p = 0; p < NP; p++) { if (LINEPTS[A[i]] >> p & 1) PA[i].push_back(p); if (LINEPTS[A[pi[i]]] >> p & 1) PB[i].push_back(p); }
+        unsigned nt = 2; vector<thread> th; int pc[3] = {pi[0], pi[1], pi[2]};   // 2 threads (first build only; then the cache)
+        for (unsigned w = 0; w < nt; w++) th.emplace_back([&, w]() {
+            for (size_t a = w; a < perms.size(); a += nt) for (auto& b : perms) for (auto& c : perms) {
+                array<int,25> rm; rm.fill(-1);
+                for (int j = 0; j < 5; j++) { rm[PA[0][j]] = PB[0][perms[a][j]]; rm[PA[1][j]] = PB[1][b[j]]; rm[PA[2][j]] = PB[2][c[j]]; }
+                vector<int> cm; if (!tryMap(rm, UA, col, col, &cm)) continue;
+                bool ok = true;   // exact: every entry of the U rows keeps its value; cm a bijection
+                for (int p = 0; p < NP && ok; p++) if (UA >> p & 1) for (int l = 0; l < NL; l++) if ((ROWS5[p] >> l & 1) != (ROWS5[rm[p]] >> cm[l] & 1)) { ok = false; break; }
+                vector<int> s = cm; sort(s.begin(), s.end()); for (int l = 0; l < NL; l++) if (s[l] != l) ok = false;
+                if (!ok) continue;
+                Aut g; g.rm = rm; g.inv.fill(-1); for (int p = 0; p < NP; p++) if (rm[p] >= 0) g.inv[rm[p]] = p;
+                for (int i = 0; i < 3; i++) g.pi[i] = pc[i];
+                lock_guard<mutex> lk(mu); GROUP.push_back(g); } });
+        for (auto& t : th) t.join();
+    } while (next_permutation(pi, pi + 3));
+    sort(GROUP.begin(), GROUP.end(), [](const Aut& x, const Aut& y) { return x.rm < y.rm; });
+    if (GROUP.size() == 600) { ofstream o(GROUPFILE); o << GROUP.size() << "\n";
+        for (auto& g : GROUP) { o << g.pi[0] << ' ' << g.pi[1] << ' ' << g.pi[2]; for (int p = 0; p < 25; p++) o << ' ' << g.rm[p]; o << "\n"; } }
+}
+
 // ---------- profiles ----------
 static vector<array<int,7>> canonProfiles(int K, size_t* total) {
     int pi[3] = {0, 1, 2}; vector<array<int,7>> tperm;
@@ -188,7 +286,7 @@ static long long freeDisk(const string& dir) { ULARGE_INTEGER a; if (!GetDiskFre
 static mutex memMu; static long long reserved = 0;
 static const long long GiB = 1LL << 30;
 
-struct Job { string id; int t, K; bool hasProf; vector<int> prof; };
+struct Job { string id; int t, K; bool hasProf; vector<int> prof; bool hasSplit = false; Split sp{}; };
 
 static int batch(const string& jobsFn, const string& outdir, const string& coresFn) {   // no time limit: this CaDiCaL build has no -t; STOP works between cases
     SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS);
@@ -196,10 +294,13 @@ static int batch(const string& jobsFn, const string& outdir, const string& cores
     vector<Job> jobs; { ifstream in(jobsFn); string line;
         while (getline(in, line)) { if (line.empty() || line[0] == '#') continue; istringstream s(line); Job j; string pr; s >> j.id >> j.t >> j.K >> pr;
             j.hasProf = pr != "-"; if (j.hasProf) { for (char& c : pr) if (c == ',') c = ' '; istringstream q(pr); int v; while (q >> v) j.prof.push_back(v); }
+            string spl; if (s >> spl && spl != "-") { for (char& c : spl) if (c == ':') c = ' '; istringstream q(spl); int tau, a, b, sy = 1; q >> tau >> a >> b; if (!(q >> sy)) sy = 1;
+                j.hasSplit = true; j.sp = Split{tau, (unsigned)a, (unsigned)b, sy != 0, nullptr}; }
             jobs.push_back(j); } }
     set<string> done; string resFn = outdir + "\\results.csv";
     { ifstream in(resFn); string line; while (getline(in, line)) { if (line.rfind("id,", 0) == 0) continue; done.insert(line.substr(0, line.find(','))); } }
     { ifstream test(resFn); if (!test.good()) { ofstream o(resFn); o << "id,t,K,profile,answer,solve_s,check,check_s,cnf_sha16,proof_sha16,proof_bytes,cover_uncovered\n"; } }
+    for (auto& j : jobs) if (j.hasSplit && j.sp.sym) { buildGroup(); printf("group built: %zu maps\n", GROUP.size()); fflush(stdout); break; }   // before any worker
     mutex mu; size_t next = 0; atomic<int> active(0); atomic<int> finished(0);
     auto stopNow = [&]() { return GetFileAttributesA((outdir + "\\STOP").c_str()) != INVALID_FILE_ATTRIBUTES; };
     auto worker = [&](int w) {
@@ -209,7 +310,7 @@ static int batch(const string& jobsFn, const string& outdir, const string& cores
             while (freeDisk(outdir) >= 0 && freeDisk(outdir) < 20 * GiB) { if (stopNow()) { lock_guard<mutex> g(mu); active--; return; } Sleep(30000); }   // disk gate: wait
             Job J; { lock_guard<mutex> g(mu); while (next < jobs.size() && done.count(jobs[next].id)) next++; if (next >= jobs.size()) { active--; return; } J = jobs[next++]; }
             string base = outdir + "\\w\\" + J.id, cnf = base + ".cnf", prf = base + ".lrat", sol = base + ".out", chk = base + ".chk";
-            Enc E = encode(J.t, J.K, J.hasProf ? &J.prof : nullptr); writeCnf(E.f, cnf);
+            Enc E = encode(J.t, J.K, J.hasProf ? &J.prof : nullptr, J.hasSplit ? &J.sp : nullptr); writeCnf(E.f, cnf);
             auto t0 = chrono::steady_clock::now();
             string cmd = "\"\"" + SOLVER + "\" -q --lrat=true --binary=false \"" + cnf + "\" \"" + prf + "\" > \"" + sol + "\"\"";
             system(cmd.c_str());
@@ -293,7 +394,69 @@ int main(int argc, char** argv) {
             for (int t = 0; t < 7; t++) o << (t ? "," : "") << r[t]; o << "\n"; }
         printf("%zu jobs written\n", R.size()); return 0;
     }
+    if (cmd == "cnfjob" && argc >= 4) {   // cnfjob "id t K profile [tau:Sa:Sb:sym]" out.cnf: the CNF a batch job writes
+        istringstream s(argv[2]); Job j; string pr; s >> j.id >> j.t >> j.K >> pr;
+        j.hasProf = pr != "-"; if (j.hasProf) { for (char& c : pr) if (c == ',') c = ' '; istringstream q(pr); int v; while (q >> v) j.prof.push_back(v); }
+        string spl; if (s >> spl && spl != "-") { for (char& c : spl) if (c == ':') c = ' '; istringstream q(spl); int tau, a, b, sy = 1; q >> tau >> a >> b; if (!(q >> sy)) sy = 1;
+            j.hasSplit = true; j.sp = Split{tau, (unsigned)a, (unsigned)b, sy != 0, nullptr}; }
+        Enc E = encode(j.t, j.K, j.hasProf ? &j.prof : nullptr, j.hasSplit ? &j.sp : nullptr); writeCnf(E.f, argv[3]);
+        printf("vars %d clauses %zu symrows %d\n", E.f.n, E.f.cl.size(), E.symRows); return 0;
+    }
+    if (cmd == "group") {   // v3: the group of the three-line sub-table, with exact checks
+        buildGroup(); map<string,int> per; int fix = 0;
+        for (auto& g : GROUP) { per[to_string(g.pi[0]) + to_string(g.pi[1]) + to_string(g.pi[2])]++; if (g.pi[0] == 0 && g.pi[1] == 1 && g.pi[2] == 2) fix++; }
+        printf("group order %zu (line-fixing %d)\n", GROUP.size(), fix); for (auto& kv : per) printf("  line permutation %s: %d\n", kv.first.c_str(), kv.second);
+        set<array<int,25>> S; for (auto& g : GROUP) S.insert(g.rm);
+        long bad = 0; for (auto& g : GROUP) for (auto& h : GROUP) { array<int,25> c; c.fill(-1);
+            for (int p = 0; p < NP; p++) if (h.rm[p] >= 0) c[p] = g.rm[h.rm[p]]; if (!S.count(c)) bad++; }
+        bool okc = bad == 0 && S.size() == GROUP.size();
+        printf("closure under composition: %s (%ld products missing); distinct maps %zu\n", okc ? "OK" : "FAILED", bad, S.size());
+        return okc ? 0 : 1;
+    }
+    if (cmd == "splitjobs" && argc >= 7) {   // splitjobs id K c1,..,c7 tau out.jobs [sym=1]
+        string id = argv[2], pr = argv[4]; int K = atoi(argv[3]), tau = atoi(argv[5]); int sy = argc >= 8 ? atoi(argv[7]) : 1;
+        ofstream o(argv[6]); o << "# " << id << ": 961 pieces (Sa, Sb in 1..31) of profile " << pr << ", tau " << tau << ", sym " << sy << "\n";
+        for (int a = 1; a <= 31; a++) for (int b = 1; b <= 31; b++) { char nm[64]; snprintf(nm, sizeof nm, "%s_%02d_%02d", id.c_str(), a, b);
+            o << nm << " 3 " << K << ' ' << pr << ' ' << tau << ':' << a << ':' << b << ':' << sy << "\n"; }
+        puts("961 jobs written"); return 0;
+    }
+    if (cmd == "symtest" && argc >= 5) {   // symtest c1,..,c7 tau coverfile: the orbit representative must be SAT with all rows fixed
+        string pr = argv[2]; for (char& c : pr) if (c == ',') c = ' '; vector<int> prof; { istringstream q(pr); int v; while (q >> v) prof.push_back(v); }
+        int tau = atoi(argv[3]); int K = accumulate(prof.begin(), prof.end(), 0);
+        vector<unsigned> C; { ifstream in(argv[4]); unsigned m; while (in >> m) C.push_back(m); }
+        if ((int)C.size() != K) { puts("cover size error"); return 2; }
+        vector<int> tk(K); { int k = 0; for (int u = 0; u < 7; u++) for (int c = 0; c < prof[u]; c++) tk[k++] = u; }
+        vector<int> L = chosenLines(3);
+        { vector<vector<unsigned>> bt(7); for (int k = 0; k < K; k++) { unsigned m = 0; for (int i = 0; i < 3; i++) if (C[k] & LINEPTS[L[i]]) m |= 1u << i;
+              int u = typeIndex(m); if (u < 0) { printf("rect %d is empty on the lines\n", k); return 2; } bt[u].push_back(C[k]); }
+          C.clear(); for (int u = 0; u < 7; u++) { if ((int)bt[u].size() != prof[u]) { printf("type %d: %zu rectangles, profile says %d\n", u, bt[u].size(), prof[u]); return 2; } for (unsigned m : bt[u]) C.push_back(m); } }
+        if (uncovered(3, C)) { puts("not a cover"); return 2; }
+        vector<int> ord = splitOrder(tau);
+        auto key = [&](unsigned m) { unsigned v = 0; for (int j = 0; j < 15; j++) if (m >> ord[j] & 1) v |= 1u << (14 - j); return v; };
+        buildGroup();
+        struct Img { vector<unsigned> R; unsigned k; };
+        vector<Img> imgs;
+        for (auto& g : GROUP) { bool keeps = true; for (int u = 0; u < 7; u++) if (prof[typeIndex(typeImage(TYPEMASK[u], g.pi))] != prof[u]) keeps = false;
+            if (!keeps) continue;
+            vector<vector<unsigned>> byType(7);
+            for (int k = 0; k < K; k++) { unsigned im = 0; for (int p = 0; p < NP; p++) if (C[k] >> p & 1) im |= 1u << g.rm[p]; byType[typeIndex(typeImage(TYPEMASK[tk[k]], g.pi))].push_back(im); }
+            Img I; for (int u = 0; u < 7; u++) { sort(byType[u].begin(), byType[u].end(), [&](unsigned x, unsigned y) { return key(x) < key(y); });
+                for (unsigned m : byType[u]) I.R.push_back(m); }
+            int s0 = 0; for (int u = 0; u < tau; u++) s0 += prof[u]; I.k = key(I.R[s0]); imgs.push_back(I); }
+        unsigned best = UINT_MAX; for (auto& I : imgs) best = min(best, I.k);
+        int s0 = 0; for (int u = 0; u < tau; u++) s0 += prof[u];
+        auto run = [&](const Img& I) { unsigned R0 = I.R[s0], Sa = 0, Sb = 0; for (int j = 0; j < 5; j++) { if (R0 >> ord[j] & 1) Sa |= 1u << j; if (R0 >> ord[5 + j] & 1) Sb |= 1u << j; }
+            Split sp{tau, Sa, Sb, true, &I.R}; Enc E = encode(3, K, &prof, &sp); string fn = string(argv[4]) + ".sym.cnf"; writeCnf(E.f, fn);
+            string o = sh("\"\"" + SOLVER + "\" -q \"" + fn + "\"\""); return o.find("s SATISFIABLE") != string::npos ? 1 : o.find("s UNSATISFIABLE") != string::npos ? 0 : -1; };
+        int nmin = 0; for (auto& I : imgs) if (I.k == best) nmin++;
+        int okAll = 1, tested = 0, nonMinUnsat = 0, nonMinTested = 0;
+        for (auto& I : imgs) if (I.k == best) { int r = run(I); tested++; if (r != 1) okAll = 0; }
+        for (auto& I : imgs) if (I.k != best && nonMinTested < 3) { int r = run(I); nonMinTested++; if (r == 0) nonMinUnsat++; }
+        printf("orbit images %zu (G_pi), minimal key %u reached by %d; minimal images SAT with rows fixed: %d of %d %s; non-minimal images tested %d, UNSAT %d\n",
+               imgs.size(), best, nmin, okAll ? tested : -1, tested, okAll ? "OK" : "FAILED", nonMinTested, nonMinUnsat);
+        return okAll ? 0 : 1;
+    }
     if (cmd == "batch" && argc >= 5) return batch(argv[2], argv[3], argv[4]);
-    puts("usage: tl3sat selftest | cnf t K [c1,..,c7] out.cnf | jobs K out.jobs | batch jobs outdir coresfile");
+    puts("usage: tl3sat selftest | cnf t K [c1,..,c7] out.cnf | jobs K out.jobs | batch jobs outdir coresfile | group | splitjobs id K c1,..,c7 tau out.jobs [sym] | symtest c1,..,c7 tau coverfile");
     return 1;
 }

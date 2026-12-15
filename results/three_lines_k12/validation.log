@@ -1,0 +1,15 @@
+# tl3sat v3 validation log (2026-12-15 16:57:23 UTC), exe tl3sat_v3c (src 9196c0867c612ba1)
+group order 600 (line-fixing 100)
+  line permutation 012: 100
+  line permutation 021: 100
+  line permutation 102: 100
+  line permutation 120: 100
+  line permutation 201: 100
+  line permutation 210: 100
+closure under composition: OK (0 products missing); distinct maps 600
+SELFTEST OK
+symtest 2,2,4,3,0,0,1 tau 3 (c1 = results/three_lines_k11/cover12_profile_2243001.txt): orbit images 200 (G_pi), minimal key 3232 reached by 12; minimal images SAT with rows fixed: 12 of 12 OK; non-minimal images tested 3, UNSAT 3
+symtest 2,2,4,3,0,0,1 tau 6 (c1 = results/three_lines_k11/cover12_profile_2243001.txt): orbit images 200 (G_pi), minimal key 3176 reached by 4; minimal images SAT with rows fixed: 4 of 4 OK; non-minimal images tested 3, UNSAT 3
+symtest 1,2,2,3,3,0,2 tau 3 (k13_3974 cover): orbit images 200 (G_pi), minimal key 1056 reached by 4; minimal images SAT with rows fixed: 4 of 4 OK; non-minimal images tested 3, UNSAT 3
+symtest 1,2,2,3,3,0,2 tau 4 (k13_3974 cover): orbit images 200 (G_pi), minimal key 1056 reached by 4; minimal images SAT with rows fixed: 4 of 4 OK; non-minimal images tested 3, UNSAT 3
+symtest 1,2,2,3,3,0,2 tau 6 (k13_3974 cover): orbit images 200 (G_pi), minimal key 1059 reached by 1; minimal images SAT with rows fixed: 1 of 1 OK; non-minimal images tested 3, UNSAT 3
