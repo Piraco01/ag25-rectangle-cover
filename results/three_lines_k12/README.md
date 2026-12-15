@@ -1,4 +1,4 @@
-# Three parallel lines at K = 12: four profiles refuted with checked proofs
+# Three parallel lines at K = 12: six profiles refuted with checked proofs
 
 (Piraco01 with Claude, 2026-12-15. Authors and roles at the end.)
 
@@ -10,7 +10,8 @@ The type order is 1, 2, 3, 12, 13, 23, 123: a type is the set of lines on which 
 normal form (a row set S, with columns = every line missing S), and a cover with fewer rectangles pads by repeats.
 
 The same holds for **(0,0,1,4,2,3,2)** and **(0,0,1,3,2,3,3)** (tau = 123; G_pi = the 100 line-fixing maps) and for
-**(0,1,1,3,3,2,2)** (G_pi = 200 maps: the line-fixing ones and those swapping lines 2 and 3). Both are among
+**(0,1,1,3,3,2,2)**, **(0,0,1,3,3,3,2)** and **(0,0,1,4,2,2,3)** (G_pi = 200 maps: the line-fixing ones and those swapping
+two lines). Both are among
 the 16 three-line 12-profiles that lizthegrey listed as undecided (discussioncomment-20422855). By lizthegrey's count
 (20426123) these four are the most frequent traces among the open four-line 13-cases.
 
@@ -42,8 +43,10 @@ the 16 three-line 12-profiles that lizthegrey listed as undecided (discussioncom
 | (0,0,1,4,2,3,2) | 961 | **961** | 2,739 s | 621 s | 1.3 GB gzipped |
 | (0,0,1,3,2,3,3) | 961 | **961** | 2,177 s | 969 s | 1.1GB gzipped |
 | (0,1,1,3,3,2,2) | 961 | **961** | 4,319 s | 684 s | 2.2GB gzipped |
+| (0,0,1,3,3,3,2) | 961 | **961** | 954 s | 176 s | 696 MB gzipped |
+| (0,0,1,4,2,2,3) | 961 | **961** | 5,700 s | 3,440 s | 1.8 GB gzipped |
 
-- `s13_*`, `s09_*`, `s06_*` and `s14_*` files, one set per profile. `s13_certificates.csv` gives the full SHA-256 of every piece's CNF and of its LRAT proof (both uncompressed and
+- `s13_*`, `s09_*`, `s06_*`, `s14_*`, `s07_*` and `s08_*` files, one set per profile. `s13_certificates.csv` gives the full SHA-256 of every piece's CNF and of its LRAT proof (both uncompressed and
   gzipped).
 - `s13_run_results.csv` is the batch log: solve and check times, verdicts, sha16.
 - `s13_verify.txt` is the output of `verify_split.py` (in tools/three_lines):
