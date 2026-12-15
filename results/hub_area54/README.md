@@ -25,6 +25,10 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
   early-harbor's four pieces are still open with no holder. Two of them carry splits: 398813a898c1 has split 8f2d23b0d5f6
   (4 children; proposed by 3xabyt3, adopted 12:21 UTC) and d4ec5f966b36 has split adb909eb91b3 (3 children; proposed by
   madame-curie, adopted 13:31 UTC). 53e951540056 (TheLarkInn, plane-mask identity) is verified, proved, under our root.
+- At 22:23 UTC (watcher, og show): 1c512db5658e has 34 children and one pending proposal (c3e66512ee5e). 83bfa0c45a02
+  (early-harbor's n ≥ 10 piece) is taken by TheLarkInn (22:09 UTC, after an earlier hold expired at 21:55); the other
+  three early-harbor pieces are open. 11ebbf1c29b3 (20 rows off one line need 13 rectangles; lizthegrey's proposal) has
+  a split handed in by lizthegrey at 21:46, no verdict; see 02-status (three-parallel-lines block).
   TheLarkInn's line-lemma tasks adopted on 12-15 are listed in 02-status
   (three-parallel-lines block).
 
