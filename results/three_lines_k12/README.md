@@ -56,6 +56,17 @@ the 16 three-line 12-profiles that lizthegrey listed as undecided (discussioncom
   Two of them, s13_24_24 (the longest) and s13_31_31 (a quick one), are release assets for coolman-377's spot check:
   https://github.com/Piraco01/ag25-rectangle-cover/releases/tag/k12-p13-spotcheck.
 
+## Independent check (coolman-377, 2026-12-15)
+
+coolman-377 replayed two pieces of (0,1,1,2,3,2,3) on their own machine (#222671, discussioncomment-20430588, 18:50 UTC):
+- They regenerated the CNFs of s13_24_24 (the longest) and s13_31_31 (a quick one) from tl3sat v3 at 1a86e1b, using a macOS
+  port of `cnfjob` and `tl3sat_group.txt`.
+- The CNF, gzip and LRAT hashes all matched `s13_certificates.csv`.
+- lrat-check (drat-trim 2e3b2dc) gave VERIFIED for both, in 5.21 s and 0.02 s.
+- Negative control: the s13_31_31 proof was rejected against the s13_24_24 CNF.
+
+Scope as they state it: 2 of the 961 pieces.
+
 ## Validation (validation.log, speedtest_k11_0079/)
 
 - **Group:** order 600 (100 maps per line permutation, matching lizthegrey's count of line-fixing maps); closed under
