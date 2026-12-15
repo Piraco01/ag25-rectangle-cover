@@ -71,7 +71,8 @@ lizthegrey's count (20426123) it is also the most frequent trace among the open 
   pipeline.
   - (2,2,4,3,0,0,1) at 12: 961 pieces; 2 are SAT and our bit-mask checker confirms both covers, and the other 959 are
     UNSAT with verified proofs.
-  - (1,2,2,3,3,0,2) at 13: still running when this was written; 3 SAT pieces were already found, all covers checked.
+  - (1,2,2,3,3,0,2) at 13: 961 pieces; 9 are SAT, all covers checked, and the other 952 are UNSAT with verified proofs
+    (finished 17:2x).
   - So the split and symmetry rows keep feasible profiles feasible.
 
 ## Replay
