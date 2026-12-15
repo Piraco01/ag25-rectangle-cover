@@ -57,6 +57,7 @@ folder. `{PY}` and `{BIN}` in a check command stand for the Python interpreter a
 | floor670 (parent floor669-cap54) | no 14-cover with total area exactly 669, so the floor is 670 | chk14node on the certificate |
 | probeC-depth1-2 | Probe C depths 1 and 2 (2026-12-10) | validate_probeC.py (chk14node + recount) |
 | probeC-depth3 (parent probeC-depth1-2) | Probe C depth 3: every sampled node closed | validate_probeC.py |
+| area50-even2122 | largest area 50, floor 687: 62 of the 2,574 open profiles closed with the even-cell row at 21 / 22 by area parity (premise 873472d9c326); 2,512 open | chk14node v13 on results/area50_even2122/even2122.certs.gz |
 | three-lines-k11 | three parallel lines need 12 rectangles: all 2,290 S3 orbits of type profiles at K = 11 UNSAT, one LRAT proof each, all accepted by lrat-check (lizthegrey's question; our encoder tl3sat v1) | regenerate CNFs with tl3sat and compare cnf_sha256 in results/three_lines_k11/k11_certificates.csv; proofs: rerun the batch (deterministic) and compare lrat_sha256, or check the kept proofs with lrat-check |
 | probeC-store | the shortcut store snapshot, every closure re-checked | check_store.py |
 | q4-k11 | k(4) = 11 on the order-4 board (two programs agree; no exact certificate for the lower bound) | q4anchor_check.py |

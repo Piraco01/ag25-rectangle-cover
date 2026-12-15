@@ -46,7 +46,7 @@ Last checked: 2026-12-14.
 | search/frame14/nodelp_v21.cpp (EVENMIN row; MCELL link) | v21 | e11bbbd503622c7b (exe 689d9e5bbce8a833) | nodelp_v20.cpp | test only (2026-12-14); premise 8585aff928e8 |
 | search/frame14/chk14node_v11.cpp (checks MCELL) | v11 | 43645c0cb204c337 (exe 6376d4b1d7f3aa56) | chk14node_v10.cpp | test only (2026-12-14) |
 | search/frame14/chk14node_v12.cpp (checks EVENMIN, k <= 20 for K = 14; LINK) | v12 | 6e7e1b77b2bce349 (exe 59511d05fbbddf46) | chk14node_v11.cpp | used for results/area50_even (2026-12-14); replaced by v13 for EVENMIN 21/22 |
-| search/frame14/chk14node_v13.cpp (EVENMIN k <= 21, or 22 when the certified total area is even; premise 873472d9c326) | v13 | 6e0facf4021b1ffd (exe 124b38504a22a459) | chk14node_v12.cpp | test only (2026-12-15) |
+| search/frame14/chk14node_v13.cpp (EVENMIN k <= 21, or 22 when the certified total area is even; premise 873472d9c326) | v13 | 6e0facf4021b1ffd (exe 124b38504a22a459) | chk14node_v12.cpp | in use 2026-12-15 (results/area50_even2122) |
 | search/frame14/nodelp_v17.cpp (v16 + env NODELP_MIP: integrality test on an open node's final columns) | v17 | d8b537cc028c4c8e | nodelp_v16.cpp | diagnostic; default = v16 |
 | search/frame14/chk14node_v6.cpp (exact checker + degree rule + PAIRS per third shape, own automorphism group) | v6 | f5a8d3b6fcb2893a | chk14node_v5.cpp | in use |
 | search/frame14/chk14node_v10.cpp (v9 + ONES2: exact best split of the ones into capped pairs) | v10 | 726822dd4eaaa8e4 | chk14node_v9.cpp | tested 2026-12-13: v6 verdicts on old certificates, tampers refused (results/v18_shape_pair_1213) |

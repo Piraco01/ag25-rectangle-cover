@@ -1,0 +1,4 @@
+chk14node v3: board q=5, 360905 maximal all-zero rectangles (expect 360905), 33 shapes
+chk14node v3: general-q exact frame equals the q = 5 formulas on the test grid
+chk14node v6: 12000 automorphisms checked
+RESULT closed 62, not verified 0
