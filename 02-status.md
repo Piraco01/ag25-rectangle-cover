@@ -305,7 +305,11 @@ have no row in U.
   - t = 2: 8, with 7 infeasible by kissat 4.0.3 and CaDiCaL 2.1.3 (also for two lines that meet);
   - t = 3: exactly 12. 9 and 10 are infeasible by two solvers or encodings. 11 is infeasible by a split into 701
     rectangle-type profiles, each refuted by CaDiCaL (8,704 solver-seconds; longest 3,576 s); a single plain run at 11 is
-    the pending second check;
+    the pending second check. **Checked refutation (ours, 2026-12-15, results/three_lines_k11):** all 2,290 S3 orbits of
+    type profiles at K = 11, with no filters (so the 701 and the t = 2 result are not needed), are UNSAT with an LRAT
+    proof each, every proof accepted by lrat-check; our own encoder tools/three_lines/tl3sat.cpp; the S3 maps checked
+    exactly; a 12-cover found and checked (profile 2,2,4,3,0,0,1). Proofs deterministic (byte-identical on rerun), hashes
+    per orbit in k11_certificates.csv. Computer result with checked proofs, not Lean;
   - t = 4: 12 to 16 (16 by local search); t = 5: 14 to 18.
   So in a 14-cover, for any three parallel lines, at most 2 rectangles have all their rows on the other two lines of the class.
   The guess "four lines need 15", which would give no-14 with no area hypothesis, is labelled a guess, not a result.

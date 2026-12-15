@@ -1,0 +1,7 @@
+id,t,K,profile,answer,solve_s,check,check_s,cnf_sha16,proof_sha16,proof_bytes,cover_uncovered
+pl_0,3,12,2:2:4:3:0:0:1,SAT,0.05,COVER_OK,0.00,dd52b52352be0cbf,-,-1,0
+pl_1,3,12,2:4:2:0:3:0:1,SAT,0.06,COVER_OK,0.00,2a1548bd58a0d11d,-,-1,0
+pl_2,3,12,4:2:2:0:0:3:1,SAT,0.06,COVER_OK,0.00,e21bd634bc4c25eb,-,-1,0
+pl13_0,3,13,2:2:5:3:0:0:1,SAT,0.07,COVER_OK,0.00,3c0bafca368d61bc,-,-1,0
+pl13_1,3,13,2:5:2:0:3:0:1,SAT,0.05,COVER_OK,0.00,301c84302ec9c78d,-,-1,0
+pl13_2,3,13,5:2:2:0:0:3:1,SAT,0.05,COVER_OK,0.00,870cc505df1f24a5,-,-1,0

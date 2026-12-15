@@ -1,0 +1,64 @@
+--- ../cadical-3.1.0-dl/src/cadical-rel-3.1.0/src/walk.hpp	2026-11-17 13:10:10.000000000 +0000
++++ src/walk.hpp	2026-12-15 10:18:51.798517000 +0000
+@@ -46,7 +46,7 @@
+     // on the fact that there are at the same position.
+     struct ClausePtr {
+       bool binary : 1;
+-#if ((ULONG_MAX) == (UINT_MAX))
++#if ((UINTPTR_MAX) == (UINT32_MAX))
+       // 32-bit version: we use all bits, but enforce that binary is
+       // at the first bit for compatibility with TaggedBinary below.
+       int32_t padding : 31;
+--- ../cadical-3.1.0-dl/src/cadical-rel-3.1.0/src/walk.cpp	2026-11-17 13:10:10.000000000 +0000
++++ src/walk.cpp	2026-12-15 10:18:51.808523600 +0000
+@@ -59,7 +59,7 @@
+       return;
+     }
+   }
+-#if ((ULONG_MAX) != (UINT_MAX))
++#if ((UINTPTR_MAX) != (UINT32_MAX))
+   assert ((reinterpret_cast<uintptr_t> (c) & ((uintptr_t) 1 << 63)) == 0);
+ #endif
+   tagged.clause.clause_ptr = reinterpret_cast<uintptr_t> (c);
+@@ -71,7 +71,7 @@
+ }
+ 
+ ClauseOrBinary::ClauseOrBinary (Clause *c) {
+-#if ((ULONG_MAX) != (UINT_MAX))
++#if ((UINTPTR_MAX) != (UINT32_MAX))
+   assert ((reinterpret_cast<uintptr_t> (c) & ((uintptr_t) 1 << 63)) == 0);
+ #endif
+   assert (c->size != 2);
+@@ -111,7 +111,7 @@
+     tagged.b.other = lit;
+     return;
+   }
+-#if ((ULONG_MAX) != (UINT_MAX))
++#if ((UINTPTR_MAX) != (UINT32_MAX))
+   assert ((reinterpret_cast<uintptr_t> (c) & ((uintptr_t) 1 << 63)) == 0);
+ #endif
+   tagged.clause.clause_ptr = reinterpret_cast<uintptr_t> (c);
+--- ../cadical-3.1.0-dl/src/cadical-rel-3.1.0/src/cadical.cpp	2026-11-17 13:10:10.000000000 +0000
++++ src/cadical.cpp	2026-12-15 10:20:49.468633500 +0000
+@@ -979,7 +979,7 @@
+   solver->resources ();
+   solver->section ("shutting down");
+   solver->message ("exit %d", res);
+-#ifndef QUIET
++#if !defined(QUIET) && !defined(_WIN32)
+   if (!res && Signal::received () == SIGALRM && !solver->get ("quiet")) {
+     fputs ("c Timeout reached! 😅 This instance is a real thinker.\n"
+            "c 🚧 🚧 🚧 Please consider contributing it to the page\n"
+@@ -1040,7 +1040,11 @@
+ /*------------------------------------------------------------------------*/
+ 
+ App::App ()
+-    : solver (0), time_limit (-1), force_strict_parsing (false),
++    : solver (0),
++#ifndef _WIN32
++      time_limit (-1),
++#endif
++      force_strict_parsing (false),
+       force_writing (false), max_var (0), signal_value (0) {
+ } // Only partially initialize the app.
+ 

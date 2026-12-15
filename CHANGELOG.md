@@ -6,6 +6,21 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-15: three parallel lines (tl3sat v1, new)
+
+- **three_lines/tl3sat.cpp v1 (new), ours:** for the rows of t lines of one parallel class (lizthegrey's c(U)), a CNF
+  encoder (normal-form rectangles, one clause per zero entry, optional 7-type profile with lex order inside a type), a
+  self-test (S3 maps of the three lines found and checked as zero-preserving bijections; all 60 parallel triples
+  isomorphic; profile orbit counts), and a batch runner: CaDiCaL with LRAT per case, each proof checked by lrat-check,
+  each SAT answer checked as a cover by a bit-mask checker. Threads with a live cores file, below-normal priority,
+  resumable results.csv, stop file, a memory gate (a proof check waits until free RAM covers the proof) and a disk gate
+  (waits below 20 GB free). Checked: known answers t = 1 (3 UNSAT / 4 SAT), t = 2 (7 UNSAT / 8 SAT), t = 3 (12 SAT);
+  planted S3 images SAT; five proof / CNF tampers NOT VERIFIED (results/three_lines_k11). Gain: K = 11 for t = 3, all
+  2,290 orbits, 45.7 min on 10 workers with checked proofs. Loss: none known; CaDiCaL on Windows has no time limit, so
+  the stop file acts between cases.
+
+
+
 ## 2026-12-14: cell rule and even-cell row (nodelp v20, v21; chk14node v11, v12), test only
 
 All four rest on a premise from outside, TheLarkInn's affine-parity result (hub task 8585aff928e8, verdict pending):

@@ -9,6 +9,7 @@ Last checked: 2026-12-14.
 
 | Tool | Version in use | Source sha16 | Older version kept as | Status |
 |---|---|---|---|---|
+| tools/three_lines/tl3sat.cpp (three-line encoder + LRAT batch runner) | v1 | fa2c25dfcf2b1b27 | (new) | in use 2026-12-15 (results/three_lines_k11) |
 | results/genq_frame/floor_q.py (frame floor, any q) | v1 | 582418126d3f2872 | (new) | in use 2026-12-14 |
 | results/genq_frame/pattern.py, hull.py (floor pattern tests) | v1 | 3464f7c1e3a5b969, f62de39d30c17bab | (new) | in use 2026-12-14 |
 | runs/area50_679/publish.py (area-50 publisher) | v4 | 3b0eaae66f289a88 | runs/area50_679/publish_v1.py, _v2, _v3 | in use (run halted 12-13 00:47) |
