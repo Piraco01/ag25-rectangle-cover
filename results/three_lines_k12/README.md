@@ -50,6 +50,8 @@ the 16 three-line 12-profiles that lizthegrey listed as undecided (discussioncom
 - The proofs are not in the repository, because the largest piece's proof is 144 MB, over GitHub's file limit.
   CaDiCaL's proofs are deterministic, so a rerun of a piece gives the same hash. We hold the proofs and will share
   any of them on request.
+  Two of them, s13_24_24 (the longest) and s13_31_31 (a quick one), are release assets for coolman-377's spot check:
+  https://github.com/Piraco01/ag25-rectangle-cover/releases/tag/k12-p13-spotcheck.
 
 ## Validation (validation.log, speedtest_k11_0079/)
 
