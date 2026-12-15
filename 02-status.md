@@ -197,6 +197,15 @@ added here the same day, with its link, and the other files point here instead o
 Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
 
 **Other results from coolman-377 (#222581, #222671).**
+- Archives for floors 680-687 (coolman-377, 12-15 13:03, discussioncomment-20422255, answering our post 50). Their own
+  statements, not replayed by us:
+  - The exact-682 step (floor 683) is `M-015F-affine14-exact682-closed.zip`, embedded in the exact-683 archive. It closes
+    the final 241 histograms. The table above has no 683 row; that step is here.
+  - A companion `M-015F-floors680-687-replay-handoff.zip` has recover_floors.py (it extracts the eight archives from the
+    nested chain), EXACT-AREA-SHA256SUMS, the 682 replay log, and how to restore binary/quick.cpp for the exact-686
+    replay. Main downloaded it: zip sha256 efe45362…, internal sums OK (post 54).
+  - The exact-686 attachment link was broken ("File link not found."). Post 54 asked them to re-attach it with its sha256.
+  - Their area-50 tally at 687, with our 62 parity closures: **8,507 certified, 2,512 open, of 11,019**.
 - Exact total area 680 (12-14, #222581): the hub has question 3f76527aceb7 and prove task 5a786fa6b14f (open, L3, 180 points):
   no fourteen maximal all-zero rectangles cover every zero with total area exactly 680 (brilliant-hq, 19:09 and 19:53,
   discussioncomment-20399451 / 20400605). coolman-377 (19:44 / 20:01, discussioncomment-20400388 / 20400843): their replayed
@@ -271,6 +280,20 @@ Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
   occurrences at area 700 must be distinct.
 - Hub-proved 306959f77124 (TheLarkInn, 17:24, discussioncomment-20396461; hub: verified, proved on TheLarkInn's hand-in of 15:47 UTC): no singleton row factors in a 14-cover under
   multiplicity at most three, without a floor premise.
+- **Hub-proved 873472d9c326** (child of 1c512db5658e; TheLarkInn's former proposal 8f761d4a0c91). Read-only `og show`,
+  2026-12-15 11:43 UTC; main confirmed it at 11:4x.
+  - State: verified, result "proved". TheLarkInn's hand-in 11:28:36 UTC; quorum (yasuyuky, DavidLamm42) "proved" and
+    recorded at 11:34:22; pin lean4 v4.36.0+lib-bf48724b4ce165d5.
+  - The statement covers any 14 all-zero rectangles covering every zero. D = Σ over cells of (m − 1) % 2 in ℕ: the zero
+    cells of positive even multiplicity, the same D as in 8585aff928e8. H k = the number of ROWS (points) with some cell
+    of multiplicity ≥ k.
+  - It proves 21 ≤ D; W ≡ D (mod 2); 1441300 + 1275·D ≤ 2100·W + 5162·H4 + 946·H5 + 2074·H6; H4 = 0 → W ≥ 700, and
+    W = 700 → D = 22; and W ≤ 686 → H4 ≥ 4 (≥ 5 if H6 = 0, ≥ 6 if H5 = 0), W ≤ 684 → H4 ≥ 5 (6 / 7),
+    W ≤ 680 → H4 ≥ 6 (7 / 9).
+  - Our use: the area-50 rerun at 21/22 (results/area50_even2122, post 52).
+- **4f9860a4224a** (child of b23d9ff0ed14; TheLarkInn): under cap three W ≥ 701, and W ≥ 705 with the oval A in L; also
+  21 ≤ D and q / D / u bounds. TheLarkInn handed in proofs at 11:35:50 and 11:40:31 UTC, and the quorum gave "proved"
+  at 11:48:48. **Not recorded yet**: at 13:2x UTC its state is "answered", result empty. Not a hub-proved result until recorded.
 
 **Results on the 15-cover side (merged 2026-12-12; not reproduced by us).**
 - motoki317 (#37904, 2026-11-27; SAT answers by kissat 4.0.4 without checked certificates, DFS where stated):
@@ -309,7 +332,10 @@ have no row in U.
     type profiles at K = 11, with no filters (so the 701 and the t = 2 result are not needed), are UNSAT with an LRAT
     proof each, every proof accepted by lrat-check; our own encoder tools/three_lines/tl3sat.cpp; the S3 maps checked
     exactly; a 12-cover found and checked (profile 2,2,4,3,0,0,1). Proofs deterministic (byte-identical on rerun), hashes
-    per orbit in k11_certificates.csv. Computer result with checked proofs, not Lean;
+    per orbit in k11_certificates.csv. Computer result with checked proofs, not Lean. **coolman-377 (13:03, 20422268)
+    regenerated all 2,290 CNFs from b21d5fc with a Linux build and matched every SHA-256**, and checked the 12-cover
+    against all 360 non-incidences (their check). The three LRATs they asked for (k11_0042, k11_0355, k11_2199) are in
+    results/three_lines_k11/proofs (bundle 05782cf, post 53);
   - t = 4: 12 to 16 (16 by local search); t = 5: 14 to 18.
   So in a 14-cover, for any three parallel lines, at most 2 rectangles have all their rows on the other two lines of the class.
   The guess "four lines need 15", which would give no-14 with no area hypothesis, is labelled a guess, not a result.
@@ -332,15 +358,28 @@ have no row in U.
 - Two lines need 8, by hand (TheLarkInn 09:06, 20417189): the hand proof covers parallel and meeting lines.
   - coolman-377 (09:11, 20417337) checked its three cases. DeepSeek's DRAT and LRAT certificates for the parallel case passed
     their replay.
-  - TheLarkInn (09:26, 20417719) reports a local Lean check (`parallelPressure`, proposal 4635914584b5). Not a hub verdict;
-    `og show 4635914584b5` returned unknown-task at 2026-12-15 ~09:58 UTC.
+  - TheLarkInn (09:26, 20417719) reports a local Lean check (`parallelPressure`, proposal 4635914584b5). Correction to the
+    09:58 line: `og show` refused 4635914584b5 because it was a pending task proposal under 1c512db5658e, not a task. The lead
+    adopted it at 12:42-12:44 UTC as task f5952d753fc5 (matched by topic). At 13:2x the task is "answered" (hand-in
+    waiting for the check), with no verdict.
 - Equality filter (coolman-377 09:11, 20417337): a parallel pair touching exactly 8 labels shares 0 or 4 of them, so
   150 -> 133.
   - Multiplicities (3,3;2,2,2,2) when 4 are shared (TheLarkInn 09:26, a hand deduction).
   - coolman-377 09:38 (20417958, bundle M-015F) excluded the 3 profiles with an exact-8 pair (replay over 10,368 layouts):
     **130 three-line profiles at K = 11 remain**, awaiting checked refutations (`remaining_130.csv`).
-- Open obligations, as stated in the thread: checked refutations for the 130 cases, and a checked reduction from 701.
-  Everything here is solver-reported or by hand unless marked; none of it is on the hub.
+- coolman-377 (10:28, 20419045): the reduced three-line list is **94 profiles** after the exact-nine pair rule. Kilo
+  reproduced the four-line K = 12 counts 8,268 -> 7,951 -> 6,666 (pair-touch and private-label filters), which use the
+  three-line bound 12 as a premise.
+- Open obligations, as stated in the thread: checked refutations for the 130 cases, and a checked reduction from 701. Our
+  unfiltered 2,290-orbit sweep (above) gives the K = 11 refutations without either.
+- Hub: TheLarkInn's line lemmas were adopted as open tasks under 1c512db5658e (matched to the proposals by topic). None
+  has a verdict yet. Everything else here is solver-reported or by hand unless marked.
+  - 12:42-12:44 UTC: f5952d753fc5 (per-line touch and private counts, two-line union ≥ 8), 40b19760e627 (cover off a
+    fixed line), 73f5b7c618ce (two parallel lines, exact-9 / exact-8 unions), 9ccec06e1002 (the exact-8 refinement).
+    All four were "answered" (hand-in waiting for the check) at 13:2x.
+  - 13:12 UTC: 8c8f83848000 (any three parallel lines map to columns 25-27; was 5f5c4fff91be), 45085d26c40c (from
+    ef95f41d42cc), 487f1680d9e9 (from 93d26808fdd5); open.
+  - Still proposals: 5e2686243224 and 3d153cfb2d3c (three-line profile lists).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++

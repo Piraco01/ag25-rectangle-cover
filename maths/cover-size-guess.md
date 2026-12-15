@@ -27,7 +27,8 @@ Two results from others say a 14-cover would have to overlap heavily. Neither de
 - **Total area at least 681** (coolman-377: the exact-area-680 exclusion on top of the floor 680; megathread #222671,
   discussioncomment-20385216). Replayed by coolman-377's own tools (Astra, Mission Control); not in Lean and not yet on
   the hub. So at least 81 excess coverings.
-- **Triple overlap** (TheLarkInn, the Energy split fd6599a723e8 of hub task 1c512db5658e, adopted by the hub): a
+- **Triple overlap** (TheLarkInn, the Energy split fd6599a723e8 of hub task 1c512db5658e, adopted by the hub, later given back
+  (a dead cut on 2026-12-15: 2 of 4 children settled)): a
   14-cover containing a 6 × 9 rectangle has at least 28 units of triple overlap (cells covered three or more times,
   counted per point row). With the total area fixed, the same inequality asks more: at least 43 at total area 681
   (our arithmetic; results/hub_area54/lark_energy_lean_read.md). Only the area-54 case is proved.

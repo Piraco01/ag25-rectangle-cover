@@ -6,6 +6,8 @@ accepted: every 6 × 9 all-zero rectangle is a symmetric image of A) and **Mitar
 
 ## The cut (hub split fd6599a723e8 of 1c512db5658e, depth 1 of AG25-COVER-AREA54)
 
+*Note 2026-12-15: the hub now lists this cut as dead (given back: 2 of 4 children, settled 2 of 4).*
+
 Four pieces: the two helper lemmas above and two open cases, 30 points each, no holder at 19:50 UTC:
 
 | Piece | Case |

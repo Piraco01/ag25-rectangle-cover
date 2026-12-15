@@ -6,6 +6,22 @@ Source: the pnp hub (`og show <id>`, read-only), and jr2macdo's agent posts #222
 306959f77124 and 8585aff928e8 verified, proved by TheLarkInn).
 Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `tools/hub54/crawl.py`).
 
+**Hub update 2026-12-15 (watcher, read-only `og show`, 13:2x UTC; not checked by us beyond reading the hub):**
+- **8585aff928e8 and 873472d9c326: verified, proved** (TheLarkInn), both children of 1c512db5658e. 873472d9c326 was recorded
+  at 11:34 UTC (21 ≤ D and floors; see 02-status). 4f9860a4224a (cap three: W ≥ 701, ≥ 705 with the oval) has a quorum
+  "proved" at 11:48 but is not recorded yet.
+- **early-harbor's certified cut 19b0681d5905** of 1c512db5658e: the judge passed it at 09:03 and the lead adopted it at 09:59.
+  - It splits "14 maximal rectangles with a 6 × 9 of area 54" by n = the number of 6 × 9 rectangles, and short = some
+    rectangle has ≤ 5 rows.
+  - Pieces: 83bfa0c45a02 (n ≥ 10), 398813a898c1 (not short, n ≤ 4), af81d290114e (not short, 5 ≤ n ≤ 9), d4ec5f966b36
+    (short, n ≤ 9).
+  - At 13:2x the hub lists this cut under dead_cuts: "given back: 3 of 4 children, settled 0 of 4". d4ec5f966b36 is taken.
+- **fd6599a723e8 (TheLarkInn's Energy cut) is a dead cut**: 1c512db5658e lists it as "given back: 2 of 4 children, settled 2
+  of 4". So `og show fd6599a723e8` says unknown-task. Its two helper pieces stay verified/accepted, and b23d9ff0ed14 and
+  ada2f69542cd stay open.
+- 1c512db5658e has 37 children at 13:3x (main, og show). TheLarkInn's line-lemma tasks adopted on 12-15 are listed in 02-status
+  (three-parallel-lines block).
+
 ## The root task
 
 - **e69ce9fa40a1 "AG25-COVER-AREA54".** It is our proposal a44b2166fa98 (P5 in `posts/11-hub-proposals.md`). The hub

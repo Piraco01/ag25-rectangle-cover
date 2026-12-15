@@ -1,5 +1,7 @@
 # Reading TheLarkInn's Energy.lean (split fd6599a723e8 of 1c512db5658e)
 
+*Note 2026-12-15: the hub now lists fd6599a723e8 as a dead cut (given back; 2 of 4 children settled).*
+
 Piraco01 with Claude, 2026-12-14. The Energy cut, its Lean file and the triple-overlap idea are **TheLarkInn's**.
 This note only reads the public statement and checks its arithmetic.
 
