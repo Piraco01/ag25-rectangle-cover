@@ -6,6 +6,21 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-15: even-cell limit from the hub-proved parity result (chk14node v13), test only
+
+- **search/frame14/chk14node_v13.cpp v13 (new, from v12):** the EVENMIN limit now follows TheLarkInn's hub task
+  873472d9c326 (verified, judge verdict "proved", recorded 11:34 UTC; read-only og show): for any 14 rectangles
+  covering every zero, D >= 21 and W % 2 == D % 2 (D = cells of positive even multiplicity, W = total area). So
+  k <= 22 when the certificate fixes W and W is even (COUNTS pinning all 14 rectangles, or a one-area window), else
+  k <= 21; K = 14 and q = 5 only. k is still never trusted beyond that. nodelp v21 is unchanged (k comes from the node
+  file). Checked (runs/chk13_test): per-certificate output identical to v12 on all 5,126 even-cell certificates
+  (518 closed, 1 refused) and on the six t21 test sets; old tampers give v12's verdicts except k = 21, which is now a
+  valid premise and closes; new tampers: k = 22 on an even-W node closes, k = 23 refused, k = 22 on an odd-W node
+  (W = 689) refused, k = 30 refused. Gain on a seeded sample of 50 of the 2,574 open area-50 profiles at floor 687
+  (EVENMIN 21 / 22 by parity): 1 closed and verified (v3320_a10, 54.901), mean LP drop 0.156, 10 within 0.1 of 55.
+
+
+
 ## 2026-12-15: three parallel lines (tl3sat v1, new)
 
 - **three_lines/tl3sat.cpp v1 (new), ours:** for the rows of t lines of one parallel class (lizthegrey's c(U)), a CNF
