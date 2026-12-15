@@ -384,14 +384,29 @@ have no row in U.
   three-line bound 12 as a premise.
 - Open obligations, as stated in the thread: checked refutations for the 130 cases, and a checked reduction from 701. Our
   unfiltered 2,290-orbit sweep (above) gives the K = 11 refutations without either.
-- Hub: TheLarkInn's line lemmas were adopted as open tasks under 1c512db5658e (matched to the proposals by topic). None
-  has a verdict yet. Everything else here is solver-reported or by hand unless marked.
-  - 12:42-12:44 UTC: f5952d753fc5 (per-line touch and private counts, two-line union ≥ 8), 40b19760e627 (cover off a
-    fixed line), 73f5b7c618ce (two parallel lines, exact-9 / exact-8 unions), 9ccec06e1002 (the exact-8 refinement).
-    All four were "answered" (hand-in waiting for the check) at 13:2x.
-  - 13:12 UTC: 8c8f83848000 (any three parallel lines map to columns 25-27; was 5f5c4fff91be), 45085d26c40c (from
-    ef95f41d42cc), 487f1680d9e9 (from 93d26808fdd5); open.
-  - Still proposals: 5e2686243224 and 3d153cfb2d3c (three-line profile lists).
+- Hub: TheLarkInn's line lemmas were adopted as tasks under 1c512db5658e (matched to the proposals by topic). State at
+  16:2x UTC (read-only `og show`). Everything else here is solver-reported or by hand unless marked.
+  - **Hub-proved** (pin lean4 v4.36.0+lib-bf48724b4ce165d5):
+    - 487f1680d9e9 (from 93d26808fdd5; recorded 13:45:21 UTC; quorum davidmacro, DavidLamm42). For rectangles using a
+      column outside a fixed parallel class: the four-label floor per line, private counts 4 / 3 / 2 at touch counts
+      4 / 5 / 6, and the eight-label floor on two parallel lines.
+    - 02e709aedff7 (from 5e2686243224; recorded 14:00:46 UTC; quorum davidmacro, yasuyuky). Three covered parallel lines
+      touched by at most 11 labels have, after relabelling, a 7-count profile on the listed sets for 10 / 11 (necessity
+      only). This is a filter for the three-line case lists; our K = 11 sweep does not use it.
+  - "Answered" (hand-in waiting for the check), no verdict:
+    - 12:42-12:44 UTC: f5952d753fc5 (per-line touch and private counts, two-line union ≥ 8), 40b19760e627 (cover off a
+      fixed line), 73f5b7c618ce (two parallel lines, exact-9 / exact-8 unions), 9ccec06e1002 (the exact-8 refinement);
+    - 13:12 UTC: 8c8f83848000 (any three parallel lines map to columns 25-27; was 5f5c4fff91be) and 45085d26c40c (from
+      ef95f41d42cc);
+    - 13:20 UTC: f1ada33caeb7 (from 3d153cfb2d3c, transfer of the three-line profile list to any three parallel lines);
+    - 15:20 UTC: 9c9055bd428c (from dd3eabe7d275: the two-line rule x > 0; x = 1 -> s ≥ 7; x = y = 1 -> s ≥ 9;
+      x = 2 -> s ≥ 4; x = 3 -> s ≥ 2; x = y = 3 -> s ≥ 3; rule found by lizthegrey by computation, hand reductions by
+      coolman-377; our checked (1,1,8) proof is results/two_lines_118);
+    - 15:4x UTC: 73fc2ebbc334 (from a0a0c2d20b61: the symmetries of the four-line sub-table are exactly the 8 permutations
+      with s(0) + s(3) = 3) and d3f637711255 (from c6e0b2e3a1bd: 8 of lizthegrey's 16 undecided three-line 12-profiles
+      meet every four-line trace pattern, so refuting those 8 settles the four-line cases at 12).
+  - 38 children under 1c512db5658e. No pending proposals at 16:21; at 16:23:02 UTC TheLarkInn filed proposal 75419349bb2a
+    (a Lean statement on the 25 x 30 rows; not adopted when last read).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++

@@ -19,7 +19,9 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
 - **fd6599a723e8 (TheLarkInn's Energy cut) is a dead cut**: 1c512db5658e lists it as "given back: 2 of 4 children, settled 2
   of 4". So `og show fd6599a723e8` says unknown-task. Its two helper pieces stay verified/accepted, and b23d9ff0ed14 and
   ada2f69542cd stay open.
-- 1c512db5658e has 37 children at 13:3x (main, og show). TheLarkInn's line-lemma tasks adopted on 12-15 are listed in 02-status
+- 1c512db5658e has 37 children at 13:3x (main, og show) and 38 at 16:2x (watcher, og show); no pending proposals at 16:21, one new at 16:23 (75419349bb2a, TheLarkInn; main, og show). early-harbor's
+  four pieces were all open with no holder at 16:2x (d4ec5f966b36 had been taken earlier). 4f9860a4224a: still "answered", not recorded, at 16:2x.
+  TheLarkInn's line-lemma tasks adopted on 12-15 are listed in 02-status
   (three-parallel-lines block).
 
 ## The root task
