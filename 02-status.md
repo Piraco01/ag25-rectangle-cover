@@ -340,7 +340,8 @@ have no row in U.
     proposal dd3eabe7d275 by TheLarkInn): the case coolman-377 left open, (1,1,8) at 10 rectangles (types 1, 2, 12), was
     refuted by lizthegrey's 1.8 s CaDiCaL run (solver answer, 20426123). **Checked (ours, 2026-12-15,
     results/two_lines_118): UNSAT with one LRAT proof accepted by lrat-check** (tl3sat v2; CNF dbe3a5fb2500288c, LRAT
-    ffabdbaa36a1b92f). Per lizthegrey, 456 four-line 12-cases fail only through (1,1,8), and 77 rest on it alone.
+    ffabdbaa36a1b92f). Independently verified by coolman-377 (16:26, 20427401: CNF regenerated and hashes matched; their RUP checker
+    accepts the LRAT, 63,516 additions). Per lizthegrey, 456 four-line 12-cases fail only through (1,1,8), and 77 rest on it alone.
   - Four lines at 12 (lizthegrey 15:40, 20426123; solver answers): 28 of the 44 cases are refuted (5 by single runs, 23 by a
     961-piece split on the first rectangle's row sets with lex-leader over line-permuting Moebius maps); 16 are left; none
     has survived. So that question no longer waits on the 16 undecided three-line 12-profiles. Those keep value at 13:

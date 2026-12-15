@@ -30,6 +30,12 @@ The solver is CaDiCaL 2.1.2 (Lean's bundled build, 1 GiB stack), and the checker
   - dropping an unused lemma still verifies, as it should;
   - the regenerated CNF has the same hash as the table.
 
+## Independent check
+
+coolman-377 (16:26 UTC, #222671, discussioncomment-20427401) regenerated the CNF from commit 707858d and matched all
+three published hashes. Their own RUP checker verified the LRAT up to the empty clause at line 85,310, checking 63,516
+additions (that is our count of non-deletion lines too). This is their check, with their tools.
+
 ## Replay
 
     tl3sat cnf 2 10 1,1,8 p118.cnf        # sha256 must match certificate.csv
