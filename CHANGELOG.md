@@ -6,6 +6,17 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-16: counting-solver test tools (results/pbtest_1216)
+
+- **pbtest/pbenc.py v1 (new), ours:** an OPB encoder of the t-line restriction (the tl3sat v1 model). Mode `cut` adds
+  lizthegrey's within-line separation counting as two implied constraints.
+- **pbtest/checkpb.py v1 (new), ours:** cover check of a RoundingSat model.
+- **pbtest/valbatch.py, runone.py v1 (new), ours:** the batch runner, comparing with known answers.
+- **Checked:**
+  - Two lines: 183/183 answers agree, and all 59 SAT covers pass the check.
+  - Three lines at K = 11: 2,280/2,290 agree, 0 disagree, 10 time out.
+  - An empty model is rejected.
+
 ## 2026-12-16: four lines need 13, certificate tools (results/cert12)
 
 - **three_lines/tl3sat_v4.cpp v4b (new file, from v3), ours:**
