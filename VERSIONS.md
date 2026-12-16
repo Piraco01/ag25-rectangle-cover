@@ -5,11 +5,18 @@ version is kept. Every change to a tool adds a line to [CHANGELOG.md](CHANGELOG.
 same commit. Older versions are never overwritten: the old source stays next to the new one, or in git history.
 Roles, usage, sanity checks and build lines: the second section below.
 
-Last checked: 2026-12-14.
+Last checked: 2026-12-16.
 
 | Tool | Version in use | Source sha16 | Older version kept as | Status |
 |---|---|---|---|---|
-| tools/three_lines/tl3sat.cpp (two- and three-line encoder, split + symmetry, LRAT batch runner) | v3 | 9196c0867c612ba1 | v2 a38b1d175ac50ace; v1 fa2c25dfcf2b1b27 | in use 2026-12-15 (results/three_lines_k12); v2 made results/two_lines_118, v1 results/three_lines_k11 |
+| tools/three_lines/tl3sat.cpp (two- and three-line encoder, split + symmetry, LRAT batch runner) | v3 (build tl3sat_v3c.exe 67d70a6d098c615c) | 9196c0867c612ba1 | v2 a38b1d175ac50ace; v1 fa2c25dfcf2b1b27 | in use 2026-12-15/16 (results/three_lines_k12, results/cert12); v2 made results/two_lines_118, v1 results/three_lines_k11 |
+| tools/three_lines/tl3sat_v4.cpp (encoder v4b: t = 1 and 4 type profiles, four-line split) | v4b | f3319a7f94cfb4a2 | v4 b49109779305ea5a (planted tests only; not kept) | used 2026-12-15/16 for the 83 four-line cases (results/cert12) |
+| tools/three_lines/fl4enum.cpp (four-line case accounting by traces) | v1 | f67256fc5ba3579f | (new) | in use (results/cert12) |
+| tools/three_lines/sym4.py (line orders of four parallel lines) | v1 | a90fae99730ae1a4 | (new) | in use |
+| tools/three_lines/cert12_record.py (per-case record of the 83 four-line cases) | v2 | dd58a84087e5602f | v1 (record/ in our run folder, not kept) | in use (results/cert12) |
+| tools/three_lines/cert12_check.py (replay of results/cert12 for anchors/cert12) | v1 | 49e846877a911fb3 | (new) | in use |
+| tools/three_lines/check_children.py (our tables vs lizthegrey's four children) | v1 | 66edf614e27def9b | (new) | in use (results/cert12) |
+| tools/three_lines/lizenc/ (validation + runner for lizthegrey's cnf7.py): validate_group.py, validate_leaders.py, planted_test.py, cover_check.py, run_piece.sh | v1 | f563935e5236baba, c3bc63c5c917a9ea, f48fe989e2f43b5c, d39147dfa5d8287d, 2f2502e8ada13cc2 | (new) | in use (results/cert12/lizenc) |
 | tools/three_lines/verify_split.py (checks a v3 split result: exhaustive pieces, verdicts, CNF regeneration) | v1 | af6de17757402b88 | (new) | in use 2026-12-15 (results/three_lines_k12) |
 | results/genq_frame/floor_q.py (frame floor, any q) | v1 | 582418126d3f2872 | (new) | in use 2026-12-14 |
 | results/genq_frame/pattern.py, hull.py (floor pattern tests) | v1 | 3464f7c1e3a5b969, f62de39d30c17bab | (new) | in use 2026-12-14 |

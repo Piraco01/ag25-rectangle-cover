@@ -6,6 +6,49 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-16: four lines need 13, certificate tools (results/cert12)
+
+- **three_lines/tl3sat_v4.cpp v4b (new file, from v3), ours:**
+  - type profiles for t = 1 and t = 4 (four-line type order 0 1 2 3 01 02 03 12 13 23 012 013 023 123 0123, as in
+    lizthegrey's case lists), a four-line split without symmetry rows (sym = 1 refused for t = 4);
+  - t = 2 and 3 CNFs are byte-identical to v3. v4 (b49109779305ea5a) was used only for planted tests; v4b ran the 83
+    four-line cases.
+  - Checked: CNFs identical to v3 on 5 tests; planted 17-cover split end to end (961 pieces: 60 SAT covers OK
+    including the planted piece, 901 UNSAT verified); q20 planted SAT cover OK.
+- **three_lines/tl3sat.cpp v3 (unchanged):** `tl3sat_v3c.exe` (sha16 67d70a6d098c615c), which ran cert12 and k12tr,
+  is a build of this source (same time stamp, source sha16 9196c0867c612ba1).
+- **three_lines/fl4enum.cpp v1 (new), ours:** four-line case accounting by traces.
+  - It enumerates all count vectors of 12 rectangles over the 15 types and takes orbits under the 8 line orders. A
+    case is refuted when a two-line or three-line trace is in the refuted tables (closed downward and under line
+    orders). It writes the survivors.
+  - Checked: with lizthegrey's tables it reproduces their 7,326 / 80 split (set-equal, 2026-12-15). With ours it
+    leaves 58, all checked direct runs.
+- **three_lines/sym4.py (new), ours:** the realized line orders of four parallel lines. There are 8, those keeping
+  the pairing {0,3},{1,2}, with 100 maps each. Verified on the hub by TheLarkInn (73fc2ebbc334).
+- **three_lines/cert12_record.py v2 (new), ours:**
+  - What it does: builds the per-case record of the 83 four-line cases (omitted line, retained line order, trace,
+    refuted profile, line map, certificate) from our job lists and results only. It keeps only UNSAT +
+    LRAT_VERIFIED rows; a split counts at 961/961.
+  - v2 adds lizthegrey's cnf7.py as a source. The encoder sha256 must start with 72a50d78, the pinned roots must
+    equal the encoder's own leader list, and every root must be verified.
+  - It also writes the fl4enum input tables.
+  - Checked: tamper tests on copies, all caught. In the inputs: a flipped answer, a failed check, a missing split
+    piece, a SAT piece. In the cnf7 source: a missing root, a failed root check, a non-leader pin.
+- **three_lines/check_children.py v1 (new), ours:** checks our tables against lizthegrey's four children of
+  11ebbf1c29b3. It decodes their exact text: digit d counts rectangles with missed-line mask d.
+  - Checked: tamper tests (a removed child-3 orbit, a removed two-line entry, a removed four-line case), all caught.
+- **three_lines/cert12_check.py v1 (new), ours:** the anchor replay of results/cert12 (record byte-identical, fl4enum
+  built and run, children check), printing RESULT lines.
+- **three_lines/lizenc/ (new), ours:** checks we ran before using lizthegrey's cnf7.py.
+  - `validate_group.py`: their 600 maps against our group file.
+  - `validate_leaders.py`: group closure, and our own leader enumeration.
+  - `planted_test.py`: planted-cover symmetry test, as for tl3sat v3. It now handles covers that have no failing
+    images.
+  - `cover_check.py`: an independent cover check for a SAT model.
+  - `run_piece.sh`: CNF, then CaDiCaL text LRAT, then lrat-check, then gzip. Checks run one at a time; there is a
+    disk precheck; SAT answers are cover-checked.
+
+
 ## 2026-12-15: even-cell limit from the hub-proved parity result (chk14node v13), test only
 
 - **search/frame14/chk14node_v13.cpp v13 (new, from v12):** the EVENMIN limit now follows TheLarkInn's hub task

@@ -1,0 +1,6 @@
+# check_children.py on four_lines_split_children.txt (lizthegrey data gist 89e21f89, sha256 d101e0be90436a88a15f0f1584a248260861f621c7d9769a1a30025fca8c7b44) and results/cert12/record, 2026-12-16 18:32 UTC
+child 1 (two-line table): every excluded (x, y, w) refuted by our table: True
+child 2 (three lines need 12): sum-11 profiles in our table 12376 of 12376: True
+child 3: 187 profiles (187 distinct); refuted by our tables: 187
+child 4: 83 numbers, 83 distinct up to the 8 symmetries; our settled cases 83; theirs subset of ours: True; equal: True
+# tamper tests (on copies): one child-3 profile orbit removed -> 186/187, the missing profile named; two-line entries covering (1,1,8) removed -> child 1 not covered at (1,1,8); one of our 83 cases removed -> child 4 not equal, the missing number named

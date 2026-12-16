@@ -1,0 +1,3 @@
+fl4enum v1: K 12; refuted two-line profiles read 159, three-line 12574
+cases 9657700, orbits 1236826: refuted by a two-line trace 1198988, by a three-line trace 37780, surviving 58 (286 cases)
+survivors 58; all among the 83 cases: True; all with a verified direct four-line run: True

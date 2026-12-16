@@ -1,0 +1,11 @@
+three lines need 12: 2290 verified K=11 orbits, S3-closure 12376 of 12376 sum-11 profiles; missing 0
+cert12: refuted K=12 profiles 186; pending groups 0
+k12v3: refuted K=12 profiles 2; pending groups 0
+k12v3b: refuted K=12 profiles 2; pending groups 0
+k12v3c: refuted K=12 profiles 3; pending groups 0
+k12tr: refuted K=12 profiles 4; pending groups 1
+lizenc: (0, 0, 0, 3, 3, 3, 3) refuted by cnf7 orb6 root type 5: 18/18 leader roots verified
+K=12 refuted profiles (all sources) 198, S3-closure 920
+two lines: 159 refuted profiles from verified cert12_two rows (t2_k7 gives the 36 of sum 7)
+four-line cases 83: settled by direct run only 58, by trace only 23, by both 2, PENDING 0
+  pending group k12tr/t01 (0, 0, 0, 3, 3, 3, 3): 956/961 verified; missing ['t01_16_16', 't01_16_24', 't01_16_28', 't01_24_20', 't01_24_24']

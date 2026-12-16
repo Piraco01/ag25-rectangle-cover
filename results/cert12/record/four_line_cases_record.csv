@@ -1,0 +1,149 @@
+case_id,origin,case,f12_job,how,omitted,retained,trace,P,map,cert
+case00,direct,"0,0,0,0,0,0,0,0,0,0,2,2,2,2,4",f12_61,direct four-line run,,,,,,cert12_four/f12_61 UNSAT LRAT_VERIFIED proof 8c855ed1b51cff89
+case01,direct,"0,0,0,0,0,0,0,0,0,0,2,3,3,3,1",f12_63,"trace, refuted K=12 profile",3,0 1 2,"0,0,0,3,3,3,3","0,0,0,3,3,3,3",012,lizenc/t01 cnf7 orb6 rt5 leaders18 (18 verified)
+case02,direct,"0,0,0,0,0,0,0,0,0,0,3,3,3,3,0","f12_79 (split, stopped)","trace, refuted K=12 profile",0,1 2 3,"0,0,0,3,3,3,3","0,0,0,3,3,3,3",012,lizenc/t01 cnf7 orb6 rt5 leaders18 (18 verified)
+case02,direct,"0,0,0,0,0,0,0,0,0,0,3,3,3,3,0","f12_79 (split, stopped)","trace, refuted K=12 profile",1,0 2 3,"0,0,0,3,3,3,3","0,0,0,3,3,3,3",012,lizenc/t01 cnf7 orb6 rt5 leaders18 (18 verified)
+case02,direct,"0,0,0,0,0,0,0,0,0,0,3,3,3,3,0","f12_79 (split, stopped)","trace, refuted K=12 profile",2,0 1 3,"0,0,0,3,3,3,3","0,0,0,3,3,3,3",012,lizenc/t01 cnf7 orb6 rt5 leaders18 (18 verified)
+case02,direct,"0,0,0,0,0,0,0,0,0,0,3,3,3,3,0","f12_79 (split, stopped)","trace, refuted K=12 profile",3,0 1 2,"0,0,0,3,3,3,3","0,0,0,3,3,3,3",012,lizenc/t01 cnf7 orb6 rt5 leaders18 (18 verified)
+case03,direct,"0,0,0,0,0,0,0,0,0,1,2,3,2,2,2",,"trace, refuted K=12 profile",3,0 1 2,"0,0,1,3,2,2,4","0,0,1,3,2,2,4",012,k12v3c/s05 split961 (961 verified)
+case04,direct,"0,0,0,0,0,0,0,0,0,1,3,3,2,2,1",,"trace, refuted K=12 profile",0,1 2 3,"0,0,0,3,3,3,3","0,0,0,3,3,3,3",012,lizenc/t01 cnf7 orb6 rt5 leaders18 (18 verified)
+case04,direct,"0,0,0,0,0,0,0,0,0,1,3,3,2,2,1",,"trace, refuted K=12 profile",1,0 2 3,"0,0,0,3,3,3,3","0,0,0,3,3,3,3",012,lizenc/t01 cnf7 orb6 rt5 leaders18 (18 verified)
+case04,direct,"0,0,0,0,0,0,0,0,0,1,3,3,2,2,1",,"trace, refuted K=12 profile",2,0 1 3,"0,0,1,3,2,2,4","0,0,1,3,2,2,4",012,k12v3c/s05 split961 (961 verified)
+case04,direct,"0,0,0,0,0,0,0,0,0,1,3,3,2,2,1",,"trace, refuted K=12 profile",3,0 1 2,"0,0,1,3,2,2,4","0,0,1,3,2,2,4",012,k12v3c/s05 split961 (961 verified)
+case05,direct,"0,0,0,0,0,0,0,0,0,1,3,4,2,2,0",,"trace, refuted K=12 profile",0,1 2 3,"0,0,0,3,4,3,2","0,0,0,3,3,4,2",102,k12tr/t32 split961 (961 verified)
+case05,direct,"0,0,0,0,0,0,0,0,0,1,3,4,2,2,0",,"trace, refuted K=12 profile",1,0 2 3,"0,0,0,3,4,3,2","0,0,0,3,3,4,2",102,k12tr/t32 split961 (961 verified)
+case05,direct,"0,0,0,0,0,0,0,0,0,1,3,4,2,2,0",,"trace, refuted K=12 profile",2,0 1 3,"0,0,1,3,2,2,4","0,0,1,3,2,2,4",012,k12v3c/s05 split961 (961 verified)
+case05,direct,"0,0,0,0,0,0,0,0,0,1,3,4,2,2,0",,"trace, refuted K=12 profile",3,0 1 2,"0,0,1,4,2,2,3","0,0,1,4,2,2,3",012,k12v3c/s08 split961 (961 verified)
+case06,direct,"0,0,0,0,0,0,0,0,0,2,3,3,2,2,0","f12_73 (split, stopped)","trace, refuted K=12 profile",0,1 2 3,"0,0,0,3,3,4,2","0,0,0,3,3,4,2",012,k12tr/t32 split961 (961 verified)
+case06,direct,"0,0,0,0,0,0,0,0,0,2,3,3,2,2,0","f12_73 (split, stopped)","trace, refuted K=12 profile",1,0 2 3,"0,0,0,3,3,4,2","0,0,0,3,3,4,2",012,k12tr/t32 split961 (961 verified)
+case06,direct,"0,0,0,0,0,0,0,0,0,2,3,3,2,2,0","f12_73 (split, stopped)","trace, refuted K=12 profile",2,0 1 3,"0,0,2,3,2,2,3","0,0,2,3,2,2,3",012,k12tr/t23 split961 (961 verified)
+case06,direct,"0,0,0,0,0,0,0,0,0,2,3,3,2,2,0","f12_73 (split, stopped)","trace, refuted K=12 profile",3,0 1 2,"0,0,2,3,2,2,3","0,0,2,3,2,2,3",012,k12tr/t23 split961 (961 verified)
+case07,direct,"0,0,0,0,0,0,0,1,0,0,2,2,3,2,2",,"trace, refuted K=12 profile",2,0 1 3,"0,1,0,2,3,2,4","0,0,1,3,2,2,4",021,k12v3c/s05 split961 (961 verified)
+case08,direct,"0,0,0,0,0,0,0,1,0,0,2,3,3,2,1",,"trace, refuted K=12 profile",0,1 2 3,"0,0,0,3,3,3,3","0,0,0,3,3,3,3",012,lizenc/t01 cnf7 orb6 rt5 leaders18 (18 verified)
+case08,direct,"0,0,0,0,0,0,0,1,0,0,2,3,3,2,1",,"trace, refuted K=12 profile",1,0 2 3,"0,1,0,2,3,2,4","0,0,1,3,2,2,4",021,k12v3c/s05 split961 (961 verified)
+case08,direct,"0,0,0,0,0,0,0,1,0,0,2,3,3,2,1",,"trace, refuted K=12 profile",2,0 1 3,"0,1,0,2,3,2,4","0,0,1,3,2,2,4",021,k12v3c/s05 split961 (961 verified)
+case08,direct,"0,0,0,0,0,0,0,1,0,0,2,3,3,2,1",,"trace, refuted K=12 profile",3,0 1 2,"0,0,0,3,3,3,3","0,0,0,3,3,3,3",012,lizenc/t01 cnf7 orb6 rt5 leaders18 (18 verified)
+case09,direct,"0,0,0,0,0,0,0,1,0,0,2,3,4,2,0",,"trace, refuted K=12 profile",0,1 2 3,"0,0,0,3,3,4,2","0,0,0,3,3,4,2",012,k12tr/t32 split961 (961 verified)
+case09,direct,"0,0,0,0,0,0,0,1,0,0,2,3,4,2,0",,"trace, refuted K=12 profile",1,0 2 3,"0,1,0,2,3,2,4","0,0,1,3,2,2,4",021,k12v3c/s05 split961 (961 verified)
+case09,direct,"0,0,0,0,0,0,0,1,0,0,2,3,4,2,0",,"trace, refuted K=12 profile",2,0 1 3,"0,1,0,2,4,2,3","0,0,1,4,2,2,3",021,k12v3c/s08 split961 (961 verified)
+case09,direct,"0,0,0,0,0,0,0,1,0,0,2,3,4,2,0",,"trace, refuted K=12 profile",3,0 1 2,"0,0,0,3,4,3,2","0,0,0,3,3,4,2",102,k12tr/t32 split961 (961 verified)
+case10,direct,"0,0,0,0,0,0,0,2,0,0,2,3,3,2,0","f12_74 (split, stopped)","trace, refuted K=12 profile",0,1 2 3,"0,0,0,4,3,3,2","0,0,0,3,3,4,2",201,k12tr/t32 split961 (961 verified)
+case10,direct,"0,0,0,0,0,0,0,2,0,0,2,3,3,2,0","f12_74 (split, stopped)","trace, refuted K=12 profile",1,0 2 3,"0,2,0,2,3,2,3","0,0,2,3,2,2,3",021,k12tr/t23 split961 (961 verified)
+case10,direct,"0,0,0,0,0,0,0,2,0,0,2,3,3,2,0","f12_74 (split, stopped)","trace, refuted K=12 profile",2,0 1 3,"0,2,0,2,3,2,3","0,0,2,3,2,2,3",021,k12tr/t23 split961 (961 verified)
+case10,direct,"0,0,0,0,0,0,0,2,0,0,2,3,3,2,0","f12_74 (split, stopped)","trace, refuted K=12 profile",3,0 1 2,"0,0,0,3,3,4,2","0,0,0,3,3,4,2",012,k12tr/t32 split961 (961 verified)
+case11,direct,"0,0,0,0,0,0,1,0,1,1,3,2,2,2,0",,"trace, refuted K=12 profile",0,1 2 3,"0,0,1,3,3,3,2","0,0,1,3,3,3,2",012,k12v3c/s07 split961 (961 verified)
+case11,direct,"0,0,0,0,0,0,1,0,1,1,3,2,2,2,0",,"trace, refuted K=12 profile",1,0 2 3,"0,0,1,3,3,3,2","0,0,1,3,3,3,2",012,k12v3c/s07 split961 (961 verified)
+case11,direct,"0,0,0,0,0,0,1,0,1,1,3,2,2,2,0",,"trace, refuted K=12 profile",2,0 1 3,"0,0,1,3,3,3,2","0,0,1,3,3,3,2",012,k12v3c/s07 split961 (961 verified)
+case11,direct,"0,0,0,0,0,0,1,0,1,1,3,2,2,2,0",,"trace, refuted K=12 profile",3,0 1 2,"1,1,1,2,2,2,3","1,1,1,2,2,2,3",012,k12tr/t11 split961 (961 verified)
+case12,direct,"0,0,0,0,0,0,1,1,0,0,2,2,2,2,2",,"trace, refuted K=12 profile",0,1 2 3,"0,0,1,3,2,2,4","0,0,1,3,2,2,4",012,k12v3c/s05 split961 (961 verified)
+case12,direct,"0,0,0,0,0,0,1,1,0,0,2,2,2,2,2",,"trace, refuted K=12 profile",1,0 2 3,"0,1,0,2,3,2,4","0,0,1,3,2,2,4",021,k12v3c/s05 split961 (961 verified)
+case12,direct,"0,0,0,0,0,0,1,1,0,0,2,2,2,2,2",,"trace, refuted K=12 profile",2,0 1 3,"0,1,0,2,3,2,4","0,0,1,3,2,2,4",021,k12v3c/s05 split961 (961 verified)
+case12,direct,"0,0,0,0,0,0,1,1,0,0,2,2,2,2,2",,"trace, refuted K=12 profile",3,0 1 2,"1,0,0,2,2,3,4","0,0,1,3,2,2,4",120,k12v3c/s05 split961 (961 verified)
+case13,direct,"0,0,0,0,0,0,1,1,0,0,2,3,3,2,0",,"trace, refuted K=12 profile",0,1 2 3,"0,0,1,3,3,3,2","0,0,1,3,3,3,2",012,k12v3c/s07 split961 (961 verified)
+case13,direct,"0,0,0,0,0,0,1,1,0,0,2,3,3,2,0",,"trace, refuted K=12 profile",1,0 2 3,"0,1,0,2,4,2,3","0,0,1,4,2,2,3",021,k12v3c/s08 split961 (961 verified)
+case13,direct,"0,0,0,0,0,0,1,1,0,0,2,3,3,2,0",,"trace, refuted K=12 profile",2,0 1 3,"0,1,0,2,4,2,3","0,0,1,4,2,2,3",021,k12v3c/s08 split961 (961 verified)
+case13,direct,"0,0,0,0,0,0,1,1,0,0,2,3,3,2,0",,"trace, refuted K=12 profile",3,0 1 2,"1,0,0,3,3,3,2","0,0,1,3,3,3,2",120,k12v3c/s07 split961 (961 verified)
+case14,direct,"0,0,0,0,0,0,1,2,0,0,2,2,2,2,1",,"trace, refuted K=12 profile",0,1 2 3,"0,0,1,4,2,2,3","0,0,1,4,2,2,3",012,k12v3c/s08 split961 (961 verified)
+case14,direct,"0,0,0,0,0,0,1,2,0,0,2,2,2,2,1",,"trace, refuted K=12 profile",1,0 2 3,"0,2,0,2,3,2,3","0,0,2,3,2,2,3",021,k12tr/t23 split961 (961 verified)
+case14,direct,"0,0,0,0,0,0,1,2,0,0,2,2,2,2,1",,"trace, refuted K=12 profile",2,0 1 3,"0,2,0,2,3,2,3","0,0,2,3,2,2,3",021,k12tr/t23 split961 (961 verified)
+case14,direct,"0,0,0,0,0,0,1,2,0,0,2,2,2,2,1",,"trace, refuted K=12 profile",3,0 1 2,"1,0,0,2,2,4,3","0,0,1,4,2,2,3",120,k12v3c/s08 split961 (961 verified)
+case15,direct,"0,0,0,0,0,0,2,0,2,2,3,0,0,0,3",f12_59,direct four-line run,,,,,,cert12_four/f12_59 UNSAT LRAT_VERIFIED proof 53537212b954936c
+case15,direct,"0,0,0,0,0,0,2,0,2,2,3,0,0,0,3",f12_59,"trace, refuted K=12 profile",0,1 2 3,"0,0,2,3,2,2,3","0,0,2,3,2,2,3",012,k12tr/t23 split961 (961 verified)
+case15,direct,"0,0,0,0,0,0,2,0,2,2,3,0,0,0,3",f12_59,"trace, refuted K=12 profile",1,0 2 3,"0,0,2,3,2,2,3","0,0,2,3,2,2,3",012,k12tr/t23 split961 (961 verified)
+case15,direct,"0,0,0,0,0,0,2,0,2,2,3,0,0,0,3",f12_59,"trace, refuted K=12 profile",2,0 1 3,"0,0,2,3,2,2,3","0,0,2,3,2,2,3",012,k12tr/t23 split961 (961 verified)
+case16,direct,"0,0,0,0,0,0,2,0,2,2,4,0,0,0,2",f12_60,direct four-line run,,,,,,cert12_four/f12_60 UNSAT LRAT_VERIFIED proof 69193e2f7708ab5b
+case16,direct,"0,0,0,0,0,0,2,0,2,2,4,0,0,0,2",f12_60,"trace, refuted K=12 profile",0,1 2 3,"0,0,2,4,2,2,2","0,0,2,4,2,2,2",012,k12tr/t42 split961 (961 verified)
+case16,direct,"0,0,0,0,0,0,2,0,2,2,4,0,0,0,2",f12_60,"trace, refuted K=12 profile",1,0 2 3,"0,0,2,4,2,2,2","0,0,2,4,2,2,2",012,k12tr/t42 split961 (961 verified)
+case16,direct,"0,0,0,0,0,0,2,0,2,2,4,0,0,0,2",f12_60,"trace, refuted K=12 profile",2,0 1 3,"0,0,2,4,2,2,2","0,0,2,4,2,2,2",012,k12tr/t42 split961 (961 verified)
+case17,direct,"0,0,0,0,0,0,2,0,2,2,6,0,0,0,0",f12_21,direct four-line run,,,,,,cert12_four/f12_21 UNSAT LRAT_VERIFIED proof ba34821029446710
+case18,direct,"0,0,0,0,0,0,2,2,0,0,2,2,2,2,0","f12_69 (split, stopped)","trace, refuted K=12 profile",0,1 2 3,"0,0,2,4,2,2,2","0,0,2,4,2,2,2",012,k12tr/t42 split961 (961 verified)
+case18,direct,"0,0,0,0,0,0,2,2,0,0,2,2,2,2,0","f12_69 (split, stopped)","trace, refuted K=12 profile",1,0 2 3,"0,2,0,2,4,2,2","0,0,2,4,2,2,2",021,k12tr/t42 split961 (961 verified)
+case18,direct,"0,0,0,0,0,0,2,2,0,0,2,2,2,2,0","f12_69 (split, stopped)","trace, refuted K=12 profile",2,0 1 3,"0,2,0,2,4,2,2","0,0,2,4,2,2,2",021,k12tr/t42 split961 (961 verified)
+case18,direct,"0,0,0,0,0,0,2,2,0,0,2,2,2,2,0","f12_69 (split, stopped)","trace, refuted K=12 profile",3,0 1 2,"2,0,0,2,2,4,2","0,0,2,4,2,2,2",120,k12tr/t42 split961 (961 verified)
+case19,direct,"0,0,0,0,0,0,3,0,3,3,3,0,0,0,0",f12_31,direct four-line run,,,,,,cert12_four/f12_31 UNSAT LRAT_VERIFIED proof 8225fbdca1b23fd9
+case20,direct,"0,0,0,0,0,0,3,2,2,2,3,0,0,0,0",f12_22,direct four-line run,,,,,,cert12_four/f12_22 UNSAT LRAT_VERIFIED proof 73a4ae8ec0159550
+case21,direct,"0,0,0,0,0,1,0,0,1,0,2,2,2,2,2",,"trace, refuted K=12 profile",0,1 2 3,"0,1,0,2,3,2,4","0,0,1,3,2,2,4",021,k12v3c/s05 split961 (961 verified)
+case21,direct,"0,0,0,0,0,1,0,0,1,0,2,2,2,2,2",,"trace, refuted K=12 profile",1,0 2 3,"0,0,1,3,2,2,4","0,0,1,3,2,2,4",012,k12v3c/s05 split961 (961 verified)
+case21,direct,"0,0,0,0,0,1,0,0,1,0,2,2,2,2,2",,"trace, refuted K=12 profile",2,0 1 3,"1,0,0,2,2,3,4","0,0,1,3,2,2,4",120,k12v3c/s05 split961 (961 verified)
+case21,direct,"0,0,0,0,0,1,0,0,1,0,2,2,2,2,2",,"trace, refuted K=12 profile",3,0 1 2,"0,1,0,2,3,2,4","0,0,1,3,2,2,4",021,k12v3c/s05 split961 (961 verified)
+case22,direct,"0,0,0,0,0,1,0,0,1,0,2,3,2,3,0",,"trace, refuted K=12 profile",0,1 2 3,"0,1,0,2,4,2,3","0,0,1,4,2,2,3",021,k12v3c/s08 split961 (961 verified)
+case22,direct,"0,0,0,0,0,1,0,0,1,0,2,3,2,3,0",,"trace, refuted K=12 profile",1,0 2 3,"0,0,1,3,3,3,2","0,0,1,3,3,3,2",012,k12v3c/s07 split961 (961 verified)
+case22,direct,"0,0,0,0,0,1,0,0,1,0,2,3,2,3,0",,"trace, refuted K=12 profile",2,0 1 3,"1,0,0,2,2,4,3","0,0,1,4,2,2,3",120,k12v3c/s08 split961 (961 verified)
+case22,direct,"0,0,0,0,0,1,0,0,1,0,2,3,2,3,0",,"trace, refuted K=12 profile",3,0 1 2,"0,1,0,3,3,3,2","0,0,1,3,3,3,2",021,k12v3c/s07 split961 (961 verified)
+case23,direct,"0,0,0,0,0,1,0,0,2,0,2,2,2,2,1",,"trace, refuted K=12 profile",0,1 2 3,"0,1,0,2,4,2,3","0,0,1,4,2,2,3",021,k12v3c/s08 split961 (961 verified)
+case23,direct,"0,0,0,0,0,1,0,0,2,0,2,2,2,2,1",,"trace, refuted K=12 profile",1,0 2 3,"0,0,2,3,2,2,3","0,0,2,3,2,2,3",012,k12tr/t23 split961 (961 verified)
+case23,direct,"0,0,0,0,0,1,0,0,2,0,2,2,2,2,1",,"trace, refuted K=12 profile",2,0 1 3,"1,0,0,2,2,4,3","0,0,1,4,2,2,3",120,k12v3c/s08 split961 (961 verified)
+case23,direct,"0,0,0,0,0,1,0,0,2,0,2,2,2,2,1",,"trace, refuted K=12 profile",3,0 1 2,"0,2,0,2,3,2,3","0,0,2,3,2,2,3",021,k12tr/t23 split961 (961 verified)
+case24,direct,"0,0,0,0,0,1,3,1,3,1,3,0,0,0,0",f12_11,direct four-line run,,,,,,cert12_four/f12_11 UNSAT LRAT_VERIFIED proof 219caa4ea61182e4
+case25,direct,"0,0,0,0,0,1,3,3,3,0,1,0,1,0,0",f12_32,direct four-line run,,,,,,cert12_four/f12_32 UNSAT LRAT_VERIFIED proof 332fd3af53f40922
+case26,direct,"0,0,0,0,0,1,3,4,1,1,1,1,0,0,0",f12_23,direct four-line run,,,,,,cert12_four/f12_23 UNSAT LRAT_VERIFIED proof ea2b8f62e008ec6a
+case27,direct,"0,0,0,0,0,1,3,4,2,0,1,0,1,0,0",f12_12,direct four-line run,,,,,,cert12_four/f12_12 UNSAT LRAT_VERIFIED proof 06917c3ebf9a4536
+case28,direct,"0,0,0,0,0,1,4,2,2,1,2,0,0,0,0",f12_33,direct four-line run,,,,,,cert12_four/f12_33 UNSAT LRAT_VERIFIED proof a541e56b4da60bd6
+case29,direct,"0,0,0,0,0,2,0,0,2,0,2,2,2,2,0","f12_67 (split, stopped)","trace, refuted K=12 profile",0,1 2 3,"0,2,0,2,4,2,2","0,0,2,4,2,2,2",021,k12tr/t42 split961 (961 verified)
+case29,direct,"0,0,0,0,0,2,0,0,2,0,2,2,2,2,0","f12_67 (split, stopped)","trace, refuted K=12 profile",1,0 2 3,"0,0,2,4,2,2,2","0,0,2,4,2,2,2",012,k12tr/t42 split961 (961 verified)
+case29,direct,"0,0,0,0,0,2,0,0,2,0,2,2,2,2,0","f12_67 (split, stopped)","trace, refuted K=12 profile",2,0 1 3,"2,0,0,2,2,4,2","0,0,2,4,2,2,2",120,k12tr/t42 split961 (961 verified)
+case29,direct,"0,0,0,0,0,2,0,0,2,0,2,2,2,2,0","f12_67 (split, stopped)","trace, refuted K=12 profile",3,0 1 2,"0,2,0,2,4,2,2","0,0,2,4,2,2,2",021,k12tr/t42 split961 (961 verified)
+case30,direct,"0,0,0,0,0,2,2,0,3,2,3,0,0,0,0",f12_34,direct four-line run,,,,,,cert12_four/f12_34 UNSAT LRAT_VERIFIED proof b31b7bf87483ff72
+case31,direct,"0,0,0,0,0,2,2,1,4,1,2,0,0,0,0",f12_43,direct four-line run,,,,,,cert12_four/f12_43 UNSAT LRAT_VERIFIED proof 0634c8d8a52a483b
+case32,direct,"0,0,0,0,0,2,2,2,2,0,1,1,1,1,0",f12_58,direct four-line run,,,,,,cert12_four/f12_58 UNSAT LRAT_VERIFIED proof c2d0f80a2c139bf7
+case33,direct,"0,0,0,0,0,2,2,2,2,2,1,1,0,0,0",f12_13,direct four-line run,,,,,,cert12_four/f12_13 UNSAT LRAT_VERIFIED proof afb8cc17b937ccca
+case34,direct,"0,0,0,0,0,2,2,2,4,0,1,0,1,0,0",f12_39,direct four-line run,,,,,,cert12_four/f12_39 UNSAT LRAT_VERIFIED proof f085f14afd561f85
+case35,direct,"0,0,0,0,0,2,2,3,3,0,0,1,1,0,0",f12_40,direct four-line run,,,,,,cert12_four/f12_40 UNSAT LRAT_VERIFIED proof 56fe31b246fca1ca
+case36,direct,"0,0,0,0,0,2,2,3,3,0,1,0,1,0,0",f12_47,direct four-line run,,,,,,cert12_four/f12_47 UNSAT LRAT_VERIFIED proof 3de42502e6709171
+case37,direct,"0,0,0,0,0,2,2,4,2,0,0,1,1,0,0",f12_48,direct four-line run,,,,,,cert12_four/f12_48 UNSAT LRAT_VERIFIED proof 0a0ea3164544d985
+case38,direct,"0,0,0,0,0,2,3,2,3,1,0,1,0,0,0",f12_14,direct four-line run,,,,,,cert12_four/f12_14 UNSAT LRAT_VERIFIED proof d8c01bb567dcb2d2
+case39,direct,"0,0,0,0,0,2,3,2,3,1,1,0,0,0,0",f12_15,direct four-line run,,,,,,cert12_four/f12_15 UNSAT LRAT_VERIFIED proof e4765c06ae5270b7
+case40,direct,"0,0,0,0,0,2,3,3,2,0,0,1,0,1,0",f12_46,direct four-line run,,,,,,cert12_four/f12_46 UNSAT LRAT_VERIFIED proof 1f889b9103007906
+case41,direct,"0,0,0,0,0,2,3,3,2,0,0,1,1,0,0",f12_24,direct four-line run,,,,,,cert12_four/f12_24 UNSAT LRAT_VERIFIED proof 8a805fb8f1951dbe
+case42,direct,"0,0,0,0,0,2,3,3,3,0,0,0,0,0,1",f12_35,direct four-line run,,,,,,cert12_four/f12_35 UNSAT LRAT_VERIFIED proof e8342c1dba43d4b6
+case43,direct,"0,0,0,0,0,2,3,4,2,0,0,0,0,0,1",f12_16,direct four-line run,,,,,,cert12_four/f12_16 UNSAT LRAT_VERIFIED proof 0159121ec0fe07da
+case44,direct,"0,0,0,0,0,3,1,1,4,1,1,1,0,0,0",f12_36,direct four-line run,,,,,,cert12_four/f12_36 UNSAT LRAT_VERIFIED proof e180683b5819f9be
+case45,direct,"0,0,0,0,0,3,1,2,4,0,0,1,1,0,0",f12_25,direct four-line run,,,,,,cert12_four/f12_25 UNSAT LRAT_VERIFIED proof 46db6596fe9129a2
+case46,direct,"0,0,0,0,0,3,1,3,3,0,0,1,1,0,0",f12_26,direct four-line run,,,,,,cert12_four/f12_26 UNSAT LRAT_VERIFIED proof 38a8900174ecf774
+case47,direct,"0,0,0,0,0,3,2,2,3,0,0,1,0,1,0",f12_55,direct four-line run,,,,,,cert12_four/f12_55 UNSAT LRAT_VERIFIED proof 6108a6d130a6bd3b
+case48,direct,"0,0,0,0,0,3,2,2,3,0,0,1,1,0,0",f12_02,direct four-line run,,,,,,cert12_four/f12_02 UNSAT LRAT_VERIFIED proof 51eebe47f389333c
+case49,direct,"0,0,0,0,0,3,2,2,4,0,0,0,0,0,1",f12_27,direct four-line run,,,,,,cert12_four/f12_27 UNSAT LRAT_VERIFIED proof eb9ad3bcdd120724
+case50,direct,"0,0,0,0,0,3,2,3,3,0,0,0,0,0,1",f12_17,direct four-line run,,,,,,cert12_four/f12_17 UNSAT LRAT_VERIFIED proof 11fd44eebab25e8c
+case51,direct,"0,0,0,0,1,1,1,0,3,3,3,0,0,0,0",f12_03,direct four-line run,,,,,,cert12_four/f12_03 UNSAT LRAT_VERIFIED proof d932b5d9a6e846f9
+case52,direct,"0,0,0,0,1,1,1,1,1,1,1,1,1,1,2","f12_71 (split, stopped)","trace, refuted K=12 profile",0,1 2 3,"1,1,1,2,2,2,3","1,1,1,2,2,2,3",012,k12tr/t11 split961 (961 verified)
+case52,direct,"0,0,0,0,1,1,1,1,1,1,1,1,1,1,2","f12_71 (split, stopped)","trace, refuted K=12 profile",1,0 2 3,"1,1,1,2,2,2,3","1,1,1,2,2,2,3",012,k12tr/t11 split961 (961 verified)
+case52,direct,"0,0,0,0,1,1,1,1,1,1,1,1,1,1,2","f12_71 (split, stopped)","trace, refuted K=12 profile",2,0 1 3,"1,1,1,2,2,2,3","1,1,1,2,2,2,3",012,k12tr/t11 split961 (961 verified)
+case52,direct,"0,0,0,0,1,1,1,1,1,1,1,1,1,1,2","f12_71 (split, stopped)","trace, refuted K=12 profile",3,0 1 2,"1,1,1,2,2,2,3","1,1,1,2,2,2,3",012,k12tr/t11 split961 (961 verified)
+case53,direct,"0,0,0,0,1,1,2,1,2,2,3,0,0,0,0",f12_41,direct four-line run,,,,,,cert12_four/f12_41 UNSAT LRAT_VERIFIED proof 45005c03bfbb2347
+case54,direct,"0,0,0,0,1,1,2,3,2,2,1,0,0,0,0",f12_04,direct four-line run,,,,,,cert12_four/f12_04 UNSAT LRAT_VERIFIED proof 1460255994396d31
+case55,direct,"0,0,0,0,1,1,2,4,1,1,0,1,1,0,0",f12_44,direct four-line run,,,,,,cert12_four/f12_44 UNSAT LRAT_VERIFIED proof fed5f6382cd06c11
+case56,direct,"0,0,0,0,1,1,3,3,1,1,0,1,1,0,0",f12_45,direct four-line run,,,,,,cert12_four/f12_45 UNSAT LRAT_VERIFIED proof 1728db9edf0cf3bb
+case57,direct,"0,0,0,0,1,1,3,4,1,1,0,0,0,0,1",f12_37,direct four-line run,,,,,,cert12_four/f12_37 UNSAT LRAT_VERIFIED proof d361b0e5790f5219
+case58,direct,"0,0,0,0,1,2,1,0,4,2,2,0,0,0,0",f12_28,direct four-line run,,,,,,cert12_four/f12_28 UNSAT LRAT_VERIFIED proof bd615a1ef719076c
+case59,direct,"0,0,0,0,1,2,1,1,4,1,1,0,1,0,0",f12_49,direct four-line run,,,,,,cert12_four/f12_49 UNSAT LRAT_VERIFIED proof e5f85b341f3d873b
+case60,direct,"0,0,0,0,1,2,1,2,3,2,0,1,0,0,0",f12_00,direct four-line run,,,,,,cert12_four/f12_00 UNSAT LRAT_VERIFIED proof 3bc39afc66b5cd18
+case61,direct,"0,0,0,0,1,2,2,2,2,3,0,0,0,0,0",f12_05,direct four-line run,,,,,,cert12_four/f12_05 UNSAT LRAT_VERIFIED proof 6668c51c0786e85b
+case62,direct,"0,0,0,0,1,2,2,3,3,1,0,0,0,0,0",f12_06,direct four-line run,,,,,,cert12_four/f12_06 UNSAT LRAT_VERIFIED proof a5b1d69ca2f7833d
+case63,direct,"0,0,0,0,1,3,0,0,3,3,1,1,0,0,0",f12_18,direct four-line run,,,,,,cert12_four/f12_18 UNSAT LRAT_VERIFIED proof 4e662e1abc2e1eea
+case64,direct,"0,0,0,0,1,3,0,0,4,2,1,1,0,0,0",f12_19,direct four-line run,,,,,,cert12_four/f12_19 UNSAT LRAT_VERIFIED proof 3f1d1cdb1a3df124
+case65,direct,"0,0,0,0,1,3,0,1,4,1,0,1,1,0,0",f12_54,direct four-line run,,,,,,cert12_four/f12_54 UNSAT LRAT_VERIFIED proof 87f5ff3796d58bdd
+case66,direct,"0,0,0,0,1,3,1,1,3,1,0,1,0,1,0",f12_52,direct four-line run,,,,,,cert12_four/f12_52 UNSAT LRAT_VERIFIED proof 3ecaf1396b2872a3
+case67,direct,"0,0,0,0,1,3,1,1,4,1,0,0,0,0,1",f12_38,direct four-line run,,,,,,cert12_four/f12_38 UNSAT LRAT_VERIFIED proof c520bc745c48c14b
+case68,direct,"0,0,0,0,2,2,0,0,2,2,1,1,1,1,0",f12_53,direct four-line run,,,,,,cert12_four/f12_53 UNSAT LRAT_VERIFIED proof a2c0c4a313c6f882
+case69,direct,"0,0,0,0,2,2,0,0,2,4,1,1,0,0,0",f12_30,direct four-line run,,,,,,cert12_four/f12_30 UNSAT LRAT_VERIFIED proof 11877187beb64ce9
+case70,direct,"0,0,0,0,2,2,0,0,3,3,1,0,1,0,0",f12_42,direct four-line run,,,,,,cert12_four/f12_42 UNSAT LRAT_VERIFIED proof 1a7d1df19f031c0c
+case71,direct,"0,0,0,0,2,2,0,2,2,2,0,1,1,0,0",f12_50,direct four-line run,,,,,,cert12_four/f12_50 UNSAT LRAT_VERIFIED proof 1095d7b75ea6c510
+case72,direct,"0,0,0,0,2,2,1,0,3,3,0,0,0,1,0",f12_01,direct four-line run,,,,,,cert12_four/f12_01 UNSAT LRAT_VERIFIED proof c2ce105fbcbf9a70
+case73,direct,"0,0,0,0,2,2,1,0,3,3,1,0,0,0,0",f12_20,direct four-line run,,,,,,cert12_four/f12_20 UNSAT LRAT_VERIFIED proof d6d06badc0e32a21
+case74,direct,"0,0,0,0,2,2,1,1,3,3,0,0,0,0,0",f12_07,direct four-line run,,,,,,cert12_four/f12_07 UNSAT LRAT_VERIFIED proof 4b06b99b214f5722
+case75,direct,"0,0,0,0,2,2,1,3,2,2,0,0,0,0,0",f12_08,direct four-line run,,,,,,cert12_four/f12_08 UNSAT LRAT_VERIFIED proof a9acedccf3763c91
+case76,direct,"0,0,0,0,2,3,0,0,3,2,0,0,1,1,0",f12_29,direct four-line run,,,,,,cert12_four/f12_29 UNSAT LRAT_VERIFIED proof 0f5cb9c5a10bfefe
+case77,direct,"0,0,0,0,2,3,0,0,3,2,0,1,0,1,0",f12_51,direct four-line run,,,,,,cert12_four/f12_51 UNSAT LRAT_VERIFIED proof 14b9fe3d6db64a46
+case78,direct,"0,0,0,0,2,3,0,0,3,3,0,0,0,0,1",f12_09,direct four-line run,,,,,,cert12_four/f12_09 UNSAT LRAT_VERIFIED proof acbf88d1e59640df
+case79,direct,"0,0,0,0,2,3,0,0,4,2,0,0,0,0,1",f12_10,direct four-line run,,,,,,cert12_four/f12_10 UNSAT LRAT_VERIFIED proof 3173ad1b8813273f
+case80,g12_a,"0,0,0,0,0,0,1,0,1,1,2,2,2,2,1",,"trace, refuted K=12 profile",0,1 2 3,"0,0,1,2,3,3,3","0,0,1,2,3,3,3",012,cert12/c12_006 split961 (961 verified)
+case80,g12_a,"0,0,0,0,0,0,1,0,1,1,2,2,2,2,1",,"trace, refuted K=12 profile",1,0 2 3,"0,0,1,2,3,3,3","0,0,1,2,3,3,3",012,cert12/c12_006 split961 (961 verified)
+case80,g12_a,"0,0,0,0,0,0,1,0,1,1,2,2,2,2,1",,"trace, refuted K=12 profile",2,0 1 3,"0,0,1,2,3,3,3","0,0,1,2,3,3,3",012,cert12/c12_006 split961 (961 verified)
+case80,g12_a,"0,0,0,0,0,0,1,0,1,1,2,2,2,2,1",,"trace, refuted K=12 profile",3,0 1 2,"1,1,1,2,2,2,3","1,1,1,2,2,2,3",012,k12tr/t11 split961 (961 verified)
+case81,g12_b,"0,0,0,0,1,1,1,1,1,1,0,2,2,2,0",,"trace, refuted K=12 profile",0,1 2 3,"1,1,1,1,3,3,2","1,1,1,1,3,3,2",012,cert12/c12_077 whole (1 verified)
+case81,g12_b,"0,0,0,0,1,1,1,1,1,1,0,2,2,2,0",,"trace, refuted K=12 profile",1,0 2 3,"1,1,1,1,3,3,2","1,1,1,1,3,3,2",012,cert12/c12_077 whole (1 verified)
+case81,g12_b,"0,0,0,0,1,1,1,1,1,1,0,2,2,2,0",,"trace, refuted K=12 profile",2,0 1 3,"1,1,1,1,3,3,2","1,1,1,1,3,3,2",012,cert12/c12_077 whole (1 verified)
+case82,g12_c,"0,0,0,0,2,2,2,2,2,2,0,0,0,0,0",,"trace, refuted K=12 profile",0,1 2 3,"2,2,2,2,2,2,0","2,2,2,2,2,2,0",012,cert12/c12_066 whole (1 verified)
+case82,g12_c,"0,0,0,0,2,2,2,2,2,2,0,0,0,0,0",,"trace, refuted K=12 profile",1,0 2 3,"2,2,2,2,2,2,0","2,2,2,2,2,2,0",012,cert12/c12_066 whole (1 verified)
+case82,g12_c,"0,0,0,0,2,2,2,2,2,2,0,0,0,0,0",,"trace, refuted K=12 profile",2,0 1 3,"2,2,2,2,2,2,0","2,2,2,2,2,2,0",012,cert12/c12_066 whole (1 verified)
+case82,g12_c,"0,0,0,0,2,2,2,2,2,2,0,0,0,0,0",,"trace, refuted K=12 profile",3,0 1 2,"2,2,2,2,2,2,0","2,2,2,2,2,2,0",012,cert12/c12_066 whole (1 verified)

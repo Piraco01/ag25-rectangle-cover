@@ -1,0 +1,29 @@
+# Validation of lizthegrey's cnf7.py (gist 7b9a8330, sha256 72a50d7864ac3ded3b10eb3006f5364f2c2cc4cc1a29ee84cdb4992cbf14764d) before use; 2026-12-16 18:26 UTC
+## validate_group.py
+their maps: 600 listed, 600 distinct, all preserve the 28 transversals and the 3 lines
+our group file: 600 maps, 600 distinct
+our maps preserving THEIR transversal family (same coordinates p=x+5y <-> q=x+3y): 600
+sets equal: True
+## validate_leaders.py (0,0,0,3,3,3,3), root type 5
+closure: compositions 600 subset of group: True ; identity in group: True
+profile-preserving maps 600 ; self maps of root type 199
+leaders: mine 18 theirs 18 equal True
+0005 000d 002d 004d 0065 006d 014d 016d 024d 026d 032d 036d 0b6d 124d 126d 136d 1b6d 5b6d
+## planted_test.py p14b (0,0,0,1,1,1,11), root type 5
+images x roots tested 600 ; satisfying all cross constraints 600
+distinct satisfying images 600 -> SAT 600 UNSAT 0
+non-satisfying images tested 0 -> UNSAT 0 SAT 0
+PASS
+## planted_test.py p14c (0,0,0,2,2,2,8), root type 5
+images x roots tested 1200 ; satisfying all cross constraints 8
+distinct satisfying images 8 -> SAT 8 UNSAT 0
+non-satisfying images tested 3 -> UNSAT 3 SAT 0
+PASS
+## planted_test.py p14d (1,1,1,1,1,1,8), root type 5
+images x roots tested 600 ; satisfying all cross constraints 4
+distinct satisfying images 4 -> SAT 4 UNSAT 0
+non-satisfying images tested 3 -> UNSAT 3 SAT 0
+PASS
+## known answers (run_piece.sh / cnf7 unpinned)
+K=11 (0,0,0,3,3,3,2) root type 5: v11_3332,0,0,0,3,3,3,2,5,-,UNSAT,36.46,LRAT_VERIFIED,6.71,4aae4f3f965b4c58,82bd6f2bb74fbebf,114250835
+K=14 (1,1,1,1,1,1,8) root type 5: SAT; cover_check.py -> COVER_OK; negative control (one rectangle emptied) -> rejected (types)

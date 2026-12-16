@@ -1,4 +1,4 @@
-# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-15; floors: see "Floors at a glance")
+# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-16; floors: see "Floors at a glance")
 
 All results here are computer results. "Exact certificate" = a list of numbers that an independent exact checker
 (integer arithmetic, written separately from the solver) verifies; "search" = an exhaustive search whose log can be
@@ -370,6 +370,11 @@ have no row in U.
   - TheLarkInn's five balanced profiles (07:04, 20414130) are infeasible on three lines at 12 (CaDiCaL, under 4 s each);
   - a direct four-line run at 12 (32,162 cases under a dihedral symmetry of order 8) was started; a sample of 24 was refuted;
     the full result is not reported yet.
+  **Our solver certificate (2026-12-16, results/cert12, anchors/cert12; LRAT, not Lean):** four lines need 13, in
+  lizthegrey's four children of 11ebbf1c29b3 (two-line table covered; three lines need 12; 187/187 three-line profiles;
+  83/83 four-line cases: 58 direct, 23 by trace, 2 both). One trace, (0,0,0,3,3,3,3), was settled with lizthegrey's
+  cnf7.py cross encoder (18 leader roots, all verified), after our own checks of it. fl4enum over all 1,236,826 orbits
+  with our tables leaves 58, each with a checked direct run.
   If it closes: four lines need 13, so in a 14-cover at most one rectangle has its rows on any one line
   (TheLarkInn 07:34, 20414788). If four lines need 14: no rectangle of a 14-cover has collinear rows. If they need 15: no 14-cover.
 - Four-touch lemma (coolman-377 08:39, 20416495): a line touched by exactly four rectangles has all four private to it. With
