@@ -1,0 +1,10 @@
+closed row sets (S nonempty): 360906; with nonempty columns: 360905; max area 54
+  area 40: 73500
+  area 42: 116300
+  area 44: 9000
+  area 45: 44000
+  area 48: 35000
+  area 49: 12000
+  area 50: 7200
+  area 54: 1000
+rectangles 13; all-zero True; closed True; union 537; total area 684

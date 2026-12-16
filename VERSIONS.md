@@ -17,6 +17,7 @@ Last checked: 2026-12-16.
 | tools/three_lines/cert12_check.py (replay of results/cert12 for anchors/cert12) | v1 | 49e846877a911fb3 | (new) | in use |
 | tools/three_lines/check_children.py (our tables vs lizthegrey's four children) | v1 | 66edf614e27def9b | (new) | in use (results/cert12) |
 | tools/three_lines/lizenc/ (validation + runner for lizthegrey's cnf7.py): validate_group.py, validate_leaders.py, planted_test.py, cover_check.py, run_piece.sh | v1 | f563935e5236baba, c3bc63c5c917a9ea, f48fe989e2f43b5c, d39147dfa5d8287d, 2f2502e8ada13cc2 | (new) | in use (results/cert12/lizenc) |
+| tools/closedrect/ (closed-rectangle count; rectangle-list check): closedcount.cpp, witness_check.py | v1 | 84f7a4f7454fd1cf, e3e1b37ff4164386 | (new) | check only (results/closedrect_check_1216) |
 | tools/pbtest/ (OPB encoder + checks for the counting-solver test): pbenc.py, checkpb.py, valbatch.py, runone.py | pbenc v2 (others v1) | 92d474f56a610590, bf758efba831249f, ac568cb012362a6b, 76dd7b96acac33d3 | pbenc v1 785229f2ed0b3e56 (pbenc_v1.py) | test only (results/pbtest_1216) |
 | tools/three_lines/verify_split.py (checks a v3 split result: exhaustive pieces, verdicts, CNF regeneration) | v1 | af6de17757402b88 | (new) | in use 2026-12-15 (results/three_lines_k12) |
 | results/genq_frame/floor_q.py (frame floor, any q) | v1 | 582418126d3f2872 | (new) | in use 2026-12-14 |

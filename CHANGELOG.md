@@ -6,6 +6,13 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-16: closed-rectangle check (results/closedrect_check_1216)
+
+- **closedrect/closedcount.cpp v1 (new), ours:** counts the closed rectangles over all 2^25 row sets, with max area
+  and area histogram.
+- **closedrect/witness_check.py v1 (new), ours:** checks a rectangle list (all-zero, closed, union, area). Used on
+  tux-00's 537 witness.
+
 ## 2026-12-16: counting-solver test tools (results/pbtest_1216)
 
 - **pbtest/pbenc.py v2, ours:** mode `xcut` adds cross-line counting (area caps per rectangle, line and point; cross-line
