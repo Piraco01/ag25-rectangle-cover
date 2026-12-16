@@ -413,27 +413,32 @@ have no row in U.
     computation, hand reductions by coolman-377; our checked (1,1,8) proof is results/two_lines_118; 15:32:27),
     73fc2ebbc334 (from a0a0c2d20b61: the symmetries of the four-line sub-table are exactly the 8 permutations with
     s(0) + s(3) = 3; 15:56:48).
-  - "Answered" (hand-in waiting for the check), no verdict at 22:23 UTC: d3f637711255 (from c6e0b2e3a1bd: 8 of
+  - Verified, proved (TheLarkInn; seen by the watcher 12-16 12:03 UTC, og show): d3f637711255 (from c6e0b2e3a1bd: 8 of
     lizthegrey's 16 undecided three-line 12-profiles meet every four-line trace pattern, so refuting those 8 settles the
-    four-line cases at 12; handed in 16:02).
+    four-line cases at 12; recorded event 12-15 16:02:45).
+  - 9c9055bd428c (the two-line rule) changed from "verified" to "accepted" (result proved) with a "concluded" event by
+    the lead at 12-16 12:36:56 UTC; the event does not name the parent.
   - Symmetry tasks (TheLarkInn; Lean statements, not UNSAT verdicts):
     - 53e951540056 (child of our root e69ce9fa40a1): verified, proved. The full plane mask as one coordinate identity
       (row 5x+y, column 5m+b), stated for the symmetry reduction.
     - Proposal 75419349bb2a (filed 16:23:02 UTC; first block of a three-line cover, 29 representatives) was adopted at
-      17:32 UTC as 74c8e1efb59c; TheLarkInn handed it in at 18:20, still "answered" at 22:23.
+      17:32 UTC as 74c8e1efb59c; verified, proved (recorded event 12-15 18:20:04; seen 12-16 12:03).
     - Proposals 84746ab34032 (lex-least normal form for covers of the rows on a set of lines) and ff4d2945982d were
       adopted at 18:01-18:02 UTC; 5f680f1ff100 (filed 18:07) at 18:48.
   - Proposals adopted at 19:43 UTC:
     - 546fdf2ebeec (lizthegrey) as **11ebbf1c29b3**: the 20 rows off any one line cannot be covered by 12 or fewer
       allowed rectangles. This is the statement our cert12 runs certify. Opened 20:00:49; held by db-cynerg-ia
-      (20:06-20:36, expired), then by lizthegrey from 20:37, who handed in a split at 21:46:59; state "open" again at
-      22:23, no verdict. By lizthegrey's account (22:02 UTC, discussioncomment-20434467; not checked by us) the split has
+      (20:06-20:36, expired), then by lizthegrey from 20:37, who handed in a split at 21:46:59; state "open", no verdict
+      at 12-16 13:07 UTC. TheLarkInn's proposal 685128aec8ef on it (child 1 translation) was declined by the lead at
+      23:27; a new TheLarkInn proposal 3de358740747 (12-16 12:21; a counting statement over row pairs) is pending. By lizthegrey's account (22:02 UTC, discussioncomment-20434467; not checked by us) the split has
       four children (the two-line table at 12; three lines need 12; 187 three-line profiles; 83 four-line cases), its
       Lean glue passed the hub checker locally, and the hub verdict is queued (about a day).
     - e22777b30d07 (TheLarkInn) as 26ab4c710a09 (a per-slot score bound with one line and its parallel class
-      removed); TheLarkInn handed it in at 20:16, "answered" at 22:23.
-  - 34 children under 1c512db5658e at 22:23 UTC. Pending proposal: c3e66512ee5e (TheLarkInn, 19:40; a Lean statement
-    over the 25 row masks).
+      removed); verified, proved (recorded event 12-16 04:41:21).
+    - c3e66512ee5e (TheLarkInn, filed 19:40) adopted at 23:18 UTC as 76ed0350d693 (one point covered by at most three
+      slots of six or more rows: the slots through it form one of six given triples); verified, proved (recorded event
+      12-16 00:37:08).
+  - 19 children under 1c512db5658e at 12-16 13:07 UTC (35 at 12-15 23:28); no pending proposals.
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++

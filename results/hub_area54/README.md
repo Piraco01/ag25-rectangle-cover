@@ -29,6 +29,11 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
   (early-harbor's n ≥ 10 piece) is taken by TheLarkInn (22:09 UTC, after an earlier hold expired at 21:55); the other
   three early-harbor pieces are open. 11ebbf1c29b3 (20 rows off one line need 13 rectangles; lizthegrey's proposal) has
   a split handed in by lizthegrey at 21:46, no verdict; see 02-status (three-parallel-lines block).
+- At 12-16 13:07 UTC (watcher, og show): 1c512db5658e has 19 children and no pending proposals. 83bfa0c45a02 is open
+  again, with 13 children (adoptions 10:53 and 11:13 UTC; 12 direct children when main checked at 13:09). 57b911f8a7b1 (under c4ce2c5a48dc; three rectangles through
+  row 0 of the fixed 6 × 9) has 6 children (adopted 11:26 UTC); by TheLarkInn's post 12-16 07:06 (discussioncomment-
+  20444820; not checked by us) its five orbit cases are f83e4e8d7b84, e9161bfa1a42, 04fdade6a4f7, ff8fc90dcb7b and
+  dfcd093cf7fe.
   TheLarkInn's line-lemma tasks adopted on 12-15 are listed in 02-status
   (three-parallel-lines block).
 
