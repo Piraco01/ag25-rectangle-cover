@@ -434,8 +434,17 @@ have no row in U.
     - 546fdf2ebeec (lizthegrey) as **11ebbf1c29b3**: the 20 rows off any one line cannot be covered by 12 or fewer
       allowed rectangles. This is the statement our cert12 runs certify. Opened 20:00:49; held by db-cynerg-ia
       (20:06-20:36, expired), then by lizthegrey from 20:37, who handed in a split at 21:46:59; state "open", no verdict
-      at 12-16 13:07 UTC. TheLarkInn's proposal 685128aec8ef on it (child 1 translation) was declined by the lead at
-      23:27; a new TheLarkInn proposal 3de358740747 (12-16 12:21; a counting statement over row pairs) is pending. By lizthegrey's account (22:02 UTC, discussioncomment-20434467; not checked by us) the split has
+      at 12-16 18:55 UTC. TheLarkInn's proposal 685128aec8ef on it (child 1 translation) was declined by the lead at
+      23:27. Its children at 12-16 18:55 UTC (watcher, og show):
+      - TheLarkInn's proposal 3de358740747 (filed 12-16 12:21; a one-line separation count) was adopted at 16:32 UTC
+        as f4a87f56298f; **verified, proved** by tommaso-cesari (submitted 18:13:42, recorded 18:14:20 UTC).
+      - coolman-377's proposal ab887b7213ca (filed 15:06; the padding step: no cover of length n gives the bound n+1,
+        with n = 12 for this task) was adopted at 18:30 UTC as 95e39a002018; open since 18:48.
+      - 11ebbf1c29b3 was also linked (16:11 UTC) as a child of 039fab3cbd7a (piece 1 of 4 of a certified cut of the
+        area-54 task, under 1c512db5658e), whose split was adopted at 16:11. That split's row-deletion premise
+        819f07a11ec8 (TheLarkInn; the board outside any one row needs at least 14 rectangles) is verified, proved
+        (recorded 16:12). By TheLarkInn's post (16:41 UTC, discussioncomment-20458348; not checked by us),
+        11ebbf1c29b3 is the only remaining premise on that route. By lizthegrey's account (22:02 UTC, discussioncomment-20434467; not checked by us) the split has
       four children (the two-line table at 12; three lines need 12; 187 three-line profiles; 83 four-line cases), its
       Lean glue passed the hub checker locally, and the hub verdict is queued (about a day).
     - e22777b30d07 (TheLarkInn) as 26ab4c710a09 (a per-slot score bound with one line and its parallel class
@@ -443,7 +452,8 @@ have no row in U.
     - c3e66512ee5e (TheLarkInn, filed 19:40) adopted at 23:18 UTC as 76ed0350d693 (one point covered by at most three
       slots of six or more rows: the slots through it form one of six given triples); verified, proved (recorded event
       12-16 00:37:08).
-  - 19 children under 1c512db5658e at 12-16 13:07 UTC (35 at 12-15 23:28); no pending proposals.
+  - 19 children under 1c512db5658e at 12-16 18:55 UTC (35 at 12-15 23:28); one pending proposal, a841642f0ffe
+    (TheLarkInn, filed 16:20 UTC).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++

@@ -34,6 +34,11 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
   row 0 of the fixed 6 × 9) has 6 children (adopted 11:26 UTC); by TheLarkInn's post 12-16 07:06 (discussioncomment-
   20444820; not checked by us) its five orbit cases are f83e4e8d7b84, e9161bfa1a42, 04fdade6a4f7, ff8fc90dcb7b and
   dfcd093cf7fe.
+- At 12-16 18:55 UTC (watcher, og show): 1c512db5658e has 19 children and one pending proposal (a841642f0ffe,
+  TheLarkInn, 16:20). 83bfa0c45a02 has 7 direct children; 57b911f8a7b1 has 5. 039fab3cbd7a (piece 1 of 4 of a
+  certified cut, under 1c512db5658e) has an adopted split (16:11 UTC) with 7 children, among them 11ebbf1c29b3; its
+  premise 819f07a11ec8 (TheLarkInn) is verified, proved. 11ebbf1c29b3's own children: see 02-status
+  (three-parallel-lines block).
   TheLarkInn's line-lemma tasks adopted on 12-15 are listed in 02-status
   (three-parallel-lines block).
 
