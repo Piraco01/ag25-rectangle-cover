@@ -375,6 +375,10 @@ have no row in U.
   83/83 four-line cases: 58 direct, 23 by trace, 2 both). One trace, (0,0,0,3,3,3,3), was settled with lizthegrey's
   cnf7.py cross encoder (18 leader roots, all verified), after our own checks of it. fl4enum over all 1,236,826 orbits
   with our tables leaves 58, each with a checked direct run.
+  **Independent replay** by coolman-377 (21:46 UTC, discussioncomment-20465609): case01, case02 and case80-82 passed
+  (all 16 recorded projections recomputed; job ids matched to the published UNSAT / LRAT_VERIFIED rows, incl. the 18
+  leader roots); the 58 survivors = the 58 direct-only orbits confirmed. Their limit: the mappings and result records,
+  not the LRAT proofs themselves (raw proofs are on our PC).
   If it closes: four lines need 13, so in a 14-cover at most one rectangle has its rows on any one line
   (TheLarkInn 07:34, 20414788). If four lines need 14: no rectangle of a 14-cover has collinear rows. If they need 15: no 14-cover.
 - Four-touch lemma (coolman-377 08:39, 20416495): a line touched by exactly four rectangles has all four private to it. With
@@ -475,6 +479,11 @@ have no row in U.
         and their 13-rectangle witness reaching 537 cells (area 684) are all confirmed.
       - Still open: 537 is a local-search value, not a bound.
       - The bound is sufficient for no-14, not necessary.
+      - **coolman-377 relaxed the target to 557** (21:46 UTC, discussioncomment-20465613): the cells covered only by
+        rectangle i are disjoint over i, so some rectangle has at most floor(600/14) = 42 of them. Deleting it leaves
+        13 rectangles covering at least 558 cells, so a certified bound of 557 for 13 rectangles excludes every
+        14-cover; 558 with a lemma forcing at least 13 multiply covered cells. Arithmetic checked by us. The gap to
+        the 537 found is now 20 cells.
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++

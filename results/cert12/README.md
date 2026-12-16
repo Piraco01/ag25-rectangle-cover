@@ -140,6 +140,16 @@ It takes about 20 seconds. **Expected `RESULT` lines:**
 - a missing root, a failed root check, and a root pin swapped for a non-leader in the cnf7 source;
 - a removed child-3 profile, a removed two-line entry, and a removed four-line case in the children check.
 
+## Independent replay
+
+On 2026-12-16 at 21:46 UTC, coolman-377 replayed the record for case01, case02 and case80-82 and it passed
+(discussioncomment-20465609):
+- all 16 recorded projections were recomputed from the omitted line and the retained order;
+- the job ids were matched to the published UNSAT / LRAT_VERIFIED rows, including the 18 leader roots;
+- the 58 survivors were confirmed equal to the 58 direct-only orbits.
+
+The replay checks the mappings and the result records. It does not check the LRAT proofs, which are on our PC.
+
 ## What this is not
 
 - **Not a Lean proof of 11ebbf1c29b3.** The hub needs Lean for each child; our proofs are LRAT checked by lrat-check.
