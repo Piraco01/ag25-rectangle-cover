@@ -1,7 +1,7 @@
 {
  "name": "cert12",
  "made": "2026-12-16",
- "claim": "",
+ "claim": "Solver certificate (LRAT checked by lrat-check; not Lean) for hub 11ebbf1c29b3 'four lines need 13', in lizthegrey's four children: child 1 two-line table covered; child 2 three lines need 12 (12,376/12,376); child 3 187/187 three-line profiles refuted; child 4 83/83 four-line cases settled (58 direct, 23 by trace, 2 both); fl4enum over all 1,236,826 four-line orbits with our tables leaves 58, all with checked direct runs. One trace uses lizthegrey's cnf7.py (sha256 72a50d7864ac3ded3b10eb3006f5364f2c2cc4cc1a29ee84cdb4992cbf14764d, validated: results/cert12/lizenc/validation.txt); children text sha256 d101e0be90436a88a15f0f1584a248260861f621c7d9769a1a30025fca8c7b44.",
  "files": {
   "results/cert12/README.md": "7156957d99b4b3d16581fd83f78254fa4142e2fc518dbf878b51d218cd70d8c3",
   "results/cert12/SHA256SUMS": "6ea21eb065ede8722362c2a5e160a90b4a7f6886edfe993a3e5b6b902810afef",
