@@ -43,3 +43,26 @@ Piraco01 with Claude (AI). **A measurement, not a certificate:** no proof logs w
   give it.
 - We have not separated the effects of the PB lex constraint and the cut constraints on three lines (only `cut` was
   run there).
+
+## Test 2: cross-line counting (pbenc v2, mode `xcut`)
+
+Suggested by Piraco01. Mode `xcut` adds counting constraints to `cut`, all implied by the model. Each bound is a
+brute-force maximum over every row set S of the rectangle's type:
+- **Area caps:** on a rectangle's covered cells, in total, per line and per point.
+- **Cross-line separation:** every ordered pair of points on different lines is separated by some rectangle, with a cap
+  per rectangle and ordered line pair of max s_i (5 - s_j).
+
+The `cut` output of v2 is byte-identical to v1.
+
+| Set | Agreement | xcut | cut | CaDiCaL |
+|---|---|---|---|---|
+| Two lines, all 183 jobs (`val_two_xcut.csv`) | 183/183 (all 59 covers OK) | 59.6 s ((1,1,8): 49.8 s) | 30.9 s | 206.5 s |
+| K = 11: the 10 hardest cases (`k11_hard10_samp300.jobs`, first 10) | 10 timeouts (900 s) | - | 10 timeouts | 28 to 2,070 s |
+| K = 11: 300 random other orbits (seed 20261216) | 300/300 | 507 s | 549 s | 82 s |
+
+**Reading:**
+- The cross-line constraints change little: median xcut/cut 1.24 and xcut/CaDiCaL 0.75 on the sample, yet the totals are
+  dominated by cases where RoundingSat is much slower.
+- None of the 10 hard cases is solved, including (0,0,1,4,2,2,2), which CaDiCaL does in 28 s.
+- Area and separation counts are aggregate (LP-like) facts. lizthegrey's data (discussioncomment-20463644) says no
+  aggregate separates the hard cases, and this test agrees.

@@ -8,6 +8,9 @@ our work log; their dates are the day the version was first used.
 
 ## 2026-12-16: counting-solver test tools (results/pbtest_1216)
 
+- **pbtest/pbenc.py v2, ours:** mode `xcut` adds cross-line counting (area caps per rectangle, line and point; cross-line
+  separation need and caps), all implied. The `cut` output is byte-identical to v1, which is kept as `pbenc_v1.py`.
+  Checked: two lines 183/183; K = 11 sample 300/300 agree; the 10 hard cases time out.
 - **pbtest/pbenc.py v1 (new), ours:** an OPB encoder of the t-line restriction (the tl3sat v1 model). Mode `cut` adds
   lizthegrey's within-line separation counting as two implied constraints.
 - **pbtest/checkpb.py v1 (new), ours:** cover check of a RoundingSat model.
