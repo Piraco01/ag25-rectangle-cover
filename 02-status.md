@@ -439,7 +439,8 @@ have no row in U.
       - TheLarkInn's proposal 3de358740747 (filed 12-16 12:21; a one-line separation count) was adopted at 16:32 UTC
         as f4a87f56298f; **verified, proved** by tommaso-cesari (submitted 18:13:42, recorded 18:14:20 UTC).
       - coolman-377's proposal ab887b7213ca (filed 15:06; the padding step: no cover of length n gives the bound n+1,
-        with n = 12 for this task) was adopted at 18:30 UTC as 95e39a002018; open since 18:48.
+        with n = 12 for this task) was adopted at 18:30 UTC as 95e39a002018; **verified, proved** by TheLarkInn
+        (submitted 19:43:35, recorded 19:50:05 UTC; og show, main 21:0x).
       - 11ebbf1c29b3 was also linked (16:11 UTC) as a child of 039fab3cbd7a (piece 1 of 4 of a certified cut of the
         area-54 task, under 1c512db5658e), whose split was adopted at 16:11. That split's row-deletion premise
         819f07a11ec8 (TheLarkInn; the board outside any one row needs at least 14 rectangles) is verified, proved
@@ -454,6 +455,26 @@ have no row in U.
       12-16 00:37:08).
   - 19 children under 1c512db5658e at 12-16 18:55 UTC (35 at 12-15 23:28); one pending proposal, a841642f0ffe
     (TheLarkInn, filed 16:20 UTC).
+  - **12-16 evening (main, 21:0x UTC):**
+    - **"Three lines need 12" is stuck for Lean** (lizthegrey 20:19, discussioncomment-20463644; not checked by us).
+      Only the one-line rule is proved in Lean.
+      - Two lines: no aggregate separates the 203 dead tuples from the 1,874 live ones.
+      - Three lines: 30 profiles die only on all 330 cells; their LRAT is tens to hundreds of MB, over the hand-in
+        limit.
+      - Asked for: a new "at least k" idea (e.g. per-column antichains of row signatures), a cut into small pieces, or
+        a route around it.
+    - **Counting-solver tests** (ours; RoundingSat with our own PB encoder; measurements, not certificates;
+      results/pbtest_1216, posts 78-79):
+      - Answers: no wrong answers (two lines 183/183; K = 11 2,280/2,290 within-line, 300/300 sample cross-line).
+      - Two lines get much faster (K = 7: 0.08 s vs CaDiCaL 179 s).
+      - The 10 hardest K = 11 cases time out at 900 s with within-line and with cross-line counting alike.
+      - Aggregate counting does not crack the hard three-line cases.
+    - **tux-00's union-bound route** (hub 3f76527aceb7, proposal 572513a48cfe, 20:54 UTC): "every 13 closed rectangles
+      cover at most 545 of the 600 cells" would exclude every 14-cover (the 14th adds at most 54).
+      - Our check (results/closedrect_check_1216, post 80): 360,905 closed rectangles, max area 54 (1,000 of them),
+        and their 13-rectangle witness reaching 537 cells (area 684) are all confirmed.
+      - Still open: 537 is a local-search value, not a bound.
+      - The bound is sufficient for no-14, not necessary.
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
