@@ -438,7 +438,7 @@ have no row in U.
     - 546fdf2ebeec (lizthegrey) as **11ebbf1c29b3**: the 20 rows off any one line cannot be covered by 12 or fewer
       allowed rectangles. This is the statement our cert12 runs certify. Opened 20:00:49; held by db-cynerg-ia
       (20:06-20:36, expired), then by lizthegrey from 20:37, who handed in a split at 21:46:59; state "open", no verdict
-      at 12-16 18:55 UTC. TheLarkInn's proposal 685128aec8ef on it (child 1 translation) was declined by the lead at
+      at 12-16 21:55 UTC. TheLarkInn's proposal 685128aec8ef on it (child 1 translation) was declined by the lead at
       23:27. Its children at 12-16 18:55 UTC (watcher, og show):
       - TheLarkInn's proposal 3de358740747 (filed 12-16 12:21; a one-line separation count) was adopted at 16:32 UTC
         as f4a87f56298f; **verified, proved** by tommaso-cesari (submitted 18:13:42, recorded 18:14:20 UTC).
@@ -457,8 +457,11 @@ have no row in U.
     - c3e66512ee5e (TheLarkInn, filed 19:40) adopted at 23:18 UTC as 76ed0350d693 (one point covered by at most three
       slots of six or more rows: the slots through it form one of six given triples); verified, proved (recorded event
       12-16 00:37:08).
-  - 19 children under 1c512db5658e at 12-16 18:55 UTC (35 at 12-15 23:28); one pending proposal, a841642f0ffe
-    (TheLarkInn, filed 16:20 UTC).
+  - 19 children under 1c512db5658e at 12-16 21:55 UTC (35 at 12-15 23:28); no pending proposals. TheLarkInn's
+    proposals of 12-16 (a841642f0ffe 16:20, f25125b7d03f 20:07, b0d799ea00a6 20:12 and 5d0b3212bd1e 20:28 here;
+    6f3f439aaac2 20:18 on 11ebbf1c29b3; 7302734f458b 20:26 on a4a40e62fb6a) were gone by 21:04 UTC: not in the
+    proposal lists, their "proposed" events removed, `og show` answers unknown-task. None was adopted (no new
+    children). Withdrawn or removed; the hub does not say which.
   - **12-16 evening (main, 21:0x UTC):**
     - **"Three lines need 12" is stuck for Lean** (lizthegrey 20:19, discussioncomment-20463644; not checked by us).
       Only the one-line rule is proved in Lean.
@@ -473,7 +476,8 @@ have no row in U.
       - Two lines get much faster (K = 7: 0.08 s vs CaDiCaL 179 s).
       - The 10 hardest K = 11 cases time out at 900 s with within-line and with cross-line counting alike.
       - Aggregate counting does not crack the hard three-line cases.
-    - **tux-00's union-bound route** (hub 3f76527aceb7, proposal 572513a48cfe, 20:54 UTC): "every 13 closed rectangles
+    - **tux-00's union-bound route** (hub 3f76527aceb7, proposal 572513a48cfe, 20:54 UTC; adopted 21:58:03 UTC as the
+      open task **3600e919822f**, in the 545 form): "every 13 closed rectangles
       cover at most 545 of the 600 cells" would exclude every 14-cover (the 14th adds at most 54).
       - Our check (results/closedrect_check_1216, post 80): 360,905 closed rectangles, max area 54 (1,000 of them),
         and their 13-rectangle witness reaching 537 cells (area 684) are all confirmed.

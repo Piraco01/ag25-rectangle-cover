@@ -39,6 +39,15 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
   certified cut, under 1c512db5658e) has an adopted split (16:11 UTC) with 7 children, among them 11ebbf1c29b3; its
   premise 819f07a11ec8 (TheLarkInn) is verified, proved. 11ebbf1c29b3's own children: see 02-status
   (three-parallel-lines block).
+- At 12-16 21:55 UTC (watcher, og show): 1c512db5658e has 19 children and no pending proposals (TheLarkInn's
+  proposals of 12-16 were gone by 21:04 UTC; see 02-status). 83bfa0c45a02 has 7 direct children, 57b911f8a7b1 has 5,
+  039fab3cbd7a has 7 (no events since 16:11). 3f76527aceb7 (14 slots at area 680) is open with no pending proposal
+  and three children (main, og show 22:0x):
+  - 5a786fa6b14f.
+  - a4a40e62fb6a: added by the lead 19:09 UTC; the 8 × 5 minimum rectangle with two area-54 and seven area-50 slots.
+    Held by devtrf (taken 19:51, 20:36 and 21:37 UTC; the leases between expired).
+  - **3600e919822f**: tux-00's proposal 572513a48cfe, adopted 21:58:03 UTC. Must 13 maximal rectangles leave at least
+    55 cells uncovered? Give a certified bound or 13 row masks covering 546 or more cells. Open.
   TheLarkInn's line-lemma tasks adopted on 12-15 are listed in 02-status
   (three-parallel-lines block).
 
