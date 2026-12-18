@@ -1,0 +1,2 @@
+open 2512 closed by (a) 653 by (b) 0
+at W = 687: open 710 closed 653 left 57
