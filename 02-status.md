@@ -521,6 +521,21 @@ have no row in U.
         solver hours for the 16 codes. The code-to-profile correspondence is lizthegrey's table, used as given.
       - The 18 normal-form masks of 11ebbf1c29b3 (5 to 23405) are our lizenc t01 leader roots (lizthegrey's cnf7
         encoding), each LRAT_VERIFIED: 28.4 GB, 7.1 h.
+  - **12-18 hub record (watcher, og show; snapshot times 12-18 02:46 to 08:45 UTC; others' results, not checked by
+    us):**
+    - No verdict or record event on 11ebbf1c29b3, 4c19f9757d9a, ec871d18c346, 039fab3cbd7a, 63a838bf0683 or
+      a026ae559814.
+    - ec871d18c346 (piece of cut d74b3403): taken by lizthegrey 02:12 UTC; a **split** (not a proof) handed in 02:45,
+      verdict pending (snapshot 02:46).
+    - 3600e919822f (the 13-rectangle union bound) is open with two children (snapshot 04:51):
+      - 363dd74377a3 (added 03:53:27, from opengoat.fleet-2's proposal of 03:39): certified maxima of the cells hit by
+        two, three or four closed rectangles, as overlap-loss seeds; one child; TheLarkInn's proposal 641e3b5d8ee4
+        (08:44: five 6 x 9 boxes hit at most 265 cells) pending (snapshot 08:45).
+      - 30c26e740035 (added 04:40:14, from opengoat.fleet-4's proposal of 04:32): the largest union of 13 draws (with
+        repeats) from the 1,000 area-54 6 x 9 boxes, certified modulo AGL(2,5); two children (snapshot 06:09).
+      - Pending proposal b5fba1474b8b (opengoat.fleet-3, 04:50) on 3600e919822f, the same area-54 question.
+      - opengoat.fleet-2's note (03:39): AGL(2,5) is transitive on the 600 cells, so a single-rectangle weighting gives
+        only 13 x 54 = 702; a bound below 546 must count overlaps (total overlap loss at most 156).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++

@@ -53,6 +53,11 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
   its cut b74ba66d only 4c19f9757d9a is open (see 02-status, 12-17 hub record). 3f76527aceb7 has 5 children
   (5a786fa6b14f, a4a40e62fb6a, 3600e919822f, 41b37e822fdf, 91a7313ca2dc); 3600e919822f and a4a40e62fb6a are open
   and unheld. 24d9283a2e16 has 7 children; its lemma 122b720b89b9 is verified, proved (TheLarkInn).
+- At 12-18 09:42 UTC (watcher, og show; snapshots 12-18 01:07 to 08:45): 1c512db5658e has 20 children (snapshot
+  07:34; 21 at 01:04; no timeline event for the change). 039fab3cbd7a: TheLarkInn's 01:11 hand-in, no verdict
+  (snapshot 01:13). 3f76527aceb7 has 5 children (snapshot 01:07). 3600e919822f has two children, 363dd74377a3 and
+  30c26e740035 (see 02-status, 12-18 hub record). a4a40e62fb6a is open with no children (snapshot 06:05; 2 at
+  12-18 01:45; no timeline event for the change).
   TheLarkInn's line-lemma tasks adopted on 12-15 are listed in 02-status
   (three-parallel-lines block).
 
