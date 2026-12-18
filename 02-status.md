@@ -539,14 +539,18 @@ have no row in U.
         only 13 x 54 = 702; a bound below 546 must count overlaps (total overlap loss at most 156).
     - Pending proposals at 12-18 14:2x UTC (og show, snapshots 10:48 to 13:53; all by TheLarkInn, none adopted; Lean
       statements over the 25 row masks, not checked by us):
-      - 1c512db5658e: c56b5b99f84f (10:11) and fa33eac21a48 (10:47); what they would close is in
-        results/area50_c56b_check_1218.
+      - 1c512db5658e: c56b5b99f84f (10:11), fa33eac21a48 (10:47) and 1b86f8a2f5b1 (14:29; (a) W = 687 forces a
+        6 x 9 slot); what they would close is in results/area50_c56b_check_1218 and the Largest 50 row.
+      - 24d9283a2e16: 6b9c6b512a5a (15:24), on a cell shared by two 6 x 9 boxes and 5 x 10 rectangles.
       - 30c26e740035: 46152391760d (13:52), on families of 6 x 9 boxes.
       - 421878ef78c1 (piece 2 of 2 of a certified cut of the area-54 task): 351142a450c0 (06:24), b2ebfe5f2f7e
         (12:24; upgradeNormalForm, a normalization of the 5 x 10 rectangles by TheLarkInn's account) and af5b5b2a58ba
         (13:53).
     - Still no verdict at 14:2x UTC on ec871d18c346 (snapshot 02:46), 039fab3cbd7a (01:13), 11ebbf1c29b3 (02:46) or
       4c19f9757d9a (03:13).
+    - 71a4a6d42019 (child of 363dd74377a3; the largest union of three maximal rectangles) accepted, concluded 15:43
+      UTC: Nithuya's value 162 = 3 x 54 (no all-zero rectangle has area above 54; checked by a row-set branch and bound
+      and a full pass over all 2^25 - 1 row sets, 1,000 maximizers, the 6 x 9 boxes; theirs, not reproduced by us).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
