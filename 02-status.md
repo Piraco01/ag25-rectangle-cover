@@ -514,11 +514,6 @@ have no row in U.
     - 8cc8e119db9c (lizthegrey's certificate-size survey) accepted. By lizthegrey (12-17 01:10 UTC,
       discussioncomment-20469623, quoting hub support): the hand-in limit is 1 MiB per file, up to 500 files and
       64 MiB per hand-in; the 512 KiB figure is withdrawn.
-    - **Ours (main, 12-18 02:10 UTC, post 82, results/liz71_check_1218):** every profile of all 71 codes of
-      4c19f9757d9a, including the 16 codes lizthegrey left unresolved at 600 s (51 of 288 profiles), is refuted in our
-      checked K = 12 record (results/cert12), up to permuting the three lines: 147.6 GB of LRAT for the 16 codes.
-      lizthegrey's 18 normal-form masks of 11ebbf1c29b3 (12-17 21:43) are our lizenc t01 leader roots, all
-      LRAT_VERIFIED (28.4 GB). Solver certificates, not Lean; far over the hand-in limits as they stand.
     - **Ours, against these pieces** (results/liz71_check_1218, tools/three_lines/liz71_compare.py v1, post 82,
       comment 20501689; solver certificates, not Lean):
       - All 71 codes of 4c19f9757d9a, including the 16 lizthegrey left unresolved (51 of 288 profiles), are refuted
