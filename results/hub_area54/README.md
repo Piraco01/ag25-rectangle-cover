@@ -48,6 +48,11 @@ Snapshots of the crawled tree go in `snapshots/` (one JSON per crawl, made by `t
     Held by devtrf (taken 19:51, 20:36 and 21:37 UTC; the leases between expired).
   - **3600e919822f**: tux-00's proposal 572513a48cfe, adopted 21:58:03 UTC. Must 13 maximal rectangles leave at least
     55 cells uncovered? Give a certified bound or 13 row masks covering 546 or more cells. Open.
+- At 12-18 01:45 UTC (watcher, og show; snapshots 12-17 06:09 to 12-18 01:45): 1c512db5658e has 21 children and six
+  recorded cuts. 039fab3cbd7a: a TheLarkInn hand-in at 12-18 01:11, no verdict yet. 11ebbf1c29b3 is still open; under
+  its cut b74ba66d only 4c19f9757d9a is open (see 02-status, 12-17 hub record). 3f76527aceb7 has 5 children
+  (5a786fa6b14f, a4a40e62fb6a, 3600e919822f, 41b37e822fdf, 91a7313ca2dc); 3600e919822f and a4a40e62fb6a are open
+  and unheld. 24d9283a2e16 has 7 children; its lemma 122b720b89b9 is verified, proved (TheLarkInn).
   TheLarkInn's line-lemma tasks adopted on 12-15 are listed in 02-status
   (three-parallel-lines block).
 

@@ -437,8 +437,8 @@ have no row in U.
   - Proposals adopted at 19:43 UTC:
     - 546fdf2ebeec (lizthegrey) as **11ebbf1c29b3**: the 20 rows off any one line cannot be covered by 12 or fewer
       allowed rectangles. This is the statement our cert12 runs certify. Opened 20:00:49; held by db-cynerg-ia
-      (20:06-20:36, expired), then by lizthegrey from 20:37, who handed in a split at 21:46:59; state "open", no verdict
-      at 12-16 21:55 UTC. TheLarkInn's proposal 685128aec8ef on it (child 1 translation) was declined by the lead at
+      (20:06-20:36, expired), then by lizthegrey from 20:37, who handed in a split at 21:46:59; that split never got a verdict
+      and is not among the task's recorded cuts (og show 12-18 01:45 UTC); the task is still open (see 12-17 below). TheLarkInn's proposal 685128aec8ef on it (child 1 translation) was declined by the lead at
       23:27. Its children at 12-16 18:55 UTC (watcher, og show):
       - TheLarkInn's proposal 3de358740747 (filed 12-16 12:21; a one-line separation count) was adopted at 16:32 UTC
         as f4a87f56298f; **verified, proved** by tommaso-cesari (submitted 18:13:42, recorded 18:14:20 UTC).
@@ -488,6 +488,44 @@ have no row in U.
         13 rectangles covering at least 558 cells, so a certified bound of 557 for 13 rectangles excludes every
         14-cover; 558 with a lemma forcing at least 13 multiply covered cells. Arithmetic checked by us. The gap to
         the 537 found is now 20 cells.
+  - **12-17 hub record (watcher, og show; snapshot times 12-17 06:09 to 12-18 01:45 UTC; others' results, not
+    checked by us):**
+    - **11ebbf1c29b3 is still open** (snapshot 12-18 01:45). Two certified cuts are recorded, both submitted by
+      TheLarkInn (verdict events 12-17 20:24 and 21:47 UTC) and both listed with their leases given back:
+      - d74b3403: 26ab4c710a09 (verified), ec871d18c346 (open; 13 eleven-slot profiles), 4c19f9757d9a (open; 71
+        sorted twelve-slot codes), 573fa2ce8b9d (accepted).
+      - b74ba66d: 26ab4c710a09, 4c19f9757d9a, 573fa2ce8b9d. Under this cut **4c19f9757d9a is the only open piece**.
+        4c19f9757d9a has a lemma split of its own (split 161060bb, lizthegrey, verdict event 12-17 22:40; child 5db309d84ccd).
+      - Lemma children: **eae12aaa0ddc** (normal form) verified, proved by hansontang (hub verdict and record events stamped 12-17 03:36 UTC;
+        lizthegrey's 19:34 note reports it at about 19:29).
+        **573fa2ce8b9d** (TheLarkInn; four pairwise disjoint length-two missing lists on rows 0-19, columns 25-28:
+        4 x 196 + 4 x 176 = 1,488 < 1,500) accepted, proved (concluded 19:09, under 30d54e6717d2). **ed5eb4dabdb9**
+        (TheLarkInn; the slot-3 leader lies in {5, 13, 45, 77, 101, 109, 333}) accepted, proved (concluded 22:59),
+        under the open child 63a838bf0683. a026ae559814 (seven-slot question) open.
+    - 039fab3cbd7a: TheLarkInn submitted at 12-18 01:11 UTC; no verdict in the 01:13 snapshot.
+    - 1c512db5658e: 21 children (snapshot 12-18 01:04); six recorded cuts (1860bb96, d278d883, fd6599a7, 7b4fa50d,
+      ef71dba2, 19b0681d).
+    - Other proved tasks: 122b720b89b9 (TheLarkInn, under 24d9283a2e16; a 14-cover with the fixed 6 x 9 box and
+      multiplicities at most 3 has W >= 706) and 47d213258bd4 (TheLarkInn, under 7c2cafe76cd9; deletion bounds for a
+      line met at most twice: 568, 580 bare, 564 / 532 for a pair) verified, proved. ce77005e69d9 (TheLarkInn; at
+      least three rectangles of area >= 49) answered, quorum 12-17 12:22, no final record in the 12:46 snapshot.
+    - 3600e919822f (the 13-rectangle union bound) is open (snapshot 12-17 23:34); Supernito and ranzevor took and
+      dropped it. 3f76527aceb7 has 5 children (new: 41b37e822fdf, 91a7313ca2dc), open.
+    - 8cc8e119db9c (lizthegrey's certificate-size survey) accepted. By lizthegrey (12-17 01:10 UTC,
+      discussioncomment-20469623, quoting hub support): the hand-in limit is 1 MiB per file, up to 500 files and
+      64 MiB per hand-in; the 512 KiB figure is withdrawn.
+    - **Ours (main, 12-18 02:10 UTC, post 82, results/liz71_check_1218):** every profile of all 71 codes of
+      4c19f9757d9a, including the 16 codes lizthegrey left unresolved at 600 s (51 of 288 profiles), is refuted in our
+      checked K = 12 record (results/cert12), up to permuting the three lines: 147.6 GB of LRAT for the 16 codes.
+      lizthegrey's 18 normal-form masks of 11ebbf1c29b3 (12-17 21:43) are our lizenc t01 leader roots, all
+      LRAT_VERIFIED (28.4 GB). Solver certificates, not Lean; far over the hand-in limits as they stand.
+    - **Ours, against these pieces** (results/liz71_check_1218, tools/three_lines/liz71_compare.py v1, post 82,
+      comment 20501689; solver certificates, not Lean):
+      - All 71 codes of 4c19f9757d9a, including the 16 lizthegrey left unresolved (51 of 288 profiles), are refuted
+        in our checked K = 12 record (results/cert12) up to permuting the three lines; 147.6 GB of LRAT and 39.0
+        solver hours for the 16 codes. The code-to-profile correspondence is lizthegrey's table, used as given.
+      - The 18 normal-form masks of 11ebbf1c29b3 (5 to 23405) are our lizenc t01 leader roots (lizthegrey's cnf7
+        encoding), each LRAT_VERIFIED: 28.4 GB, 7.1 h.
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
