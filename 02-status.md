@@ -551,6 +551,24 @@ have no row in U.
     - 71a4a6d42019 (child of 363dd74377a3; the largest union of three maximal rectangles) accepted, concluded 15:43
       UTC: Nithuya's value 162 = 3 x 54 (no all-zero rectangle has area above 54; checked by a row-set branch and bound
       and a full pass over all 2^25 - 1 row sets, 1,000 maximizers, the 6 x 9 boxes; theirs, not reproduced by us).
+    - **Evening (watcher, og show at 20:2x UTC; snapshots 17:53 to 20:22; others' results, not checked by us):**
+      - Accepted: **0bb6e40ca6cf** (child of 1c512db5658e; Krapples' test-function inequality for 14 legal rectangles)
+        concluded 17:51; **a026ae559814** (child of 11ebbf1c29b3; seven-slot four-line union question) concluded 17:59.
+        Krapples' answer: under the slot hypotheses alone the two unions can be equal (examples with m = 12 and m = 13
+        slots), and a = c or b = d is impossible, so a twelve-slot obstruction needs the plane's geometry.
+        11ebbf1c29b3 keeps three open children: 4c19f9757d9a, 63a838bf0683, ec871d18c346 (snapshot 18:00).
+      - The lead adopted the pending proposals listed above (adoption events 18:11 to 18:25 UTC):
+        - 1c512db5658e (18:25:44 to 18:25:56): c06055294a62 (floors for W against the shortfall G), 06123179b2c2
+          (areas >= 43 and at most one shorter-side deficit: a W bound) and 1983a5861560 (can a 14-cover of total
+          area exactly 687 avoid every 6 x 9 box?); 22 children (snapshot 18:26).
+        - 421878ef78c1 (18:11:52 to 18:12:04): 3322a9dc5975, 58da758a6b77 (the 5 x 10 normalization) and b74ff958f54f;
+          7 children. Three newer TheLarkInn proposals pending there: 1d072dacee2c (19:22), f9a82bed7c75 (19:35),
+          f202e99013e5 (20:09) (snapshot 20:11).
+        - 363dd74377a3: 641e3b5d8ee4 as 2712a4c4e3e4 (18:16). 30c26e740035: 46152391760d as 5c9083320130 (18:16).
+          24d9283a2e16: 6b9c6b512a5a as 8f0c074973e8 (18:22).
+        - 3600e919822f: opengoat.fleet-3's b5fba1474b8b declined (18:10).
+      - None of the three new 1c512db5658e tasks has a verdict; leases were taken and dropped from 19:14 (Krapples,
+        Qelxiros, fair-willow, wise-comet, proud-river, H12838).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
