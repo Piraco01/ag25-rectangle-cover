@@ -1,0 +1,46 @@
+start 2026-12-18 12:15:42
+lp done 12:33:25 rc 0: RESULT nodes 2512: closed 1, open 2511, other 0, real-cover violations 0 (must be 0), 1062.8s, 10 threads
+check rc 0 12:33:36: RESULT closed 1, not verified 0
+recheck c50_a1.certs.part1 rc 0 12:33:54: RESULT closed 592, not verified 0
+recheck c50_a10.certs.part1 rc 0 12:48:46: RESULT closed 5000, not verified 0
+recheck c50_a10.certs.part2 rc 1 13:03:45: RESULT closed 4999, not verified 1
+recheck c50_a10.certs.part3 rc 1 13:18:47: RESULT closed 4999, not verified 1
+recheck c50_a10.certs.part4 rc 0 13:19:45: RESULT closed 258, not verified 0
+recheck c50_a11.certs.part1 rc 0 13:37:15: RESULT closed 5000, not verified 0
+recheck c50_a11.certs.part2 rc 0 13:50:09: RESULT closed 3613, not verified 0
+recheck c50_a12.certs.part1 rc 0 14:02:12: RESULT closed 2743, not verified 0
+recheck c50_a13.certs.part1 rc 0 14:04:29: RESULT closed 378, not verified 0
+recheck c50_a14.certs.part1 rc 0 14:04:59: RESULT closed 15, not verified 0
+recheck c50_a2.certs.part1 rc 0 14:05:51: RESULT closed 1351, not verified 0
+recheck c50_a3.certs.part1 rc 0 14:07:47: RESULT closed 2496, not verified 0
+recheck c50_a4.certs.part1 rc 1 14:12:01: RESULT closed 4014, not verified 1
+recheck c50_a9.certs.part1 rc 1 14:25:01: RESULT closed 4999, not verified 1
+recheck c50_a9.certs.part2 rc 0 14:31:09: RESULT closed 2249, not verified 0
+recheck even5126.certs rc 1 14:32:37: RESULT closed 518, not verified 1
+recheck even2122.certs rc 0 14:33:02: RESULT closed 62, not verified 0
+recheck full_a5.certs.part1 rc 0 14:33:42: RESULT closed 542, not verified 0
+recheck full_a6.certs.part1 rc 0 14:35:10: RESULT closed 1034, not verified 0
+recheck full_a7.certs.part1 rc 0 14:38:06: RESULT closed 1690, not verified 0
+recheck full_a8.certs.part1 rc 0 14:49:12: RESULT closed 5000, not verified 0
+recheck full_a8.certs.part2 rc 0 15:00:52: RESULT closed 5000, not verified 0
+recheck full_a8.certs.part3 rc 0 15:12:46: RESULT closed 5000, not verified 0
+recheck full_a8.certs.part4 rc 0 15:21:35: RESULT closed 3895, not verified 0
+recheck open_a1.certs.part1 rc 0 15:21:40: RESULT closed 2, not verified 0
+recheck open_a10.certs.part1 rc 0 15:21:55: RESULT closed 7, not verified 0
+recheck open_a11.certs.part1 rc 0 15:21:55: RESULT closed 0, not verified 0
+recheck open_a2.certs.part1 rc 0 15:22:02: RESULT closed 10, not verified 0
+recheck open_a3.certs.part1 rc 0 15:22:10: RESULT closed 23, not verified 0
+recheck open_a4.certs.part1 rc 0 15:22:20: RESULT closed 62, not verified 0
+recheck open_a9.certs.part1 rc 0 15:22:34: RESULT closed 10, not verified 0
+recheck rest_a9.certs.part1 rc 0 15:35:21: RESULT closed 5000, not verified 0
+recheck rest_a9.certs.part2 rc 0 15:47:59: RESULT closed 5000, not verified 0
+recheck rest_a9.certs.part3 rc 0 15:52:55: RESULT closed 1860, not verified 0
+end 2026-12-18 15:53:05
+NOT_VERIFIED v7696_a10: bound 55.000033 not below 55.000000
+NOT_VERIFIED v10674_a10: bound 55.000057 not below 55.000000
+NOT_VERIFIED v1128_a4: bound 55.000171 not below 55.000000
+NOT_VERIFIED v1803_a9: bound 55.000046 not below 55.000000
+NOT_VERIFIED v15002_a9: bound 55.000052 not below 55.000000
+refusals_v18 r_a10.v18.certs: RESULT closed 2, not verified 0
+refusals_v18 r_a4.v18.certs: RESULT closed 1, not verified 0
+refusals_v18 r_a9.v18.certs: RESULT closed 2, not verified 0
