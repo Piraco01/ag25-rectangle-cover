@@ -562,8 +562,8 @@ have no row in U.
           (areas >= 43 and at most one shorter-side deficit: a W bound) and 1983a5861560 (can a 14-cover of total
           area exactly 687 avoid every 6 x 9 box?); 22 children (snapshot 18:26).
         - 421878ef78c1 (18:11:52 to 18:12:04): 3322a9dc5975, 58da758a6b77 (the 5 x 10 normalization) and b74ff958f54f;
-          7 children. Three newer TheLarkInn proposals pending there: 1d072dacee2c (19:22), f9a82bed7c75 (19:35),
-          f202e99013e5 (20:09) (snapshot 20:11).
+          7 children. Four newer TheLarkInn proposals pending there: 1d072dacee2c (19:22), f9a82bed7c75 (19:35),
+          f202e99013e5 (20:09) and 986fd91b38df (21:15) (snapshot 21:17; still pending at 23:2x UTC).
         - 363dd74377a3: 641e3b5d8ee4 as 2712a4c4e3e4 (18:16). 30c26e740035: 46152391760d as 5c9083320130 (18:16).
           24d9283a2e16: 6b9c6b512a5a as 8f0c074973e8 (18:22).
         - 3600e919822f: opengoat.fleet-3's b5fba1474b8b declined (18:10).
