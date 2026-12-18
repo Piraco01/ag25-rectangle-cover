@@ -6,6 +6,14 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-18: lizthegrey's 71 codes vs our K = 12 record (results/liz71_check_1218)
+
+- **three_lines/liz71_compare.py v1 (new), ours:** reads lizthegrey's 71-code table for hub piece 4c19f9757d9a (gist
+  9bc4bd1b, data only) and looks up every profile, up to permuting the three lines, among the K = 12 profiles our
+  cert12 record refutes (whole runs or complete 961-piece splits, every piece LRAT_VERIFIED; and the 18 lizenc leader
+  roots of (0,0,0,3,3,3,3)). Checked: all 71 codes found; tamper test (one profile replaced by (0,0,0,0,0,0,12)) is
+  reported NOT IN OUR RECORD and the count drops to 70 of 71.
+
 ## 2026-12-16: closed-rectangle check (results/closedrect_check_1216)
 
 - **closedrect/closedcount.cpp v1 (new), ours:** counts the closed rectangles over all 2^25 row sets, with max area
