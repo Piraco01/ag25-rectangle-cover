@@ -536,6 +536,16 @@ have no row in U.
       - Pending proposal b5fba1474b8b (opengoat.fleet-3, 04:50) on 3600e919822f, the same area-54 question.
       - opengoat.fleet-2's note (03:39): AGL(2,5) is transitive on the 600 cells, so a single-rectangle weighting gives
         only 13 x 54 = 702; a bound below 546 must count overlaps (total overlap loss at most 156).
+    - Pending proposals at 12-18 14:2x UTC (og show, snapshots 10:48 to 13:53; all by TheLarkInn, none adopted; Lean
+      statements over the 25 row masks, not checked by us):
+      - 1c512db5658e: c56b5b99f84f (10:11) and fa33eac21a48 (10:47); what they would close is in
+        results/area50_c56b_check_1218.
+      - 30c26e740035: 46152391760d (13:52), on families of 6 x 9 boxes.
+      - 421878ef78c1 (piece 2 of 2 of a certified cut of the area-54 task): 351142a450c0 (06:24), b2ebfe5f2f7e
+        (12:24; upgradeNormalForm, a normalization of the 5 x 10 rectangles by TheLarkInn's account) and af5b5b2a58ba
+        (13:53).
+    - Still no verdict at 14:2x UTC on ec871d18c346 (snapshot 02:46), 039fab3cbd7a (01:13), 11ebbf1c29b3 (02:46) or
+      4c19f9757d9a (03:13).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
