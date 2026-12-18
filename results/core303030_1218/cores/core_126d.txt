@@ -1,0 +1,8 @@
+K 12 type_clauses 72 cover_clauses 330 used_orig 248
+CELLS 6
+C 8 4
+C 11 4
+C 11 16
+C 13 21
+C 14 20
+C 14 25

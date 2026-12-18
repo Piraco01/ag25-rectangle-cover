@@ -1,0 +1,8 @@
+start 13 final 7 answer UNSAT check LRAT_VERIFIED cap 120.0s total 2.0s
+C 8 4
+C 13 21
+C 14 2
+C 14 5
+C 14 13
+C 14 16
+C 14 24

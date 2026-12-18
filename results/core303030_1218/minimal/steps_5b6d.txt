@@ -1,0 +1,13 @@
+drop 0,13 -> UNSAT 0.07s
+drop 1,2 -> UNSAT 0.06s
+drop 8,0 -> UNSAT 0.06s
+drop 8,1 -> UNSAT 0.06s
+drop 8,3 -> UNSAT 0.06s
+drop 8,4 -> SAT 0.08s
+drop 8,7 -> UNSAT 0.08s
+drop 13,21 -> SAT 0.08s
+drop 14,2 -> SAT 0.08s
+drop 14,5 -> SAT 0.08s
+drop 14,13 -> SAT 0.08s
+drop 14,16 -> SAT 0.08s
+drop 14,24 -> SAT 0.08s

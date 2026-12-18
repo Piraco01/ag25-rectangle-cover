@@ -1,0 +1,19 @@
+root,mask,still_needed,full_solve_s,lrat_core_cells,max_per_row,max_per_col,minimal_core
+0005,5,yes,3688.70,296,22,12,-
+000d,13,yes,4250.49,291,22,12,-
+002d,45,yes,6205.73,290,22,12,-
+004d,77,yes,4000.70,294,22,12,-
+0065,101,yes,3340.35,290,22,12,-
+006d,109,yes,2930.07,295,22,12,-
+014d,333,yes,659.88,295,22,12,-
+016d,365,no (sevenLeaders),253.99,300,22,12,-
+024d,589,no (sevenLeaders),15.48,304,22,12,-
+026d,621,no (sevenLeaders),18.30,306,22,12,-
+032d,813,no (sevenLeaders),10.08,300,22,12,-
+036d,877,no (sevenLeaders),7.30,305,22,12,-
+0b6d,2925,no (sevenLeaders),1.99,260,22,12,-
+124d,4685,no (sevenLeaders),0.47,6,2,2,4 (LRAT_VERIFIED)
+126d,4717,no (sevenLeaders),0.44,6,2,2,4 (LRAT_VERIFIED)
+136d,4973,no (sevenLeaders),0.46,6,2,2,4 (LRAT_VERIFIED)
+1b6d,7021,no (sevenLeaders),0.41,5,1,2,4 (LRAT_VERIFIED)
+5b6d,23405,no (sevenLeaders),0.36,13,5,2,7 (LRAT_VERIFIED)

@@ -15,6 +15,10 @@ our work log; their dates are the day the version was first used.
   writes the CNF with only the core's cover clauses.
 - **three_lines/mincore.py v1 (new), ours:** shrinks a core by single-cell deletion (CaDiCaL, time cap), then re-solves
   the final set with text LRAT and lrat-check.
+- **three_lines/needcells.py v1 (new), ours:** removes one cell at a time (330 solves, cap), checks every SAT model on
+  all clauses; checked SAT = the cell is in every core. Validated on 5b6d (0 needed; consistent with its 7-cell core).
+- **three_lines/blockdrop.py v1 (new), ours:** the same for whole rows (15) and columns (28); lower bound
+  max(needed rows, needed columns). Validated on 5b6d (0 needed).
 - Checked on root 5b6d: core 13 cells; the 13-cell CNF re-solved UNSAT and LRAT_VERIFIED; per-cell drops 12 UNSAT, 1 SAT;
   zero-cell control SAT; shrink to 7 cells, irreducible (every single drop SAT), LRAT_VERIFIED.
 
