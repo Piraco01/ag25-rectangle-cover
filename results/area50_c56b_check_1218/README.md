@@ -17,3 +17,12 @@
 `profiles.csv` lists every open profile with total area, "all areas >= 43", S4 and the closing clause; `output.txt`
 is the run. Checks inside the script: every open profile was found in the node files, each has 14 rectangles, and
 each total area matches.
+
+## Follow-up (2026-12-18 12:5x): the 57 left at 687, against the 341 near-LP profiles
+
+Asked for by TheLarkInn. `residual57.csv` lists the 57 profiles at 687 that clause (a) would leave, with their LP value
+from results/area50_even2122 (near = value below 55.1, i.e. within 0.1 of the need 55).
+- **13 of the 57 are near-LP**; by number of area-50 rectangles a: 8: 2, 9: 7, 10: 4. The other 44 are not.
+- The 57 by a: 8: 13, 9: 35, 10: 9. The 341 near-LP by a: 4: 8, 5: 13, 6: 30, 7: 53, 8: 93, 9: 99, 10: 42, 11: 3.
+- Every one of the 57 has exactly one rectangle below area 43, always of area 42: 7x6 (26 profiles), 3x14 (18) or
+  6x7 (13). That is why clause (a) misses them. 39 have S4 = 0 and 18 have S4 = 1.
