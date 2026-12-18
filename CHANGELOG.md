@@ -6,6 +6,18 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-18: small cell cores for code 303030 (results/core303030_1218, in progress)
+
+- **three_lines/lratcore.cpp v1 (new), ours:** reads a text LRAT refutation and lists the original clauses it uses
+  (dependency sweep back from the empty clause). Not a checker; only for proofs already accepted by lrat-check.
+- **three_lines/coremap.py v1 (new), ours:** maps the used clauses of a cnf7 (lizthegrey, gist 7b9a8330) refutation to
+  cells (point, line), checking cnf7's clause layout (every cover clause a positive K-clause of fresh variables), and
+  writes the CNF with only the core's cover clauses.
+- **three_lines/mincore.py v1 (new), ours:** shrinks a core by single-cell deletion (CaDiCaL, time cap), then re-solves
+  the final set with text LRAT and lrat-check.
+- Checked on root 5b6d: core 13 cells; the 13-cell CNF re-solved UNSAT and LRAT_VERIFIED; per-cell drops 12 UNSAT, 1 SAT;
+  zero-cell control SAT; shrink to 7 cells, irreducible (every single drop SAT), LRAT_VERIFIED.
+
 ## 2026-12-18: lizthegrey's 71 codes vs our K = 12 record (results/liz71_check_1218)
 
 - **three_lines/liz71_compare.py v1 (new), ours:** reads lizthegrey's 71-code table for hub piece 4c19f9757d9a (gist
