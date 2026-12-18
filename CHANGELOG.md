@@ -6,6 +6,23 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-18: the full 873472d9c326 inequality as one LP row (area 50)
+
+- **search/frame14/nodelp_v22.cpp (from v21), ours:** optional "H456" on a node line (needs COUNTS). One row on the point
+  side for TheLarkInn's hub-proved 873472d9c326: 1441300 + 1275 D <= 2100 W + 5162 H4 + 946 H5 + 2074 H6
+  (Hk = rows of the table with a cell of multiplicity >= k). A point pattern adds its indicators for w >= 3, 4, 5 (w =
+  largest heavy part, multiplicity w + 1) and its even cells; the row is scaled by 1/1000; certificate line "HROW y".
+  Without H456: identical to v21.
+- **search/frame14/chk14node_v14.cpp (from v13), ours:** checks HROW in exact integers: + y times the point coefficient
+  in each point bracket (1e-9 units), + y (2100 W - 1441300) in the bound; refused unless y >= 0, K = 14, q = 5 and W
+  exact. Without HROW: identical to v13.
+- Checked:
+  - v22 without the row reproduces v21's LP values on the 50 nearest open profiles exactly (max difference 0);
+  - v14 gives the same 62 lines as v13 on results/area50_even2122's certificates;
+  - five tampered copies of the pilot certificate are all refused (HROW 0, negative, given twice, COUNTS changed, COUNTS
+    removed);
+  - pilot: 1 of the 50 nearest open profiles closed (v6788_a8, W = 689, bound -18.77), verified by v14.
+
 ## 2026-12-18: small cell cores for code 303030 (results/core303030_1218, in progress)
 
 - **three_lines/lratcore.cpp v1 (new), ours:** reads a text LRAT refutation and lists the original clauses it uses
