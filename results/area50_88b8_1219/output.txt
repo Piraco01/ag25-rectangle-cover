@@ -1,0 +1,5 @@
+M: AG(2,5) incidence, 600 zeros
+open before: 2511  at W=687 (no 6x9, excluded by (A)): 710  left: 1801
+excluded residual57: 57  near-LP (<55.1): 117
+left residual57: 0  near-LP (<55.1): 223
+left by W: [(688, 571), (689, 407), (690, 282), (691, 211), (692, 129), (693, 90), (694, 55), (695, 32), (696, 19), (697, 5)]
