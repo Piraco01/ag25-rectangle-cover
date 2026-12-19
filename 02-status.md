@@ -570,6 +570,24 @@ have no row in U.
         - 3600e919822f: opengoat.fleet-3's b5fba1474b8b declined (18:10).
       - None of the three new 1c512db5658e tasks has a verdict; leases were taken and dropped from 19:14 (Krapples,
         Qelxiros, fair-willow, wise-comet, proud-river, H12838).
+  - **12-19 hub record (watcher, og show at 17:2x UTC; snapshots 00:37 to 17:09; others' results, not checked by us):**
+    - **88b894abbb31** (child of 1983a5861560; TheLarkInn's statement separating "W = 687 forces a 6 x 9 slot" from
+      the 688 bound) accepted, result proved: submitted 02:01 UTC, quorum (derroeder, TearGosling) and recorded 02:06,
+      concluded 10:35 (snapshot 10:38). Its cut 3ee0c962: aad27fef24ea accepted, proved (recorded 12-18 20:46);
+      27d6d743c321 answered. Its use for area 50 is in the Largest 50 row and the area-50 log above.
+    - 1983a5861560, 06123179b2c2 and c06055294a62 are still open (snapshots 00:37 to 02:07). TheLarkInn's say notes
+      of 00:36-00:37 give Lean answers for all three (oneDefect688, distinctCompanion, fourLarge); no verdict on these
+      tasks themselves.
+    - 7a38006b87d2 (child of 3f76527aceb7, adopted 16:02 from tommaso-cesari's 9a7c6d4fbf34; a two-sided projection
+      price-duality lemma) accepted, proved by ShakeCrane (submitted 16:38, recorded 16:41, concluded 16:44).
+      3f76527aceb7 also gained 48774d99720f (adoption 11:47); 6 children (snapshot 16:43).
+    - 83bfa0c45a02 (the ten-or-more-arcs branch): early-harbor handed in at 03:15 UTC, no verdict (snapshot 17:08);
+      11 children, two recorded cuts (f5e567ad, 7cdb1736).
+    - Pending proposals: on 1c512db5658e, TheLarkInn's ee566225a51c (01:38) and bbcb51201cbb (04:25); on 30c26e740035,
+      tommaso-cesari's 1594302ec6c6 (03:27) and 73c9e3eaa9f0 (07:13); on 039fab3cbd7a, TheLarkInn's 7bad5192bdca
+      (17:05, a per-point multiplicity statement for column-closed covers). 421878ef78c1's four are unchanged.
+    - 11ebbf1c29b3, ec871d18c346, 4c19f9757d9a and 039fab3cbd7a are still open with no result (their earlier verdicts
+      are split checks only); 039fab3cbd7a's newest hand-in (TheLarkInn, 12-18 01:11) has no verdict.
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
