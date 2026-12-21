@@ -1,0 +1,5 @@
+histograms 6838459 (kit 6,838,459)
+with T odd 0 (must be 0: sum jH_j = 86 is even)
+binary rank fails (T <= 21) 5310524 (kit 5,310,524)
+ternary rank fails among the rest (t3 <= 19) 124603 (kit 124,603)
+left after both 1403332

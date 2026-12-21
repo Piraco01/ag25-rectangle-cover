@@ -66,6 +66,19 @@ T = 1..19 at every d = 1..T: **no matrix at all.**
 So **any 14-cover has at least 20 cells whose excess is not divisible by 3**, the kit's ternary input, now by our own
 code.
 
+## Follow-up: the first two rows of the first screen
+
+PROOF.md's "First screen" table removes 5,310,524 histograms by binary rank and then 124,603 by ternary rank. Our DP
+over all histograms (screen_counts.py: partitions of 86 into parts <= 13, tracking T = sum over odd j of H_j and
+t3 = sum over 3 not dividing j of H_j) gives:
+- 6,838,459 histograms in total;
+- 0 with odd T;
+- **5,310,524 with T <= 21**;
+- **124,603 more with t3 <= 19**;
+- 1,403,332 left.
+
+**Both counts equal the kit's.** These two filters now rest on our own bounds (parts 4 and 5) and our own count.
+
 ## Files
 
 - `tern_summary.txt`: per (T, d), the representatives, sizes = binom, overflow, matrices, r range and nodes.

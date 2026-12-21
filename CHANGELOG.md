@@ -18,6 +18,8 @@ our work log; their dates are the day the version was first used.
   runner for complete3.exe.
 - Results: results/audit686_l2_ternary_1221. No rank-14 matrix with <= 19 changes mod 3; control 28/28; bound check
   36/36.
+- **screen_counts.py v1 (new):** a DP over all histograms. It reproduces the first screen's binary-rank (5,310,524) and
+  ternary-rank (124,603) counts exactly.
 
 ## 2026-12-21: rank / transfer conclusions for the 686 audit, level 2 part 4
 
