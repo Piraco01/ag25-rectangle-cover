@@ -1,0 +1,21 @@
+All manifest hashes agree
+Stage 1 of 57 inherit
+235 files verified in exact685. Floor 686.
+160 files verified in exact684. Floor 685.
+102 files verified in exact683. Floor 684.
+53 57 closed and earlier files verified, floor 683.
+Both predecessor proofs, SG4T2 and the transferred slopes agree with the archived inputs.
+Stage 2 of 57 checkpoint
+Mission and predecessor manifest sizes: (51, 9, 109, 88)
+Shapes 33 profiles at area 686 465394 price pairs 31 intersection types 7614
+Stage 3 of 57 scope
+Unordered multisets with repetition 465394 from 33 shapes, all 33 identical pairs retained.
+All 561 shape pairs covered by 7614 intersection records.
+Stage 4 of 57 transfer
+Local groups [15644, 15616] transferred 31 pairs. Universe 6838459 660 aggregates. {'singleton': 843904, 'negative slack': 267176, 'rank': 5310524, 'UNKNOWN': 292084, 'ternary': 124603, 'shape bound': 168}
+Stage 5 of 57 grouping
+5/3 292084 to 12175
+7/4 12175 to 12159
+Terminal stages {'negative slack': 203715, 'infeasible': 75330, 'shape bound': 880, 'UNKNOWN': 12159}
+Stage 6 of 57 crosscheck_groups
+5/3 matched all 292084 histograms

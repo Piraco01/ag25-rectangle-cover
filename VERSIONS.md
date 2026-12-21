@@ -89,6 +89,7 @@ Last checked: 2026-12-16.
 | tools/q4/q4board.py, q4verify.py, q4sym.py | v1 | d96bff4a49263b51, 30cf8696e9a4bb1e, 96bc0818fe85ca78 | - | in use |
 | tools/pinpair/mkpairs.py, chkpairs.py (pinned-pair node files and their independent exhaustiveness check) | v1 | 76108dc35a38be7e, efc3502e6dc97c12 | - | in use (2026-12-13) |
 | tools/pinpair/mkmanifest.py, chkpairs2.py (the 1,745-class pinned-pair manifest and its independent check for areas 50 / 49) | v1 | fb0d2c229a2c992f, f6b363eaa20aeb23 | - | in use (2026-12-14) |
+| tools/floor_replay/ (686 kit replay, level 1): resume.py, binstdout.h, cmp_log.py | v1 | 4728404fd7eb76e5, 8bd2a27fa2df49dd, be0a7d44849f3a11 | (new) | in use (results/audit686_l1_1221) |
 | tools/hub54/factcheck.py (exact check of the fleet's posted facts on the area-54 task) | v1 | 7562aa352f6de8fe | - | in use (2026-12-13) |
 | tools/hub54/crawl.py, patrol.py, summarise.py (read-only crawl, patrol and summary of the hub's area-54 tree) | v1 | 5fac1b381a21b824, b5294ac09f51c825, 86689a472128a9d1 | - | in use (2026-12-13) |
 | tools/anchors/anchor.py (anchors: make, check, list) | v2 | c96d0b2520d1a6ae | tools/anchors/anchor_v1.py | in use; v2 runs check commands in bash (Git Bash on Windows), never cmd.exe |

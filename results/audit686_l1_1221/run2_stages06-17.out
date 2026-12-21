@@ -1,0 +1,159 @@
+All manifest hashes agree
+quick.cpp (from exact685) hash OK
+Stage 6 of 57 crosscheck_groups
+5/3 matched all 292084 histograms
+7/4 matched all 12175 histograms
+Stage 7 of 57 domains
+Eligible local groups in the terminal union [6098, 4772]
+Stage 8 of 57 local full
+full 1 of 37 cumulative prices 1687
+full 2 of 37 cumulative prices 3112
+full 3 of 37 cumulative prices 4467
+full 4 of 37 cumulative prices 5776
+full 5 of 37 cumulative prices 7023
+full 6 of 37 cumulative prices 8190
+full 7 of 37 cumulative prices 9453
+full 8 of 37 cumulative prices 10602
+full 9 of 37 cumulative prices 11740
+full 10 of 37 cumulative prices 12896
+full 11 of 37 cumulative prices 13958
+full 12 of 37 cumulative prices 15053
+full 13 of 37 cumulative prices 16188
+full 14 of 37 cumulative prices 17100
+full 15 of 37 cumulative prices 18267
+full 16 of 37 cumulative prices 19254
+full 17 of 37 cumulative prices 20105
+full 18 of 37 cumulative prices 21310
+full 19 of 37 cumulative prices 22299
+full 20 of 37 cumulative prices 23159
+full 21 of 37 cumulative prices 23357
+full 22 of 37 cumulative prices 25210
+full 23 of 37 cumulative prices 26808
+full 24 of 37 cumulative prices 28351
+full 25 of 37 cumulative prices 29802
+full 26 of 37 cumulative prices 31225
+full 27 of 37 cumulative prices 32601
+full 28 of 37 cumulative prices 33808
+full 29 of 37 cumulative prices 35210
+full 30 of 37 cumulative prices 36481
+full 31 of 37 cumulative prices 37704
+full 32 of 37 cumulative prices 38941
+full 33 of 37 cumulative prices 40185
+full 34 of 37 cumulative prices 41233
+full 35 of 37 cumulative prices 42571
+full 36 of 37 cumulative prices 43646
+full 37 of 37 cumulative prices 44517
+Stage 9 of 57 audit_local full
+Generated shore 0 6098 groups
+Generated shore 1 4772 groups
+Independent degree audit full 44517 subproblems OK
+Stage 10 of 57 base_prices
+dir-seed-S254T2-e 6229 strict comparisons. 5930 UNKNOWN. Minimum margin and index [-8737726250, 7]
+Stage 11 of 57 audit_anchors
+dir-seed-S254T2-e shape bound -138426661 and 7614 pair scores verified
+dir-seed-S254T2-e 12159 anchor and pair bounds verified
+SG4T2 466 -83487848 42865422
+SG4T2 shape bound -83487848 and 7614 pair scores verified
+Stage 12 of 57 audit clique
+clique 2 100 of 741
+clique 1 100 of 742
+clique 6 100 of 741
+clique 7 100 of 741
+clique 0 100 of 742
+clique 3 100 of 741
+clique 5 100 of 741
+clique 4 100 of 741
+clique 6 200 of 741
+clique 0 200 of 742
+clique 2 200 of 741
+clique 1 200 of 742
+clique 7 200 of 741
+clique 5 200 of 741
+clique 3 200 of 741
+clique 4 200 of 741
+clique 2 300 of 741
+clique 6 300 of 741
+clique 0 300 of 742
+clique 1 300 of 742
+clique 5 300 of 741
+clique 7 300 of 741
+clique 3 300 of 741
+clique 4 300 of 741
+clique 2 400 of 741
+clique 6 400 of 741
+clique 0 400 of 742
+clique 1 400 of 742
+clique 7 400 of 741
+clique 5 400 of 741
+clique 4 400 of 741
+clique 3 400 of 741
+clique 2 500 of 741
+clique 6 500 of 741
+clique 0 500 of 742
+clique 7 500 of 741
+clique 1 500 of 742
+clique 5 500 of 741
+clique 3 500 of 741
+clique 4 500 of 741
+clique 2 600 of 741
+clique 6 600 of 741
+clique 0 600 of 742
+clique 7 600 of 741
+clique 1 600 of 742
+clique 3 600 of 741
+clique 5 600 of 741
+clique 4 600 of 741
+clique 2 700 of 741
+clique 6 700 of 741
+clique 0 700 of 742
+clique 7 700 of 741
+clique 1 700 of 742
+clique 3 700 of 741
+clique 5 700 of 741
+clique 4 700 of 741
+Direct audit clique 5930 comparisons, 5301 strict.
+Stage 13 of 57 local SG4T2
+SG4T2 1 of 16 cumulative prices 1823
+SG4T2 2 of 16 cumulative prices 3500
+SG4T2 3 of 16 cumulative prices 5126
+SG4T2 4 of 16 cumulative prices 6689
+SG4T2 5 of 16 cumulative prices 8282
+SG4T2 6 of 16 cumulative prices 9815
+SG4T2 7 of 16 cumulative prices 11318
+SG4T2 8 of 16 cumulative prices 12803
+SG4T2 9 of 16 cumulative prices 13760
+SG4T2 10 of 16 cumulative prices 15741
+SG4T2 11 of 16 cumulative prices 17567
+SG4T2 12 of 16 cumulative prices 19333
+SG4T2 13 of 16 cumulative prices 21085
+SG4T2 14 of 16 cumulative prices 22756
+SG4T2 15 of 16 cumulative prices 24406
+SG4T2 16 of 16 cumulative prices 25880
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+SG4T2 466 -83487848 42865422
+Stage 14 of 57 audit_local SG4T2
+SG4T2 466 -83487848 42865422
+Generated shore 0 6098 groups
+Generated shore 1 4772 groups
+Independent degree audit SG4T2 25880 subproblems OK
+Stage 15 of 57 check_fits
+Exact rational fit checks: 366 point cases and 3982 line cases. Mixed-size LYM example confirmed on both shores.
+Stage 16 of 57 audit_buckets
+SG4T2 466 -83487848 42865422
+Conditional shape audit through shore 0 : 104 exact matches
+Conditional shape audit through shore 1 : 204 exact matches
+Stage 17 of 57 checktriple

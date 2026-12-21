@@ -1,0 +1,94 @@
+ 1 identical (5 lines)
+ 2 identical (2 lines)
+ 3 identical (2 lines)
+ 4 identical (1 lines)
+ 5 ours 3 theirs 13 lines; only-theirs 10, only-ours 0
+     T-only: primary 5/3 32768 of 292084 authenticated against group records
+     T-only: primary 5/3 65536 of 292084 authenticated against group records
+     T-only: primary 5/3 98304 of 292084 authenticated against group records
+     T-only: primary 5/3 131072 of 292084 authenticated against group records
+ 6 ours 2 theirs 12 lines; only-theirs 10, only-ours 0
+     T-only: secondary 5/3 32768 of 292084 authenticated against group records
+     T-only: secondary 5/3 65536 of 292084 authenticated against group records
+     T-only: secondary 5/3 98304 of 292084 authenticated against group records
+     T-only: secondary 5/3 131072 of 292084 authenticated against group records
+ 7 identical (1 lines)
+ 8 identical (37 lines)
+ 9 identical (3 lines)
+10 identical (1 lines)
+11 identical (4 lines)
+12 ours 57 theirs 65 lines; only-theirs 64, only-ours 56
+     T-only: Retained exact checked prefixes from the original two shards: [700, 900]
+     T-only: Clique exact batch 1400..1590 checked (96).
+     T-only: Clique exact batch 1592..1782 checked (96).
+     T-only: Clique exact batch 1784..1887 checked (96).
+     O-only: clique 2 100 of 741
+     O-only: clique 1 100 of 742
+     O-only: clique 6 100 of 741
+     O-only: clique 7 100 of 741
+13 ours 32 theirs 33 lines; only-theirs 1, only-ours 0
+     T-only: All SG4T2 chunks independently recomputed and matched.
+14 identical (4 lines)
+15 identical (1 lines)
+16 identical (3 lines)
+17 ours 2 theirs 4 lines; only-theirs 2, only-ours 0
+     T-only: 25198 closed anchored choices, 1355 first-label representatives
+     T-only: 25198 closed anchored choices, 25198 first-label representatives
+18 ours 2 theirs 4 lines; only-theirs 2, only-ours 0
+     T-only: 25198 closed anchored choices, 1355 first-label representatives
+     T-only: 25198 closed anchored choices, 25198 first-label representatives
+19 identical (4 lines)
+20 identical (3 lines)
+21 ours 2 theirs 6 lines; only-theirs 4, only-ours 0
+     T-only: 25198 closed anchored choices, 1355 first-label representatives
+     T-only: 875642 ordered placements and 5072 shape records
+22 identical (3 lines)
+23 identical (15 lines)
+24 ours 630 theirs 633 lines; only-theirs 3, only-ours 0
+     T-only: Retained 529 exact per-certificate comparisons from interrupted runs.
+     T-only: All 629 certificates accounted for.
+     T-only: Retained exact comparisons from earlier run
+25 identical (5 lines)
+26 identical (5 lines)
+27 ours 7 theirs 8 lines; only-theirs 1, only-ours 0
+     T-only: Using authenticated predecessor quick.cpp with exact686 prune.cpp
+28 ours 21 theirs 22 lines; only-theirs 1, only-ours 0
+     T-only: Using authenticated predecessor quick.cpp with exact686 prune.cpp
+29 ours 15 theirs 16 lines; only-theirs 1, only-ours 0
+     T-only: Using authenticated predecessor quick.cpp with exact686 prune.cpp
+30 ours 81 theirs 82 lines; only-theirs 1, only-ours 0
+     T-only: Using authenticated predecessor quick.cpp with exact686 prune.cpp
+31 identical (1 lines)
+32 identical (4 lines)
+33 ours 24 theirs 25 lines; only-theirs 1, only-ours 0
+     T-only: Using authenticated predecessor quick.cpp with exact686 prune.cpp
+34 identical (115 lines)
+35 identical (34 lines)
+36 identical (46 lines)
+37 identical (4153 lines)
+38 identical (18 lines)
+39 identical (14 lines)
+40 identical (1 lines)
+41 ours 91 theirs 92 lines; only-theirs 1, only-ours 0
+     T-only: Using authenticated predecessor quick.cpp with exact686 prune.cpp
+42 identical (4808 lines)
+43 identical (2693 lines)
+44 identical (1325 lines)
+45 identical (570 lines)
+46 identical (18 lines)
+47 identical (570 lines)
+48 identical (220 lines)
+49 identical (6 lines)
+50 identical (4 lines)
+51 identical (2 lines)
+52 identical (8 lines)
+53 identical (11 lines)
+54 identical (5 lines)
+55 identical (10 lines)
+56 identical (1 lines)
+57 ours 2 theirs 73 lines; only-theirs 71, only-ours 0
+     T-only: Parallel checkpoint worker clique-tail.log
+     T-only: Retained exact checked prefixes from the original two shards: [700, 900]
+     T-only: Clique exact batch 5920..5929 checked (10).
+     T-only: Clique exact batch 5824..5919 checked (96).
+identical stages: 42 of 57

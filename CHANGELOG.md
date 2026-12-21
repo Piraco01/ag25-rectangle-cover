@@ -6,6 +6,20 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-21: replay tools for coolman-377's exact-686 kit (686 audit, level 1)
+
+- **tools/floor_replay/resume.py v1 (new), ours:** resumes the kit's 57-stage replay from a given stage. It reads the
+  task list from replay.py with `ast` (does not run it), checks every SHA256SUMS hash and the restored quick.cpp hash,
+  and runs the same child command lines. Their replay.py has no resume.
+- **tools/floor_replay/binstdout.h v1 (new), ours:** force-included through the kit's `CXX`; puts stdout in binary
+  mode before `main()` on Windows, so C++ output has LF line endings like the kit's certificates. No effect elsewhere.
+- **tools/floor_replay/cmp_log.py v1 (new), ours:** compares our stage outputs with coolman-377's Mission Control log,
+  stage by stage, as line multisets.
+- Checked: resume.py from stage 6 and from 17 reran stages that replay.py had run, with the same lines. Without
+  binstdout.h, triple.cpp output differs from certificates/triples.txt only in `\r\n` vs `\n`; with it, both builds are
+  byte-identical, and checktriple passes ("Orbit/Direct 428 triple records matched", as in their log).
+  cmp_log.py: 42 of 57 stages identical; the rest explained in results/audit686_l1_1221/README.md.
+
 ## 2026-12-18: the full 873472d9c326 inequality as one LP row (area 50)
 
 - **search/frame14/nodelp_v22.cpp (from v21), ours:** optional "H456" on a node line (needs COUNTS). One row on the point
