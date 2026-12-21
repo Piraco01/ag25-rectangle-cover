@@ -1,0 +1,5 @@
+aggregates ours 660 theirs 660
+total ours 6838459 theirs 6838459 partitions of 86 into parts <= 13: 6838459
+aggregate rows that differ: 0 []
+their rows whose exclusion counts do not add up to the total: 0 []
+largest aggregate ((0, 0), 280897) smallest ((0, 28), 1)

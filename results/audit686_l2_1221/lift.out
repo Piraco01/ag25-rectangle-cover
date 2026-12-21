@@ -1,0 +1,5 @@
+T=28 d=22 rep 286: hits 5 distinct spaces 5 matrices ours 320 theirs 320 digest match True
+T=28 d=22 rep 309: hits 5 distinct spaces 5 matrices ours 1620 theirs 1620 digest match True
+T=28 d=22 rep 474: hits 1 distinct spaces 1 matrices ours 144 theirs 144 digest match True
+T=26 d=23 rep 193: hits 640 distinct spaces 10 matrices ours 5880 theirs 5880 digest match True
+ALL MATCH [(28, 22, 286, 320, True), (28, 22, 309, 1620, True), (28, 22, 474, 144, True), (26, 23, 193, 5880, True)]

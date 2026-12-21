@@ -1,0 +1,13 @@
+boosted records 17 closed there 6 left for the last step 11
+ 1093 H=[10, 11, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=28 d 22->23  prior -13339924294607  v 230124906902841  w 0  new margin 216784982608234  POSITIVE  records agree: True
+ 1707 H=[11, 12, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=28 d 22->23  prior -40920589190309  v 208602625423497  w 0  new margin 167682036233188  POSITIVE  records agree: True
+ 1799 H=[11, 15, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=26 d 23->24  prior -40443337077868  v 793186647025362  w 0  new margin 752743309947494  POSITIVE  records agree: True
+ 2415 H=[12, 13, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=28 d 22->23  prior -60611193344604  v 195288329830924  w 0  new margin 134677136486320  POSITIVE  records agree: True
+ 2503 H=[12, 16, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=26 d 23->24  prior -253292138702449  v 547744557515328  w 0  new margin 294452418812879  POSITIVE  records agree: True
+ 3200 H=[13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=28 d 22->23  prior -75550721960274  v 183845793166814  w 0  new margin 108295071206540  POSITIVE  records agree: True
+ 3282 H=[13, 17, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=26 d 23->24  prior -290138447386425  v 491244612765700  w 0  new margin 201106165379275  POSITIVE  records agree: True
+ 4031 H=[14, 15, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=28 d 22->23  prior -30674667882062  v 197654487600423  w 0  new margin 166979819718361  POSITIVE  records agree: True
+ 4108 H=[14, 18, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=26 d 23->24  prior -282487714549467  v 420149398019920  w 0  new margin 137661683470453  POSITIVE  records agree: True
+ 4970 H=[15, 19, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=26 d 23->24  prior -235905278559918  v 360201753814065  w 0  new margin 124296475254147  POSITIVE  records agree: True
+ 5852 H=[16, 20, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] T=26 d 23->24  prior -84460225055327  v 230534872868972  w 0  new margin 146074647813645  POSITIVE  records agree: True
+eleven checked: 11 of 11 positive and identical to last_width.json and final-eleven.csv

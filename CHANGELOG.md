@@ -6,6 +6,21 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-21: own checks for the 686 audit, level 2 part 1
+
+- **tools/floor_replay/l2/census_check.py v1 (new), ours:** per-aggregate census (partitions of 86 - 2 H2 - 3 H3 into
+  parts {1, 4..13}) against the kit's aggregates.json, with the total cross-checked against all partitions of 86 into
+  parts <= 13.
+- **tools/floor_replay/l2/eleven_check.py v1 (new), ours:** the eleven last-width substitutions one by one: histogram,
+  T, width step, new margin = prior + v + 2w, compared with last_width.json and final-eleven.csv.
+- **tools/floor_replay/l2/lift_check.py v1 (new), ours:** our own lifting of each saved weight-26/28 hit space to all
+  exact-weight matrices, digest compared with lift2822/lift2623.json. Their orbits.py is used only to map an index to its
+  layout.
+- **tools/floor_replay/l2/factor14.cpp v1 (new), ours:** rank-14 maximal-rectangle factor obstruction (candidate lists
+  from X and from Y must reach rank 14). **factor_control.py v1:** positive control with random 14-rectangle sums.
+- Checked: tamper tests (aggregate +1, price -1, digest replaced) are all caught; 20 of 20 positive controls are
+  accepted. Results in results/audit686_l2_1221.
+
 ## 2026-12-21: replay tools for coolman-377's exact-686 kit (686 audit, level 1)
 
 - **tools/floor_replay/resume.py v1 (new), ours:** resumes the kit's 57-stage replay from a given stage. It reads the

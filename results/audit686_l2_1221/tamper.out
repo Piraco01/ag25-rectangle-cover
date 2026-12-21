@@ -1,0 +1,3 @@
+('census: one aggregate total +1', True)
+('eleven: price v of index 3200 minus 1', True)
+('lift: digest of rep 286 replaced', True)
