@@ -1,0 +1,3 @@
+group order on lines 12000
+d=23: 218 orbits, total 2035800 = binom(30,23) 2035800
+T=26 layouts 218 matrices 5880 overflow 0

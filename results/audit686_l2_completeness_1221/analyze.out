@@ -1,0 +1,7 @@
+T=28 d=19: 4806 orbits, sizes sum 54627300 = binom(30,19), overflow 0; orbits with matrices: 0; 
+T=28 d=20: 2691 orbits, sizes sum 30045015 = binom(30,20), overflow 0; orbits with matrices: 0; 
+T=28 d=21: 1323 orbits, sizes sum 14307150 = binom(30,21), overflow 0; orbits with matrices: 0; 
+T=28 d=22: 568 orbits, sizes sum 5852925 = binom(30,22), overflow 0; orbits with matrices: 3; [320 matrices, orbit size 600, = their rep [286] ([320])] [1620 matrices, orbit size 300, = their rep [309] ([1620])] [144 matrices, orbit size 6000, = their rep [474] ([144])]
+T=26 d=22: 568 orbits, sizes sum 5852925 = binom(30,22), overflow 0; orbits with matrices: 0; 
+T=26 d=23: 218 orbits, sizes sum 2035800 = binom(30,23), overflow 0; orbits with matrices: 1; [5880 matrices, orbit size 600, = their rep [193] ([5880])]
+factor test on 7964 matrices: ranks {14: 7964} max candidate rank 12 factorizable 0

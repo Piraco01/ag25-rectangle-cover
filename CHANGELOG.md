@@ -6,6 +6,21 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-21: completeness search for the 686 audit, level 2 part 2
+
+- **tools/floor_replay/l2/complete.cpp v1 (new), ours:** our own AGL(2,5) orbit enumeration of line sets (union-find,
+  group order checked = 12000), and an exact search of every rank <= 14 edit pattern of weight T on a given set of d
+  edited lines. Singles / new coset / deferred multi-edit branches; coset-incompatibility pruning; DP over cosets for
+  multi-edit columns; every listed matrix is re-checked for rank, support, weight and width.
+- **analyze.py, map_members.py, their_layouts.py, runjobs.ps1 v1 (new), ours:** summary against the kit's claims;
+  mapping into their representatives' frame (explicit group element) and sha256 comparison with their lift files;
+  canonical surviving column spaces; index -> layout through their orbits.py (lookup only); sequential BelowNormal
+  job runner.
+- Checked: our orbit counts equal theirs (4806 / 2691 / 1323 / 568 / 218). Before the full run, their four
+  contributing representatives were reproduced matrix for matrix, and 0 was found on three other (28, 22)
+  representatives. Fixes during the build: 64-bit node counters (Windows long is 32-bit), and pruning that reduces each
+  column's images once per node. Results in results/audit686_l2_completeness_1221.
+
 ## 2026-12-21: own checks for the 686 audit, level 2 part 1
 
 - **tools/floor_replay/l2/census_check.py v1 (new), ours:** per-aggregate census (partitions of 86 - 2 H2 - 3 H3 into

@@ -1,0 +1,4 @@
+T=28 d=22: our orbit 116899326 -> their rep 286: 320 matrices, sha256 of sorted list matches lift2822.json: True; distinct column spaces 5
+T=28 d=22: our orbit 117405551 -> their rep 309: 1620 matrices, sha256 of sorted list matches lift2822.json: True; distinct column spaces 5
+T=28 d=22: our orbit 242728446 -> their rep 474: 144 matrices, sha256 of sorted list matches lift2822.json: True; distinct column spaces 1
+T=26 d=23: our orbit 251117054 -> their rep 193: 5880 matrices, sha256 of sorted list matches lift2623.json: True; distinct column spaces 10
