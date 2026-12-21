@@ -6,6 +6,18 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-21: complete.cpp v2 and the small widths for the 686 audit, level 2 part 3
+
+- **tools/floor_replay/l2/complete.cpp v2:**
+  - **Bug fix:** `leaf()` returned when no column was deferred, which drops all-single solutions. Those exist only when
+    T = d. The v1 runs (T = 26, 28 with d <= 23) were not affected, and v2 reproduces them line for line.
+  - **New:** orderly orbit generator `orbits2` / `list2` (least image over the 12,000 elements, sizes checked against
+    binom(30, d); cross-checked with union-find at d = 19, 22, 23).
+  - **New:** env RK (rank cap), for the positive control only.
+- **tools/floor_replay/l2/control.py v1 (new):** compares complete.exe with an independent itertools brute force under
+  a raised rank cap. It found the bug (33/45 before, 45/45 after).
+- Results: results/audit686_l2_smallwidth_1221. No matrices at T = 28, d = 1..18 or T = 26, d = 1..21.
+
 ## 2026-12-21: completeness search for the 686 audit, level 2 part 2
 
 - **tools/floor_replay/l2/complete.cpp v1 (new), ours:** our own AGL(2,5) orbit enumeration of line sets (union-find,

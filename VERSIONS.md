@@ -89,6 +89,7 @@ Last checked: 2026-12-16.
 | tools/q4/q4board.py, q4verify.py, q4sym.py | v1 | d96bff4a49263b51, 30cf8696e9a4bb1e, 96bc0818fe85ca78 | - | in use |
 | tools/pinpair/mkpairs.py, chkpairs.py (pinned-pair node files and their independent exhaustiveness check) | v1 | 76108dc35a38be7e, efc3502e6dc97c12 | - | in use (2026-12-13) |
 | tools/pinpair/mkmanifest.py, chkpairs2.py (the 1,745-class pinned-pair manifest and its independent check for areas 50 / 49) | v1 | fb0d2c229a2c992f, f6b363eaa20aeb23 | - | in use (2026-12-14) |
+| tools/floor_replay/l2/complete.cpp (v2: T=d leaf fix, orbits2, RK control cap) + control.py | v2 / v1 | f47bccf5e565c3e2, 5e19f687907ff149 | complete.cpp v1 bcf09a3acb052dcf | in use (results/audit686_l2_smallwidth_1221) |
 | tools/floor_replay/l2/ completeness (686 audit level 2 part 2, own code): complete.cpp, analyze.py, map_members.py, their_layouts.py, runjobs.ps1 | v1 | bcf09a3acb052dcf, fa99bd689823af8c, e7d0d21ba5f1801a, d01cb78ab47f3958, 2a532592110b6bc0 | (new) | in use (results/audit686_l2_completeness_1221) |
 | tools/floor_replay/l2/ (686 audit level 2, own code): census_check.py, eleven_check.py, lift_check.py, factor14.cpp, factor_control.py | v1 | 017d31238cc0ae02, 0fcf0ea7534709ac, b637b213c9a231a2, 1a999f9ad9c60937, 95b1054bc7b7b94d | (new) | in use (results/audit686_l2_1221) |
 | tools/floor_replay/ (686 kit replay, level 1): resume.py, binstdout.h, cmp_log.py | v1 | 4728404fd7eb76e5, 8bd2a27fa2df49dd, be0a7d44849f3a11 | (new) | in use (results/audit686_l1_1221) |

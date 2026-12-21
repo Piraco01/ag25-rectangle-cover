@@ -64,9 +64,13 @@ width bounds the eleven last substitutions use.
 **So at T = 28, d = 19..22 and T = 26, d = 22..23, our own exhaustive search confirms their stocks exactly, and
 confirms that no 14-maximal-rectangle cover has these widths.**
 
+**Later note (same day):** complete.cpp v2 fixes a case that can only arise when T = d (see
+[../audit686_l2_smallwidth_1221](../audit686_l2_smallwidth_1221)). It cannot affect this run, since T > d here. The v2
+build reproduced the four contributing representatives line for line.
+
 ## Scope (still outstanding, kept separate)
 
-- **Widths below these ranges.** For d <= 18 at T = 28 and d <= 21 at T = 26 we did not rerun anything. The kit uses
+- **Widths below these ranges:** done later the same day in [../audit686_l2_smallwidth_1221](../audit686_l2_smallwidth_1221), no matrices. Originally: for d <= 18 at T = 28 and d <= 21 at T = 26 we did not rerun anything. The kit uses
   earlier RANK.md arguments there: the d = 13 / 14 parity arguments, extras.py at small d, singleton tests at d = 14..21
   for T = 26 and d = 17, 18 for T = 28. So the two width bounds are confirmed by us only on the ranges above.
 - **Everything else is not checked by us:** the rank and transfer stages, the grouping, the priced stages that give the

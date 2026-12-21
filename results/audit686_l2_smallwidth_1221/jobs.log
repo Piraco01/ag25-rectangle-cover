@@ -1,0 +1,42 @@
+x28_22.out exit 0 41s x28_22.out rep28.txt layouts 28 10
+x26_23.out exit 0 50s x26_23.out rep26.txt layouts 26 10
+h28_1.out exit 0 0s h28_1.out - orbits2 28 1 10
+h28_2.out exit 0 0s h28_2.out - orbits2 28 2 10
+h28_3.out exit 0 0s h28_3.out - orbits2 28 3 10
+h28_4.out exit 0 0s h28_4.out - orbits2 28 4 10
+h28_5.out exit 0 0s h28_5.out - orbits2 28 5 10
+h28_6.out exit 0 0s h28_6.out - orbits2 28 6 10
+h28_7.out exit 0 0s h28_7.out - orbits2 28 7 10
+h28_8.out exit 0 1s h28_8.out - orbits2 28 8 10
+h28_9.out exit 0 2s h28_9.out - orbits2 28 9 10
+h28_10.out exit 0 3s h28_10.out - orbits2 28 10 10
+h28_11.out exit 0 6s h28_11.out - orbits2 28 11 10
+h28_12.out exit 0 11s h28_12.out - orbits2 28 12 10
+h28_13.out exit 0 17s h28_13.out - orbits2 28 13 10
+h28_14.out exit 0 25s h28_14.out - orbits2 28 14 10
+h28_15.out exit 0 34s h28_15.out - orbits2 28 15 10
+h28_16.out exit 0 42s h28_16.out - orbits2 28 16 10
+h28_17.out exit 0 48s h28_17.out - orbits2 28 17 10
+h28_18.out exit 0 55s h28_18.out - orbits2 28 18 10
+h26_1.out exit 0 0s h26_1.out - orbits2 26 1 10
+h26_2.out exit 0 0s h26_2.out - orbits2 26 2 10
+h26_3.out exit 0 0s h26_3.out - orbits2 26 3 10
+h26_4.out exit 0 0s h26_4.out - orbits2 26 4 10
+h26_5.out exit 0 0s h26_5.out - orbits2 26 5 10
+h26_6.out exit 0 0s h26_6.out - orbits2 26 6 10
+h26_7.out exit 0 0s h26_7.out - orbits2 26 7 10
+h26_8.out exit 0 1s h26_8.out - orbits2 26 8 10
+h26_9.out exit 0 2s h26_9.out - orbits2 26 9 10
+h26_10.out exit 0 3s h26_10.out - orbits2 26 10 10
+h26_11.out exit 0 6s h26_11.out - orbits2 26 11 10
+h26_12.out exit 0 11s h26_12.out - orbits2 26 12 10
+h26_13.out exit 0 17s h26_13.out - orbits2 26 13 10
+h26_14.out exit 0 25s h26_14.out - orbits2 26 14 10
+h26_15.out exit 0 34s h26_15.out - orbits2 26 15 10
+h26_16.out exit 0 41s h26_16.out - orbits2 26 16 10
+h26_17.out exit 0 48s h26_17.out - orbits2 26 17 10
+h26_18.out exit 0 54s h26_18.out - orbits2 26 18 10
+h26_19.out exit 0 57s h26_19.out - orbits2 26 19 10
+h26_20.out exit 0 66s h26_20.out - orbits2 26 20 10
+h26_21.out exit 0 94s h26_21.out - orbits2 26 21 10
+DONE rerun.jobs

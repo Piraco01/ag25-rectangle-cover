@@ -16,6 +16,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef uint32_t u32; typedef uint64_t u64;
+static int RK = 14;  // rank cap; env RK changes it ONLY for the positive control (control.py)
 static u32 LN[30], ZC[30]; static const u32 ALL = (1u << 25) - 1;
 struct Basis {
   u32 v[26]; int piv[26]; int n = 0;
@@ -32,7 +33,7 @@ struct Search {
   long long leaves = 0, nodes = 0; set<array<u32,30>> found; bool overflow = false;
   Search(int T_, u32 mask) : T(T_) {
     for (int c = 0; c < 30; c++) if (mask >> c & 1) A.push_back(c); else C.add(ZC[c]);
-    d = A.size(); r = 14 - C.n;
+    d = A.size(); r = RK - C.n;
     for (int a : A) { array<u32,20> pi, si; array<int,20> pp; int k = 0; u32 z = C.red(ZC[a]);
       for (int p = 0; p < 25; p++) if (ZC[a] >> p & 1) { pp[k] = p; pi[k] = C.red(1u << p); si[k] = z ^ pi[k]; k++; }
       pimg.push_back(pi); s.push_back(si); pts.push_back(pp); za.push_back(z); }
@@ -74,7 +75,7 @@ struct Search {
   }
   void leaf(int k) {
     int mu = 0; for (int i = 0; i < d; i++) { mflag[i] = st[i] == -2; mu += mflag[i]; }
-    int X = T - d - mu; if (mu == 0 || X < 0) return;
+    int X = T - d - mu; if (X < 0 || (mu == 0 && X != 0)) return;   // mu = 0 needs T = d (all single edits)
     leaves++; mdfs(k, X);
     for (int i = 0; i < d; i++) if (mflag[i]) st[i] = -2;
   }
@@ -128,6 +129,7 @@ struct Search {
 static u64 BIN[31][31];
 static u64 rankmask(u32 m) { u64 r = 0; int i = 0; while (m) { int p = __builtin_ctz(m); m &= m - 1; r += BIN[p][i + 1]; i++; } return r; }
 static u32 applyperm(u32 m, const array<int,30>& P) { u32 o = 0; while (m) { int c = __builtin_ctz(m); m &= m - 1; o |= 1u << P[c]; } return o; }
+static vector<array<int,30>> GALL;
 static vector<array<int,30>> generators() {
   auto pt = [](int x, int y) { return 5 * ((x % 5 + 5) % 5) + ((y % 5 + 5) % 5); };
   vector<function<int(int,int)>> maps = {
@@ -143,6 +145,7 @@ static vector<array<int,30>> generators() {
   while (!fr.empty()) { vector<array<int,30>> nf; for (auto& g : fr) for (auto& h : gens) { array<int,30> k; for (int c = 0; c < 30; c++) k[c] = h[g[c]];
         if (G.insert(k).second) nf.push_back(k); } fr = nf; }
   fprintf(stderr, "group order on lines %llu\n", (unsigned long long)G.size()); if (G.size() != 12000) exit(2);
+  GALL.assign(G.begin(), G.end());
   return gens;
 }
 static vector<pair<u32,u64>> orbits(int d) {
@@ -163,23 +166,55 @@ static vector<pair<u32,u64>> orbits(int d) {
   return out;
 }
 
+// Orbits by orderly extension (no binom-sized arrays): canonical form = least image over all 12000 group elements,
+// computed with per-element byte tables. Level d = canonical forms of (level d-1 rep + one line). Orbit size =
+// 12000 / stabilizer; the sizes must add up to binom(30, d).
+static vector<pair<u32,u64>> orbits2(int dmax, int threads) {
+  generators(); size_t NG = GALL.size();
+  vector<u32> tab(NG * 4 * 256);
+  for (size_t g = 0; g < NG; g++) for (int k = 0; k < 4; k++) for (int b = 0; b < 256; b++) {
+    u32 o = 0; for (int i = 0; i < 8; i++) if (b >> i & 1) { int c = 8 * k + i; if (c < 30) o |= 1u << GALL[g][c]; }
+    tab[(g * 4 + k) * 256 + b] = o; }
+  auto img = [&](size_t g, u32 m) { const u32* t = &tab[g * 1024]; return t[m & 255] | t[256 + (m >> 8 & 255)] | t[512 + (m >> 16 & 255)] | t[768 + (m >> 24)]; };
+  vector<u32> level{0};
+  for (int d = 1; d <= dmax; d++) {
+    vector<vector<u32>> part(threads); atomic<size_t> nx(0);
+    auto w = [&](int id) { while (true) { size_t i = nx++; if (i >= level.size()) return; u32 R = level[i];
+        for (int c = 0; c < 30; c++) if (!(R >> c & 1)) { u32 m = R | 1u << c, best = m; for (size_t g = 0; g < NG; g++) { u32 x = img(g, m); if (x < best) best = x; }
+          part[id].push_back(best); } } };
+    vector<thread> th; for (int t = 0; t < threads; t++) th.emplace_back(w, t); for (auto& t : th) t.join();
+    vector<u32> nl; for (auto& p : part) nl.insert(nl.end(), p.begin(), p.end());
+    sort(nl.begin(), nl.end()); nl.erase(unique(nl.begin(), nl.end()), nl.end()); level.swap(nl);
+  }
+  vector<pair<u32,u64>> out(level.size()); u64 tot = 0;
+  for (size_t i = 0; i < level.size(); i++) { u32 m = level[i]; u64 st = 0; bool canon = true;
+    for (size_t g = 0; g < NG; g++) { u32 x = img(g, m); if (x == m) st++; if (x < m) canon = false; }
+    if (!canon || 12000 % st) { fprintf(stderr, "BAD canon\n"); exit(8); }
+    out[i] = {m, 12000 / st}; tot += 12000 / st; }
+  fprintf(stderr, "d=%d: %llu orbits (orderly), total %llu = binom(30,%d) %llu\n", dmax, (unsigned long long)out.size(), (unsigned long long)tot, dmax, (unsigned long long)BIN[30][dmax]);
+  if (tot != BIN[30][dmax]) exit(3);
+  return out;
+}
+
 int main(int argc, char** argv) {
   for (int j = 0; j < 6; j++) for (int t = 0; t < 5; t++) { u32 m = 0;
     for (int i = 0; i < 25; i++) { int x = i / 5, y = i % 5; int lv = j == 0 ? x : ((j - 1) * x + y) % 5; if (lv == t) m |= 1u << i; }
     LN[5 * j + t] = m; ZC[5 * j + t] = ALL & ~m; }
   for (int n = 0; n <= 30; n++) { BIN[n][0] = 1; for (int k = 1; k <= n; k++) BIN[n][k] = BIN[n - 1][k - 1] + (k <= n - 1 ? BIN[n - 1][k] : 0); }
   if (argc < 4) { fprintf(stderr, "usage\n"); return 1; }
-  string mode = argv[1]; int T = atoi(argv[2]);
+  string mode = argv[1]; int T = atoi(argv[2]); if (getenv("RK")) { RK = atoi(getenv("RK")); fprintf(stderr, "CONTROL rank cap %d\n", RK); }
   vector<pair<u32,u64>> lay; int threads;
   if (mode == "layouts") { threads = atoi(argv[3]); u32 mk; while (scanf("%u", &mk) == 1) lay.push_back({mk, 0}); }
   else if (mode == "list") { int d = atoi(argv[3]); lay = orbits(d); for (auto& p : lay) printf("%u %llu\n", p.first, (unsigned long long)p.second); return 0; }
+  else if (mode == "list2") { int d = atoi(argv[3]); lay = orbits2(d, atoi(argv[4])); for (auto& p : lay) printf("%u %llu\n", p.first, (unsigned long long)p.second); return 0; }
+  else if (mode == "orbits2") { int d = atoi(argv[3]); threads = atoi(argv[4]); lay = orbits2(d, threads); }
   else { int d = atoi(argv[3]); threads = atoi(argv[4]); lay = orbits(d); }
   atomic<size_t> nxt(0); mutex mx; long totm = 0, over = 0;
   auto worker = [&]() { while (true) { size_t i = nxt++; if (i >= lay.size()) return;
       auto t0 = chrono::steady_clock::now(); Search S(T, lay[i].first); if (getenv("CAP")) S.cap = atoll(getenv("CAP")); S.run(); double secs = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
       string o; char buf[512];
       for (auto& cols : S.found) {
-        if (rank_cols(cols) > 14) { fprintf(stderr, "BAD rank\n"); exit(4); }
+        if (rank_cols(cols) > RK) { fprintf(stderr, "BAD rank\n"); exit(4); }
         int w = 0, dd = 0; for (int c = 0; c < 30; c++) { u32 e = cols[c] ^ ZC[c]; if (e & ~ZC[c]) { fprintf(stderr, "BAD support\n"); exit(5); } w += __builtin_popcount(e); dd += e != 0; }
         if (w != T || dd != S.d) { fprintf(stderr, "BAD weight\n"); exit(6); }
         int n = snprintf(buf, sizeof buf, "M %d %d %u", T, S.d, lay[i].first); o.append(buf, n);
