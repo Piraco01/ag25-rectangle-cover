@@ -6,6 +6,20 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-21: rank / transfer conclusions for the 686 audit, level 2 part 4
+
+- **tools/floor_replay/l2/complete.cpp v3:** new `listall` mode, which dumps every orbit level once (sizes checked
+  against binom at every level), and `layouts` input that accepts an optional size column. The search itself is
+  unchanged from v2; the control was rerun on v3 with 45/45.
+- **tools/floor_replay/l2/factor13.py v1 (new), ours:** the maximal-rectangle obstruction for rank-13 matrices
+  (Sylvester: span C = Y or span R = X; case (b) allows one extra coset of Y), plus matrix-orbit counting under the
+  line set's stabilizer.
+- **tools/floor_replay/l2/analyze_weights.py v1 (new):** a per-(T, d) summary, a check of the clean-span formula
+  24 - d + D on every representative, and the factor test on every matrix.
+- Results: results/audit686_l2_rankweights_1221. No matrix at T <= 22, none at T = 30 with d <= 16, and none at T = 24
+  with d <= 22. At T = 24, d = 23 / 24 the counts are 19 / 3,489 (the kit's counts) with 5 of rank 13, and none of
+  them factors.
+
 ## 2026-12-21: complete.cpp v2 and the small widths for the 686 audit, level 2 part 3
 
 - **tools/floor_replay/l2/complete.cpp v2:**

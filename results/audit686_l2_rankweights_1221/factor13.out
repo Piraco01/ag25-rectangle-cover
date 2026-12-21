@@ -1,0 +1,10 @@
+w24_23.out line set 251117054: 95 matrices, stabilizer 20, matrix orbits 7, ranks {14: 95}
+w24_24.out line set 251117055: 4 matrices, stabilizer 4, matrix orbits 1, ranks {14: 4}
+w24_24.out line set 519552495: 5 matrices, stabilizer 20, matrix orbits 1, ranks {14: 5}
+w24_24.out line set 519552510: 3460 matrices, stabilizer 480, matrix orbits 19, ranks {14: 3455, 13: 5}
+  rank-13 matrix: excluded True (case a: 4 maximal rectangles with y in Y; case b: 254 with x in X, 196 classes mod Y)
+  rank-13 matrix: excluded True (case a: 4 maximal rectangles with y in Y; case b: 254 with x in X, 196 classes mod Y)
+  rank-13 matrix: excluded True (case a: 4 maximal rectangles with y in Y; case b: 254 with x in X, 196 classes mod Y)
+  rank-13 matrix: excluded True (case a: 4 maximal rectangles with y in Y; case b: 254 with x in X, 196 classes mod Y)
+  rank-13 matrix: excluded True (case a: 4 maximal rectangles with y in Y; case b: 254 with x in X, 196 classes mod Y)
+w24_24.out line set 16777215: 20 matrices, stabilizer 80, matrix orbits 1, ranks {14: 20}

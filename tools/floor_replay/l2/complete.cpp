@@ -169,6 +169,7 @@ static vector<pair<u32,u64>> orbits(int d) {
 // Orbits by orderly extension (no binom-sized arrays): canonical form = least image over all 12000 group elements,
 // computed with per-element byte tables. Level d = canonical forms of (level d-1 rep + one line). Orbit size =
 // 12000 / stabilizer; the sizes must add up to binom(30, d).
+static FILE* DUMPALL = nullptr;
 static vector<pair<u32,u64>> orbits2(int dmax, int threads) {
   generators(); size_t NG = GALL.size();
   vector<u32> tab(NG * 4 * 256);
@@ -185,6 +186,12 @@ static vector<pair<u32,u64>> orbits2(int dmax, int threads) {
     vector<thread> th; for (int t = 0; t < threads; t++) th.emplace_back(w, t); for (auto& t : th) t.join();
     vector<u32> nl; for (auto& p : part) nl.insert(nl.end(), p.begin(), p.end());
     sort(nl.begin(), nl.end()); nl.erase(unique(nl.begin(), nl.end()), nl.end()); level.swap(nl);
+    if (DUMPALL) { u64 tot = 0; for (u32 m : level) { u64 st = 0; bool canon = true;
+        for (size_t g = 0; g < NG; g++) { u32 x = img(g, m); if (x == m) st++; if (x < m) canon = false; }
+        if (!canon || 12000 % st) { fprintf(stderr, "BAD canon\n"); exit(8); }
+        fprintf(DUMPALL, "%d %u %llu\n", d, m, (unsigned long long)(12000 / st)); tot += 12000 / st; }
+      fprintf(stderr, "level %d: %llu orbits, total %llu = binom %llu\n", d, (unsigned long long)level.size(), (unsigned long long)tot, (unsigned long long)BIN[30][d]);
+      if (tot != BIN[30][d]) exit(3); }
   }
   vector<pair<u32,u64>> out(level.size()); u64 tot = 0;
   for (size_t i = 0; i < level.size(); i++) { u32 m = level[i]; u64 st = 0; bool canon = true;
@@ -204,8 +211,9 @@ int main(int argc, char** argv) {
   if (argc < 4) { fprintf(stderr, "usage\n"); return 1; }
   string mode = argv[1]; int T = atoi(argv[2]); if (getenv("RK")) { RK = atoi(getenv("RK")); fprintf(stderr, "CONTROL rank cap %d\n", RK); }
   vector<pair<u32,u64>> lay; int threads;
-  if (mode == "layouts") { threads = atoi(argv[3]); u32 mk; while (scanf("%u", &mk) == 1) lay.push_back({mk, 0}); }
+  if (mode == "layouts") { threads = atoi(argv[3]); char ln[128]; while (fgets(ln, sizeof ln, stdin)) { unsigned mk; unsigned long long sz = 0; int k = sscanf(ln, "%u %llu", &mk, &sz); if (k >= 1) lay.push_back({mk, k == 2 ? sz : 0}); } }
   else if (mode == "list") { int d = atoi(argv[3]); lay = orbits(d); for (auto& p : lay) printf("%u %llu\n", p.first, (unsigned long long)p.second); return 0; }
+  else if (mode == "listall") { DUMPALL = stdout; orbits2(atoi(argv[3]), atoi(argv[4])); return 0; }
   else if (mode == "list2") { int d = atoi(argv[3]); lay = orbits2(d, atoi(argv[4])); for (auto& p : lay) printf("%u %llu\n", p.first, (unsigned long long)p.second); return 0; }
   else if (mode == "orbits2") { int d = atoi(argv[3]); threads = atoi(argv[4]); lay = orbits2(d, threads); }
   else { int d = atoi(argv[3]); threads = atoi(argv[4]); lay = orbits(d); }
