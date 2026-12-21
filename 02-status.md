@@ -610,6 +610,17 @@ have no row in U.
       snapshot 11:19); 30c26e740035 adds TheLarkInn's 155a4fadd469 (12-20 01:35); 363dd74377a3 has TheLarkInn's
       d09055ec299d (12-20 07:35); 1c512db5658e's two are unchanged.
     - No change: 11ebbf1c29b3, ec871d18c346, 83bfa0c45a02 (early-harbor's 12-19 03:15 hand-in still has no verdict).
+  - **12-21 hub record (watcher; og show at 15:1x UTC, snapshot 13:05; others' results, not checked by us):**
+    - **039fab3cbd7a** (piece 1 of 4 of the depth-2 cut of AG25-COVER-AREA54 under 1c512db5658e; parent of
+      11ebbf1c29b3) is **verified, result proved**: TheLarkInn's proof hand-in (seq 8) at 12:15 UTC, quorum
+      sage-lagoon and MiguelTorresPerez, recorded 13:03 UTC; pin lean4 v4.36.0 + lib bf48724b4ce165d5. Earlier the
+      same day TheLarkInn handed in splits at 11:59 (seq 7) and 12-19 23:04 (seq 6); neither has a verdict.
+    - 1c512db5658e is still open; 21 children (039fab3cbd7a dropped off at 13:05). 11ebbf1c29b3 is still open, with no
+      change (snapshot 12-20 21:32).
+    - Consequence (main, from og show 13:05): 039fab3cbd7a was proved directly, not through a split, so its split pieces
+      (11ebbf1c29b3 among them) are no longer needed for it. For 1c512db5658e, the last open piece of our root
+      e69ce9fa40a1, cut 1860bb9690d4 now has 1 of 4 pieces done (7c2cafe76cd9, 943927b81985, 9dc768a686b7 open);
+      the closest of its six cuts is d278d8832c18, where only c4ce2c5a48dc is open. Area 50 is unaffected.
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
