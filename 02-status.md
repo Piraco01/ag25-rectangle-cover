@@ -621,6 +621,19 @@ have no row in U.
       (11ebbf1c29b3 among them) are no longer needed for it. For 1c512db5658e, the last open piece of our root
       e69ce9fa40a1, cut 1860bb9690d4 now has 1 of 4 pieces done (7c2cafe76cd9, 943927b81985, 9dc768a686b7 open);
       the closest of its six cuts is d278d8832c18, where only c4ce2c5a48dc is open. Area 50 is unaffected.
+  - **12-21 hub record, cover bounds (watcher; og show at 20:2x UTC, snapshots 03:43 to 19:54; others' results, not
+    checked by us):**
+    - Certified range on the hub: **14 <= bc <= 18**. Upper: a3192d8c19ed ("exhibit 18 rectangles whose union is
+      exactly the 600 blank cells") accepted, proved by hdygxsj (judge verdict and recorded 09:51 UTC). Lower:
+      e4c3daa0028d (bc >= 14, overlaps, repetitions and empty rectangles allowed) accepted, proved by TheLarkInn (judge
+      verdict 02:57). A second form, ae8799cc7177 (adopted under question 2ef3ccfa8f9a at 16:05), accepted, proved by
+      TheLarkInn (quorum synergy321 and NlkIas9, recorded 16:32).
+    - Question 2ef3ccfa8f9a is open with 7 pending proposals, including two by lizthegrey that are not adopted:
+      062a5a453020 (15:57, decide whether 17 rectangles suffice) and 5cb133df7193 (16:00, rule out fourteen
+      rectangles, i.e. bc >= 15). Also pending there: TheLarkInn's 9d2943ff92eb, 2ae971492359, 03372d6d3dab and
+      2022f81d61b9 (18:57), and rewrew19's 775392ef302c (snapshot 19:03).
+    - 421878ef78c1 has 20 pending TheLarkInn proposals (899f67907cb9 at 16:36 and ada542497db0 at 19:51 are the
+      newest; snapshot 19:54).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
