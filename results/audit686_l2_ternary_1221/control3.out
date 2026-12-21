@@ -1,0 +1,29 @@
+A=[11, 12] T=2 RK=23 (clean 24): brute 0, ours 0, equal True
+A=[11, 12] T=2 RK=24 (clean 24): brute 25, ours 25, equal True
+A=[26, 29] T=2 RK=23 (clean 24): brute 0, ours 0, equal True
+A=[26, 29] T=2 RK=24 (clean 24): brute 25, ours 25, equal True
+A=[6, 9] T=3 RK=23 (clean 24): brute 0, ours 0, equal True
+A=[6, 9] T=3 RK=24 (clean 24): brute 1600, ours 1600, equal True
+A=[1, 4] T=3 RK=23 (clean 24): brute 0, ours 0, equal True
+A=[1, 4] T=3 RK=24 (clean 24): brute 1600, ours 1600, equal True
+A=[25, 27] T=4 RK=23 (clean 24): brute 0, ours 0, equal True
+A=[25, 27] T=4 RK=24 (clean 24): brute 49900, ours 49900, equal True
+A=[15, 16] T=4 RK=23 (clean 24): brute 0, ours 0, equal True
+A=[15, 16] T=4 RK=24 (clean 24): brute 49900, ours 49900, equal True
+A=[10, 11, 14] T=3 RK=22 (clean 23): brute 0, ours 0, equal True
+A=[10, 11, 14] T=3 RK=23 (clean 23): brute 0, ours 0, equal True
+A=[10, 11, 14] T=3 RK=24 (clean 23): brute 2500, ours 2500, equal True
+A=[16, 18, 19] T=3 RK=22 (clean 23): brute 0, ours 0, equal True
+A=[16, 18, 19] T=3 RK=23 (clean 23): brute 0, ours 0, equal True
+A=[16, 18, 19] T=3 RK=24 (clean 23): brute 2500, ours 2500, equal True
+A=[11, 12, 13] T=4 RK=22 (clean 23): brute 0, ours 0, equal True
+A=[11, 12, 13] T=4 RK=23 (clean 23): brute 0, ours 0, equal True
+A=[11, 12, 13] T=4 RK=24 (clean 23): brute 189750, ours 189750, equal True
+A=[21, 22, 23] T=4 RK=22 (clean 23): brute 0, ours 0, equal True
+A=[21, 22, 23] T=4 RK=23 (clean 23): brute 0, ours 0, equal True
+A=[21, 22, 23] T=4 RK=24 (clean 23): brute 189750, ours 189750, equal True
+A=[11, 25, 27] T=3 RK=23 (clean 24): brute 0, ours 0, equal True
+A=[11, 25, 27] T=3 RK=24 (clean 24): brute 600, ours 600, equal True
+A=[17, 22, 23] T=3 RK=23 (clean 24): brute 0, ours 0, equal True
+A=[17, 22, 23] T=3 RK=24 (clean 24): brute 600, ours 600, equal True
+control: 28/28 cases equal; 488750 matrices in all

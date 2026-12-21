@@ -6,6 +6,19 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-21: GF(3) search for the 686 audit, level 2 part 5 (ternary rank bound)
+
+- **tools/floor_replay/l2/complete3.cpp v1 (new), ours:** the GF(3) version of the exhaustive search. Vectors are pairs
+  of bit masks; single edits have both signs (40 per line). It has the singles / new-direction / deferred multi-edit
+  phases and the projective coset bound (3^(r-k) - 1) / 2, and re-checks every listed matrix. Env RK and NOBOUND are
+  for the checks only.
+- **control3.py v1 (new):** a restrictive brute-force control on parallel-class line sets, with caps below rank(Z) = 25.
+  It replaced a first version whose caps were mostly >= 25 and so tested little.
+- **nbcompare.sh v1 (new):** results with and without the coset bound must be identical. **runjobs3.ps1:** the job
+  runner for complete3.exe.
+- Results: results/audit686_l2_ternary_1221. No rank-14 matrix with <= 19 changes mod 3; control 28/28; bound check
+  36/36.
+
 ## 2026-12-21: rank / transfer conclusions for the 686 audit, level 2 part 4
 
 - **tools/floor_replay/l2/complete.cpp v3:** new `listall` mode, which dumps every orbit level once (sizes checked
