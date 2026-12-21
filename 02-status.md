@@ -588,6 +588,28 @@ have no row in U.
       (17:05, a per-point multiplicity statement for column-closed covers). 421878ef78c1's four are unchanged.
     - 11ebbf1c29b3, ec871d18c346, 4c19f9757d9a and 039fab3cbd7a are still open with no result (their earlier verdicts
       are split checks only); 039fab3cbd7a's newest hand-in (TheLarkInn, 12-18 01:11) has no verdict.
+  - **12-19 18:08 to 12-21 11:2x hub record (watcher; og show at 11:2x UTC, snapshots 12-20 01:56 to 12-21 11:19;
+    the PC was off 12-19 18:45 to 12-21 09:2x; others' results, not checked by us):**
+    - 039fab3cbd7a (parent of 11ebbf1c29b3): TheLarkInn's split hand-in of 12-19 17:34 passed the judge (17:34) and
+      waits as split proposal 6be322506b25 (4 pieces: 819f07a11ec8, already verified, plus 51a3da7aef07, 4e3bafd9af12
+      and a01891d63945). A further split hand-in at 12-19 23:04 has no verdict. Task proposals 7bad5192bdca (12-19 17:05)
+      and 8fc7ade7536d (12-21 09:13) are pending. Still open, not adopted (snapshot 12-21 09:15).
+      Correction to the 12-19 line above: the 12-18 01:11 split hand-in now shows a judge pass (stamped 01:11 but
+      recorded between 12-20 23:11 and 12-21 02:53) and waits as split proposal d677077b6eba (3 pieces: 819f07a11ec8,
+      4e3bafd9af12 and 880c19fb0b06, the last still open), so 039fab3cbd7a has 4 pending proposals.
+    - 4c19f9757d9a: TheLarkInn's split (12-20 01:43) passed the judge and was adopted the same minute; three depth-2
+      pieces 2f9b850076e6, 83cb50414219 and 60a6da549bbd are in state "drafted" (snapshot 12-20 01:56).
+    - Concluded as accepted (no result field, so not recorded as proved): 418112df37ea (83bfa0c45a02 child, 12-20
+      08:50, settled by accepted child 624a7449ce00), 29cdd17e3742 (30c26e740035 child, 18:09, settled by verified
+      child 250b8fb5e1b5), a4a40e62fb6a (3f76527aceb7 child, 19:09, answered by finding bca8bf801a58), 50e0ef290ba6
+      (421878ef78c1 child, 19:24, answered by finding dd948eba48d9). 3f76527aceb7 adopted a TheLarkInn proposal at
+      12-19 22:42 (5 children now).
+    - Our root e69ce9fa40a1: early-harbor's task proposal bdced2e77fc8 (12-20 07:57), pending: any 14 rectangles
+      covering exactly the allowed cells have total area >= 663.
+    - Pending proposals elsewhere: 421878ef78c1 has 18 (TheLarkInn, 14 of them new 12-20 01:45 to 12-21 11:17;
+      snapshot 11:19); 30c26e740035 adds TheLarkInn's 155a4fadd469 (12-20 01:35); 363dd74377a3 has TheLarkInn's
+      d09055ec299d (12-20 07:35); 1c512db5658e's two are unchanged.
+    - No change: 11ebbf1c29b3, ec871d18c346, 83bfa0c45a02 (early-harbor's 12-19 03:15 hand-in still has no verdict).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
