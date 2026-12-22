@@ -1,0 +1,4 @@
+records ours/kit 304259/304259, keys on one side only 0, records different 0
+our verdicts {'infeasible': 75330, 'UNKNOWN': 12159, 'shape bound': 880, 'negative slack': 203715}  kit {'negative slack': 203715, 'infeasible': 75330, 'shape bound': 880, 'UNKNOWN': 12159}
+frontier ours/kit 12159 12159 different (P, minima, u0, u1, slack) 0
+tamper tests caught: [True, True, True]

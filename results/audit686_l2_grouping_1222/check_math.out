@@ -1,0 +1,5 @@
+1 identities exact; 25 eigenvalues 5 on each shore, so rank <= 14 leaves residual >= 11 * 5 = 55; G, H PSD
+2-3 formula = definition and score >= true residual: 1500 cases; score attained (within rounding) in 813
+3 point formula strictly decreasing in sigma (identity)
+4 double count exact on 400 random label families
+5 envelope row non-increasing

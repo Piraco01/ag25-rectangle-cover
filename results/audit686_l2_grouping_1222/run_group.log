@@ -1,0 +1,35 @@
+53 0 0 groups 15630 histograms 20000 nodes 5920570626 119s
+53 0 20000 groups 15630 histograms 20000 nodes 1460667185 25s
+53 0 40000 groups 15630 histograms 20000 nodes 234869970 4s
+53 0 60000 groups 15630 histograms 20000 nodes 25417985 1s
+53 0 80000 groups 15630 histograms 20000 nodes 263469568 6s
+53 0 100000 groups 15630 histograms 20000 nodes 33459076 1s
+53 0 120000 groups 15630 histograms 20000 nodes 16748107 1s
+53 0 140000 groups 15630 histograms 20000 nodes 103090856 2s
+53 0 160000 groups 15630 histograms 20000 nodes 17156773 1s
+53 0 180000 groups 15630 histograms 20000 nodes 3342285 1s
+53 0 200000 groups 15630 histograms 20000 nodes 60055637 1s
+53 0 220000 groups 15630 histograms 20000 nodes 3532604 0s
+53 0 240000 groups 15630 histograms 20000 nodes 20933797 1s
+53 0 260000 groups 15630 histograms 20000 nodes 11441538 1s
+53 0 280000 groups 15630 histograms 12084 nodes 695047 0s
+53 1 0 groups 15602 histograms 20000 nodes 116958413 3s
+53 1 20000 groups 15602 histograms 20000 nodes 23847873 1s
+53 1 40000 groups 15602 histograms 20000 nodes 3175726 0s
+53 1 60000 groups 15602 histograms 20000 nodes 500019 0s
+53 1 80000 groups 15602 histograms 20000 nodes 6030679 1s
+53 1 100000 groups 15602 histograms 20000 nodes 682681 0s
+53 1 120000 groups 15602 histograms 20000 nodes 463303 0s
+53 1 140000 groups 15602 histograms 20000 nodes 3124564 0s
+53 1 160000 groups 15602 histograms 20000 nodes 513176 0s
+53 1 180000 groups 15602 histograms 20000 nodes 183477 0s
+53 1 200000 groups 15602 histograms 20000 nodes 1957716 0s
+53 1 220000 groups 15602 histograms 20000 nodes 185774 0s
+53 1 240000 groups 15602 histograms 20000 nodes 888502 0s
+53 1 260000 groups 15602 histograms 20000 nodes 530187 0s
+53 1 280000 groups 15602 histograms 12084 nodes 63304 0s
+gain 53 292084 to 12175
+74 0 0 groups 15630 histograms 12175 nodes 4670644996 100s
+74 1 0 groups 15602 histograms 12175 nodes 3020721 0s
+gain 74 12175 to 12159
+DONE {'infeasible': 75330, 'shape bound': 880, 'negative slack': 203715} left 12159

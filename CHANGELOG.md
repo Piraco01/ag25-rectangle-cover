@@ -6,6 +6,17 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-22: first screen and grouping for the 686 audit, level 2 part 6
+
+- **tools/floor_replay/l2/domain.cpp, domain.py, screen_params.py, screen.cpp v1 (new), ours:** the local groups, their
+  residual scores and the first screen of coolman-377's exact-686 proof, recomputed. **group_prep.py, grouping.cpp,
+  run_group.py v1 (new):** exact grouping optimizer per histogram and shore (depth-first, ratio bounds, no node cap),
+  chunked and resumable. Env THR and NPOS are for the control only.
+- **check_math.py v1 (new):** exact checks of the metric identities, residual formulas, gain map and pair double count.
+  **control_group.py v1 (new):** brute force over set partitions, 576/576. **extract_inputs.py, cmp_domain.py,
+  cmp_full.py v1 (new):** kit input extraction and comparisons, with tamper tests.
+- Results: results/audit686_l2_grouping_1222. All 304,259 records and the 12,159 survivors equal the kit's.
+
 ## 2026-12-21: GF(3) search for the 686 audit, level 2 part 5 (ternary rank bound)
 
 - **tools/floor_replay/l2/complete3.cpp v1 (new), ours:** the GF(3) version of the exhaustive search. Vectors are pairs
