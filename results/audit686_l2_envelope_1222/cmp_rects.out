@@ -1,0 +1,5 @@
+shapes ours 33 kit 33 same set True ; orbits ours 79 kit representatives 79
+orbit sizes: ours sum 360905 kit sum 360905
+shape pairs 561 of 561 different 0 types ours 7614 kit 7614
+multisets of 14 shapes with total area 686: ours 465394 kit 465394
+envelope table rows 7 [[167, 165, 163, 160], [167, 165, 163, 160], [167, 165, 163, 160], [167, 165, 163, 160], [167, 165, 163, 161], [167, 165, 163, 161], [167, 165, 163, 161]]

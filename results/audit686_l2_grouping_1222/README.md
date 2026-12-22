@@ -56,6 +56,7 @@ and grouping leave 12,159 histograms".
 
 - **The shape envelope F is taken from the kit** (the 686 row of shape-envelope.txt, in inherited_inputs.json). We
   checked only that it is non-increasing. The 168 + 880 removals by shape use its values; so do later stages.
+  **Update, same day:** part 7 (`audit686_l2_envelope_1222`) recomputes F and the pair catalog; F is confirmed valid.
 - The 31 price pairs are also the kit's, but nothing rests on them: any prices with gamma >= 0 give a valid bound once K
   is recomputed, and we recomputed it.
 - We implemented the bounds as the proof states them and read the kit's Python scripts for these stages to settle their

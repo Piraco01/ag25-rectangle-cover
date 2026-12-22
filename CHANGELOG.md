@@ -6,6 +6,15 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-22: shapes, pair catalog and shape envelope for the 686 audit, level 2 part 7
+
+- **tools/floor_replay/l2/rects.cpp v1 (new), ours:** all inclusion-maximal rectangles, their orbits and all
+  pair-intersection types. **envelope.cpp v1 (new), ours:** the shape envelope for a given area with the exact maximum of
+  shared positions per disjoint pair; coolman-377's formula, stronger constants.
+- **cmp_rects.py, check_envelope.py, find_env.py, cmp_env.py v1 (new):** comparisons with the kit, a naive recomputation
+  (92 of 92 equal) and 4,000 random families.
+- Results: results/audit686_l2_envelope_1222. Shapes and catalog equal the kit's; the kit's envelope is confirmed valid.
+
 ## 2026-12-22: first screen and grouping for the 686 audit, level 2 part 6
 
 - **tools/floor_replay/l2/domain.cpp, domain.py, screen_params.py, screen.cpp v1 (new), ours:** the local groups, their
