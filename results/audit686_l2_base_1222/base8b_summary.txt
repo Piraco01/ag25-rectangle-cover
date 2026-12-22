@@ -1,0 +1,5 @@
+eligible union ours [6098, 4772] kit [6098, 4772] same sets [True, True]
+histograms 12159 excluded (margin > 0) ours 6229 kit 6229 left ours 5930
+excluded by us only 0 by kit only 0 margins different 0
+components different from the saved certificate: {'required': 0, 'upper 0': 0, 'upper 1': 0, 'upper 2': 0, 'upper 3': 0}
+smallest positive margin ours (39260, 6275)

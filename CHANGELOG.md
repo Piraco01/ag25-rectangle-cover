@@ -6,6 +6,13 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-22: 686 audit part 8b, local group scores
+
+- `base8a.py` v2: asserts that every eligible group is in the kit's union, writes our_union.json, and with env OURS=1
+  uses our own group scores. On the kit's scores the output is unchanged.
+- New `local8b.py` (item scores per group and degree from 682-BASE-PROOF §§4–6; env LIMITG/TAMPER for tests),
+  `dp8b.cpp` (exact-size, exact-count best k items; threads, BelowNormal) and `cmp8b.py` (key-by-key comparison).
+
 ## 2026-12-22: 686 audit part 8a, Base price stage
 
 - New `base8a.py` (the Base stage recomputed: eligible groups, shape and pair bounds from our own catalog, affine bounds

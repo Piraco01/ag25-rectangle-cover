@@ -1,4 +1,4 @@
-# Audit of coolman-377's exact-area-686 exclusion: level 2, part 8a, the Base price stage
+# Audit of coolman-377's exact-area-686 exclusion: level 2, parts 8a and 8b, the Base price stage
 
 Date: 2026-12-22. Done by Claude (AI), working with Piraco01. This follows TheLarkInn's and coolman-377's request in
 #222671 (comments 20625169, 20625131): replay the pricing with the original envelope row, and compare the surviving
@@ -22,7 +22,8 @@ leaves 5,930.
 | features, affine upper bounds, required value, margins | ours, exact integers |
 | the 442 S254T2 coefficients | inherited: the authenticated seed, filtered as the kit does (extract_y.py) |
 | the saved slopes per histogram | inherited: the certificate under test (dir-seed-S254T2-e-cases.json) |
-| **the local group scores** | **inherited (certificates/group-scores.json); part 8b will recompute them** |
+| the local group scores | 8a: inherited (certificates/group-scores.json); **8b: ours** (below) |
+| the saved local prices q (44,517 vectors, one per group and degree) | inherited: the certificate under test (certificates/full-local.json) |
 
 ## Result (base8a_summary.txt)
 
@@ -38,11 +39,34 @@ leaves 5,930.
 - adding 1 to every point-shore group score changes the point bound for all 400;
 - adding 1000 to one line-shore slope changes the line bound for all 400.
 
+## Part 8b: the local group scores, ours
+
+local8b.py scores every label item (shape, signature) of every eligible group at every exact degree k from the text
+of 682-BASE-PROOF §4 (fit row; point directional improvement, minimised over every integer z in [x, 4e]) and §6 items
+3 to 5 (use, stripe, partner, overlap mass, match, projection terms, truncated intersections of §5, the deficit
+feasibility with our own min-deficit table). It applies the saved local prices and picks the tracked coordinates as
+§6 item 5 says. dp8b.cpp (ours, C++, 10 threads) finds the best k items with exact total size and tracked counts. The
+tight-clique capacities of §5 are added per degree, and the group score is the best degree.
+
+**Key by key (cmp8b.out),** as TheLarkInn asked (#222671, comment 20626343): degree scores 23,357 (points) and 21,160
+(lines), and group scores 6,098 and 4,772. None is on one side only, and none is unequal. Our eligible-group union
+equals the kit's (6,098 and 4,772; base8a.py now asserts that every eligible group is in it).
+
+**Base again with our scores (base8b_summary.txt):** all 12,159 margins equal, the same 5,930 survivors by index,
+smallest positive margin 39,260 at index 6275.
+
+**Tamper tests on the scores** (first 300 point groups; tamper8b.out; all caught):
+- raising every saved deficit price by 1 changes 1,612 of 1,687 degree scores and 296 group scores;
+- leaving out the point directional term changes 1,673 degree scores;
+- adding 1 to every tight capacity changes 170 group scores (degree scores do not carry that term).
+
+Run: 25 min for the item scores on one core, seconds for the DP.
+
 ## Scope
 
-- Not yet ours: the local group scores (the item DP of 682-BASE-PROOF §6, items 3 to 5, with the tight-clique terms).
-  That is part 8b. Until then this part checks everything around those scores, not the scores themselves.
+- Inherited: the 442 S254T2 coefficients, the saved slopes and the saved local prices. These are the certificate: we
+  recompute everything they price.
 - Not checked: the stages after Base (Clique, Joint, the weight stages, Revised, Finalfit, Boosted, Last width).
 - No end-to-end claim about area 686.
 
-Tools: tools/floor_replay/l2/base8a.py, extract_y.py (VERSIONS.md, CHANGELOG.md).
+Tools: tools/floor_replay/l2/base8a.py, extract_y.py, local8b.py, dp8b.cpp, cmp8b.py (VERSIONS.md, CHANGELOG.md).

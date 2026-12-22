@@ -1,0 +1,9 @@
+== TAMPER q
+shore 0 degree scores: kit 1687 ours 1687 kit only 0 ours only 0 unequal 1612 [('0', '1'), ('0', '2'), ('0', '3'), ('0', '4'), ('0', '5')]
+shore 0 group scores compared 300 unequal 296 [0, 1, 2, 3, 4] [(417267244, 417267284), (574131009, 574131015), (988413508, 988413543)]
+== TAMPER improve
+shore 0 degree scores: kit 1687 ours 1687 kit only 0 ours only 0 unequal 1673 [('1', '2'), ('1', '3'), ('1', '4'), ('1', '5'), ('1', '6')]
+shore 0 group scores compared 300 unequal 297 [1, 2, 3, 4, 5] [(574131009, 589302473), (988413508, 1013148359), (1320296591, 1459287127)]
+== TAMPER cap
+shore 0 degree scores: kit 1687 ours 1687 kit only 0 ours only 0 unequal 0 []
+shore 0 group scores compared 300 unequal 170 [24, 25, 29, 30, 31] [(-1387092184, -1367284604), (-1012780973, -992973393), (-667258380, -647450800)]

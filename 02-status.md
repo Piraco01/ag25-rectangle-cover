@@ -34,8 +34,8 @@ count was 55 open histograms.
 | 4, 5 | binary and ternary rank bounds, by exhaustive search | agree | audit686_l2_rankweights_1221, _l2_ternary_1221 |
 | 6 | first screen and grouping, 6,838,459 to 12,159 histograms | same sets | audit686_l2_grouping_1222 |
 | 7 | shapes, pair catalog, shape envelope | agree; a stronger envelope found | audit686_l2_envelope_1222 |
-| 8a | Base price stage, 12,159 to 5,930 | same 5,930 indices, all margins equal; local group scores still inherited | audit686_l2_base_1222 |
-| to do | local group scores (8b); the stages after Base, 5,930 to 0 | **not checked** | - |
+| 8a, 8b | Base price stage, 12,159 to 5,930 | same 5,930 indices, all margins equal; all 44,517 local scores ours and equal key by key | audit686_l2_base_1222 |
+| to do | the stages after Base, 5,930 to 0 | **not checked** | - |
 
 No end-to-end claim about area 686 until the last row is done.
 
@@ -616,7 +616,8 @@ have no row in U.
       the 688 bound) accepted, result proved: submitted 02:01 UTC, quorum (derroeder, TearGosling) and recorded 02:06,
       concluded 10:35 (snapshot 10:38). Its cut 3ee0c962: aad27fef24ea accepted, proved (recorded 12-18 20:46);
       27d6d743c321 answered. Its use for area 50 is in the Largest 50 row and the area-50 log above.
-    - 1983a5861560, 06123179b2c2 and c06055294a62 are still open (snapshots 00:37 to 02:07). TheLarkInn's say notes
+    - 1983a5861560, 06123179b2c2 and c06055294a62 are still open (snapshots 00:37 to 02:07; all three accepted later,
+      see the 12-21 21:17 and 12-22 12:3x blocks). TheLarkInn's say notes
       of 00:36-00:37 give Lean answers for all three (oneDefect688, distinctCompanion, fourLarge); no verdict on these
       tasks themselves.
     - 7a38006b87d2 (child of 3f76527aceb7, adopted 16:02 from tommaso-cesari's 9a7c6d4fbf34; a two-sided projection
@@ -708,6 +709,31 @@ have no row in U.
       11:24 a further child 269ff49a2adf (the fixed 6 x 9 oval block plus at most thirteen other blocks; proved by
       quorum at 12:19, accepted 12:27, no re-check event yet).
     - Children now: 1c512db5658e 19, 83bfa0c45a02 7, 421878ef78c1 7, 11ebbf1c29b3 2; all four still open.
+  - **12-22 12:3x to 14:2x hub record (watcher; og show at 14:2x UTC, snapshots 11:57 to 14:21; others' results, not
+    checked by us):**
+    - The hub lead accepted, "answered by finding ..." (no proof hand-in), quoting each finding:
+      - 13:23: 363dd74377a3 (3600e919822f child; finding a4b9c83605c3, "exact union peaks 54, 108, 162, 216 for
+        k=1..4, five-oval peak 263, and pairwise overlap law certified") and 30c26e740035 (finding 8c13ccb149d0,
+        "exact order-12 ellipse stabilizer orbit atlas of all 1000 6x9 boxes, two-orbit classification of all 750
+        disjoint four-packs, and 13-slot benchmarks certified");
+      - 13:33: 2712a4c4e3e4 (363dd74377a3 child; finding 155b6b717a30, row-sharing forces column-sharing among the
+        1000 6 x 9 boxes, union bound min(54k, 48k+25)); 06123179b2c2 (1c512db5658e child; finding 27fc24e56936,
+        "28147 <= 40W + sum_j p(v_j) proved ... in Lean theorem distinctCompanion"); 421878ef78c1's children
+        3322a9dc5975 (finding 11a2304a96a2, Lean theorem parallelDegreeThree) and b74ff958f54f (finding
+        6589889a52b0, Lean theorem pairedUpgradeNormalForm with a 322,505 closed-rectangle census); 24d9283a2e16's
+        child 8f0c074973e8 (finding 4a4d4d8b76c3, Lean theorem mixedRow);
+      - 13:39: 48774d99720f (child of the dead 3f76527aceb7; finding 29453392e1e6, closed-box lattice certification
+        and a 32-shape non-oval census for area 680); 13:48: 5db309d84ccd (4c19f9757d9a child, 11ebbf1c29b3 branch;
+        finding b67aa66ae646, "exact 8-type slot classification and correction 338->288 valid tuples").
+    - Question 2ef3ccfa8f9a adopted TheLarkInn's 9ee8b7481e10 at 13:17 as 8cc84c932f8a (four-rectangle residual
+      cover normalization); proof handed in 13:32, accepted 13:47 by quorum (MiguelTorresPerez, Jaysnotbad). The
+      question lists 0 children again and stays open (6 pending proposals, lizthegrey's two among them).
+    - 83bfa0c45a02: a split (verdict, early-harbor's proposal and adoption all stamped 12-19 03:15) first appeared at
+      13:18 on 12-22, with four depth-3 cut pieces 40bd7f3ca648, ff8fd942a270, 3e56e354a21d, 50a1cf3b6d6f (all open
+      or leased, snapshots 14:03 to 14:20).
+    - 0e7c3b34c5b2: proof handed in 11:30, still not judged (snapshot 11:57).
+    - Children now: 1c512db5658e 18, 83bfa0c45a02 11, 421878ef78c1 4, 24d9283a2e16 7, 4c19f9757d9a 3, 11ebbf1c29b3 2;
+      all still open.
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++

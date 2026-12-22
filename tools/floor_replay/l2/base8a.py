@@ -5,7 +5,7 @@ pair types from OUR catalog (rects.out); the features; the affine upper bounds w
 Inherited (data, flagged): the 442 S254T2 coefficients y, the per-group local scores (certificates/group-scores.json,
 part 8b will recompute them), the saved slopes (certificates/dir-seed-S254T2-e-cases.json, the certificate under test).
 Writes base8a.out: margin per histogram, then a comparison with the kit's base.json and cases.json.
-Usage: python -I base8a.py <kit dir>   (env TAMPER=pair|score|slope with LIMIT=n: tamper tests on the first n)"""
+Usage: python -I base8a.py <kit dir>   (env OURS=1: use our_group_scores.json from part 8b, writes base8b.out; env TAMPER=pair|score|slope with LIMIT=n: tamper tests on the first n)"""
 import sys, json, collections
 from math import comb
 kit = sys.argv[1]
@@ -20,6 +20,7 @@ assert len(y) == 442
 SH = [tuple(s) for s in json.load(open('kit_shapes.json'))]  # kit shape order (data), 33 shapes
 ds = [54 - h * w for h, w in SH]
 kdom = json.load(open(kit + '/domains.json')); kscore = json.load(open(kit + '/certificates/group-scores.json'))
+if os.environ.get('OURS'): kscore = json.load(open('our_group_scores.json'))  # part 8b: our own local scores
 GS = [{tuple(sorted(g)): kscore[a][i] for i, g in enumerate(kdom['groups'][a])} for a in (0, 1)]
 if os.environ.get('TAMPER') == 'score': GS[0] = {g: (v + 1 if v is not None else v) for g, v in GS[0].items()}
 cases = json.load(open(kit + '/certificates/dir-seed-S254T2-e-cases.json'))
@@ -94,7 +95,7 @@ def eligible(H, minima, u0, a):
 def feature(a, g, kinds):
     m = comb(max(g, default=0) + 1, 2)
     return [g.count(j) for j in kinds] + [m, -m, -SC[a][g][0], -SC[a][g][1]]
-out = []; diff = collections.Counter()
+out = []; diff = collections.Counter(); UNION = [set(), set()]
 kterm = json.load(open(kit + '/frontier.json'))['terminal']
 kidx = {tuple(r['H']): i for i, r in enumerate(kterm)}
 for H, minima in (front[:LIMIT] if LIMIT else front):
@@ -107,7 +108,9 @@ for H, minima in (front[:LIMIT] if LIMIT else front):
     bounds = [hmax, pm]
     kinds = tuple(j for j, n in enumerate(H, 1) if n)
     for a in (0, 1):
-        gl = [g for g in eligible(H, minima, u0, a) if GS[a].get(g) is not None]
+        el = eligible(H, minima, u0, a); UNION[a].update(el)
+        assert all(g in GS[a] for g in el), 'eligible group outside the kit union'
+        gl = [g for g in el if GS[a].get(g) is not None]
         rows = [feature(a, g, kinds) for g in gl]
         ts = [H[j - 1] for j in kinds] + [91 + P - u0 - minima[1 - a], -minima[a], -55000000, -55000000]
         bounds.append(majorant(rows, [GS[a][g] for g in gl], ts, (25, 30)[a], len(kinds), pr[a + 1]))
@@ -118,10 +121,12 @@ for H, minima in (front[:LIMIT] if LIMIT else front):
     out.append((i, margin))
     diff['required'] += lb != cert['required']
     for k in range(4): diff['upper %d' % k] += bounds[k] != cert['uppers'][k]
+print('eligible union ours', [len(u) for u in UNION], 'kit', [len(g) for g in GS], 'same sets', [UNION[a] == set(GS[a]) for a in (0, 1)])
+if not LIMIT and not TAMPER: json.dump([sorted(map(list, u)) for u in UNION], open('our_union.json', 'w'))
 kb = {r['index']: r['margin'] for r in json.load(open(kit + '/certificates/base.json'))}
 if LIMIT: kb = {i: kb[i] for i, m in out}
 ours_excl = {i for i, m in out if m > 0}; kit_excl = {i for i, m in kb.items() if m > 0}
-with open('base8a.out' if not TAMPER else 'base8a_tamper_%s.out' % TAMPER, 'w', newline='\n') as f:
+with open(('base8b.out' if os.environ.get('OURS') else 'base8a.out') if not TAMPER else 'base8a_tamper_%s.out' % TAMPER, 'w', newline='\n') as f:
     for i, m in sorted(out): f.write('%d %d\n' % (i, m))
 print('histograms', len(out), 'excluded (margin > 0) ours', len(ours_excl), 'kit', len(kit_excl), 'left ours', len(out) - len(ours_excl))
 print('excluded by us only', len(ours_excl - kit_excl), 'by kit only', len(kit_excl - ours_excl), 'margins different', sum(m != kb[i] for i, m in out))
