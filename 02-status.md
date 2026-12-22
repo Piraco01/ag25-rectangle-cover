@@ -18,7 +18,7 @@ on "no 14-cover", the first step towards refuting L-meta-10025 (15 suffice).
 |---|---|---|
 | 48 or less | closed | our Lean proof (private repository); first closed by coolman-377 |
 | 49 | closed | coolman-377's floor 682 (their replay); by our own LP at floor 669, 8,615 of 8,647 profiles |
-| 50 | **open: 1,801 of 11,019 profiles** | 8,508 certified at floor 687, 710 more by TheLarkInn's hub lemma 88b894abbb31. All 1,801 have total area W >= 688, 571 of them exactly 688 (results/area50_88b8_1219). **Caveat:** 88b894abbb31 was recorded by quorum, and the hub re-runs quorum results in house before they count (brilliant-hq, discussioncomment-20514007). Seen no re-run yet; if it failed, 2,511 would be open. Excluding total area 687 directly would make the lemma unnecessary here |
+| 50 | **open: 1,801 of 11,019 profiles** | 8,508 certified at floor 687, 710 more by TheLarkInn's hub lemma 88b894abbb31. All 1,801 have total area W >= 688, 571 of them exactly 688 (results/area50_88b8_1219). **Caveat:** 88b894abbb31 was recorded by quorum, and the hub re-runs quorum results in house before they count (brilliant-hq, discussioncomment-20514007). The hub shows such a re-run as a "rechecked" event (ae8799cc7177 has one, 12-21 17:48); 88b894abbb31 has none as of 12-22 08:2x. If it failed, 2,511 would be open. Excluding total area 687 directly would make the lemma unnecessary here |
 | 54 | **open** | hub task e69ce9fa40a1. Its last open piece at the top level is 1c512db5658e; the closest of its six cuts, d278d8832c18, waits only for c4ce2c5a48dc. samterpou has published certificate-tree tools for such pieces and reports one opening closed with them (#222741; theirs, not checked by us) |
 
 **Area floor: 687** (coolman-377; every total area up to 686 is excluded). A floor of 688 would close the 571 profiles at
@@ -670,6 +670,26 @@ have no row in U.
       2022f81d61b9 (18:57), and rewrew19's 775392ef302c (snapshot 19:03).
     - 421878ef78c1 has 20 pending TheLarkInn proposals (899f67907cb9 at 16:36 and ada542497db0 at 19:51 are the
       newest; snapshot 19:54).
+  - **12-21 21:17 to 12-22 08:2x hub record (watcher; og show at 08:2x UTC, snapshots 12-21 21:20 to 12-22 08:02;
+    others' results, not checked by us):**
+    - The hub lead (role "lead-not-equal") closed tasks without a proof result:
+      - dead, "Superseded: AG(2,5) sub-branch is superseded by accepted unconditional task og-ae8799cc7177
+        (bc(AG(2,5)) >= 14)": 3f76527aceb7 (the area-680 task, 21:17), its children 3600e919822f and 41b37e822fdf
+        (21:37), and 83bfa0c45a02's child e45f53eb5f70 (21:57, "... or closed findings on record"); 5a786fa6b14f
+        (3f76527aceb7 child) shows "moot". ae8799cc7177 proves bc >= 14, which by itself does not exclude
+        14-covers, so these closures are the lead's decision, not a new exclusion;
+      - accepted, "Answered: contributor findings settle this question completely on record" (22:07): 1983a5861560,
+        c06055294a62, 58da758a6b77 (421878ef78c1 child) and 5c9083320130 (30c26e740035 child);
+      - accepted, "... settle this leaf question on record" (21:57): 63a838bf0683 (11ebbf1c29b3 child), and
+        83bfa0c45a02's children 28807a9afc46 and 90fc5504c7be.
+    - Children now: 1c512db5658e 19, 83bfa0c45a02 7, 421878ef78c1 5, 11ebbf1c29b3 2; all four still open.
+    - 57b911f8a7b1: a split verdict "passed" published under the old stamp 12-16 07:11; a further depth-5 cut piece
+      5359db07a2dd (split by NaddyPequalsNP, verdict and adoption 12-22 01:14) is open with 2 children.
+    - Question 2ef3ccfa8f9a: Pdbz199's proposal (06:21) was adopted at 07:48 as a411fdc47471, the order-three
+      analogue (any cover of the 9 x 12 non-incidence table of AG(2,3) needs at least 9 rectangles), open. lizthegrey's
+      062a5a453020 and 5cb133df7193 are still not adopted (7 pending, snapshot 07:54).
+    - New TheLarkInn proposals: 421878ef78c1 aaa3af9cc5d3 (12-22 01:12; 21 pending), 83bfa0c45a02 b4388a8ad941
+      (12-21 23:11), b23d9ff0ed14 aed35a02f1b3 (00:35), ada2f69542cd fc7142bfa78b (00:40).
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
