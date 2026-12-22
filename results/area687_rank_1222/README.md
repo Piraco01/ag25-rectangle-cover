@@ -5,6 +5,9 @@ they lead (on 2026-12-19 they reported 55 histograms open). The method is theirs
 sum j H_j = W - 600, the first screen, the grouping, the shape envelope, and the rank route of their kit's RANK.md. The
 programs here are ours (the same ones as in the 686 audit, parts 4 to 7).
 
+**Status:** a computational exclusion by one team's search, pending an independent exhaustive replay. It is not a
+formal proof, and it does not close area 687 (TheLarkInn, #222671 comment 20625717, agrees with that reading).
+
 T = the number of cells covered an even number of times (odd excess), d = the number of lines that carry them.
 
 ## 1. T = 23 and T = 25 are impossible (at any total area)

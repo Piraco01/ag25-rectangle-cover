@@ -43,8 +43,8 @@ No end-to-end claim about area 686 until the last row is done.
 maximal rectangles has 23 or 25 cells covered an even number of times (T), at any total area. With part 4 every
 T <= 25 is impossible, so at W = 687, T >= 27. The two of coolman-377's 55 open histograms that were described in the
 thread both have T = 25. Our own first screen and grouping at 687 (on the kit's inputs) leave 15,879 histograms, 15,817
-with the stronger envelope, and 10,190 once T = 23 and 25 are removed. Before the priced stages. Search not re-run by
-anyone else; a separate check covers a sample of 412 of the 28,053 matrices it found.
+with the stronger envelope, and 10,190 once T = 23 and 25 are removed. Before the priced stages. A computational exclusion pending an independent exhaustive replay (not re-run by
+anyone else yet); a separate check covers a sample of 412 of the 28,053 matrices it found.
 
 ## Record of 2026-12-11: splitting "no 14-cover" into pieces for the hub
 
@@ -706,7 +706,7 @@ have no row in U.
     - 421878ef78c1 adopted TheLarkInn's 0961d13007fe at 10:56 as 0e7c3b34c5b2 (in a cover extending the fixed 6 x 9
       oval block, at least seven added blocks meet the oval; proof handed in 11:30, not judged as of 11:57), and at
       11:24 a further child 269ff49a2adf (the fixed 6 x 9 oval block plus at most thirteen other blocks; proved by
-      quorum at 12:19, no re-check event yet).
+      quorum at 12:19, accepted 12:27, no re-check event yet).
     - Children now: 1c512db5658e 19, 83bfa0c45a02 7, 421878ef78c1 7, 11ebbf1c29b3 2; all four still open.
 
 **Tool reviews.**
