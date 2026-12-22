@@ -1,0 +1,5 @@
+histograms 5930 excluded ours 5301 kit 5301 left ours 629 kit 629
+excluded by us only 0 by the kit only 0 margins different 0
+differences from the certificate: {'intercepts': 0, 'upper': 0, 'need': 0, 'margin': 0}
+smallest positive margin (margin, index) (755055806537, 146)
+largest non-positive margin (margin, index) (-3398554286100, 7814)

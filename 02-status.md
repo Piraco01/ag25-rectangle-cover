@@ -35,7 +35,8 @@ count was 55 open histograms.
 | 6 | first screen and grouping, 6,838,459 to 12,159 histograms | same sets | audit686_l2_grouping_1222 |
 | 7 | shapes, pair catalog, shape envelope | agree; a stronger envelope found | audit686_l2_envelope_1222 |
 | 8a, 8b | Base price stage, 12,159 to 5,930 | same 5,930 indices, all margins equal; all 44,517 local scores ours and equal key by key | audit686_l2_base_1222 |
-| to do | the stages after Base, 5,930 to 0 | **not checked** | - |
+| 8c | Clique stage, 5,930 to 629 | same 629 indices; all 5,930 certificates equal | audit686_l2_clique_1222 |
+| to do | Joint (629 to 166) and the stages after it | **not checked** | - |
 
 No end-to-end claim about area 686 until the last row is done.
 

@@ -6,6 +6,12 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-22: 686 audit part 8c, Clique stage
+
+- New `clique8c.py` (the Clique certificates recomputed: Hall cuts and their deficit check, tight-cell profiles,
+  duplicate count, intercepts and margins; env SHARD, LIMIT, TAMPER) and `clique8c_merge.py`.
+  Results: results/audit686_l2_clique_1222.
+
 ## 2026-12-22: 686 audit part 8b, local group scores
 
 - `base8a.py` v2: asserts that every eligible group is in the kit's union, writes our_union.json, and with env OURS=1

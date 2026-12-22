@@ -1,0 +1,9 @@
+== TAMPER hall
+excluded by us only 0 by the kit only 87 margins different 150
+differences from the certificate: {'intercepts': 139, 'upper': 150, 'need': 0, 'margin': 150}
+== TAMPER dup
+excluded by us only 0 by the kit only 17 margins different 120
+differences from the certificate: {'intercepts': 120, 'upper': 120, 'need': 0, 'margin': 120}
+== TAMPER ell
+excluded by us only 0 by the kit only 25 margins different 136
+differences from the certificate: {'intercepts': 136, 'upper': 136, 'need': 0, 'margin': 136}
