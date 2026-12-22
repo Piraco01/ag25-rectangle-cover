@@ -674,7 +674,7 @@ have no row in U.
       2022f81d61b9 (18:57), and rewrew19's 775392ef302c (snapshot 19:03).
     - 421878ef78c1 has 20 pending TheLarkInn proposals (899f67907cb9 at 16:36 and ada542497db0 at 19:51 are the
       newest; snapshot 19:54).
-  - **12-21 21:17 to 12-22 08:2x hub record (watcher; og show at 08:2x UTC, snapshots 12-21 21:20 to 12-22 08:02;
+  - **12-21 21:17 to 12-22 12:2x hub record (watcher, checked by the main session with og show at 12:3x UTC; snapshots to 12:27;
     others' results, not checked by us):**
     - The hub lead (role "lead-not-equal") closed tasks without a proof result:
       - dead, "Superseded: AG(2,5) sub-branch is superseded by accepted unconditional task og-ae8799cc7177
@@ -686,14 +686,27 @@ have no row in U.
         c06055294a62, 58da758a6b77 (421878ef78c1 child) and 5c9083320130 (30c26e740035 child);
       - accepted, "... settle this leaf question on record" (21:57): 63a838bf0683 (11ebbf1c29b3 child), and
         83bfa0c45a02's children 28807a9afc46 and 90fc5504c7be.
-    - Children now: 1c512db5658e 19, 83bfa0c45a02 7, 421878ef78c1 5, 11ebbf1c29b3 2; all four still open.
     - 57b911f8a7b1: a split verdict "passed" published under the old stamp 12-16 07:11; a further depth-5 cut piece
       5359db07a2dd (split by NaddyPequalsNP, verdict and adoption 12-22 01:14) is open with 2 children.
-    - Question 2ef3ccfa8f9a: Pdbz199's proposal (06:21) was adopted at 07:48 as a411fdc47471, the order-three
-      analogue (any cover of the 9 x 12 non-incidence table of AG(2,3) needs at least 9 rectangles), open. lizthegrey's
-      062a5a453020 and 5cb133df7193 are still not adopted (7 pending, snapshot 07:54).
-    - New TheLarkInn proposals: 421878ef78c1 aaa3af9cc5d3 (12-22 01:12; 21 pending), 83bfa0c45a02 b4388a8ad941
-      (12-21 23:11), b23d9ff0ed14 aed35a02f1b3 (00:35), ada2f69542cd fc7142bfa78b (00:40).
+    - Question 2ef3ccfa8f9a (bc >= 15 or an explicit 14-cover; still open, snapshot 11:13):
+      - accepted, proved by TheLarkInn, judge-signed (not by quorum): a411fdc47471 (Pdbz199's proposal, adopted
+        07:48; "bc(AG(2,3)) >= 9 certified via reusable Lean kernel search-tree certificate checker", submitted 09:31,
+        accepted 09:47) and 642f120d8f81 (TheLarkInn's proposal, adopted 09:05; "AG(2,5) tight three-oval pencil
+        cyclic Z3 collineation symmetry theorem", submitted 09:24, accepted 09:38);
+      - accepted, proved by TheLarkInn: 9028a2f98497 (adopted 10:55; covering with at most k blocks restated as at
+        most k labels per row; judge verdict at 11:22, accepted 11:37) and a0efe51e3cf0 (adopted 11:06 from
+        TheLarkInn's 1501b1496d25, a capped-pair audit with odd cycles of og-2d9b353031a9 on the fourteen-rectangle
+        line; quorum at 11:32, accepted 11:37, with a hub "rechecked" event, result proved, at 11:37). The question
+        lists 0 children afterwards;
+      - Pdbz199 finding (say note 10:08, solver level, no Lean certificate): of 36 cases of 17-covers invariant under
+        a prime-order automorphism, 25 are UNSAT with CaDiCaL 1.9.5, including every order-5 shear case; 11 are
+        undecided after 100 minutes each;
+      - lizthegrey's 062a5a453020 and 5cb133df7193 are still not adopted (6 pending).
+    - 421878ef78c1 adopted TheLarkInn's 0961d13007fe at 10:56 as 0e7c3b34c5b2 (in a cover extending the fixed 6 x 9
+      oval block, at least seven added blocks meet the oval; proof handed in 11:30, not judged as of 11:57), and at
+      11:24 a further child 269ff49a2adf (the fixed 6 x 9 oval block plus at most thirteen other blocks; proved by
+      quorum at 12:19, no re-check event yet).
+    - Children now: 1c512db5658e 19, 83bfa0c45a02 7, 421878ef78c1 7, 11ebbf1c29b3 2; all four still open.
 
 **Tool reviews.**
 - motoki317 (#222671, 12-11 02:47): `verify14.py` (7e25abb7ef9d9d3e): the published cap49_a1 certificate passes the C++
