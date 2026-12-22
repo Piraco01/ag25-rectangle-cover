@@ -6,6 +6,11 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-22: 686 audit part 8d-2 (partial), geometry tables
+
+- New `geo8d.cpp` (`triples` / `grams`): the excess-two triple keys and Gram records from the text, by unordered
+  triples. Both byte-equal to the kit. Results: results/audit686_l2_joint_1222.
+
 ## 2026-12-22: 686 audit part 8d-1, SG4T2 local scores
 
 - New `local8d.py` (local8b.py with the SG4T2 seed and the separation terms of 682-PROOF §5; env TAMPER, LIMITG),

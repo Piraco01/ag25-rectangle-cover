@@ -1,0 +1,2 @@
+geo8d.exe triples (CR stripped) vs certificates/triples.txt: BYTE-EQUAL, 428 records; closed labels through P: 25198
+geo8d.exe grams (CR stripped) vs certificates/grams.txt: BYTE-EQUAL, 3070 records

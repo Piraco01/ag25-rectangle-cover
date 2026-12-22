@@ -6,7 +6,7 @@ separation prices of 682-PROOF.md §5 and the transport, parallel, coupled, four
 before the next one uses it, as TheLarkInn asked (#222671, comment 20629486):
 
 1. **8d-1, SG4T2 local degree scores: done (below).**
-2. 8d-2, the geometric tables (triples, Gram records, four-label placements, patterns): to do.
+2. **8d-2, the geometric tables: triples and Gram records done (below)**; four-label placements (5,072) and patterns (111) to do.
 3. 8d-3, the 629 Joint certificates (629 to 166): to do.
 
 ## 8d-1: SG4T2 local degree scores
@@ -32,6 +32,16 @@ before the next one uses it, as TheLarkInn asked (#222671, comment 20629486):
 | strong cap +1 | 776 |
 
 Run: job build on 1 core, about 12 minutes; DP on 8 threads, low priority.
+
+## 8d-2 (partial): triple keys and Gram records
+
+- geo8d.cpp (ours), written from 683-PROOF.md "Exact local geometry for an excess-two cell" at cutoff 70. It lists the
+  closed labels through P (25,198, as the text says), then takes **unordered** triples of them, finding the third by its
+  line set in a lookup table (the kit scans ordered pairs and builds the third). It reads the group at P from the
+  coverage counts.
+- **Result (geo8d_compare.txt):** 428 triple keys and 3,070 Gram records, **byte-equal** to certificates/triples.txt
+  and certificates/grams.txt (after removing Windows line endings). About 50 s each on 1 core.
+- Nothing inherited here: the tables are pure geometry.
 
 ## Scope
 
