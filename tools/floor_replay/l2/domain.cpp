@@ -11,7 +11,10 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef long long ll;
-const int E = 86, QM = 13 * 86, INF = 1 << 29;
+#ifndef EXC
+#define EXC 86  // excess = area - 600
+#endif
+const int E = EXC, QM = 13 * EXC, INF = 1 << 29;
 ll ceil_div(ll a, ll b) { return a >= 0 ? (a + b - 1) / b : -((-a) / b); }
 ll fpoint(ll e, ll q, ll s) { ll den = 14400 + 1200 * e + 2880 * q - 576 * s + e * e, num = 14400 * q - 2880 * s - 120 * e * e;
   if (den <= 0) { fprintf(stderr, "den<=0\n"); exit(2); } return ceil_div(1000000LL * num, den); }

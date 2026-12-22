@@ -1,0 +1,8 @@
+rows 62
+continue 346005
+negative slack 297412
+rank 5992626
+shape bound 142
+singleton 787605
+ternary 97120
+total 7520910

@@ -1,0 +1,5 @@
+5 x  file w23_23.out T 23 d 23 edits-on-zeros True rank 14 rects 360905 could-factor False
+150 x  file w25_23.out T 25 d 23 edits-on-zeros True rank 14 rects 360905 could-factor False
+150 x  file w25_24.out T 25 d 24 edits-on-zeros True rank 14 rects 360905 could-factor False
+107 x  file w25_25.out T 25 d 25 edits-on-zeros True rank 14 rects 360905 could-factor False
+checked 412 max ranks of candidates 5 4

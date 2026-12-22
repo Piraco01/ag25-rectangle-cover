@@ -38,8 +38,12 @@ count was 55 open histograms.
 
 No end-to-end claim about area 686 until the last row is done.
 
-**Running now:** the same first screen and grouping at total area 687, then an exhaustive search for matrices with 23 and
-25 cells of odd excess, both to help with coolman-377's open cases.
+**Total area 687 (helping coolman-377, 2026-12-22; results/area687_rank_1222).** Our search shows that no cover by 14
+maximal rectangles has 23 or 25 cells covered an even number of times (T), at any total area. With part 4 every
+T <= 25 is impossible, so at W = 687, T >= 27. The two of coolman-377's 55 open histograms that were described in the
+thread both have T = 25. Our own first screen and grouping at 687 (on the kit's inputs) leave 15,879 histograms, 15,817
+with the stronger envelope, and 10,190 once T = 23 and 25 are removed. Before the priced stages. Search not re-run by
+anyone else; a separate check covers a sample of 412 of the 28,053 matrices it found.
 
 ## Record of 2026-12-11: splitting "no 14-cover" into pieces for the hub
 

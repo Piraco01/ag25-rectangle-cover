@@ -12,7 +12,7 @@ W >= 688) and area 54 (on the hub). See the top of [02-status.md](02-status.md).
 
 | Rank | Item | Why | Needs |
 |---|---|---|---|
-| 1 | **Help exclude total area 687** (coolman-377 leads; 55 histograms open on 12-19). WIP (Piraco01): first screen and grouping at 687, and an exhaustive search at 23 and 25 cells of odd excess | floor 688 closes 571 of the 1,801 area-50 profiles | coolman-377's list of the 55 to test them directly |
+| 1 | **Help exclude total area 687** (coolman-377 leads; 55 histograms open on 12-19). Done 12-22 (results/area687_rank_1222): T = 23 and 25 impossible, 10,190 histograms left after our grouping; next, test coolman-377's 55 against it | floor 688 closes 571 of the 1,801 area-50 profiles | coolman-377's list of the 55 to test them directly |
 | 2 | **Finish the audit of exact area 686**: the priced stages, 12,159 to 0. WIP (Piraco01) | floor 687 rests on it; the same method is used at 687 | our own checker for the signed prices, stage by stage |
 | 3 | Audit of coolman-377's exact-687 checkpoint | the next floor | their files |
 | 4 | Area 50, W >= 688: a new cut for the open profiles | every known cut has been applied (CUTS.md) | an idea; the open list with shapes is in results/area50_open_profiles_1218 |

@@ -5,6 +5,9 @@
 // negative slack (b < 0), shape bound (F[min(b, 91)] > P), else continue (written to stdout as "H h1..h13").
 #include <bits/stdc++.h>
 using namespace std; typedef long long ll;
+#ifndef EXC
+#define EXC 86  // excess = area - 600
+#endif
 ll sing[2][13]; ll F[92]; vector<pair<int, pair<ll, array<ll,13>>>> rows;
 map<string,ll> tally; int H[14];
 ll cdiv(ll a, ll b) { return a >= 0 ? (a + b - 1) / b : -((-a) / b); }
@@ -30,6 +33,6 @@ int main() {
   for (int u = 0; u < 92; u++) fscanf(f, "%lld", &F[u]);
   int a; ll C; while (fscanf(f, "%d %lld", &a, &C) == 2) { array<ll,13> p; for (int j = 0; j < 13; j++) fscanf(f, "%lld", &p[j]); rows.push_back({a, {C, p}}); }
   fprintf(stderr, "rows %zu\n", rows.size());
-  rec(13, 86);
+  rec(13, EXC);
   ll tot = 0; for (auto& kv : tally) { fprintf(stderr, "%s %lld\n", kv.first.c_str(), kv.second); tot += kv.second; } fprintf(stderr, "total %lld\n", tot);
 }

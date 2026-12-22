@@ -1,10 +1,10 @@
 """L2 part 4 (main session): summarize the weight sweep (complete.exe v3 over cached orbit levels lev_d.txt).
 For every (T, d): representatives, sum of orbit sizes = binom(30, d), overflow 0, matrices found; check the clean-span
 dimension formula 24 - d + D (D = number of directions with an edited line) on every representative via r = d - D - 10;
-run our factor test on every matrix found. Usage: python -I analyze_weights.py"""
-import subprocess, collections
+run our factor test on every matrix found. Usage: python -I analyze_weights.py [job file, default weights.jobs]   (v2: job file argument)"""
+import subprocess, collections, sys
 from math import comb
-jobs = [l.split()[0] for l in open('weights.jobs') if l.strip()]
+jobs = [l.split()[0] for l in open(sys.argv[1] if len(sys.argv) > 1 else 'weights.jobs') if l.strip()]
 rows = []; mats = []; dimbad = 0
 for j in jobs:
     T, d = map(int, j[1:-4].split('_'))

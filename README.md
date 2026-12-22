@@ -17,7 +17,8 @@ split by the area of the largest rectangle, it stands like this:
 
 The best area floor is 687 (coolman-377): fourteen rectangles that cover everything have total area at least 687. We are
 checking the last step of that floor, the exclusion of total area 686, with our own programs. The rank bounds, the first
-screen, the grouping and the geometric inputs agree; the priced stages are still to do. Details, sources and what is not
+screen, the grouping and the geometric inputs agree; the priced stages are still to do. For total area 687 we have
+shown that 23 or 25 cells covered an even number of times are impossible (results/area687_rank_1222). Details, sources and what is not
 checked: the top of [02-status.md](02-status.md).
 
 **Start here: [INDEX.md](INDEX.md)** lists every folder and file. Work in progress: lines marked **WIP (Piraco01)**

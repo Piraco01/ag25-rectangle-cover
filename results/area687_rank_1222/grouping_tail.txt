@@ -1,0 +1,3 @@
+74 1 0 groups 19267 histograms 15895 nodes 6687757 1s
+gain 74 15895 to 15879
+DONE {'infeasible': 87315, 'shape bound': 872, 'negative slack': 241939} left 15879

@@ -6,6 +6,15 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-22: area 687, odd weights
+
+- `domain.cpp`, `screen.cpp` v2: the excess (W - 600) is a compile define `EXC`, default 86. With the default the five
+  part-6 outputs are byte-identical.
+- `analyze_weights.py` v2: optional job-file argument; the output on `weights.jobs` is byte-identical to v1.
+- New `inputs687.py` (the 687 inputs from the kit) and `indep_check.py` (a check of the rank-14 matrices from the
+  definition, sharing no code with complete.cpp or factor14.cpp).
+- Results: results/area687_rank_1222.
+
 ## 2026-12-22: repository review
 
 - README, 02-status (new "Where things stand" on top), 06-open-tasks (new priority order), CUTS, INDEX (every results

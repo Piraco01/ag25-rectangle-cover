@@ -1,0 +1,53 @@
+# T d reps sizes=binom overflow matrices reps_with_matrices
+23 1 1 True 0 0 0
+23 2 2 True 0 0 0
+23 3 4 True 0 0 0
+23 4 9 True 0 0 0
+23 5 26 True 0 0 0
+23 6 79 True 0 0 0
+23 7 218 True 0 0 0
+23 8 568 True 0 0 0
+23 9 1323 True 0 0 0
+23 10 2691 True 0 0 0
+23 11 4806 True 0 0 0
+23 12 7537 True 0 0 0
+23 13 10356 True 0 0 0
+23 14 12537 True 0 0 0
+23 15 13374 True 0 0 0
+23 16 12537 True 0 0 0
+23 17 10356 True 0 0 0
+23 18 7537 True 0 0 0
+23 19 4806 True 0 0 0
+23 20 2691 True 0 0 0
+23 21 1323 True 0 0 0
+23 22 568 True 0 0 0
+23 23 218 True 0 5 1
+25 1 1 True 0 0 0
+25 2 2 True 0 0 0
+25 3 4 True 0 0 0
+25 4 9 True 0 0 0
+25 5 26 True 0 0 0
+25 6 79 True 0 0 0
+25 7 218 True 0 0 0
+25 8 568 True 0 0 0
+25 9 1323 True 0 0 0
+25 10 2691 True 0 0 0
+25 11 4806 True 0 0 0
+25 12 7537 True 0 0 0
+25 13 10356 True 0 0 0
+25 14 12537 True 0 0 0
+25 15 13374 True 0 0 0
+25 16 12537 True 0 0 0
+25 17 10356 True 0 0 0
+25 18 7537 True 0 0 0
+25 19 4806 True 0 0 0
+25 20 2691 True 0 0 0
+25 21 1323 True 0 0 0
+25 22 568 True 0 0 0
+25 23 218 True 0 890 1
+25 24 79 True 0 27051 3
+25 25 26 True 0 107 3
+clean-span dimension formula 24-d+D failures: 0
+all sizes = binom: True  total overflow: 0
+(T, d) with matrices: {23: [(23, 5, 1)], 25: [(23, 890, 1), (24, 27051, 3), (25, 107, 3)]}
+factor test on 28053 matrices: ranks {14: 28053} max candidate rank 12 factorizable 0
