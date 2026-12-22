@@ -6,6 +6,12 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-22: 686 audit part 8d-1, SG4T2 local scores
+
+- New `local8d.py` (local8b.py with the SG4T2 seed and the separation terms of 682-PROOF §5; env TAMPER, LIMITG),
+  `chosen8d.py` (groups the Clique survivors need), `extract_y2.py` (SG4T2 seed) and `cmp8d.py` (key-by-key
+  comparison). Results: results/audit686_l2_joint_1222.
+
 ## 2026-12-22: 686 audit part 8c, Clique stage
 
 - New `clique8c.py` (the Clique certificates recomputed: Hall cuts and their deficit check, tight-cell profiles,

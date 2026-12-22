@@ -1,0 +1,8 @@
+== TAMPER none (first 300 chosen point groups, 1,823 degree scores)
+shore 0 kit 13760 ours 1823 kit only 11937 ours only 0 unequal 0
+== TAMPER q (first 300 chosen point groups, 1,823 degree scores)
+shore 0 kit 13760 ours 1823 kit only 11937 ours only 0 unequal 1765
+== TAMPER weak (first 300 chosen point groups, 1,823 degree scores)
+shore 0 kit 13760 ours 1823 kit only 11937 ours only 0 unequal 81
+== TAMPER strong (first 300 chosen point groups, 1,823 degree scores)
+shore 0 kit 13760 ours 1823 kit only 11937 ours only 0 unequal 776
