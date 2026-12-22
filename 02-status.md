@@ -1,11 +1,47 @@
-# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-16; floors: see "Floors at a glance")
+# Status: no 14-cover of the 25 x 30 AG(2,5) matrix (updated 2026-12-22; floors: see "Floors at a glance")
 
 All results here are computer results. "Exact certificate" = a list of numbers that an independent exact checker
 (integer arithmetic, written separately from the solver) verifies; "search" = an exhaustive search whose log can be
 resumed and re-checked. The area-48 case is also proved in Lean (see below); every other
 result here is a computer result, not Lean (see 06-open-tasks.md).
 
-## Work in progress now (WIP, Piraco01), 2026-12-11 evening: splitting "no 14-cover" into pieces for the hub
+## Where things stand (2026-12-22)
+
+This section is the current summary. The sections below it are the record, in the order it was written: where an older
+line and this one differ, this one holds.
+
+**Question.** How many all-zero rectangles cover the 600 zeros? Certified on the hub: at least 14 (e4c3daa0028d,
+TheLarkInn; first L-meta-10024, lvndrpup) and at most 18 (a3192d8c19ed, hdygxsj; first L-meta-10027, JusLarsen). We work
+on "no 14-cover", the first step towards refuting L-meta-10025 (15 suffice).
+
+| Largest rectangle | State | Rests on |
+|---|---|---|
+| 48 or less | closed | our Lean proof (private repository); first closed by coolman-377 |
+| 49 | closed | coolman-377's floor 682 (their replay); by our own LP at floor 669, 8,615 of 8,647 profiles |
+| 50 | **open: 1,801 of 11,019 profiles** | 8,508 certified at floor 687, 710 more by TheLarkInn's hub lemma 88b894abbb31. All 1,801 have total area W >= 688, 571 of them exactly 688 (results/area50_88b8_1219) |
+| 54 | **open** | hub task e69ce9fa40a1. Its last open piece at the top level is 1c512db5658e; the closest of its six cuts, d278d8832c18, waits only for c4ce2c5a48dc |
+
+**Area floor: 687** (coolman-377; every total area up to 686 is excluded). A floor of 688 would close the 571 profiles at
+688, and a floor of 698 would close area 50 altogether. coolman-377 is working on total area 687; on 2026-12-19 their
+count was 55 open histograms.
+
+**Our audit of the exact-686 step** (level 2 = our own programs, not their code):
+
+| Part | What | Result | Folder in results/ |
+|---|---|---|---|
+| level 1 | replay of their 57 stages on our PC | same results | audit686_l1_1221 |
+| 1 to 3 | census, last substitutions, weights 26 and 28 | agree | audit686_l2_1221, _l2_completeness_1221, _l2_smallwidth_1221 |
+| 4, 5 | binary and ternary rank bounds, by exhaustive search | agree | audit686_l2_rankweights_1221, _l2_ternary_1221 |
+| 6 | first screen and grouping, 6,838,459 to 12,159 histograms | same sets | audit686_l2_grouping_1222 |
+| 7 | shapes, pair catalog, shape envelope | agree; a stronger envelope found | audit686_l2_envelope_1222 |
+| to do | the priced stages, 12,159 to 0 | **not checked** | - |
+
+No end-to-end claim about area 686 until the last row is done.
+
+**Running now:** the same first screen and grouping at total area 687, then an exhaustive search for matrices with 23 and
+25 cells of odd excess, both to help with coolman-377's open cases.
+
+## Record of 2026-12-11: splitting "no 14-cover" into pieces for the hub
 
 **What we are attempting.** "No 14-cover" is far too large for one hand-in on the OpenGoat hub (a proof must check in
 30 minutes and 12 GB). So we are splitting it into small closed Lean statements (Mathlib only, at most 2,000
@@ -55,7 +91,7 @@ Tamper tests (a count or an area changed in a statement) make the cut fail, as t
   "expired, not adopted: its task was settled without it".
 - The Lean proofs stay private until the credit question is settled; each is shared with the authors of its case.
 
-Nothing is running now (2026-12-14 22:48). The pinned-pair pilot ended 22:12: only its area-49 case finished (8 of 8
+As of 2026-12-14 22:48 nothing was running. The pinned-pair pilot ended 22:12: only its area-49 case finished (8 of 8
 open); the area-50 case was lost to a memory-guard stop caused by a second solver process of ours, and the area-54
 cases exceed this PC's RAM with nodelp v19 (parked; needs a leaner setup). The even-cell rerun finished 22:48
 (results/area50_even). Open defect, not being worked on: the engine crashes about 1 run in 20 with the bounds file
@@ -91,7 +127,7 @@ largest area and mapping its rectangle to an orbit representative (the "anchor")
 | Case | State | Credit (established / validated) | Method | Checked by | Lean |
 |---|---|---|---|---|---|
 | Symmetric 14-covers (cone) | CLOSED: no cone-symmetric 14-cover; fewest bare zeros 56. **2026-12-13 14:14: the full ctl18 control FAILED: RESULT NOT FOUND at the 3 h cap, because the run never got through case 0, which holds all 5 known cone-18 covers after mapping (its root branched into 9,309 children and only 2 were searched; the shared work stack let other cases' subtrees bury them). A first reading that case 0 had closed with no cover (a possible soundness fault) was wrong and is withdrawn; checked from the case records. The symv2 cone 13, 14 and 15 results stay PENDING, not claimed, until a control finishes and finds a known cover** (witness check done 12-13: every image of the 5 known covers lies in children r.8184 to r.9305 of case 0's root, none of which was processed; the same script sends the planted control's cover to exactly the two leaves CaDiCaL solved SAT there; no closed node holds a known cover). Earlier note: new symv2 runs for cone 13, 14 and 15 are PENDING, not claimed (symv2 closed every case by exact bound and symcheck accepted the certificates. The symcheck INVALID seen in the planted 4:4,1:2 control was a checker bug in a test-only hook (an orbit count compared against the universe-filtered list), fixed at 23:59 before the final cone runs and unable to affect real runs; but the planted 4:4,1:2 control has not been rerun since, and the full ctl18 control has not passed; no cone-15 claim until both pass) | Piraco01 and Claude, on motoki317's symmetric-cover idea (#37904) | exhaustive search (149.8M nodes in the last run); now symv2: dominance + normalizer cases + exact weighted bounds (michaelreaton's charge idea on orbits) + node tree | symcheck (independent exact checker), anchors sym_cone13/14/15 (results/symmetric_cone) | statement only; proposed to the hub |
-| Largest area 48 (9 branches) | CLOSED | first closed by coolman-377 (#222581); closed independently by Piraco01 and Claude (LP code adapted from michaelreaton's toolkit) | whole-case LP, exact certificate 53.38 < 55 (michaelreaton's charge certificate, adapted). Also closed at **total area ≥ 662**, the floor our Lean frame proves by itself (`line_bound` + `colLin`): certificate cap48_k14_x62.json, 16 shapes (adds 2 × 19), 1,167 / 1,505 profiles, 53.38 < 55, VALID (C++ v2 exact; tampered copy rejected; 2026-12-11 00:45). Also closed **without the area floor** (total area ≥ 600 only, all 29 shapes of area 24..48): node LP 54.64 < 55, certificate checked (2026-12-11 00:00, 2 cores, 2 h 56 min; certificates/whole_case/cap48_xmin0.*) | chk14 (exact); chk14node (xmin 0) | **PROVED in Lean** (Piraco01 and Claude, 2026-12-11): lean/ours/AG25_NoCover14_Largest48.lean, 698 s, peak 8.02 GB, no `sorry`, only the three standard axioms; tamper tests fail as they should; the 2026-12-10 hub proposal was declined |
+| Largest area 48 (9 branches) | CLOSED | first closed by coolman-377 (#222581); closed independently by Piraco01 and Claude (LP code adapted from michaelreaton's toolkit) | whole-case LP, exact certificate 53.38 < 55 (michaelreaton's charge certificate, adapted). Also closed at **total area ≥ 662**, the floor our Lean frame proves by itself (`line_bound` + `colLin`): certificate cap48_k14_x62.json, 16 shapes (adds 2 × 19), 1,167 / 1,505 profiles, 53.38 < 55, VALID (C++ v2 exact; tampered copy rejected; 2026-12-11 00:45). Also closed **without the area floor** (total area ≥ 600 only, all 29 shapes of area 24..48): node LP 54.64 < 55, certificate checked (2026-12-11 00:00, 2 cores, 2 h 56 min; certificates/whole_case/cap48_xmin0.*) | chk14 (exact); chk14node (xmin 0) | **PROVED in Lean** (Piraco01 and Claude, 2026-12-11): private repository, AG25_NoCover14_Largest48.lean, 698 s, peak 8.02 GB, no `sorry`, only the three standard axioms; tamper tests fail as they should; the 2026-12-10 hub proposal was declined |
 | Largest area 49, a = 1 (2 branches) | CLOSED | Piraco01 and Claude (LP code adapted from michaelreaton's toolkit) | whole-case LP, exact certificate (michaelreaton's charge certificate, adapted); also closed at **total area ≥ 662**, the floor our Lean frame proves (cap49_a1_k14_x62.json, LP 54.085, exact 54.085139 < 55, VALID; two tampered copies rejected; 2026-12-11) | chk14 (exact) | statement only; proposed to the hub |
 | Largest area 49: the 62 exceptional profiles, and the 10 left above the floor 670 | CLOSED | coolman-377 (#222581) | floor + certificates at area 668 / above 670 | coolman-377's own checks (not re-checked by us) | no |
 | Largest area 49, a = 2 | OPEN (whole case at floor 669: 55.17). Probe C (done 20:10, Piraco01 and Claude): 48 engine nodes per depth, cases a = 2 .. 9 at floor 669, a node closed only if all eight close; depth 1: 29 and 36 of 48 nodes closed (weighted 0.60, 0.75); depth 2 (about 10^8.3 nodes per branch): 47 of 48 in each branch (weighted 0.97); 1,352 certificates, all verified. **Depth 3 (2026-12-12, about 10^12 nodes per branch): 48 of 48 in each branch, every case a; 768 certificates, all verified** (certificates/probeC_d3, anchor probeC-depth3) | node LP and samples: Piraco01 and Claude (node LP extended from the LP code adapted from michaelreaton's toolkit); coolman-377 is also working on area 49 | node LP + exact node certificates at floor 663: 140 of 144 sampled nodes closed (depths 1-3), every sampled depth-3 node closed | chk14node (exact), all 140 verified | statement only (open) |
@@ -119,8 +155,8 @@ in the text, framed for the family of affine planes (06-open-tasks.md).
 | A cover by ≤ 18 rectangles exists (L-meta-10027) | **proved, merged** | JusLarsen | PR #15900 |
 | Affine plane definitions (AffinePlane.lean) | merged (definitions) | LiorDagan | main |
 | L-meta-171528 (25 × 25: the 25 points and the 25 lines of five of the six directions, one direction left out; 13 maximal rectangles of area ≤ 44, four of area 44) | Lean file submitted, **not merged** | michaelreaton | PR #222332 (open) |
-| Residual frame on the 25 × 30 board, 14 rectangles (stage 1), the scores of any 14-cover: 55 ≤ Σ point scores (class-aware) and 55 ≤ Σ line scores (stage 2), and the excess caps for area ≤ 48: point excess ≤ 21, line excess ≤ 14 (stage 3), and the area-48 certificate's finite checks by the kernel (stage 4a), the point bound the certificate uses and the link from the kernel's integer scores to the real ones (stage 4b; whole file 515 s, peak 7.87 GB with narrow imports, certificate at total area ≥ 662 in 16 kernel chunks) — stages 1-4b of a Lean proof of the area-48 case | **proved** (no `sorry`; axioms propext, Classical.choice, Quot.sound; Lean 4.36.0 + the hub's Mathlib) | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof | bundle lean/ours/AG25_Frame.lean |
-| **No 14-cover by maximal rectangles of area ≤ 48** (`no_cover14_largest48`, the hub's exact statement; frame, board facts, shape classification, certificate, the sum and the area window X ≥ 62, all in one file) | **proved** (check_lean PASS, 698 s, 8.02 GB; not submitted) | Piraco01 and Claude; method and certificate format adapted from michaelreaton | bundle lean/ours/AG25_NoCover14_Largest48.lean |
+| Residual frame on the 25 × 30 board, 14 rectangles (stage 1), the scores of any 14-cover: 55 ≤ Σ point scores (class-aware) and 55 ≤ Σ line scores (stage 2), and the excess caps for area ≤ 48: point excess ≤ 21, line excess ≤ 14 (stage 3), and the area-48 certificate's finite checks by the kernel (stage 4a), the point bound the certificate uses and the link from the kernel's integer scores to the real ones (stage 4b; whole file 515 s, peak 7.87 GB with narrow imports, certificate at total area ≥ 662 in 16 kernel chunks) — stages 1-4b of a Lean proof of the area-48 case | **proved** (no `sorry`; axioms propext, Classical.choice, Quot.sound; Lean 4.36.0 + the hub's Mathlib) | Piraco01 and Claude, adapted from michaelreaton's L-meta-171528 proof | private repository (AG25_Frame.lean) |
+| **No 14-cover by maximal rectangles of area ≤ 48** (`no_cover14_largest48`, the hub's exact statement; frame, board facts, shape classification, certificate, the sum and the area window X ≥ 62, all in one file) | **proved** (check_lean PASS, 698 s, 8.02 GB; not submitted) | Piraco01 and Claude; method and certificate format adapted from michaelreaton | private repository (AG25_NoCover14_Largest48.lean) |
 | Hub pieces (2026-12-11): Floor 662; the cut (no 14-cover from Shape, Largest ≤ 49, 50 and 54; Largest ≤ 49 from its four area-49 pieces); Largest 48 resting on Floor 662; Shape (2026-12-12: maximal rectangles have area ≤ 50 or 54) | **proved** (check_lean PASS each; held privately) | Piraco01 and Claude; case split coolman-377 and michaelreaton; frame method michaelreaton; area 48 first closed by coolman-377 | private repository (see lean/ours/PROOFS-HELD-PRIVATELY.md) |
 | Residual frame for every order q (`affine_frame`: every finite field, every real matrix) | **proved** (check_lean PASS; held privately) | Piraco01 and Claude; method michaelreaton | private repository |
 | Area floor 663 | stated in Lean only (`sorry`) | statement: Piraco01 and Claude; result: michaelreaton | bundle lean/ours |
@@ -160,7 +196,7 @@ result is the reporting team's own, checked by their own tools; "reproduced" mea
 
 **Area floor for a 14-cover (total area of the 14 rectangles, overlaps counted).**
 
-**Floors at a glance (updated 2026-12-15 09:55; this table is the one place floors are tracked; every new report is
+**Floors at a glance (updated 2026-12-22; this table is the one place floors are tracked; every new report is
 added here the same day, with its link, and the other files point here instead of repeating the number):**
 
 | Level | Floor | Source |
@@ -168,7 +204,7 @@ added here the same day, with its link, and the other files point here instead o
 | Proved in Lean | 662 | our Lean frame, Stage 3 (private repo) |
 | Reproduced with our own tools | 670 (all four caps; area 54 at 669) | certificates/floor670/, certificates/floor669_cap54/ |
 | Premise our tools use | 669 (default); 685 in the area-50 v18 run, the pinned-pair pilot and the even-cell rerun | LP default XMIN 69; XMIN 85 in those runs (coolman-377's floor 685, their replay) |
-| Best replayed by its authors | 687 | coolman-377, 12-15 08:35 (Mission Control replayed all 57 checks of the exact-area-686 exclusion; discussioncomment-20416379); **also replayed on our PC, 2026-12-21**: their code, all 57 stages passed, same results as their log (level 1, not independent; results/audit686_l1_1221) |
+| Best replayed by its authors | 687 | coolman-377, 12-15 08:35 (Mission Control replayed all 57 checks of the exact-area-686 exclusion; discussioncomment-20416379); **also replayed on our PC, 2026-12-21**: their code, all 57 stages passed, same results as their log (level 1, not independent; results/audit686_l1_1221); our own programs agree up to the priced stages (parts 1 to 7, see the 687 row) |
 | Reported, replay pending | - | - |
 
 | Floor | Who | When | How | Our check |
@@ -239,7 +275,7 @@ Our own tools use 669. Our Lean frame proves 662 by itself (Stage 3).
   lex-minimum rectangle cubes.
 - Our histogram-conditioned directional block refinement gives strictly stronger bounds on 9 of their 218 admissible
   point-side histogram patterns at area 670 (12-10 17:19).
-- WIP (coolman-377): beyond area 676; high-area cap-49 cases from area 681 with symmetry reductions; Lean statements for
+- WIP as of 12-11 (coolman-377): beyond area 676; high-area cap-49 cases from area 681 with symmetry reductions; Lean statements for
   the floor, the exceptional cap-49 branch and the rectangle-pair lemmas.
 
 **Results from michaelreaton (#222581; repository michaelreaton/affine-plane-rectangle-covers).**

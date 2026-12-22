@@ -77,7 +77,7 @@ table{{border-collapse:collapse;width:100%;font-size:.95rem}}th,td{{text-align:l
 .big{{font-size:2rem;font-weight:700}}.nums{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}}.nums .card{{margin:0}}.nums small{{color:var(--mut)}}
 </style></head><body><main>
 <h1>Covering the zeros of AG(2,5)</h1>
-<p class="sub">An explainer of the "no 14-cover" work on the pequalnp desk (rows L-meta-10024, 10025, 10027). Written for people new to the problem. Status as of 2026-12-10.</p>
+<p class="sub">An explainer of the "no 14-cover" work on the pequalnp desk (rows L-meta-10024, 10025, 10027). Written for people new to the problem. Status as of 2026-12-22.</p>
 
 <h2>The question</h2>
 <p>Take the affine plane of order 5: 25 points and 30 lines, every line holds 5 points and every point lies on 6 lines. Write it as a 25 × 30 table: a dark square where the point lies on the line, a light square where it does not. That leaves 600 light squares, the zeros.</p>
@@ -98,7 +98,7 @@ table{{border-collapse:collapse;width:100%;font-size:.95rem}}th,td{{text-align:l
 <h2>Why 14 is hard</h2>
 <p>There are 360,905 maximal all-zero rectangles (ones that can't be made bigger), and a cover may as well use only those. Choosing 14 of them in every way is far too many, and a plain search would need about 10<sup>24</sup> steps. Two ideas make it tractable:</p>
 <ul>
-<li><b>Counting area.</b> 14 rectangles must have total area at least 600 plus their overlaps. A careful count shows the total must be at least 663 (michaelreaton), now 669 (coolman-377; 670 reported since). So the rectangles must be large, which leaves few ways to build them.</li>
+<li><b>Counting area.</b> 14 rectangles must have total area at least 600 plus their overlaps. A careful count shows the total must be at least 663 (michaelreaton), now 687 (coolman-377). So the rectangles must be large, which leaves few ways to build them.</li>
 <li><b>Linear programming with certificates.</b> This is michaelreaton's charge-certificate method, adapted to this board. For a whole family of possible covers, a linear program computes a score that every real cover must reach (55). If the program proves the score stays below 55, no cover exists in that family. The program's answer is a short list of numbers, a <i>certificate</i>, that a separate, simple program checks with exact integer arithmetic. You don't need to trust the solver, only the checker.</li>
 </ul>
 
@@ -114,17 +114,14 @@ table{{border-collapse:collapse;width:100%;font-size:.95rem}}th,td{{text-align:l
 <h2>Where it stands</h2>
 <table>
 <tr><th>Case</th><th>State</th><th>How it is checked</th></tr>
-<tr><td>Symmetric covers</td><td><span class="tag t-ok">closed</span></td><td>exhaustive search, log re-checked</td></tr>
-<tr><td>Largest area 48 (9 branches)</td><td><span class="tag t-ok">closed</span></td><td>exact certificate</td></tr>
-<tr><td>Largest area 49, one 7 × 7</td><td><span class="tag t-ok">closed</span></td><td>exact certificate</td></tr>
-<tr><td>Largest area 49, two 7 × 7</td><td><span class="tag t-open">open</span></td><td>140 of 144 sampled nodes closed by exact certificates (floor 663); Probe C at floor 669: 47 of 48 sampled nodes two levels down close on each branch, but node by node it is too costly</td></tr>
-<tr><td>Largest area 49, three to nine 7 × 7</td><td><span class="tag t-open">open</span></td><td>included in Probe C (done); still open</td></tr>
-<tr><td>Largest area 49, ten or more 7 × 7</td><td><span class="tag t-ok">closed</span></td><td>exact certificates (floor 669)</td></tr>
-<tr><td>Largest area 50 (3 branches)</td><td><span class="tag t-open">open</span></td><td>whole cases at floor 669: a = 1 to 4 open, 5 and 6 undecided, 7 to 14 not run (halted); coolman-377 working from the area-49 side</td></tr>
-<tr><td>Largest area 54</td><td><span class="tag t-open">open</span></td><td>too large as a whole case; needs the node route</td></tr>
-<tr><td>Area floor 669, our own reproduction</td><td><span class="tag t-ok">reproduced</span></td><td>exact certificates for all four largest areas</td></tr>
+<tr><td>Covers with a scaling symmetry</td><td><span class="tag t-open">pending</span></td><td>the search finds none with 14; a control run that must find a known cover has not passed yet, so this is not a claim</td></tr>
+<tr><td>Largest area 48 (9 branches)</td><td><span class="tag t-ok">closed</span></td><td>exact certificate, and proved in Lean</td></tr>
+<tr><td>Largest area 49 (2 branches)</td><td><span class="tag t-ok">closed</span></td><td>coolman-377's area floor 682; most of it also by our own exact certificates</td></tr>
+<tr><td>Largest area 50 (3 branches)</td><td><span class="tag t-open">open</span></td><td>1,801 of 11,019 shape profiles left, all with total area 688 or more</td></tr>
+<tr><td>Largest area 54 (1 branch)</td><td><span class="tag t-open">open</span></td><td>split into pieces on the project's hub; one top piece left</td></tr>
+<tr><td>Area floor 687 (coolman-377)</td><td><span class="tag t-ok">replayed</span></td><td>their programs, re-run by us with the same result; our own programs agree on every part checked so far, and the last part is still to do</td></tr>
 </table>
-<p>All of these are computer results checked by exact programs. None is in Lean yet.</p>
+<p>The area-48 case is proved in Lean. The other rows are computer results checked by exact programs.</p>
 
 <h2>How to help</h2>
 <ul>

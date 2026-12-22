@@ -1,9 +1,26 @@
-# Open tasks and the work split (trimmed 2026-12-12; priorities rebuilt 2026-12-13)
+# Open tasks and the work split (priorities rebuilt 2026-12-22)
 
 Only what is still open. Finished items, word for word with their history, are in
 [06-open-tasks-done.md](06-open-tasks-done.md); item numbers are kept, so older links still match. The split
 of the search and LP pieces is the section "Work split" below (merged in from 05-split-proposal.md). Everything here is free for anyone to take; please say in the
 megathread if you start one. Floors: 02-status.md, "Floors at a glance".
+
+## Priority order (2026-12-22)
+
+**Goal: no 15-cover** (refutes L-meta-10025). **First step: no 14-cover.** What is left of it: area 50 (1,801 profiles,
+W >= 688) and area 54 (on the hub). See the top of [02-status.md](02-status.md).
+
+| Rank | Item | Why | Needs |
+|---|---|---|---|
+| 1 | **Help exclude total area 687** (coolman-377 leads; 55 histograms open on 12-19). WIP (Piraco01): first screen and grouping at 687, and an exhaustive search at 23 and 25 cells of odd excess | floor 688 closes 571 of the 1,801 area-50 profiles | coolman-377's list of the 55 to test them directly |
+| 2 | **Finish the audit of exact area 686**: the priced stages, 12,159 to 0. WIP (Piraco01) | floor 687 rests on it; the same method is used at 687 | our own checker for the signed prices, stage by stage |
+| 3 | Audit of coolman-377's exact-687 checkpoint | the next floor | their files |
+| 4 | Area 50, W >= 688: a new cut for the open profiles | every known cut has been applied (CUTS.md) | an idea; the open list with shapes is in results/area50_open_profiles_1218 |
+| 5 | Area 54: c4ce2c5a48dc, then 1c512db5658e | last open top piece | on the hub, open to anyone; we hold no piece |
+| 6 | Independent review of our tools and of the 686 audit | we wrote both the programs and the checks | someone else |
+
+Free for anyone: 4, 5 and 6, and an independent second audit of 686. The sections below are older; items marked done
+or superseded are kept for the record.
 
 ## Work split: the search and LP pieces
 
@@ -52,7 +69,7 @@ certificate) are welcome too; just say so.
 Nothing above is specific to 14: K is a parameter of every tool. Once 14 is settled, the same split, with the
 floor and the case list for K = 15, is how a refutation of L-meta-10025 (no 15-cover) can be shared out.
 
-## Priority order (rebuilt 2026-12-13 15:00, Piraco01 with Claude)
+## Priority order of 2026-12-13, superseded by the one at the top
 
 **Goal: no 15-cover** (refutes L-meta-10025). **First step: no 14-cover, closed on this PC with our own tools**
 (goal set 12-13: no cloud, rented cores, CI or fleet). The rank is set by what moves no-14 most per hour of this
@@ -69,7 +86,7 @@ closed at floor 669, 32 open (the branch is closed by coolman-377's floor 682, 1
 open at coolman-377's floor 686; 54: pinned-pair manifest published (1,745 classes, results/pinpair_manifest), pilot
 running (posts 39, 40). The symmetric cone 13-15 answers are PENDING (control ctl18 did not finish).
 
-### Now (in this order)
+### In this order (as of 12-13 and 12-14)
 
 | Rank | Item | Why | Needs | Est. time |
 |---|---|---|---|---|
@@ -204,7 +221,7 @@ checks. Lower or raise a CPU job with its live cores file (D:/pnp/runs/CORES.md)
 ## Repo management (Piraco01/ag25-rectangle-cover)
 
 15. When Piraco01 says go:
-    - a. Ask michaelreaton about the licence for the LP tools adapted from his toolkit (a post: needs Piraco01's yes).
+    - a. Ask michaelreaton about the licence for the LP tools adapted from their toolkit (a post: needs Piraco01's yes).
     - b. CITATION.cff with the four authors (Piraco01, michaelreaton, coolman-377, Claude).
     - d. Settings: wiki off, topics (lean4, combinatorics, linear-programming), README line: questions go to the megathread.
     - e. Tags: v1 for the posted state; a new tag at each milestone.

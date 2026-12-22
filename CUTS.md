@@ -1,4 +1,4 @@
-# Cuts: what works and what doesn't (ledger, as of 2026-12-12)
+# Cuts: what works and what doesn't (ledger, as of 2026-12-22)
 
 This is the one list of every cut tried on the profile route (the node LP with its exact checker), with who it came from,
 what it did, and where the evidence is. Engine (tree-search) cuts are in SEARCH-METHOD §3 and §9. "Closed" always means
@@ -19,6 +19,16 @@ Origin: coolman-377 = their method or suggestion; michaelreaton = their method; 
 | Saturated-pair rows | coolman-377 | lowers the true LP optimum by up to 1.02 on 20 of the 33; with the rows, 50 → 44 open (v11) | results/b49_cuts669 |
 | Saturation per third shape (sharper form of the pair rows) | ours | 44 → 33 open (11 more closed); coolman-377's 26: 12 closed | results/b49_cuts669 |
 | Local facts from the board's automorphism group (12,000 maps at q = 5) | ours | same answers, setup 382 s → 1.9 s | CHANGELOG (v12) |
+
+### Added after 2026-12-12
+
+| Cut | Origin | Measured effect | Evidence |
+|---|---|---|---|
+| Ones row per shape pair (nodelp v18) | ours, extending coolman-377's ones row | area 49: 1 of the 33 closed, 32 open; used in the full area-50 run, 5,126 of 21,229 profiles open at floor 685 | results/v18_shape_pair_1213, results/area50_v18 |
+| Even-cell row, D >= 20, then 21 / 22 by the parity of W | premises TheLarkInn (hub 8585aff928e8, 873472d9c326); row ours | area 50: 518 of 5,126 closed, then 62 of 2,574 | results/area50_even, results/area50_even2122 |
+| Row in D, H4, H5, H6 | premise TheLarkInn (hub 873472d9c326); row ours | area 50: 1 of 2,512 closed | results/area50_h456_1218 |
+| W = 687 forces a 6 x 9 | TheLarkInn (hub 88b894abbb31) | area 50: removes all 710 profiles at 687; 1,801 open | results/area50_88b8_1219 |
+| Exact shape envelope (exact disjoint-pair maxima) | formula coolman-377; exact maxima ours | area floors: removes 82 of the 12,159 histograms left after grouping at 686; rows for 673 to 698 | results/audit686_l2_envelope_1222 |
 
 ## Doesn't work (measured, no gain; don't retry without a new reason)
 

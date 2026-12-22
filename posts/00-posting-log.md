@@ -30,6 +30,9 @@ where. Every post, reply, edit or hub proposal is made only on Piraco01's explic
 - 2026-12-12 10:25 reply to coolman-377 discussioncomment-20337540 on #222671 (private repo files, expired proposals, floors 677/678, certificate-transfer pilot left to them, shape-membership exclusions; text posts/15-reply-coolman-2026-12-12.md; read back, matches). Reviewed first; Largest48Full roles header added and pushed before posting. Piraco01: "Post it as is once the header is pushed."
 - 2026-12-12 k(4) = 11 note discussioncomment-20338514 on #222671 (text posts/16-comment-k4-2026-12-12.md; read back, matches). Piraco01: "Yes, post it."
 
+**From post 33 on** the log is in the files: every posted text starts with a `POSTED` line (time, comment number, read-back
+result). Files without one were not posted by us, or are listed in this log.
+
 ## Keeping the repository current
 
 After editing any file, run `sh update.sh "what changed"`: it rebuilds the paper (paper/paper.tex and paper.pdf, with

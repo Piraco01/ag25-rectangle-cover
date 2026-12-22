@@ -70,6 +70,6 @@ AssertionError
 Traceback (most recent call last):
   File "D:\pnp\runs\floor_replay\l1_686\resume.py", line 28, in <module>
     subprocess.run([sys.executable, '-Bu', '-S', f + '.py', *args], check=True, cwd=KIT)
-  File "C:\Users\UberUSER\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 524, in run
+  File "Python310\lib\subprocess.py", line 524, in run
     raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['C:\\Users\\UberUSER\\AppData\\Local\\Programs\\Python\\Python310\\python.exe', '-Bu', '-S', 'checktriple.py']' returned non-zero exit status 1.
+subprocess.CalledProcessError: Command '['Python310\\python.exe', '-Bu', '-S', 'checktriple.py']' returned non-zero exit status 1.

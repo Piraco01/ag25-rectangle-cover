@@ -5,10 +5,20 @@ rectangles cover them? The pequalnp desk knows the answer is between 14 and 18 (
 conjectures 15 or less (L-meta-10025). This repository collects the work towards "no 14-cover", the first step of a
 refutation, in one place. Discussion: the [AG(2,5) megathread](https://github.com/open-goat/pequalnp-proofs/discussions/222671) on open-goat/pequalnp-proofs.
 
-**Now (2026-12-12):** we are splitting "no 14-cover" into small closed Lean pieces: the cut, Floor 662, Largest 48
-and Shape are proved in Lean (held privately); Largest ≤ 49, 50 and 54 are open. Probe C (area 49 by node LPs) closed
-every sampled node at depth 3. Every finished result is saved as an anchor and re-checked from its certificates
-([09-anchors.md](09-anchors.md)). Details at the top of [02-status.md](02-status.md).
+**Now (2026-12-22).** The hub has certified that between 14 and 18 rectangles are needed. "No 14-cover" is still open;
+split by the area of the largest rectangle, it stands like this:
+
+| Largest rectangle | State |
+|---|---|
+| 48 or less | closed, proved in Lean (held privately) |
+| 49 | closed by coolman-377's area floors |
+| 50 | open: 1,801 of 11,019 shape profiles left, all with total area 688 or more |
+| 54 | open: split into pieces on the hub (task e69ce9fa40a1), one top piece left |
+
+The best area floor is 687 (coolman-377): fourteen rectangles that cover everything have total area at least 687. We are
+checking the last step of that floor, the exclusion of total area 686, with our own programs. The rank bounds, the first
+screen, the grouping and the geometric inputs agree; the priced stages are still to do. Details, sources and what is not
+checked: the top of [02-status.md](02-status.md).
 
 **Start here: [INDEX.md](INDEX.md)** lists every folder and file. Work in progress: lines marked **WIP (Piraco01)**
 are being worked on now and will change; the current list is at the top of [02-status.md](02-status.md).
@@ -23,9 +33,10 @@ are being worked on now and will change; the current list is at the top of [02-s
 | [SEARCH-METHOD.md](SEARCH-METHOD.md) | how we search: checklist before any run, pruning ladder, when not to search, mistakes and their rules, the pipeline (diagram), methods ranked by what they measurably remove |
 | [09-anchors.md](09-anchors.md) and [anchors/](anchors/) | anchors: saved results with hashes and a check command; re-check without re-running |
 | [certificates/](certificates/) | every certificate file, with its inputs and results; which checker for which, in [certificates/README.md](certificates/README.md) |
+| [results/](results/) | one folder per result, each with a README; listed with one line each in [INDEX.md](INDEX.md) |
 | [explainer.html](explainer.html) | an explainer for people new to the problem (download and open in a browser) |
 | [lean/](lean/) | every Lean file for this problem with its author ([ATTRIBUTION.md](lean/ATTRIBUTION.md)), our proposed statements and proofs in progress; [LEAN-METHOD.md](lean/LEAN-METHOD.md) = how we write and check Lean (method, practices, dictionary), with the checker check_lean.py |
-| [paper/paper.pdf](paper/paper.pdf) | the paper (Piraco01, michaelreaton, coolman-377 and Claude), with its Markdown and LaTeX sources |
+| [paper/paper.pdf](paper/paper.pdf) | the paper, **draft of 12 December**, not yet updated with later results (Piraco01, michaelreaton, coolman-377 and Claude), with its Markdown and LaTeX sources |
 | [maths/](maths/) | the derivation of the frame constants and score bounds every certificate uses |
 | [contrib/](contrib/) | contributions from others, each in its own folder (coolman-377's area floors 673, 675 and 676) |
 | [posts/](posts/) | the texts of the megathread post, its comments and the hub proposals, with the posting log |

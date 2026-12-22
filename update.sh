@@ -9,4 +9,4 @@ python -I build/make_explainer.py explainer.html
 git add -A
 git commit -q -m "${1:-bundle update}
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git log --oneline -1
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" && git log --oneline -1

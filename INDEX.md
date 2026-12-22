@@ -1,6 +1,6 @@
 # Index: every folder and file in this repository
 
-Updated 2026-12-12. Start with [README.md](README.md) (what this is) and [02-status.md](02-status.md) (where every case
+Updated 2026-12-22. Start with [README.md](README.md) (what this is) and [02-status.md](02-status.md) (where every case
 stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSIONS.md); what changed in each tool:
 [CHANGELOG.md](CHANGELOG.md); how to re-check any result without re-running it: [09-anchors.md](09-anchors.md).
 
@@ -46,6 +46,85 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 | [bench/probeC-depth2/](bench/probeC-depth2/) | 14 depth-2 Probe C nodes (instant, mid, slow tail, open) with commands and a verified rerun; `v7/`: node LP v7 against v6 (pricing 2.7× faster, same answers) |
 | [contrib/](contrib/) | contributions by others, each in its own folder: `coolman-377/area-floor-673/`, `area-floor-675/`, `area-floor-676/` (README, checksums, replay) |
 
+## Results folders
+
+One line per folder of [results/](results/); each has its own README.
+
+**Area 50 (largest rectangle)**
+
+| Folder | What |
+|---|---|
+| [area50_679](results/area50_679/) | the first full profile run at floor 679 |
+| [area50_v18](results/area50_v18/) | every profile tried with nodelp v18: 5,126 open at floor 685 |
+| [area50_even](results/area50_even/) | even-cell rerun: 518 more closed |
+| [area50_even2122](results/area50_even2122/) | even-cell rerun at 21 / 22: 62 more closed |
+| [area50_h456_1218](results/area50_h456_1218/) | row in D, H4, H5, H6: 1 more closed |
+| [area50_open_profiles_1218](results/area50_open_profiles_1218/) | **the open profiles with their shapes, as CSV** (2,511; drop W = 687 for the current 1,801) |
+| [area50_c56b_check_1218](results/area50_c56b_check_1218/) | what a proposal by TheLarkInn would close |
+| [area50_88b8_1219](results/area50_88b8_1219/) | **current state: 1,801 open**, after TheLarkInn's hub lemma |
+| [v18_shape_pair_1213](results/v18_shape_pair_1213/) | tests of the ones row per shape pair |
+
+**Audit of the exact-686 exclusion (floor 687)**
+
+| Folder | What |
+|---|---|
+| [audit686_l1_1221](results/audit686_l1_1221/) | replay of coolman-377's 57 stages |
+| [audit686_l2_1221](results/audit686_l2_1221/) | part 1: census, last substitutions, lift stocks |
+| [audit686_l2_completeness_1221](results/audit686_l2_completeness_1221/) | part 2: completeness at weights 26 and 28 |
+| [audit686_l2_smallwidth_1221](results/audit686_l2_smallwidth_1221/) | part 3: smaller widths |
+| [audit686_l2_rankweights_1221](results/audit686_l2_rankweights_1221/) | part 4: binary rank bounds by direct search |
+| [audit686_l2_ternary_1221](results/audit686_l2_ternary_1221/) | part 5: ternary rank bound |
+| [audit686_l2_grouping_1222](results/audit686_l2_grouping_1222/) | part 6: first screen and grouping |
+| [audit686_l2_envelope_1222](results/audit686_l2_envelope_1222/) | part 7: shapes, pair catalog, and a stronger shape envelope for areas 673 to 698 |
+
+**Area 49**
+
+| Folder | What |
+|---|---|
+| [b49_cap669](results/b49_cap669/) | local count caps: 111 of 161 open profiles closed |
+| [b49_cuts669](results/b49_cuts669/) | degree rule and saturated pairs: 33 open |
+| [b49_split669](results/b49_split669/) | splitting by placements: does not scale |
+| [b49_coolman679](results/b49_coolman679/) | coolman-377's 26 profiles at floor 679 |
+
+**Area 54**
+
+| Folder | What |
+|---|---|
+| [hub_area54](results/hub_area54/) | the hub's area-54 tree, collected 12-13 |
+| [pinpair_manifest](results/pinpair_manifest/) | split into 1,745 pinned-pair classes |
+| [pinpair_pilot](results/pinpair_pilot/) | input files of the pilot |
+| [shapepair_overlap_1213](results/shapepair_overlap_1213/) | overlaps and pair classes behind the manifest |
+| [area54_setup_diag](results/area54_setup_diag/) | where the LP setup time and memory go |
+| [v19_bench_1213](results/v19_bench_1213/) | raw log of the v19 benchmark |
+
+**Parallel lines and other sub-tables**
+
+| Folder | What |
+|---|---|
+| [two_lines_118](results/two_lines_118/) | two lines, profile (1,1,8): no 10-cover |
+| [three_lines_k11](results/three_lines_k11/) | three lines need 12 rectangles |
+| [three_lines_k12](results/three_lines_k12/) | three lines at 12: seven profiles refuted |
+| [cert12](results/cert12/) | four lines need 13: solver certificate with checked LRAT proofs |
+| [core303030_1218](results/core303030_1218/) | small cell cores for one code |
+| [liz71_check_1218](results/liz71_check_1218/) | lizthegrey's 71 codes against our record |
+| [closedrect_check_1216](results/closedrect_check_1216/) | check of tux-00's rectangle counts |
+
+**Method tests, symmetry, other orders**
+
+| Folder | What |
+|---|---|
+| [symmetric_cone](results/symmetric_cone/) | covers with a scaling symmetry (pending, not a claim) |
+| [pbtest_1216](results/pbtest_1216/) | counting solver against SAT |
+| [boxes_q4test](results/boxes_q4test/) | one certificate for a box of profiles |
+| [cuts_options_1212](results/cuts_options_1212/) | three cut options and what each gave |
+| [item2_split679](results/item2_split679/) | areas 50 and 54 split into profiles |
+| [item2_sample679](results/item2_sample679/) | timing sample for that split |
+| [stack12d](results/stack12d/) | layer stack of real covers |
+| [genq_frame](results/genq_frame/) | area floors for every order q |
+| [q4](results/q4/) | order 4: no 10-cover |
+| [q4_frame](results/q4_frame/) | order-4 tests of the general tools |
+| [q4_optimal_structure](results/q4_optimal_structure/) | structure of the best order-4 cover |
+
 ## Tools
 
 | Folder | Contents |
@@ -62,6 +141,11 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 | [results/item2_split679/](results/item2_split679/) | the split of areas 50 and 54 at floor 679 into profiles (node files, case lines) |
 | [results/b49_coolman679/](results/b49_coolman679/) | coolman-377's 26 area-49 profiles at floor 679 with local count caps: 11 closed, 15 open |
 | [tools/q4/](tools/q4/) | the order-4 board (AG(2,4)): `q4nodes.py` (node files for the profile route), `q4complete.py` (completeness check), `q4board.py`, `q4cover3.cpp` (v3: case split, typed bound, orbit anchor; orbits from `q4anchor.py`), `q4ilp.py` (integer-program cross-check), `q4anchor_check.py`, `q4cover.cpp` (v2, exact cover search with root symmetry), `q4verify.py` (independent checker), `q4sym.py` (symmetry group, the known 11-cover), `q4root.txt` |
+| [tools/floor_replay/](tools/floor_replay/) | the audit of coolman-377's exact-686 exclusion: replay helpers; `l2/` = our own programs (GF(2) and GF(3) searches, first screen, grouping, shape envelope, controls) |
+| [tools/three_lines/](tools/three_lines/) | parallel-line sub-tables: SAT encoder and runner `tl3sat.cpp`, certificate and record checks |
+| [tools/symmetric/](tools/symmetric/) | certified search for covers with a scaling symmetry, its reductions and checkers |
+| [tools/profiles/](tools/profiles/), [tools/pinpair/](tools/pinpair/) | shape-profile counts and node files; pinned-pair classes and their manifest |
+| [tools/hub54/](tools/hub54/), [tools/closedrect/](tools/closedrect/), [tools/pbtest/](tools/pbtest/) | read-only hub crawl; closed-rectangle count; counting-solver test |
 | [tools/highs_build/](tools/highs_build/) | our plain CMake file for building HiGHS 1.11.0 |
 | [lean/](lean/) | Lean files with authors in [ATTRIBUTION.md](lean/ATTRIBUTION.md); method in [LEAN-METHOD.md](lean/LEAN-METHOD.md); `check_lean.py` (judge-like check incl. peak memory), `emit_cert.py` (certificate → Lean) |
 | &nbsp;&nbsp;lean/desk/ | merged desk proofs: L-meta-10024 (no 13-cover, lvndrpup), L-meta-10027 (an 18-cover, JusLarsen), AffinePlane definitions (LiorDagan) |
@@ -75,11 +159,12 @@ stands, and the work in progress). Tool versions and hashes: [VERSIONS.md](VERSI
 |---|---|
 | [paper/](paper/) | `paper.md` (source), `paper.tex` and `paper.pdf` (built by update.sh), `md2tex.py`; `old/paper_v1_two_authors.md` is the earlier draft kept for the record |
 | [maths/](maths/) | `frame14-maths-L-meta-10025.md` (the residual frame, score bounds, excess caps), `cover-size-guess.md` (how k(q) may grow with q), `tools/maxarc_rect.py` |
-| [posts/](posts/) | texts of the megathread post, its comments and the hub proposals; `00-posting-log.md` = what was posted where and when |
+| [maths/literature-check.md](maths/literature-check.md) | literature check (2026-12-12): no published value of k(q) found; two sources not readable |
+| [maths/compression-ideas.md](maths/compression-ideas.md) | ideas for shrinking the search at 15 |
+| [posts/](posts/) | texts of the megathread post, its comments and the hub proposals; `00-posting-log.md` = what was posted where and when (from post 33 on, the first line of each file) |
 
 ## Not in the repository
 
 The 360,905 maximal rectangles and the 15 branch files (about 2 GB) are rebuilt by `tools/search/full_branch.py`.
 Search logs of the long engine runs, built executables and deliberately broken test copies are not stored. The live
 shortcut store grows during runs; its snapshots are in anchors/probeC-store/.
-| [maths/literature-check.md](maths/literature-check.md) | literature check (2026-12-12): no published value of k(q) found; two sources not readable |

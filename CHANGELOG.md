@@ -6,6 +6,13 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-22: repository review
+
+- README, 02-status (new "Where things stand" on top), 06-open-tasks (new priority order), CUTS, INDEX (every results
+  folder) and the explainer brought up to date. No tool changed; `build/make_explainer.py` has new text only.
+- The explainer listed symmetric covers as closed; corrected to pending (the control run has not passed).
+- A Windows path was removed from results/audit686_l1_1221/run2.err; the rest of that log is unchanged.
+
 ## 2026-12-22: shapes, pair catalog and shape envelope for the 686 audit, level 2 part 7
 
 - **tools/floor_replay/l2/rects.cpp v1 (new), ours:** all inclusion-maximal rectangles, their orbits and all
