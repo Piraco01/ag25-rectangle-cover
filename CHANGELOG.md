@@ -13,6 +13,7 @@ our work log; their dates are the day the version was first used.
   shared positions per disjoint pair; coolman-377's formula, stronger constants.
 - **cmp_rects.py, check_envelope.py, find_env.py, cmp_env.py v1 (new):** comparisons with the kit, a naive recomputation
   (92 of 92 equal) and 4,000 random families.
+- **reg16.py v1 (new):** the effect of the stronger envelope after each grouping gain and on the 16 regression cases.
 - Results: results/audit686_l2_envelope_1222. Shapes and catalog equal the kit's; the kit's envelope is confirmed valid.
 
 ## 2026-12-22: first screen and grouping for the 686 audit, level 2 part 6

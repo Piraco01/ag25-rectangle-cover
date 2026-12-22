@@ -48,6 +48,13 @@ of 14 shapes with the given total area.
    derivation, not the sharpness.
 4. **cmp_rects.py, cmp_env.py**: the comparisons with the kit.
 
+## Follow-up: the 16 regression cases (reg16.out)
+
+TheLarkInn asked (#222671, comment 20616728) which of the 16 histograms removed at gain 7/4 the stronger row removes
+earlier. With the same shore minima, applied after gain 5/3, it removes 83 of the 12,175 histograms: 3 of the 16, and 80
+of the 82 it excludes at the end. The other 13 still need gain 7/4. With the stronger row, 12,077 histograms are left.
+The baseline for the priced stages stays the kit's envelope and its 12,159.
+
 ## Scope
 
 - Not checked by us: the priced stages after the 12,159 histograms.
