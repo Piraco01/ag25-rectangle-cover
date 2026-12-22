@@ -34,7 +34,8 @@ count was 55 open histograms.
 | 4, 5 | binary and ternary rank bounds, by exhaustive search | agree | audit686_l2_rankweights_1221, _l2_ternary_1221 |
 | 6 | first screen and grouping, 6,838,459 to 12,159 histograms | same sets | audit686_l2_grouping_1222 |
 | 7 | shapes, pair catalog, shape envelope | agree; a stronger envelope found | audit686_l2_envelope_1222 |
-| to do | the priced stages, 12,159 to 0 | **not checked** | - |
+| 8a | Base price stage, 12,159 to 5,930 | same 5,930 indices, all margins equal; local group scores still inherited | audit686_l2_base_1222 |
+| to do | local group scores (8b); the stages after Base, 5,930 to 0 | **not checked** | - |
 
 No end-to-end claim about area 686 until the last row is done.
 

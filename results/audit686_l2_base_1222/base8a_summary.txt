@@ -1,0 +1,5 @@
+histograms 12159 kit 12159
+excluded ours 6229 kit 6229 ; left ours 5930 kit 5930
+excluded by us only 0 ; by the kit only 0 ; margins different 0
+smallest positive margin (margin, index) (39260, 6275)
+largest non-positive margin (margin, index) (-153997, 4724)

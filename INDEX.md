@@ -76,6 +76,7 @@ One line per folder of [results/](results/); each has its own README.
 | [audit686_l2_ternary_1221](results/audit686_l2_ternary_1221/) | part 5: ternary rank bound |
 | [audit686_l2_grouping_1222](results/audit686_l2_grouping_1222/) | part 6: first screen and grouping |
 | [area687_rank_1222](results/area687_rank_1222/) | **total area 687: T = 23 and 25 impossible (so T >= 27), and our first screen and grouping, 10,190 histograms left** |
+| [audit686_l2_base_1222](results/audit686_l2_base_1222/) | part 8a: the Base price stage, 12,159 to 5,930, same indices both ways (local group scores still inherited) |
 | [audit686_l2_envelope_1222](results/audit686_l2_envelope_1222/) | part 7: shapes, pair catalog, and a stronger shape envelope for areas 673 to 698 |
 
 **Area 49**

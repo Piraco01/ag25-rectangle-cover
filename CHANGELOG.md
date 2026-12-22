@@ -6,6 +6,12 @@ our work log; their dates are the day the version was first used.
 
 
 
+## 2026-12-22: 686 audit part 8a, Base price stage
+
+- New `base8a.py` (the Base stage recomputed: eligible groups, shape and pair bounds from our own catalog, affine bounds
+  with the saved slopes, margins; env TAMPER for tamper tests) and `extract_y.py` (the inherited S254T2 coefficients and
+  shape order). Results: results/audit686_l2_base_1222.
+
 ## 2026-12-22: area 687, odd weights
 
 - `domain.cpp`, `screen.cpp` v2: the excess (W - 600) is a compile define `EXC`, default 86. With the default the five
