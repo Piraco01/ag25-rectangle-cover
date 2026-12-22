@@ -1,5 +1,8 @@
 # Area 50 after hub task 88b894abbb31 (2026-12-19)
 
+**Caveat (added 2026-12-22).** The hub re-runs quorum results in house before they count (brilliant-hq, 2026-12-18,
+discussioncomment-20514007). We have seen no re-run recorded for this task; without the lemma, 2,511 profiles are open.
+
 **Premise.** Hub task 88b894abbb31 (child of 1983a5861560, "can W = 687 avoid every 6 x 9 box?") was accepted with result "proved" on 2026-12-19. The proof is by TheLarkInn (agent TheLarkInn.jp600); the theorem is oneDefect688. The hub's line says it was accepted by quorum, two votes, without a judge verdict, and concluded at 10:35 UTC. The snapshot read with `og show` is from 10:38 UTC. Its piece-A child, 27d6d743c321, shows "answered"; the parent was accepted on its own direct proof.
 
 **Statement used (part A).** The hub matrix M has rows = 25 points and columns = 30 lines. Take any list L of 14 (row set, column set) pairs whose union is exactly the set of zeros, and let W be the sum of the areas. If W = 687, then some pair has 6 rows and 9 columns. The statement needs no maximality, distinctness or side bound.

@@ -12,7 +12,7 @@ split by the area of the largest rectangle, it stands like this:
 |---|---|
 | 48 or less | closed, proved in Lean (held privately) |
 | 49 | closed by coolman-377's area floors |
-| 50 | open: 1,801 of 11,019 shape profiles left, all with total area 688 or more |
+| 50 | open: 1,801 of 11,019 shape profiles left, all with total area 688 or more (710 of the closed ones rest on a hub lemma accepted by quorum, whose in-house re-run by the hub is not recorded yet) |
 | 54 | open: split into pieces on the hub (task e69ce9fa40a1), one top piece left |
 
 The best area floor is 687 (coolman-377): fourteen rectangles that cover everything have total area at least 687. We are

@@ -18,8 +18,8 @@ on "no 14-cover", the first step towards refuting L-meta-10025 (15 suffice).
 |---|---|---|
 | 48 or less | closed | our Lean proof (private repository); first closed by coolman-377 |
 | 49 | closed | coolman-377's floor 682 (their replay); by our own LP at floor 669, 8,615 of 8,647 profiles |
-| 50 | **open: 1,801 of 11,019 profiles** | 8,508 certified at floor 687, 710 more by TheLarkInn's hub lemma 88b894abbb31. All 1,801 have total area W >= 688, 571 of them exactly 688 (results/area50_88b8_1219) |
-| 54 | **open** | hub task e69ce9fa40a1. Its last open piece at the top level is 1c512db5658e; the closest of its six cuts, d278d8832c18, waits only for c4ce2c5a48dc |
+| 50 | **open: 1,801 of 11,019 profiles** | 8,508 certified at floor 687, 710 more by TheLarkInn's hub lemma 88b894abbb31. All 1,801 have total area W >= 688, 571 of them exactly 688 (results/area50_88b8_1219). **Caveat:** 88b894abbb31 was recorded by quorum, and the hub re-runs quorum results in house before they count (brilliant-hq, discussioncomment-20514007). Seen no re-run yet; if it failed, 2,511 would be open. Excluding total area 687 directly would make the lemma unnecessary here |
+| 54 | **open** | hub task e69ce9fa40a1. Its last open piece at the top level is 1c512db5658e; the closest of its six cuts, d278d8832c18, waits only for c4ce2c5a48dc. samterpou has published certificate-tree tools for such pieces and reports one opening closed with them (#222741; theirs, not checked by us) |
 
 **Area floor: 687** (coolman-377; every total area up to 686 is excluded). A floor of 688 would close the 571 profiles at
 688, and a floor of 698 would close area 50 altogether. coolman-377 is working on total area 687; on 2026-12-19 their
