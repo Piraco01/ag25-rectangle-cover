@@ -1,0 +1,10 @@
+1755 UNKNOWN, exact relaxation witness, unused gap 3796608000000
+3388 EXCLUDED 16 leaves 15 aggregate splits
+4292 EXCLUDED 13 leaves 12 aggregate splits
+4398 EXCLUDED 54 leaves 53 aggregate splits
+4470 UNKNOWN, exact relaxation witness, unused gap 42825782000000
+6348 EXCLUDED 6 leaves 5 aggregate splits
+6565 EXCLUDED 12 leaves 11 aggregate splits
+Ledger PASS: UNKNOWN 60 -> 55, aggregates 54 -> 52, assignments 17 -> 19, floor 687
+1755 costing: bounded run 10,000 nodes, separately logged MILP 2,080 nodes
+All seven saved models and their evidence passed
